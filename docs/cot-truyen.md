@@ -63,7 +63,7 @@ Cả sáu nơi đều có cùng một **dấu ấn**: vòng tròn khuyết một
 | Quỷ | Tên bị cạo khỏi bia | Số năm còn lại của bạn đang nằm trong người Tạ Vô Ước | 7 |
 | Long | Tỉnh dậy sớm ba trăm năm | Rồng ngủ để canh Bắc Ấn. Ấn lung lay nên bạn tỉnh | 5 |
 
-Lúc tạo nhân vật, người chơi chỉ chọn tộc, ngoại hình và tên. Hết phần mở đầu, ở **cảnh Ngã bảy**, họ mới tự chọn kiểu tu, linh căn, vũ khí và chiêu, rồi tới nơi thí luyện. Từ đó về sau, truyện dùng lựa chọn đang có lúc cảnh diễn ra, nên người chơi đổi giữa chừng cũng không lệch.
+Lúc tạo nhân vật, người chơi chỉ chọn tộc, ngoại hình và tên. Hết phần mở đầu, ở **cảnh Ngã bảy**, họ mới tự chọn kiểu tu, linh căn và chiêu, rồi tới nơi thí luyện. Vũ khí thì chọn lần đầu ngay trong phần mở đầu, trước kẻ địch đầu tiên. Từ đó về sau, truyện dùng lựa chọn đang có lúc cảnh diễn ra, nên người chơi đổi vũ khí hay chiêu giữa chừng cũng không lệch. Muốn đổi kiểu tu thì quay lại Ngã Bảy giữa hai chương.
 
 Sau thí luyện, trên đường tới Vấn Kiếm Đài, ai cũng gặp một người lạ ở quán trà. Người đó không nhớ tên mình, nhờ mang một vò rượu tới cho “người đang đợi trên đài”, rồi mất trước khi trời sáng. Đó là Hàn Châu. Cảnh này nối thẳng vào Chương 1, nơi bạn nói “Người đó sẽ không tới đâu”.
 
@@ -97,7 +97,7 @@ flowchart TB
 | 8. Đại hội Vấn Kiếm | Vân Trung Châu: Vân Khê Thôn, Đạo Đàn, Vấn Kiếm Đài | Mỗi trận đấu đang bơm kiếm ý cho Đài Chủ | Đài Chủ Tạ Vô Ước |
 | 9. Người gõ cửa | Khư Nhãn *(map mới)* | Trả ký ức, mở cửa, chọn kết thúc | Tạ Vô Ước, rồi Yến Vấn |
 
-Truyện dùng đủ 14 map đang có và chỉ cần vẽ thêm hai map. Địa cung ở Chương 2 có thể là Vấn Kiếm Đài lật ngược, đổi sang bảng màu tối.
+Truyện dùng đủ 15 map đang có, tính cả Ngã Bảy, và chỉ cần vẽ thêm hai map. Địa cung ở Chương 2 có thể là Vấn Kiếm Đài lật ngược, đổi sang bảng màu tối.
 
 ## Boss
 

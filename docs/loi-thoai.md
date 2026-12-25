@@ -10,7 +10,7 @@ Chương 1 đã có trong game nên không chép lại ở đây.
 
 ## Cảnh nối: Ngã bảy
 
-*Sau phần mở đầu theo tộc, trước thí luyện. Tại đây người chơi tự chọn kiểu tu, linh căn, vũ khí và chiêu.*
+*Sau phần mở đầu theo tộc, trước thí luyện. Tại đây người chơi tự chọn kiểu tu, linh căn, vũ khí và chiêu. Ngã Bảy là một map thật ở Vân Trung Châu, sau này quay lại đổi kiểu tu được.*
 
 *Một ngã bảy giữa đồng. Bảy tấm biển gỗ, bảy lối mòn. Một người bán hàng rong ngồi dưới gốc cây, trước mặt là sạp vũ khí cũ.*
 
