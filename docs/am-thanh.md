@@ -4,11 +4,11 @@ Nghe thử: mở `nghe-thu.html` (chạy `npm start` rồi vào `http://localhos
 
 ## Có gì
 
-- **9 bài nhạc nền** (`assets/audio/music`): `trung`, `bac`, `dong`, `tay`, `nam`, `minh` cho sáu vực, `dau` khi giao đấu, `boss` cho Boss tà khí, `nang` cho Boss đá, rối gỗ và dung nham.
+- **11 bài nhạc nền** (`assets/audio/music`): `trung`, `bac`, `dong`, `tay`, `nam`, `minh` cho sáu vực, `dau`, `dau2`, `dau3` là ba hướng nhạc giao đấu đang chờ chọn (game dùng `dau`, đổi bằng `setDuel`), `boss` cho Boss tà khí, `nang` cho Boss đá, rối gỗ và dung nham.
 - **8 tiếng môi trường** (`assets/audio/amb`): gió, bão tuyết, lá, nước, đêm, chim, dung nham, xưởng máy. Map nào dùng tiếng nào nằm ở bảng `PLACE` trong `src/sound.js`.
 - **49 tiếng động** gộp trong một tệp `sfx.mp3`, vị trí từng tiếng ở `sfx.json`.
 
-Tổng khoảng 4,4 MB, nhưng game chỉ tải tiếng động (0,5 MB) và bài đang cần (0,4 MB mỗi bài).
+Tổng khoảng 5,2 MB, nhưng game chỉ tải tiếng động (0,5 MB) và bài đang cần (0,4 MB mỗi bài).
 
 ## Gắn vào game
 

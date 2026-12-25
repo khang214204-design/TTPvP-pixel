@@ -4,7 +4,7 @@ Mọi tệp trong thư mục này dùng được trong game, kể cả khi bán.
 
 ## Phần tự làm
 
-- Giai điệu, hoà âm và nhịp trống của cả 9 bài: tự viết riêng cho game trong `tools/audio/compose.py`, không chép từ bài có sẵn.
+- Giai điệu, hoà âm và nhịp trống của mọi bài: tự viết riêng cho game trong `tools/audio/compose.py`, không chép từ bài có sẵn.
 - Tiếng xé gió, gió, nước, lửa, côn trùng, chim, sấm: tự tổng hợp trong `tools/audio/sfx.py`.
 
 ## Mẫu nhạc cụ lấy từ ngoài

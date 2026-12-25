@@ -135,27 +135,40 @@ def minh(b):
     return t.mix(dict(lead=1.25, pad=.65, bell=.8, drum=.8))
 
 # ---------- Giao đấu ----------
-OST = {'1': "6, 6,_ 6,_ 3 6, 5 6, 3 5", '7': "5, 5,_ 5,_ 2 5, 3 5, 2 3", '6': "4, 4,_ 4,_ 1 4, 3 4, 1 3"}
 def dau(b):
-    """Đấu tay đôi: nhanh, đàn tranh chạy, trống dồn."""
-    t = Track('dau', 138, 28, key=65, reverb=(1.3, 1., .012))
-    prog = '1 1 7 1 1 6 7 1'.split() * 2 + '1 6 7 1'.split() + '1 1 1 1'.split() + '1 6 7 1'.split()
-    line(t, b.tranh, ' | '.join(OST[c] for c in prog), vel=.62, legato=1.5, bus='riff', wet=.12); line(t, b.tyba, ' | '.join(OST[c] for c in prog[:20]) , vel=.42, legato=1.2, bus='riff', wet=.1, tr_oct=-1)
-    A1 = "6 1'_ 6_ 5 6 3- 5- | 6---- 5_ 6_ 1'- | /2'- 1'_ 2'_ 1' 6 5- 6 | 6------ 0"
-    line(t, b.sao, A1 + " | 3' 3'_ 2'_ 1' 2' 6- 1'- | /2'-- 1' 6- 5- | 3 5_ 6_ 5 3 2 3 5- | 6------ 0", at=4, vel=.68, vib=.12, wet=.2)
-    line(t, b.nhi, "/3'--- 2'- 1'- | 6--- 1'--- | /2'-- 3' 2'- 1'- | 6------- | 1'--- 6- 5- | 4--- 6--- | 5- 6- 1'- 2'- | /3'------ 0", at=12, vel=.68, vib=.26, wet=.25)
-    T = "6 1'_ 6_ 5 6 3- 5- | 6---- 5_ 6_ 1'- | /2'- 1'_ 2'_ 1' 6 5- 6 | 5_ 6_ 1' 2' 1' 6---"
-    line(t, b.sao, T, at=24, vel=.66, vib=.12, wet=.2); line(t, b.nhi, T, at=24, vel=.5, vib=.2, wet=.2)
-    root = {'1': -3, '7': -5, '6': -7}
-    for i, c in enumerate(prog):
-        for j in (0, 1.5, 3): t.note(b.bass, t.key + root[c] - 24, i * 4 + j, .9, .7, 'low', .06); t.note(b.stac, t.key + root[c] - 12, i * 4 + j, .5, .7, 'low', .12); t.note(b.stac, t.key + root[c] - 5, i * 4 + j, .5, .55, 'low', .12)
-        if i >= 12: t.note(b.str, t.key + root[c], i * 4, 4.1, .4, 'pad', .25); t.note(b.str, t.key + root[c] + 7, i * 4, 4.1, .4, 'pad', .25)
-    base = {'big': ('X.....x...x.....', .62), 'fl': ('....X.......X..x', .5), 'fs': ('..-x..-x..-x..-x', .22, dict(p=.3)), 'clave': ('x...x...x...x...', .05, dict(p=-.4))}
-    grid(t, range(0, 20), base); grid(t, range(20, 24), {'boom': ('X..x..x.X..x..x.', .68), 'tom': ('..x..x.x..x..xxx', .42, dict(p=-.25)), 'fl': ('x.xxx.xxx.xxx.xx', .3, dict(p=.25)), 'rim': ('X...x...X...x...', .2)}); grid(t, range(24, 28), base | {'tom2': ('........x..xx.xx', .3, dict(p=-.3))})
-    grid(t, (3, 11, 19, 27), {'tom': ('........x.x.xxxx', .4)})
-    for q in (0, 16, 48, 96): t.hit(D['crash'], q, .22, wet=.2, p=.2)
-    t.hit(D['gong2'], 80, .3, to=62); t.hit(D['swell'], 92, .2); t.hit(I + 'Clash Cymbals 1/cymbal_crash1_short2.wav', 78, .16)
-    return t.mix(dict(lead=1.2, riff=.85, low=.75, pad=.9, drum=.8), lufs=-15.5, wet=.8)
+    """Đấu tay đôi, hướng 1: căng, ít nốt, chừa chỗ cho tiếng kiếm."""
+    t = Track('dau', 96, 20, key=65, reverb=(2.4, .9, .025))
+    line(t, b.tranh, ' | '.join(["6, 0 0 6,_ 6,_ 0 3 0 5,", "6, 0 0 6,_ 6,_ 0 2 1 0"] * 10), vel=.5, legato=1.6, bus='riff', wet=.25)
+    line(t, b.xich, "/6----- 5- | 3------- | 0- 5- 6- 1'- | /2'---- 1'_ 6_ 0- | /6------- | 0--- 3- 5- | 6- 5_ 3_ 2--- 3 | 6,-------", at=4, vel=.58, vib=.2, wet=.45)
+    line(t, b.nhi, "0- 3- 5- 6- | /1'----- 6- | 5- 3- 2--- | 3------- | 0- 6- 1'- 2'- | /3'---- 2'_ 1'_ 6- | 5- 6- 1'_ 6_ 5 3- | /6-------", at=12, vel=.52, vib=.24, wet=.4)
+    ch = '6 6 6 6 6 6 4 5 6 6 4 6 6 4 5 6 6 4 5 6'
+    pad(t, b.str, ch, idx=(0, 1), vel=.34); pad(t, b.bass, ch, idx=(0,), vel=.42, oct=-24)
+    grid(t, range(20), {'soft': ('x..-......x.....', .34), 'fm': ('......-.....-...', .2, dict(p=.2)), 'wood': ('....-.......-..-', .05, dict(p=-.4))}); grid(t, range(12, 20), {'fs2': ('..-...-...-...-.', .1, dict(p=.35))}); grid(t, (3, 11, 19), {'tom2': ('..........x.-.x.', .16, dict(p=-.2))})
+    t.hit(D['gongs'], 0, .14, wet=.4, to=62)
+    return t.mix(dict(lead=1., riff=.95, pad=.7, drum=.9), lufs=-21.)
+def dau2(b):
+    """Đấu tay đôi, hướng 2: thanh thoát, sáo và đàn tranh chảy đều."""
+    t = Track('dau2', 112, 24, key=65, reverb=(2.2, 1., .02))
+    P = "6-- 1' 2'- 1'_ 6_ 5 | 6-- 5 6- 1'- | /3'-- 2' 1'- 6- | 2'------ 0 | 3'-- 2'_ 3'_ 2' 1' 6- | 1'-- 6 5- 3- | 5- 6- 1'- 2'_ 1'_ 6 | /6------ 0"
+    Q = "3--- 5- 6- | 1'--- 6--- | 2'-- 1' 6- 5- | 3------ 0 | 3--- 5- 6- | /2'--- 1'- 6- | 5- 3_ 5_ 6- 1'- 5 | 6------ 0"
+    ch = '6 4 1 5 6 4 5 6 ' * 3
+    line(t, b.sao, P, vel=.56, vib=.14, wet=.3); line(t, b.nhi, Q, at=8, vel=.54, vib=.24, wet=.35); line(t, b.sao, P, at=16, vel=.56, vib=.14, wet=.3); line(t, b.nhi, Q, at=16, vel=.34, vib=.2, wet=.35)
+    arp(t, b.tranh, ch, "0 2 3 4 3 2 1 2", vel=.44, ring=3, wet=.3); arp(t, b.harp, ch, "4 . . 5 . . 3 .", vel=.26, ring=5, wet=.4)
+    pad(t, b.str, ch, idx=(0, 1, 3), vel=.36); pad(t, b.cello, ch, idx=(0,), vel=.4)
+    grid(t, range(24), {'soft': ('x.....-.x.......', .34), 'fs2': ('....x.......x.-.', .14, dict(p=.3)), 'wood': ('..-...-...-...-.', .04, dict(p=-.4))})
+    return t.mix(dict(lead=1., arp=.95, pad=.7, drum=.95), lufs=-20.5)
+def dau3(b):
+    """Đấu tay đôi, hướng 3: võ hiệp dứt khoát, tỳ bà với trống da, không có trống trầm dồn."""
+    t = Track('dau3', 124, 24, key=65, reverb=(1.5, .95, .015))
+    r = ["6, 6,_ 6,_ 0 5, 6, 0 1 2", "6, 6,_ 6,_ 0 3 2 0 1 5,"]
+    line(t, b.tyba, ' | '.join(r * 12), vel=.52, legato=1.2, bus='riff', wet=.18)
+    M1 = "/6- 6_ 5_ 6 3 5- 5 | 6------ 0 | 1'- 1'_ 6_ 1' 2' 3'- 3' | /2'------ 0 | 3'- 2'_ 1'_ 2' 6 1'- 2' | 6- 5_ 3_ 5---- | 2- 3_ 5_ 6 5 3 2 1 | 3------ 0"
+    line(t, b.nhi, M1, at=4, vel=.56, vib=.22, wet=.28)
+    line(t, b.sao, "3'-- 2' 1'- 6- | 1'------ 0 | 2'- 1'_ 6_ 5- 6- 1' | /3'------ 0 | 5'-- 3' 2'- 1'- | 2'- 1'_ 6_ 1'---- | 6- 5_ 6_ 1' 2' 1' 6 5 | 6------ 0", at=12, vel=.52, vib=.14, wet=.28)
+    ch = '6 6 6 6 6 6 4 5 6 5 4 6 6 4 5 6 1 4 5 6 6 6 4 5'
+    pad(t, b.cello, ch, idx=(0, 1), vel=.4); pad(t, b.str, ch, idx=(1, 3), vel=.28)
+    grid(t, range(24), {'fl2': ('X.....x...x.....', .34), 'fs': ('....x..-....x.-.', .22, dict(p=.25)), 'clave': ('..-...-...-...-.', .05, dict(p=-.4))}); grid(t, (3, 11, 19, 22, 23), {'hand': ('........x.x.x.xx', .2, dict(p=.35))})
+    return t.mix(dict(lead=1., riff=.9, pad=.6, drum=.95), lufs=-20.5)
 def boss(b):
     """Boss chung: tà khí, dồn dập, có hợp xướng."""
     t = Track('boss', 150, 32, key=60, reverb=(1.8, .8, .015))
@@ -187,7 +200,7 @@ def nang(b):
     t.hit(D['swell'], 60.4, .22)
     return t.mix(dict(lead=1.35, riff=.7, brass=1.05, pad=.8, drum=.66), lufs=-15., wet=.8)
 
-TRACKS = dict(trung=trung, bac=bac, dong=dong, tay=tay, nam=nam, minh=minh, dau=dau, boss=boss, nang=nang)
+TRACKS = dict(trung=trung, bac=bac, dong=dong, tay=tay, nam=nam, minh=minh, dau=dau, dau2=dau2, dau3=dau3, boss=boss, nang=nang)
 PRE, POST, RATE = .12, .25, 64   # đệm hai đầu để vòng lặp không dính khoảng lặng mà bộ nén mp3 chèn vào
 
 def make(name):

@@ -3,7 +3,7 @@
 // Tệp nhạc chỉ tải khi cần, nên vào game không phải chờ. Nguồn và giấy phép: assets/audio/LICENSES.md
 const url = p => new URL('../assets/audio/' + p, import.meta.url);
 
-export const LOOPS = { trung: 45.71429, bac: 48, dong: 50, tay: 50, nam: 50.52633, minh: 53.33333, dau: 48.69565, boss: 51.2, nang: 53.33333 };
+export const LOOPS = { trung: 45.71429, bac: 48, dong: 50, tay: 50, nam: 50.52633, minh: 53.33333, dau: 50, dau2: 51.42857, dau3: 46.45161, boss: 51.2, nang: 53.33333 };
 // Mỗi map: nhạc của vực, rồi các cặp tiếng môi trường và độ to
 export const PLACE = {
   thon: ['trung', 'chim', .5], vanKiem: ['trung', 'gio', .55], dan: ['trung', 'gio', .4],
@@ -13,10 +13,10 @@ export const PLACE = {
   ma: ['nam', 'lava', .6], nguyet: ['nam', 'la', .45], minh: ['minh', 'nuoc', .5, 'gio', .35],
 };
 export const BOSS = { boss: 'boss', traiChu: 'boss', dauTrau: 'boss', bangTuong: 'boss', khoiLoi: 'nang', nguc: 'nang', thach: 'nang' };
-const FIGHT = new Set(['dau', 'boss', 'nang']);
+const FIGHT = new Set(['dau', 'dau2', 'dau3', 'boss', 'nang']), LOUD = { boss: .7, nang: .7 };   // LOUD: hạ bài dày tiếng để nghe rõ chiêu
 const PRE = .12, FADE = .9, KEEP = 3, MUS = .62, SFX = .95, AMB = .5;   // PRE: đoạn đệm đầu tệp, giúp vòng lặp không hở dù trình duyệt giải mã lệch một chút
 
-let A = null, out, sfxBus, musBus, ambBus, on = true, mood = 0, place = 'vanKiem', bossId = 'boss', vol = { music: 1, sfx: 1, amb: 1 };
+let A = null, out, sfxBus, musBus, ambBus, on = true, mood = 0, place = 'vanKiem', bossId = 'boss', duel = 'dau', vol = { music: 1, sfx: 1, amb: 1 };
 let sfx = null, sfxAsked = false, shift = 0, cur = null, amb = [], want = '', ambWant = '';
 const bufs = new Map(), last = {}, memo = {};
 
@@ -53,6 +53,7 @@ export const setVolume = (music = 1, fx = 1, am = fx) => { vol = { music, sfx: f
 export const setMood = m => { mood = m; update(); };                          // 0 êm, 1 giao đấu, 2 Boss
 export const setPlace = id => { if (PLACE[id]) { place = id; update(); } };     // mã map trong maps.js
 export const setBoss = id => { bossId = BOSS[id] ? id : 'boss'; if (A && on) load(song(BOSS[bossId])).catch(() => {}); update(); };   // gọi sớm thì nhạc Boss tải sẵn
+export const setDuel = n => { duel = n; update(); };                         // dau, dau2, dau3: ba hướng nhạc giao đấu đang chờ chọn
 export const pause = p => { if (A) (p ? A.suspend() : A.resume()).catch(() => {}); };
 export const playing = () => ({ state: A?.state || 'off', music: cur?.name || '', wait: want !== (cur?.name || ''), ambience: amb.map(a => a.name), sfx: !!sfx });
 
@@ -62,14 +63,14 @@ function loop(b, len, from, dst) {
 function stop(x, t) { ramp(x.g.gain, 0, t); x.s.onended = () => x.g.disconnect(); x.s.stop(A.currentTime + t + .05); }
 function update() {
   if (!A || !on) return;
-  loadSfx(); const name = mood === 2 ? BOSS[bossId] : mood === 1 ? 'dau' : PLACE[place][0];
+  loadSfx(); const name = mood === 2 ? BOSS[bossId] : mood === 1 ? duel : PLACE[place][0];
   if (name !== want) {
     want = name;
     load(song(name)).then(b => {
       if (want !== name || cur?.name === name) return; const fight = FIGHT.has(name);
       if (cur) { if (!FIGHT.has(cur.name)) memo[cur.name] = (A.currentTime - cur.t0) % cur.len; stop(cur, fight ? .5 : FADE); }   // quay lại vùng cũ thì nhạc chơi tiếp, không về đầu
-      cur = { ...loop(b, LOOPS[name], fight ? 0 : memo[name] || 0, musBus), name }; ramp(cur.g.gain, 1, fight ? .12 : FADE * 1.6);
-      if (!fight) setTimeout(() => on && load(song('dau')).catch(() => {}), 2500);                // tải sẵn nhạc giao đấu
+      cur = { ...loop(b, LOOPS[name], fight ? 0 : memo[name] || 0, musBus), name }; ramp(cur.g.gain, LOUD[name] || 1, fight ? .12 : FADE * 1.6);
+      if (!fight) setTimeout(() => on && load(song(duel)).catch(() => {}), 2500);                // tải sẵn nhạc giao đấu
     }).catch(e => { if (want === name) want = ''; console.warn('Không tải được nhạc', e); });
   }
   if (ambWant === place) return level();
