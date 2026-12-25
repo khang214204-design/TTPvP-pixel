@@ -4,19 +4,24 @@
 
 Bạn là kẻ bị chê **phế linh căn**. Người thân của bạn có **thiên linh căn** nên bị bắt đi, còn bạn thì chúng không thèm giết. Bạn tu tiên để đi tìm người đó, và càng lên cao càng hiểu vì sao họ bị bắt.
 
-Bản này thay hẳn bản 1. Khung truyện dựng theo những thứ đã hay và bền trong truyện, game, phim nổi tiếng. Nhân vật và tình tiết vẫn là của game mình.
+Bản này thay hẳn bản 1. Khung truyện ghép từ tám motip mà nhiều bộ nổi tiếng cùng dùng. Nhân vật, tên và tình tiết là của game mình.
 
-## Học được gì từ các tác phẩm
+## Tám motip chung và cách dùng
 
-| Tác phẩm | Điều làm nó hay | Đưa vào game mình |
+| Motip | Các bộ cùng dùng | Trong truyện của mình |
 | --- | --- | --- |
-| Phàm Nhân Tu Tiên | [Tư chất bình thường, tiến từng bước, thế giới mở rộng dần theo cảnh giới](https://cuugioi.net/pham-nhan-tu-tien/). [Người thầy đầu tiên hoá ra muốn đoạt xá mình](https://dembuon.vn/threads/tom-tat-truyen-pham-nhan-tu-tien-vong-ngu.46386/) | Nhân vật chính phế linh căn. Người dạy bạn có mục đích riêng |
-| Tiên Nghịch | [Thi trượt vào phái. Mục tiêu luôn là người thân, không phải sức mạnh](https://en.wikipedia.org/wiki/Renegade_Immortal) | Cả truyện là đi tìm một người |
-| Tru Tiên | [Người có ơn với mình lại là người gây ra thảm án](https://m.sohu.com/n/462557999/). [Nhân vật chính từ chính đạo bước sang ma đạo](https://en.wikipedia.org/wiki/Noble_Aspirations) | Cú lật lớn nhất, và một chặng sống nhờ ma đạo |
-| Trần Tình Lệnh, Ma Đạo Tổ Sư | [Lần theo từng manh mối](https://www.supersummary.com/grandmaster-of-demonic-cultivation/summary). [Kẻ xấu là người lãnh đạo ai cũng quý](https://www.newhanfu.com/65459.html) | Quyển 2 là phá án. Trùm cuối là minh chủ chính đạo |
-| Tiên Kiếm Kỳ Hiệp | [Đồng đội hy sinh, chiến thắng có giá](https://tvtropes.org/pmwiki/pmwiki.php/Series/ChinesePaladin) | Bạn đồng hành ngã xuống ở giữa truyện |
-| Game Wandering Sword | [Câu hỏi nào đã mở ra cũng được trả lời](https://www.rpgfan.com/review/wandering-sword/) | Chốt sẵn mọi câu trả lời từ đầu, xem bảng cuối |
-| Game Dragon Age: Origins | [Sáu mở đầu chơi khác nhau thật, dẫn về một điểm, sau này người quen cũ quay lại](https://www.pcgamer.com/au/games/rpg/great-moments-in-pc-gaming-choosing-your-origin-in-dragon-age-origins/) | Sáu khởi đầu theo tộc |
+| **Phế vật vươn lên** | Đấu Phá Thương Khung: [bị cười là phế vật ba năm](https://en.wikipedia.org/wiki/Fights_Break_Spheres). Đấu La Đại Lục: [võ hồn bị coi là đồ bỏ](https://www.cpophome.com/douluo-continent/recap/). Phàm Nhân Tu Tiên: [tư chất bình thường](https://cuugioi.net/pham-nhan-tu-tien/) | Bạn là phế linh căn, vào phái ở bậc thấp nhất |
+| **Người thầy trong vật báu** | Đấu Phá: [linh hồn ngủ trong nhẫn](https://en.wikipedia.org/wiki/Fights_Break_Spheres). Tiên Nghịch: [linh hồn kẹt trong hạt châu](https://en.wikipedia.org/wiki/Renegade_Immortal) | Giọng nói trong mảnh ngọc vỡ |
+| **Bí mật giữa thầy và trò** | Đấu Phá: [thầy bị học trò hại chết](https://en.wikipedia.org/wiki/Fights_Break_Spheres). Phàm Nhân: [thầy muốn đoạt xá trò](https://dembuon.vn/threads/tom-tat-truyen-pham-nhan-tu-tien-vong-ngu.46386/) | Gộp cả hai: thầy từng bị trò giết, giờ định đoạt xá bạn |
+| **Đi cứu người thân** | Đấu Phá: [cha bị bắt giam](https://en.wikipedia.org/wiki/Fights_Break_Spheres). Thần Ấn Vương Tọa: [vào thánh điện để cứu mẹ](https://www.sohu.com/a/939330028_122129349) | Mục tiêu từ phút đầu tới trận cuối |
+| **Người đáng kính là kẻ xấu** | Tiếu Ngạo Giang Hồ: [sư phụ là ngụy quân tử](https://en.wikipedia.org/wiki/The_Smiling,_Proud_Wanderer). Tru Tiên: [ân nhân gây ra thảm án](https://m.sohu.com/n/462557999/). Ma Đạo Tổ Sư: [lãnh đạo ai cũng quý](https://www.newhanfu.com/65459.html) | Minh chủ chính đạo |
+| **Bị nghi oan, đứng về phía ma đạo** | Tiếu Ngạo: [bị nghi trộm bí kíp, bị đuổi, rồi giúp người của ma giáo](https://en.wikipedia.org/wiki/The_Smiling,_Proud_Wanderer). Tru Tiên: [từ chính đạo bước sang ma đạo](https://en.wikipedia.org/wiki/Noble_Aspirations) | Cuối quyển 2 và cả quyển 3 |
+| **Đồng đội hy sinh, giữ lại hồn** | Đấu La: [hiến tế cả thân xác lẫn linh hồn, còn sót một tia hồn](https://www.sohu.com/a/437901056_120809169). Tiên Nghịch: [giành lại nguyên anh của vợ](https://en.wikipedia.org/wiki/Renegade_Immortal) | Tịch Nhan ngã xuống, bạn xuống U Minh Hải |
+| **Thành tiên bằng mạng người khác** | Tiên Kiếm 4: [cả môn phái hút linh lực yêu giới để phi thăng](https://www.cnblogs.com/bkyzq/p/17971573). Già Thiên: [bị chặn ở cửa tiên, quay sang cướp sinh mệnh chúng sinh](https://www.163.com/dy/article/GO98G9KJ0552LJTF.html) | Mở Thiên Môn cần sáu người thiên linh căn |
+
+**Phần riêng của mình,** để không thành bản sao của bộ nào: sáu tộc mất sáu người cùng lúc, người thân quên bạn và thành Boss, người thầy có cơ hội đoạt xá mà không nỡ, và trùm cuối có lý do đáng nghe.
+
+Hai thứ học từ game: Dragon Age: Origins có [các mở đầu chơi khác nhau thật, sau này người quen cũ quay lại](https://www.pcgamer.com/au/games/rpg/great-moments-in-pc-gaming-choosing-your-origin-in-dragon-age-origins/). Wandering Sword thì [câu hỏi nào đã mở ra cũng được trả lời](https://www.rpgfan.com/review/wandering-sword/).
 
 Hai điều người chơi chê ở game tu tiên, nên tránh: [chọn xuất thân mà truyện gần như không đổi, về cuối ít sự kiện](https://www.taptap.cn/moment/363769280577146700), và [kết thúc làm vội](https://www.bilibili.com/read/cv46772212).
 
@@ -115,4 +120,4 @@ Nên làm xong **Quyển 1** cho thật hay rồi mới làm tiếp.
 
 ## Ghi chú nguồn
 
-Các trang được đọc ngày 25/12/2026, phần lớn là bài tóm tắt và đánh giá, không phải nguyên tác. Riêng Ma Đạo Tổ Sư, trang tóm tắt chỉ có tập đầu.
+Các trang được đọc ngày 25/12/2026. Đa số là bài tóm tắt, đánh giá hoặc bài của người hâm mộ, không phải nguyên tác, nên chi tiết nhỏ có thể lệch.
