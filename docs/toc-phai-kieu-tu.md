@@ -19,8 +19,8 @@ Truyện thường xoay quanh sáu nhóm: [thần, ma, tiên, yêu, nhân, quỷ
 | Vũ tộc | Cánh, áo lông | Bay ngắn, lướt xa, đánh từ trên xuống | Xương nhẹ, bị đánh rơi thì choáng lâu | Đảo treo trên mây |
 | Giao nhân | Vây tai, tóc xanh, áo lụa nước | [Nước mắt thành ngọc, dệt lụa không thấm nước](https://godsandmonsters.info/jiaoren/). Hồi phục tốt | [Không ở lâu trên cạn được](https://godsandmonsters.info/jiaoren/), yếu trên map khô nóng | Làng san hô |
 | Ma tộc | Sừng nhỏ, vân đỏ, mắt sáng | [Cảm xúc và sức mạnh đều bị đẩy lên cao](https://cultivatingdragons.com/yao-and-mo-down-and-dirty-with-xianxia-demons-and-devils/). Càng mất máu càng mạnh | Dễ mất kiểm soát, kỵ Phật quang | Vùng đất nứt có dung nham |
-| Quỷ tộc | Nửa trong suốt, chân mờ | [Chuyển giữa có hình và vô hình](https://pathtoimmortal.com/glossary/ghost-cultivator/), xuyên vật cản ngắn | [Máu thấp](https://news.17173.com/z/lsqy/content/08232017/105051810.shtml), sợ lôi và dương khí | Bến sông U Minh |
-| Linh tộc (cỏ cây, đá, lửa) | Lá trên tóc, da vân gỗ hoặc đá | Hồi máu khi đứng yên, hợp với thiên nhiên | Chậm, kỵ hành khắc mình | Thung lũng linh dược |
+| Quỷ tộc | Nửa trong suốt, chân mờ | [Chuyển giữa có hình và vô hình](https://pathtoimmortal.com/glossary/ghost-cultivator/), xuyên vật cản ngắn | [Máu thấp](https://news.17173.com/z/lsqy/content/08232017/105051810.shtml), sợ lôi, dương khí và ban ngày | Bến sông U Minh |
+| Linh tộc (cỏ cây, đá, lửa) | Lá trên tóc, da vân gỗ hoặc đá | Hồi máu khi đứng yên, sống lâu, khó bị hạ | Bộc phát chậm, kỵ hành khắc mình | Thung lũng linh dược |
 | Vu tộc | Hình xăm, xương và lông thú | Thân thể cứng, dùng máu và tổ linh thay cho linh căn | Phép thuật kém | Bộ lạc quanh vật tổ |
 | Cự nhân, cổ tộc | Cao lớn, vai rộng | Đòn nặng, khó bị đẩy lùi | Thân to nên dễ trúng đòn, né ngắn | Hẻm núi có tượng cổ |
 | Bán yêu, lai huyết | Một nửa dấu vết tộc kia | Chọn hai nét nhỏ của hai tộc | Bị cả hai bên xa lánh, nét nào cũng yếu hơn bản gốc | Phường thị vùng biên |
@@ -39,10 +39,11 @@ Nhánh chỉ đổi ngoại hình và lời thoại thì thêm bao nhiêu cũng 
 | Hồ tộc | [Vân Hồ, Thiên Hồ](https://thuvienanime.net/pham-nhan-tu-tien/), hồ ly trắng, đỏ, đen |
 | Long tộc | Chân long, giao long, bán long, thủy tộc dưới long cung |
 | Ma tộc | [Thiên Ma, Huyết Ma](https://thuvienanime.net/de-ba/), Dạ Xoa, Tu La |
-| Quỷ tộc | Oan hồn, âm binh, quỷ sai, cương thi có xác |
-| Linh tộc | Mộc linh, [Thạch Nhân](https://thuvienanime.net/de-ba/), hỏa linh, khí linh sinh ra trong vũ khí, [Mị Linh giỏi mê hoặc](https://thuvienanime.net/de-ba/) |
-| Vũ tộc | Phượng, hạc, [đại bàng](https://thuvienanime.net/pham-nhan-tu-tien/), quạ đen |
-| Thần tộc, Tiên tộc | Nên để cho trùm và nhân vật cốt truyện, vì đã mạnh sẵn từ đầu |
+| Quỷ tộc | Oan hồn, âm linh, âm binh, quỷ sai, cương thi có xác, Huyết tộc sống nhờ tinh huyết |
+| Linh tộc | Mộc linh, [Thạch Nhân](https://thuvienanime.net/de-ba/), hỏa linh, khí linh sinh ra trong vũ khí, khôi lỗi hoặc cơ giới có linh trí, [Mị Linh giỏi mê hoặc](https://thuvienanime.net/de-ba/) |
+| Vũ tộc | Phượng, hạc, [đại bàng](https://thuvienanime.net/pham-nhan-tu-tien/), côn bằng, quạ đen |
+| Thần tộc, Tiên tộc | Gắn với pháp tắc, khí vận, hương hỏa và huyết mạch cổ. Nên để cho trùm và nhân vật cốt truyện, vì đã mạnh sẵn từ đầu |
+| Nhánh pha phương Tây | Ải nhân giỏi rèn, tinh linh. Bản đầu nên bỏ qua để giữ chất tu tiên |
 
 ## Môn phái
 
@@ -57,7 +58,7 @@ Tông môn sống nhờ [linh mạch, chia đệ tử theo bậc, mỗi trưởn
 | Phật môn | [Phòng thủ, hồi máu, trừ tà](https://hellangeltd.wordpress.com/2013/08/12/game-tru-tien-chung-toc-mon-phai-nhan-toc/) | Phật tu, thể tu | Vàng nghệ | Giữ giới luật, phạm giới thì giảm công lực |
 | Nho môn, thư viện | Chữ, thơ, chính khí | Nho tu, âm tu | Trắng, mực đen | Thi văn cũng tính là tỉ thí |
 | Đan tông | [Luyện đan, hỗ trợ](https://prezi.com/page/vwlq7mwmytjt/c%C3%A1c-m%C3%B4n-ph%C3%A1i-tu-ti%C3%AAn-trong-th%E1%BA%BF-gi%E1%BB%9Bi-ti%C3%AAn-hi%E1%BB%87p) | Đan tu, độc tu | Xanh lá | Phái nào cũng nợ ơn nên ít ai dám đánh |
-| Khí tông | Rèn vũ khí, pháp bảo | Khí tu, thể tu | Nâu, cam lửa | Đệ tử phải tự rèn vũ khí của mình |
+| Khí tông | Rèn vũ khí, pháp bảo | Pháp bảo tu, thể tu | Nâu, cam lửa | Đệ tử phải tự rèn vũ khí của mình |
 | Trận tông | [Phòng thủ, khống chế](https://prezi.com/page/vwlq7mwmytjt/c%C3%A1c-m%C3%B4n-ph%C3%A1i-tu-ti%C3%AAn-trong-th%E1%BA%BF-gi%E1%BB%9Bi-ti%C3%AAn-hi%E1%BB%87p) | Trận tu, phù tu | Xám bạc | Đường lên núi là một mê trận |
 | Ngự thú tông | [Đánh cùng linh thú](https://prezi.com/page/vwlq7mwmytjt/c%C3%A1c-m%C3%B4n-ph%C3%A1i-tu-ti%C3%AAn-trong-th%E1%BA%BF-gi%E1%BB%9Bi-ti%C3%AAn-hi%E1%BB%87p) | Ngự thú sư | Nâu xanh | Thú chết thì chủ chịu phạt |
 | Âm luật môn | Đàn, sáo, trống | Âm tu | Tím nhạt | Trong núi cấm nói to |
@@ -78,10 +79,11 @@ Có thể làm mỗi phái đúng **một ngọn núi, một màu áo, một chi
 
 ## Kiểu tu
 
-Kiểu tu quyết định bộ chiêu chính. Bảng xếp theo lối đánh, từ áp sát đến đánh gián tiếp.
+Kiểu tu quyết định bộ chiêu chính. Bảng xếp theo lối đánh, bắt đầu từ đường chính thống.
 
 | Kiểu tu | Lối đánh trong trận | Điểm mạnh | Điểm yếu, cách bị khắc |
 | --- | --- | --- | --- |
+| Đạo tu (khí tu chính thống) | Kiếm, thuật và khiên đều có, mỗi thứ một ít | Cân bằng, linh lực dồi dào, hợp người mới | Không có sở trường, thua khi bị kéo vào thế mạnh của đối thủ |
 | **Áp sát** |  |  |  |
 | Kiếm tu | Combo nhanh, ngự kiếm, kiếm khí | [Kết thúc trận trước khi đối thủ kịp thủ](https://pathtoimmortal.com/glossary/sword-cultivator/) | [Ít phương án khác, kỵ trận pháp và đòn tinh thần](https://pathtoimmortal.com/glossary/sword-cultivator/) |
 | Đao tu | Đòn chậm, nặng, chém phá thế đỡ | Một đòn trúng là đổi cục diện | Hụt đòn thì hở lâu |
@@ -97,6 +99,7 @@ Kiểu tu quyết định bộ chiêu chính. Bảng xếp theo lối đánh, t�
 | Ngự thú sư | Ra lệnh cho thú cắn, chắn, vồ | Đánh hai hướng | Thú gục thì mất nửa sức |
 | Khôi lỗi tu | [Chế và điều khiển rối](https://www.webnovel.com/ask/q4696839697104931), đổi chỗ với rối | Rối đỡ đòn thay | Bản thân yếu, đứt dây là đứng im |
 | Cổ tu, độc tu | Thả trùng, đặt độc, nguyền | Bào mòn dần | Thua khi bị ép đánh nhanh |
+| Vu tu | Nguyền, bùa chú, gọi tổ linh nhập thân | Biến hoá quái dị, khó đoán | Cần vật dẫn, phá vật dẫn là hết nguyền |
 | Huyễn tu | Phân thân, đổi vị trí, sương mù | Làm đối thủ đánh hụt | Đòn diện rộng xoá hết bóng |
 | **Đổi giá lấy sức mạnh** |  |  |  |
 | Ma tu | Hút khí, cuồng hoá | [Tiến nhanh hơn chính đạo](https://pathtoimmortal.com/glossary/demon-cultivator/) | [Căn cơ không vững, dễ mất trí](https://pathtoimmortal.com/glossary/demon-cultivator/) |
@@ -106,9 +109,25 @@ Kiểu tu quyết định bộ chiêu chính. Bảng xếp theo lối đánh, t�
 | **Chống đỡ, hỗ trợ** |  |  |  |
 | Phật tu | Chuông vàng, chưởng ấn, tụng kinh | [Phòng thủ mạnh](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy), khắc ma và quỷ | Ít chiêu kết liễu |
 | Đan tu, y tu | Uống đan, ném lò, chữa thương | Hồi phục, tăng sức ngắn hạn | Đan có giới hạn, lạm dụng thì độc |
-| Khí tu | Điều khiển nhiều pháp bảo | Đổi món theo tình huống | Pháp bảo hỏng thì mất chiêu |
+| Pháp bảo tu | Điều khiển nhiều pháp bảo | Đổi món theo tình huống | Pháp bảo hỏng thì mất chiêu |
 
 Trong truyện, một người thường tu một đường chính và học thêm một đường phụ, như kiếm tu kiêm trận tu. Trong game, đường phụ có thể chỉ cho **một ô chiêu**.
+
+**Hai chữ “khí” khác nhau.** Khí tu (气) là hấp thụ linh khí, kết đan rồi thành nguyên anh, cũng là đường chính thống. Người luyện và dùng pháp bảo (器) được ghi ở đây là pháp bảo tu để khỏi nhầm.
+
+### Tiếng tăm và cái giá
+
+Mỗi đường tu có một điều nổi tiếng và một cái giá. Cặp này hợp để viết cốt truyện hơn là đưa vào chỉ số.
+
+| Đường tu | Nổi tiếng vì | Cái giá | Cảnh truyện gợi ý |
+| --- | --- | --- | --- |
+| Đạo tu | Đi chắc, sống lâu | Tiến chậm | Bị người đi đường tắt vượt mặt |
+| Kiếm tu | Vượt cấp chém người mạnh hơn | Dễ gặp tâm ma, kiếm kiếp | Đấu với bóng kiếm của chính mình |
+| Thể tu | Trâu bò, ít cần pháp bảo | Tốn nhiều tài nguyên | Đi săn yêu thú để lấy máu luyện thể |
+| Phật tu | Kim thân, xá lợi, chống ma khí và tâm ma | Phải giữ giới | Chọn từ bi hay nộ mục hàng ma |
+| Ma tu, tà tu | Lên nhanh nhờ huyết tế, oán khí | Kiếp nạn nặng | Thiên kiếp tới sớm giữa trận |
+| Cổ tu, vu tu, ngự thú | Đánh hội đồng | Gắn mạng với cổ hoặc thú | Bản mệnh thú bị bắt |
+| Hồn tu | Phân hồn, vào mộng cảnh | Hồn bị thương khó lành | Tìm lại mảnh hồn thất lạc |
 
 ### Đường tu ít gặp
 
@@ -231,6 +250,16 @@ Vài nhân vật mẫu để thử:
 
 Quan hệ khắc nên nằm ở **cách đánh**, như đòn diện rộng xoá phân thân. Nếu cộng sát thương theo tộc thì trận đấu bị quyết định ngay từ lúc chọn nhân vật.
 
+## Giọng truyện
+
+Cùng một bộ tộc và kiểu tu có thể kể theo ba giọng:
+
+- **Chính thống cổ điển:** sư môn, đạo nghĩa, cảnh núi mây.
+- **Hắc ám:** ai cũng có toan tính, tài nguyên khan hiếm, ma đạo có lý của họ.
+- **Hài, phản sáo lộ:** trêu các mô típ quen như thiếu gia ngạo mạn hay phế vật nghịch tập.
+
+Đề xuất: lấy cổ điển làm nền, chương về Ma tộc và Quỷ tộc tối hơn, còn nhân vật phụ thì được hài.
+
 ## Nguồn
 
 Các trang được đọc ngày 25/12/2026. Phần lớn là bài giải nghĩa và bài giới thiệu game, không phải nguyên bộ truyện. Nhiều trang tiếng Trung chặn truy cập nên chưa đọc được.
@@ -240,4 +269,4 @@ Các trang được đọc ngày 25/12/2026. Phần lớn là bài giải nghĩa
 - **Kiểu tu:** [AI Hay](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy), [Wuxia Tales](https://wuxiatales.com/glossary/cultivator/), [WebNovel](https://www.webnovel.com/ask/q4696839697104931), [Kiếm tu](https://pathtoimmortal.com/glossary/sword-cultivator/), [Ma tu](https://pathtoimmortal.com/glossary/demon-cultivator/), [Quỷ tu](https://pathtoimmortal.com/glossary/ghost-cultivator/)
 - **Vũ khí:** [BlueStacks: bốn phái](https://www.bluestacks.com/vi/blog/game-guides/tru-tien-thanh-van-chi/tttvc-clan-guide-vn.html), [BlueStacks: năm phái](https://www.bluestacks.com/vi/blog/game-guides/the-legend-of-shushan/tsthc-class-guide-vi.html)
 - **Tương khắc, đường tu ít gặp:** [9Game: bốn kiểu tu](https://www.9game.cn/frxxcrjp/9153050.html), [TapTap: đấu pháp](https://www.taptap.cn/moment/268689290416882132), [ZOL: các nghề tu tiên](https://wap.zol.com.cn/ask/x_33382200.html), [Hồng Tụ: truyện nấu ăn tu tiên](https://www.hongxiu.com/baike/1pcbn19zpbo94), [Thư viện Anime: nhiều tộc](https://thuvienanime.net/de-ba/)
-- **Ảnh tham khảo ngày 25/12/2026:** câu trả lời của Google AI về hồn tu, song tu, văn tu, âm tu, cờ tu, trù tu và ý làm bảng tương khắc. Trang wiki được nhắc trong ảnh không mở được.
+- **Ảnh tham khảo ngày 25/12/2026:** câu trả lời của Google AI về các tộc, kiểu tu, nghề phụ, giọng truyện và ý làm bảng tương khắc. Trang wiki được nhắc trong ảnh không mở được.
