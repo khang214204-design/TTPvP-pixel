@@ -6,6 +6,52 @@ Bạn là kẻ bị chê **phế linh căn**. Người thân của bạn có **t
 
 Bản này thay hẳn bản 1. Khung truyện ghép từ tám motip mà nhiều bộ nổi tiếng cùng dùng. Nhân vật, tên và tình tiết là của game mình.
 
+## Hướng đề xuất mới: tỉnh dậy trong thân xác phản diện
+
+Phần này thêm vào sau khi xem [Người Ở Rể Bị Ép Thành Phản Diện](https://truyenqq.com.vn/nguoi-o-re-bi-ep-thanh-phan-dien), bộ Khang đang đọc. Nó giữ nguyên khung năm quyển bên dưới, chỉ đổi **bạn là ai**.
+
+Bạn từng đọc một cuốn truyện tu tiên. Một đêm, bạn tỉnh dậy trong chính cuốn truyện đó, trong thân xác một phản diện phụ: kẻ phế linh căn đã bán người thân lấy linh thạch, rồi bị nhân vật chính chém chết ngay ở hồi đầu. Bạn biết trước kịch bản, và phải phá nó để sống.
+
+### Các bộ cùng kiểu
+
+| Bộ truyện | Điểm chung | Rút ra cho game mình |
+| --- | --- | --- |
+| Người Ở Rể Bị Ép Thành Phản Diện | [Tác giả rơi vào truyện của mình, thành chàng rể phản diện, đấu trí với nam chính](https://ac.qq.com/Comic/comicInfo/id/647940?_via=pc.index.vippay2) | Biết trước kịch bản là lợi thế. Tránh điều bị chê: [nhân vật chính bị động, hệ thống có cũng như không](https://www.mangaupdates.com/series/vsezeo5/beipo-chengwei-fanpai-zhuixu) |
+| Hệ Thống Tự Cứu Của Nhân Vật Phản Diện | [Độc giả nhập vào phản diện, đối tốt với nhân vật chính nên truyện đổi hướng](https://en.wikipedia.org/wiki/Scum_Villain%27s_Self-Saving_System) | Kẻ định mệnh phải giết bạn có thể thành bạn đồng hành |
+| I Am the Fated Villain (Thiên Mệnh Đại Phản Diện) | [Phản diện đi cướp vận của nhân vật chính](https://www.mangaupdates.com/series/yjebcls/wo-tianming-da-fanpai) | Có người chê không hồi hộp vì luôn thắng, và nhân vật chính quá ác. Game mình cho kịch bản sai dần, và bạn không làm chuyện ác |
+| The Devil Butler (Ma Hoàng Quản Gia) | [Ma hoàng bị phản bội, sống lại thành người hầu không tu vi](https://www.chapterbrief.net/blog/manhwa-like-i-am-the-fated-villain) | Thân phận thấp nhưng biết nhiều hơn người khác |
+| My Senior Brother Is Too Steady (Sư Huynh Quá Ổn Kiện) | [Sống lại thời hồng hoang, giấu bài, tránh rủi ro để sống sót](https://www.animeoshi.com/series/my-senior-brother-is-too-steady) | Lối kể hài: ai cũng sợ bạn, bạn chỉ muốn sống |
+
+### Khởi đầu đổi thế nào
+
+Cả sáu tộc vẫn chung một nhịp, mỗi tộc là một phản diện phụ khác nhau trong cùng cuốn truyện:
+
+1. **Tỉnh dậy.** Ai cũng tránh mặt bạn, trừ người thân. Bạn nhận ra mình đang ở trang nào của truyện.
+2. **Cố sửa.** Bạn định trốn đi cùng người thân ngay trong đêm.
+3. **Đêm bị cướp.** Người mặt nạ trắng vẫn tới, ném cho bạn túi linh thạch: “Đúng như đã hẹn.” Chủ cũ của thân xác đã bán họ từ trước.
+4. **Giọng nói trong ngọc.** Bạn đánh Boss mở đầu, thắng mà vẫn mất người thân. Cả làng tin chính bạn đã bán họ.
+5. **Lên đường.** Theo truyện, bạn sẽ chết ở Vấn Kiếm Đài. Bạn tới Ngã Bảy chọn đường khác.
+
+### Năm quyển đổi thế nào
+
+| Quyển | Theo kịch bản cũ | Bạn làm nó lệch đi |
+| --- | --- | --- |
+| 1 | Tịch Nhan là nhân vật chính, giết bạn trên đài | Bạn thắng, hoặc thua mà vẫn sống. Tịch Nhan bắt đầu nghi ngờ |
+| 2 | Ma đạo là thủ phạm | Manh mối chỉ về chính đạo. Bạn bị kết tội, và ai cũng tin ngay vì bạn vốn là phản diện |
+| 3 | Tịch Nhan sống tới cuối truyện | Tịch Nhan chết thay bạn. Từ đây kịch bản không còn đúng nữa |
+| 4 | Không có trong truyện | Người thầy trong ngọc chính là người viết cuốn truyện |
+| 5 | Trang trắng | Không ai biết trước kết cục. Ba kết thúc do bạn chọn |
+
+### Vì sao hợp lý về sau
+
+| Câu hỏi | Trả lời đã chốt sẵn |
+| --- | --- |
+| Cuốn truyện từ đâu ra? | Người thầy suy tính thiên cơ rồi viết lại tương lai thành sách |
+| Sao lại gọi bạn tới? | Người trong giới không cãi được sách. Chỉ hồn từ ngoài giới mới đổi được chữ |
+| Sao lại là thân xác này? | Phế linh căn dễ đoạt xá, và phản diện chết thì không ai khóc |
+| Sao biết trước mà vẫn khó? | Mỗi lần bạn đổi một việc, các trang sau lại sai thêm |
+| Có chép bộ nào không? | Không. Các bộ trên chỉ chung kiểu mở đầu, còn chuyện bán người thân, sáu tộc và người viết sách là của mình |
+
 ## Tám motip chung và cách dùng
 
 | Motip | Các bộ cùng dùng | Trong truyện của mình |
