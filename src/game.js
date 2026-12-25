@@ -282,13 +282,14 @@ function start(mode, arg = {}) {
 G.drill = m => { $$('#drill button').forEach(b => b.classList.toggle('sel', b.dataset.m === m)); G.ai = new AI(G.w, 1, opt.level, m); G.ai.wait = 40; };
 
 const panelEl = $('#panel'); let panelBack = null;
-function panel(title, body, acts, back = null, cls = '') { panelEl.className = 'sheet on ' + cls; $('#panel h2').textContent = title; const b = $('#panel .body'); b.replaceChildren(...(typeof body === 'string' ? [h('p', {}, body)] : [body].flat(9).filter(Boolean))); $('#panel .acts').replaceChildren(...acts.filter(Boolean).map(([t, fn], i) => h('button', { className: i ? '' : 'main', onclick: () => { G.sfx('ui'); fn(); } }, t))); panelEl.scrollTop = 0; panelBack = back; input.enabled = false; input.reset(); $('#panel .acts').firstChild?.focus({ preventScroll: true }); opts(); }
+function panel(title, body, acts, back = null, cls = '') { panelBack = back; acts = acts.filter(Boolean); panelEl.className = 'sheet on ' + cls; const bk = $('#panel .back'); bk.hidden = !back; $('#panel h2').textContent = title; const b = $('#panel .body'); b.replaceChildren(...(typeof body === 'string' ? [h('p', {}, body)] : [body].flat(9).filter(Boolean))); $('#panel .acts').replaceChildren(...acts.map(([t, fn], i) => h('button', { className: i ? '' : 'main', onclick: () => { G.sfx('ui'); fn(); } }, t))); $('#panel .scr').scrollTop = 0; input.enabled = false; input.reset(); ($('#panel .acts').firstChild || bk).focus({ preventScroll: true }); opts(); }
+$('#panel .back').onclick = () => { G.sfx('ui'); panelBack?.(); };
 function closePanel() { panelEl.classList.remove('on'); panelBack = null; G.paused = false; input.enabled = G.mode !== 'menu' && G.mode !== 'create'; }
 const statList = a => h('dl', { className: 'stats' }, [['Parry', a.stats.parry], ['Né chuẩn', a.stats.dodge], ['Combo dài nhất', a.stats.maxCombo], ['Sát thương', Math.round(a.stats.dmg)]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v))));
 G.result = (t, sub, a, acts) => panel(t, [h('p', {}, sub), statList(a)], [...(acts || [['Đấu lại', again], ['Đổi vũ khí, chiêu', () => loadout(() => G.result(t, sub, a, acts))]]), ['Về màn hình chính', menu]]);
 G.lost = cp => panel('Bạn gục ngã', 'Chơi lại từ đoạn vừa rồi, đổi vũ khí hay chiêu khác cho hợp, hoặc vào Tập chiêu để quen nhịp parry.', [['Thử lại đoạn này', () => play(G.chapter, cp)], ['Đổi vũ khí, chiêu', () => loadout(() => G.lost(cp))], ['Tập chiêu', () => start('train')], ['Về màn hình chính', menu]]);
 const play = G.play = (chapter, from = 0) => start('story', { chapter, from, map: null });
-function help(back) { panel('Cách chơi', [...$('#helpT').content.cloneNode(true).childNodes], [['Đã hiểu', back]], back); }
+function help(back) { panel('Cách chơi', [...$('#helpT').content.cloneNode(true).childNodes], [], back); }
 function pauseGame() {
   if (G.mode === 'menu' || G.mode === 'create' || panelEl.classList.contains('on')) return; G.paused = true; const back = () => { closePanel(); pauseGame(); };
   panel('Tạm dừng', null, [['Tiếp tục', closePanel], G.mode === 'roam' && ['Bản đồ thế giới', () => atlas(closePanel)], ['Đổi vũ khí, chiêu', () => loadout(back)], G.mode !== 'roam' && ['Chơi lại từ đầu', () => G.mode === 'story' ? play(G.chapter) : again()], ['Cách chơi', () => help(back)], ['Về màn hình chính', menu]], closePanel);
@@ -298,7 +299,7 @@ function loadout(back) {
   const c = G.me, ed = {}, box = h('div', { className: 'cbody flat' }), seg = h('div', { className: 'seg two' }); let tab = 'wp';
   const change = real => { draw(); if (real) { const f = G.w.f[0], d = fighterDef(c); if (f.def.char === c) { f.def.kit = d.kit; equip(f, f.wi); } roster.save(c); } };
   const draw = () => { seg.replaceChildren(...[['wp', 'Vũ khí'], ['sk', 'Chiêu']].map(([k, t]) => h('button', { className: k === tab ? 'sel' : '', onclick: () => { tab = k; draw(); } }, t))); box.replaceChildren(...[(tab === 'wp' ? weaponPicker : skillPicker)(c, ed, change)].flat(9).filter(Boolean)); };
-  draw(); panel('Vũ khí và chiêu', [seg, box], [['Xong', back]], back, 'wide');
+  draw(); panel('Vũ khí và chiêu', [seg, box], [], back, 'wide');
 }
 function opts() { const o = k => $(`.opts [data-o=${k}]`); o('sound').textContent = 'Âm thanh: ' + (opt.sound ? 'bật' : 'tắt'); o('view').textContent = 'Góc nhìn: ' + (opt.low ? 'thấp' : 'từ trên'); o('calm').textContent = 'Rung, chớp: ' + (opt.calm ? 'ít' : 'đủ'); o('full').textContent = document.fullscreenElement ? 'Thu nhỏ' : 'Toàn màn hình'; o('full').hidden = !document.fullscreenEnabled; o('land').hidden = !B.contains('touch'); o('land').textContent = 'Màn hình: ' + (opt.land ? 'luôn ngang' : 'theo máy'); }
 $('.opts').onclick = async e => {
@@ -337,11 +338,11 @@ function creator(c, back) {
     done(q) { if (old) { Object.assign(old, q); roster.save(old); return back ? back() : menu(); } if (!roster.add(q)) { menu(); return panel('Đầy chỗ', `Chỉ lưu được ${MAX_CHARS} nhân vật, hãy xoá bớt rồi tạo lại.`, [['Xem nhân vật', chars]], closePanel); } play('origin'); } });
   G.cut(); cam.z = zoom;
 }
-function chars() { if (G.mode !== 'menu') menu(); panel('Nhân vật', rosterBody(roster, { max: MAX_CHARS, pick(c) { roster.pick(c); menu(); }, edit(c) { creator(c, () => { menu(); chars(); }); }, redraw() { menu(); chars(); } }), [['Tạo nhân vật mới', () => creator(null)], ['Đóng', closePanel]], closePanel, 'wide'); }
+function chars() { if (G.mode !== 'menu') menu(); panel('Nhân vật', rosterBody(roster, { max: MAX_CHARS, pick(c) { roster.pick(c); menu(); }, edit(c) { creator(c, () => { menu(); chars(); }); }, redraw() { menu(); chars(); } }), [['Tạo nhân vật mới', () => creator(null)]], closePanel, 'wide'); }
 function chapters() {
   const c = roster.cur; if (!c) return creator(null);
   const list = Object.entries(CHAPTERS), at = Math.min(c.stage, list.length - 1);
-  panel('Cốt truyện', h('div', { className: 'rows' }, list.map(([id, q], i) => h('button', { className: 'row' + (i === at ? ' sel' : ''), disabled: i > c.stage, onclick: () => play(id) }, h('span', {}, h('b', {}, q.title(c)), h('span', { className: 'd' }, i > c.stage ? 'Xong phần trước mới mở.' : q.about(c))), i < c.stage && h('em', {}, 'Đã xong')))), [[c.stage > at ? 'Chơi lại' : 'Tiếp tục', () => play(list[at][0])], ['Đóng', closePanel]], closePanel);
+  panel('Cốt truyện', h('div', { className: 'rows' }, list.map(([id, q], i) => h('button', { className: 'row' + (i === at ? ' sel' : ''), disabled: i > c.stage, onclick: () => play(id) }, h('span', {}, h('b', {}, q.title(c)), h('span', { className: 'd' }, i > c.stage ? 'Xong phần trước mới mở.' : q.about(c))), i < c.stage && h('em', {}, 'Đã xong')))), [[c.stage > at ? 'Chơi lại' : 'Tiếp tục', () => play(list[at][0])]], closePanel);
 }
 // Bản đồ thế giới: chọn một nơi để tới dạo, đấu, hoặc làm tiếp cốt truyện
 const nextPlace = c => [RACES[c.race].map, PATHS[c.path].map, 'vanKiem'][Math.min(2, c.stage)];
@@ -354,7 +355,7 @@ function atlas(back) {
     info.replaceChildren(...[h('small', {}, r.name), h('b', {}, MAPS[at].name), h('p', {}, PLACES[at][3]), h('p', { className: 'note' }, r.desc), h('p', { className: 'note' }, 'Đường nối: ' + roadsOf(at).map(q => MAPS[q].name).join(', ') + '.'),
       at === quest && h('button', { className: 'main', onclick: () => play(ch[0]) }, 'Cốt truyện: ' + ch[1].title(c).split(': ')[1]), at !== G.here && h('button', { onclick: () => start('roam', { map: at }) }, 'Tới đây dạo'), h('button', { onclick: () => { pickDuel.map = at; duelSetup(); } }, 'Đấu ở đây')].filter(Boolean));
   };
-  draw(); panel(WORLD, h('div', { className: 'atlas' }, h('div', { className: 'landbox' }, cv, pins), info), [['Đóng', back]], back, 'wide map');
+  draw(); panel(WORLD, h('div', { className: 'atlas' }, h('div', { className: 'landbox' }, cv, pins), info), [], back, 'wide map');
 }
 $('#mapb').onclick = () => { if (G.mode === 'roam' && !panelEl.classList.contains('on') && !B.contains('cine')) atlas(closePanel); };
 const pickDuel = { foe: 'rand', map: 'rand' };
@@ -362,7 +363,7 @@ function duelSetup() {
   const row = (t, list, get, set) => { const box = h('div', { className: 'chips' }), draw = () => box.replaceChildren(...list.map(([k, n]) => h('button', { className: get() === k ? 'sel' : '', 'aria-pressed': get() === k, onclick: () => { set(k); draw(); } }, n))); draw(); return [h('h3', {}, t), box]; };
   const others = roster.list.filter(c => c !== roster.cur);
   panel('Đấu 1v1 với máy', [row('Độ khó', LEVEL, () => opt.level, k => { opt.level = k; store.set('level', k); }), row('Đối thủ', [['rand', 'Ngẫu nhiên'], ['tichNhan', 'Tịch Nhan'], ...others.map(c => [c.id, c.name])], () => pickDuel.foe, k => { pickDuel.foe = k; }), row('Map', [['rand', 'Ngẫu nhiên'], ...Object.entries(MAPS).map(([k, m]) => [k, m.name])], () => pickDuel.map, k => { pickDuel.map = k; })],
-    [['Vào trận', () => { const ids = Object.keys(MAPS); start('duel', { level: opt.level, foe: pickDuel.foe === 'rand' ? randomChar() : NPC[pickDuel.foe] || others.find(c => c.id === pickDuel.foe) || randomChar(), map: pickDuel.map === 'rand' ? ids[Math.random() * ids.length | 0] : pickDuel.map }); }], ['Đóng', closePanel]], closePanel, 'wide');
+    [['Vào trận', () => { const ids = Object.keys(MAPS); start('duel', { level: opt.level, foe: pickDuel.foe === 'rand' ? randomChar() : NPC[pickDuel.foe] || others.find(c => c.id === pickDuel.foe) || randomChar(), map: pickDuel.map === 'rand' ? ids[Math.random() * ids.length | 0] : pickDuel.map }); }]], closePanel, 'wide');
 }
 $('#title').onclick = e => { const g = e.target.closest('button')?.dataset.go; if (!g) return; audio.unlock(); ({ duel: duelSetup, story: () => roster.cur ? chapters() : creator(null), train: () => start('train', { map: PATHS[mine().path].map }), map: () => atlas(closePanel), chars, help: () => help(closePanel) })[g](); };
 $('#drill').onclick = e => { if (e.target.dataset.m) { G.drill(e.target.dataset.m); e.target.blur(); } };
