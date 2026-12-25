@@ -136,19 +136,8 @@ def minh(b):
 
 # ---------- Giao đấu ----------
 def dau(b):
-    """Đấu tay đôi, hướng 1: căng, ít nốt, chừa chỗ cho tiếng kiếm."""
-    t = Track('dau', 96, 20, key=65, reverb=(2.4, .9, .025))
-    line(t, b.tranh, ' | '.join(["6, 0 0 6,_ 6,_ 0 3 0 5,", "6, 0 0 6,_ 6,_ 0 2 1 0"] * 10), vel=.5, legato=1.6, bus='riff', wet=.25)
-    line(t, b.xich, "/6----- 5- | 3------- | 0- 5- 6- 1'- | /2'---- 1'_ 6_ 0- | /6------- | 0--- 3- 5- | 6- 5_ 3_ 2--- 3 | 6,-------", at=4, vel=.58, vib=.2, wet=.45)
-    line(t, b.nhi, "0- 3- 5- 6- | /1'----- 6- | 5- 3- 2--- | 3------- | 0- 6- 1'- 2'- | /3'---- 2'_ 1'_ 6- | 5- 6- 1'_ 6_ 5 3- | /6-------", at=12, vel=.52, vib=.24, wet=.4)
-    ch = '6 6 6 6 6 6 4 5 6 6 4 6 6 4 5 6 6 4 5 6'
-    pad(t, b.str, ch, idx=(0, 1), vel=.34); pad(t, b.bass, ch, idx=(0,), vel=.42, oct=-24)
-    grid(t, range(20), {'soft': ('x..-......x.....', .34), 'fm': ('......-.....-...', .2, dict(p=.2)), 'wood': ('....-.......-..-', .05, dict(p=-.4))}); grid(t, range(12, 20), {'fs2': ('..-...-...-...-.', .1, dict(p=.35))}); grid(t, (3, 11, 19), {'tom2': ('..........x.-.x.', .16, dict(p=-.2))})
-    t.hit(D['gongs'], 0, .14, wet=.4, to=62)
-    return t.mix(dict(lead=1., riff=.95, pad=.7, drum=.9), lufs=-21.)
-def dau2(b):
-    """Đấu tay đôi, hướng 2: thanh thoát, sáo và đàn tranh chảy đều."""
-    t = Track('dau2', 112, 24, key=65, reverb=(2.2, 1., .02))
+    """Đấu tay đôi: thanh thoát, sáo và đàn tranh chảy đều. Hướng này do Khang chọn trong ba bản."""
+    t = Track('dau2', 112, 24, key=65, reverb=(2.2, 1., .02))   # giữ tên dau2 vì tên quyết định độ lệch nhịp ngẫu nhiên, đổi là bài nghe khác đi
     P = "6-- 1' 2'- 1'_ 6_ 5 | 6-- 5 6- 1'- | /3'-- 2' 1'- 6- | 2'------ 0 | 3'-- 2'_ 3'_ 2' 1' 6- | 1'-- 6 5- 3- | 5- 6- 1'- 2'_ 1'_ 6 | /6------ 0"
     Q = "3--- 5- 6- | 1'--- 6--- | 2'-- 1' 6- 5- | 3------ 0 | 3--- 5- 6- | /2'--- 1'- 6- | 5- 3_ 5_ 6- 1'- 5 | 6------ 0"
     ch = '6 4 1 5 6 4 5 6 ' * 3
@@ -157,18 +146,6 @@ def dau2(b):
     pad(t, b.str, ch, idx=(0, 1, 3), vel=.36); pad(t, b.cello, ch, idx=(0,), vel=.4)
     grid(t, range(24), {'soft': ('x.....-.x.......', .34), 'fs2': ('....x.......x.-.', .14, dict(p=.3)), 'wood': ('..-...-...-...-.', .04, dict(p=-.4))})
     return t.mix(dict(lead=1., arp=.95, pad=.7, drum=.95), lufs=-20.5)
-def dau3(b):
-    """Đấu tay đôi, hướng 3: võ hiệp dứt khoát, tỳ bà với trống da, không có trống trầm dồn."""
-    t = Track('dau3', 124, 24, key=65, reverb=(1.5, .95, .015))
-    r = ["6, 6,_ 6,_ 0 5, 6, 0 1 2", "6, 6,_ 6,_ 0 3 2 0 1 5,"]
-    line(t, b.tyba, ' | '.join(r * 12), vel=.52, legato=1.2, bus='riff', wet=.18)
-    M1 = "/6- 6_ 5_ 6 3 5- 5 | 6------ 0 | 1'- 1'_ 6_ 1' 2' 3'- 3' | /2'------ 0 | 3'- 2'_ 1'_ 2' 6 1'- 2' | 6- 5_ 3_ 5---- | 2- 3_ 5_ 6 5 3 2 1 | 3------ 0"
-    line(t, b.nhi, M1, at=4, vel=.56, vib=.22, wet=.28)
-    line(t, b.sao, "3'-- 2' 1'- 6- | 1'------ 0 | 2'- 1'_ 6_ 5- 6- 1' | /3'------ 0 | 5'-- 3' 2'- 1'- | 2'- 1'_ 6_ 1'---- | 6- 5_ 6_ 1' 2' 1' 6 5 | 6------ 0", at=12, vel=.52, vib=.14, wet=.28)
-    ch = '6 6 6 6 6 6 4 5 6 5 4 6 6 4 5 6 1 4 5 6 6 6 4 5'
-    pad(t, b.cello, ch, idx=(0, 1), vel=.4); pad(t, b.str, ch, idx=(1, 3), vel=.28)
-    grid(t, range(24), {'fl2': ('X.....x...x.....', .34), 'fs': ('....x..-....x.-.', .22, dict(p=.25)), 'clave': ('..-...-...-...-.', .05, dict(p=-.4))}); grid(t, (3, 11, 19, 22, 23), {'hand': ('........x.x.x.xx', .2, dict(p=.35))})
-    return t.mix(dict(lead=1., riff=.9, pad=.6, drum=.95), lufs=-20.5)
 def boss(b):
     """Boss chung: tà khí, dồn dập, có hợp xướng."""
     t = Track('boss', 150, 32, key=60, reverb=(1.8, .8, .015))
@@ -200,7 +177,7 @@ def nang(b):
     t.hit(D['swell'], 60.4, .22)
     return t.mix(dict(lead=1.35, riff=.7, brass=1.05, pad=.8, drum=.66), lufs=-15., wet=.8)
 
-TRACKS = dict(trung=trung, bac=bac, dong=dong, tay=tay, nam=nam, minh=minh, dau=dau, dau2=dau2, dau3=dau3, boss=boss, nang=nang)
+TRACKS = dict(trung=trung, bac=bac, dong=dong, tay=tay, nam=nam, minh=minh, dau=dau, boss=boss, nang=nang)
 PRE, POST, RATE = .12, .25, 64   # đệm hai đầu để vòng lặp không dính khoảng lặng mà bộ nén mp3 chèn vào
 
 def make(name):
