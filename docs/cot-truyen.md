@@ -51,11 +51,11 @@ Sau đó ai cũng tới **Ngã Bảy**. Vai gốc của mỗi tộc hợp với 
 - **Đi đâu:** Đông Vực và Tây Mạc.
 - **Chuyện chính:** gặp người nhà của các nạn nhân khác, những người từng bị vai phản diện của tộc họ hại. Dấu vết chỉ về ma đạo, nhưng thợ làm mặt nạ lại nhận tiền từ kho của chính đạo.
 - **Boss:** kẻ săn người ở rừng trúc, khôi lỗi khổng lồ ở Thiên Cơ Phường.
-- **Cú lật:** Tịch Nhan tin Minh chủ nên đem bằng chứng về báo. Sáng hôm sau bạn bị kết tội, và ai cũng tin ngay vì bạn vốn là phản diện.
+- **Cú lật:** Tịch Nhan tin Minh chủ nên đem bằng chứng về báo. Sáng hôm sau bạn bị Chính Đạo Minh kết tội, và ai cũng tin ngay vì bạn vốn là phản diện. Lục Trì, tuần tra trẻ của minh, là người phải đi bắt bạn.
 
 ### Quyển 3. Kim Đan: đứng ở phía bên kia
 
-- **Đi đâu:** Nam Cương, vì chỉ còn ma đạo dám chứa bạn.
+- **Đi đâu:** Bất Dạ Thành ở Nam Cương, vì chỉ còn ma đạo dám chứa bạn.
 - **Chuyện chính:** bạn tìm được người thân. Họ đã lớn mạnh, đeo mặt nạ trắng và **không nhận ra bạn**.
 - **Boss:** người thân của bạn. Thắng rồi cũng không đưa về được.
 - **Cú lật:** Tịch Nhan đỡ nhát kiếm dành cho bạn và ngã xuống. Nhân vật chính chết, cuốn sách mất chỗ dựa.

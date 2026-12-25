@@ -101,7 +101,7 @@ Cảnh giới: Luyện Khí. Nơi diễn ra: Ngã Bảy, môn phái bạn chọn
 
 ## Cảnh 4. Đêm trước trận: Tịch Nhan
 
-*Mái hiên quán rượu, mưa. Một người ngồi lau kiếm. Trên bàn có hai cái chén.*
+*Mái hiên quán Bán Hồ dưới Vấn Kiếm Đài, mưa. Quán chỉ bán nửa vò. Một người ngồi lau kiếm. Trên bàn có hai cái chén.*
 
 **Bạn (nghĩ):** Tóc buộc cao, kiếm không vỏ, rượu chỉ uống nửa vò. Nhân vật chính. Người sẽ giết mình.
 
@@ -233,7 +233,7 @@ Cảnh giới: Luyện Khí. Nơi diễn ra: Ngã Bảy, môn phái bạn chọn
 
 **Lão Mạc:** ...Không quen. Đi thôi. Đêm nay đừng ngủ ở đây.
 
-**Tịch Nhan:** Mặt nạ này có hai manh mối: keo làm từ nhựa trúc phía đông, khung đúc ở xưởng rối phía tây. Ta đi. Còn ngươi?
+**Tịch Nhan:** Mặt nạ này có hai manh mối: keo làm từ nhựa trúc phía đông, khung rèn ở Tây Mạc. Ta đi. Còn ngươi?
 
 **Bạn:** Rượu còn nửa vò mà. Uống xong thì đi.
 
