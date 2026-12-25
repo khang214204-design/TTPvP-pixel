@@ -1,152 +1,118 @@
-# Kịch bản cốt truyện chính
+# Dàn ý cốt truyện, bản 2
 
-*Cập nhật 25/12/2026. Lời thoại từng cảnh nằm ở [Lời thoại các chương](loi-thoai.md).*
+*Cập nhật 25/12/2026. Bản nháp để góp ý, chưa có lời thoại. Tên nhân vật mới sẽ đặt sau khi chốt hướng.*
 
-Dưới Vấn Kiếm Đài có người gõ cửa suốt ngàn năm, chờ một đối thủ đã hứa xuống thay mình. Người đó không bao giờ tới, và đang tìm cách làm cho tiếng gõ im hẳn. Bạn là người đầu tiên gõ lại.
+Bạn là kẻ bị chê **phế linh căn**. Người thân của bạn có **thiên linh căn** nên bị bắt đi, còn bạn thì chúng không thèm giết. Bạn tu tiên để đi tìm người đó, và càng lên cao càng hiểu vì sao họ bị bắt.
 
-Truyện có chín chương, nối tiếp Chương 1 đang có trong game. Sáu khởi đầu theo tộc đều là vết tích của cùng một âm mưu. Cả truyện xoay quanh một câu hỏi: **khi người đã hứa không tới, ai trả lời hứa đó?**
+Bản này thay hẳn bản 1. Khung truyện dựng theo những thứ đã hay và bền trong truyện, game, phim nổi tiếng. Nhân vật và tình tiết vẫn là của game mình.
 
-Nhân vật, tên riêng và mạch truyện đều viết mới cho game này.
+## Học được gì từ các tác phẩm
 
-## Bí mật phía sau
-
-Phần này là toàn bộ sự thật. Người chơi chỉ ghép đủ ở Chương 7.
-
-1. **Ngàn năm trước**, lòng đất Linh Khư Giới nứt ra một lỗ gọi là Khư Nhãn, linh khí cứ thế chảy mất. Muốn giữ nó, phải có một người ngồi bên dưới.
-2. Hai kiếm khách giỏi nhất thời đó là **Yến Vấn** và **Tạ Vô Ước**. Yến Vấn xuống trước. Hai người hẹn mười năm sau Tạ Vô Ước xuống đấu một trận rồi thay ca.
-3. Để giữ thế giới khỏi vỡ, Yến Vấn chia kiếm ý của mình vào sáu Trấn Ấn ở sáu vực. Ai luyện võ cũng đang mượn một chút kiếm ý đó. Vì vậy Huyết Giáp Khôi, bộ giáp cũ của nàng, mới đòi bạn “trả lại”.
-4. Mười năm sau, Tạ Vô Ước tới cửa, nghe tiếng gõ và bỏ chạy. Càng trễ càng không dám quay lại.
-5. **Ba trăm năm trước**, sắp hết tuổi thọ, hắn xuống Vong Xuyên cạo tên người khác khỏi Bia Tên để lấy số năm còn lại của họ. Ai bị cạo tên thì cả thế gian quên người đó. Hắn cũng xây Vấn Kiếm Đài đè lên cửa cho đỡ nghe tiếng gõ.
-6. Mỗi lần qua sông phải trả một ký ức. Hắn trả dần, tới mức **quên luôn mình đã hứa gì**. Hắn chỉ còn biết tiếng gõ đó phải im.
-7. **Bây giờ**, hắn muốn gom hết kiếm ý về mình để tự tay bịt Khư Nhãn. Nếu xong, Yến Vấn tan biến, và mọi người trong giới mất sạch sức mạnh đang mượn.
-
-Trấn Ấn chỉ chịu theo người đang giữ lời hứa, nên Tạ Vô Ước chạm vào là bỏng tay. Vì vậy hắn nhờ bạn, người vừa trả kiếm ước thay kẻ khác. Bốn ấn Tây, Đông, Bắc, Nam mang đi được. Trung Ấn là cánh cửa dưới đài. U Minh Ấn là Bia Tên, không ai dời nổi, nên hắn vẫn còn thiếu một phần.
-
-“Vấn Kiếm” ai cũng tưởng nghĩa là hỏi kiếm. Thật ra đó là *kiếm của Vấn*.
-
-## Nhân vật
-
-### Nhân vật mới
-
-| Nhân vật | Là ai | Nét riêng |
+| Tác phẩm | Điều làm nó hay | Đưa vào game mình |
 | --- | --- | --- |
-| Tạ Vô Ước | Đài Chủ Vấn Kiếm Đài, trùm cuối | Lịch sự, hay mời trà, luôn tới trễ. Câu cửa miệng: “Xin lỗi, ta tới muộn.” Nghe tiếng gõ thì bảo: “Chỉ là gió thôi.” |
-| Yến Vấn | Người gõ cửa dưới đài | Ngồi ngàn năm mà vẫn thích đùa. Kiên nhẫn, thẳng tính, thèm rượu |
-| Hàn Châu | Người đã hẹn với Tịch Nhan | Ba năm trước phát hiện cánh cửa nên bị cạo tên. Quên mình là ai, chỉ nhớ có người đang đợi |
-| Vô Diện Phán Quan | Kẻ giữ Bia Tên ở Vong Xuyên | Không có mặt. Ghi sổ đúng từng nét, kể cả nét sai |
+| Phàm Nhân Tu Tiên | [Tư chất bình thường, tiến từng bước, thế giới mở rộng dần theo cảnh giới](https://cuugioi.net/pham-nhan-tu-tien/). [Người thầy đầu tiên hoá ra muốn đoạt xá mình](https://dembuon.vn/threads/tom-tat-truyen-pham-nhan-tu-tien-vong-ngu.46386/) | Nhân vật chính phế linh căn. Người dạy bạn có mục đích riêng |
+| Tiên Nghịch | [Thi trượt vào phái. Mục tiêu luôn là người thân, không phải sức mạnh](https://en.wikipedia.org/wiki/Renegade_Immortal) | Cả truyện là đi tìm một người |
+| Tru Tiên | [Người có ơn với mình lại là người gây ra thảm án](https://m.sohu.com/n/462557999/). [Nhân vật chính từ chính đạo bước sang ma đạo](https://en.wikipedia.org/wiki/Noble_Aspirations) | Cú lật lớn nhất, và một chặng sống nhờ ma đạo |
+| Trần Tình Lệnh, Ma Đạo Tổ Sư | [Lần theo từng manh mối](https://www.supersummary.com/grandmaster-of-demonic-cultivation/summary). [Kẻ xấu là người lãnh đạo ai cũng quý](https://www.newhanfu.com/65459.html) | Quyển 2 là phá án. Trùm cuối là minh chủ chính đạo |
+| Tiên Kiếm Kỳ Hiệp | [Đồng đội hy sinh, chiến thắng có giá](https://tvtropes.org/pmwiki/pmwiki.php/Series/ChinesePaladin) | Bạn đồng hành ngã xuống ở giữa truyện |
+| Game Wandering Sword | [Câu hỏi nào đã mở ra cũng được trả lời](https://www.rpgfan.com/review/wandering-sword/) | Chốt sẵn mọi câu trả lời từ đầu, xem bảng cuối |
+| Game Dragon Age: Origins | [Sáu mở đầu chơi khác nhau thật, dẫn về một điểm, sau này người quen cũ quay lại](https://www.pcgamer.com/au/games/rpg/great-moments-in-pc-gaming-choosing-your-origin-in-dragon-age-origins/) | Sáu khởi đầu theo tộc |
 
-### Nhân vật đã có trong game
+Hai điều người chơi chê ở game tu tiên, nên tránh: [chọn xuất thân mà truyện gần như không đổi, về cuối ít sự kiện](https://www.taptap.cn/moment/363769280577146700), và [kết thúc làm vội](https://www.bilibili.com/read/cv46772212).
 
-| Nhân vật | Vai trong truyện chính |
-| --- | --- |
-| Tịch Nhan | Bạn đồng hành. Nhớ có một kiếm ước nhưng không nhớ nổi tên người hẹn |
-| Kỳ Bàn Tiên Sinh | Đánh cờ với người dưới đài. Nước đi của bên kia chính là tiếng gõ |
-| Mộc Lão Quái | Bán rối cho một khách không để lại tên, giờ sợ khách đó |
-| Trúc Âm Các Chủ | Thuộc một khúc nhạc vọng lên từ đáy hồ, thiếu câu cuối |
-| Hàn Tùng Tử | Giữ thanh kiếm tự bay về Kiếm Trủng |
-| Huyết Nguyệt Giáo Chủ | Bị nghi là kẻ chủ mưu, thật ra đang giấu tù nhân trốn từ Xích Uyên |
-| Lưu Hà Chân Nhân | Nhìn năm cây trụ tắt dần, đoán ra linh khí chảy đi đâu |
-| Thạch Đại Sư | Người đầu tiên nhận ra đất đang nghiêng về phía linh mạch bị khoan |
-| Bà lão chèo đò | Giữ ký ức mà Tạ Vô Ước đã trả |
-| Hồn nhỏ lạc đường | Anh trai của A Niệm, bị cạo tên nên cả làng quên mất |
+## Khởi đầu: sáu tộc, cùng một nhịp
 
-## Sáu khởi đầu gặp nhau
+Mỗi tộc một nơi, một người thân, một Boss, nhưng đều đi qua năm bước:
 
-Cả sáu nơi đều có cùng một **dấu ấn**: vòng tròn khuyết một góc, giữa có một chấm. Đó là Vấn Kiếm Đài nhìn từ trên xuống, chỗ khuyết là cánh cửa.
+1. **Ngày thường.** Bạn và người thân, vài phút yên bình để người chơi thương người đó.
+2. **Thử linh căn.** Người thân làm đá sáng rực. Bạn làm đá hiện đủ năm màu nhạt, cả đám đông cười.
+3. **Đêm bị cướp.** Người đeo mặt nạ trắng tới bắt người thân, nhìn bạn rồi nói: “Phế linh căn. Bỏ lại.”
+4. **Giọng nói trong ngọc.** Mảnh ngọc vỡ bạn nhặt được cất tiếng, dạy bạn đòn đầu tiên. Bạn thắng Boss mở đầu nhưng vẫn mất người thân.
+5. **Lên đường.** Giọng nói bảo: muốn tìm lại thì phải tu tiên. Bạn tới Ngã Bảy chọn đường.
 
-| Tộc | Manh mối ở phần mở đầu | Sự thật | Chương về nhà |
-| --- | --- | --- | --- |
-| Nhân | Trại Hắc Phong đòi lương ba lần một tháng | Lương nuôi thợ khoan linh mạch. Trưởng thôn Lâm từng là tiểu đồng của Tạ Vô Ước, bỏ trốn với một viên Tụ Khí Đan | 8 |
-| Yêu | Lõi con rối có dấu của người đặt hàng | Yêu đan dùng để chạy rối khoan. Nửa bia bị đục từng khắc tên Yến Vấn | 4 |
-| Ma | Bị giam mà không biết tội gì | Tạ Vô Ước bắt người thử ngồi thay Yến Vấn. Bạn là người thứ chín trăm | 6 |
-| Linh | Linh mạch bị khoan một lỗ | Lỗ khoan để hút kiếm ý. Thạch Trấn Linh vốn là người canh Đông Ấn | 4 |
-| Quỷ | Tên bị cạo khỏi bia | Số năm còn lại của bạn đang nằm trong người Tạ Vô Ước | 7 |
-| Long | Tỉnh dậy sớm ba trăm năm | Rồng ngủ để canh Bắc Ấn. Ấn lung lay nên bạn tỉnh | 5 |
-
-Lúc tạo nhân vật, người chơi chỉ chọn tộc, ngoại hình và tên. Hết phần mở đầu, ở **cảnh Ngã bảy**, họ mới tự chọn kiểu tu, linh căn và chiêu, rồi tới nơi thí luyện. Vũ khí thì chọn lần đầu ngay trong phần mở đầu, trước kẻ địch đầu tiên. Từ đó về sau, truyện dùng lựa chọn đang có lúc cảnh diễn ra, nên người chơi đổi vũ khí hay chiêu giữa chừng cũng không lệch. Muốn đổi kiểu tu thì quay lại Ngã Bảy giữa hai chương.
-
-Sau thí luyện, trên đường tới Vấn Kiếm Đài, ai cũng gặp một người lạ ở quán trà. Người đó không nhớ tên mình, nhờ mang một vò rượu tới cho “người đang đợi trên đài”, rồi mất trước khi trời sáng. Đó là Hàn Châu. Cảnh này nối thẳng vào Chương 1, nơi bạn nói “Người đó sẽ không tới đâu”.
-
-Tới **chương về nhà** của tộc mình, người chơi có thêm một cảnh riêng. Các tộc khác vẫn chơi chương đó, chỉ không có cảnh này.
-
-```mermaid
-flowchart TB
-  A["Sáu khởi đầu theo tộc"] --> B["Ngã bảy: tự chọn kiểu tu, rồi thí luyện"]
-  B --> C["Quán trà: người lạ và vò rượu"]
-  C --> D["Chương 1 và 2: Vấn Kiếm Đài, cánh cửa bên dưới"]
-  D --> E["Chương 3, 4, 5: đi lấy Trấn Ấn cho Đài Chủ"]
-  E --> F["Chương 6: Đài Chủ lật mặt"]
-  F --> G["Chương 7: mất tên, biết sự thật"]
-  G --> H["Chương 8 và 9: trở lại, xuống Khư Nhãn"]
-  H --> K1["Chung ước"]
-  H --> K2["Thay ca"]
-  H --> K3["Độc ý"]
-```
-
-## Chín chương
-
-| Chương | Vực và map | Chuyện chính | Boss |
-| --- | --- | --- | --- |
-| 1. Kiếm ước *(đã có)* | Vấn Kiếm Đài | Trả kiếm ước thay người đã mất, phong ấn vỡ | Huyết Giáp Khôi |
-| 2. Dưới đài | Địa cung dưới đài *(map mới)* | Nghe tiếng gõ. Đài Chủ nhờ đi thu các Trấn Ấn | Ảnh Kiếm |
-| 3. Nước cờ thứ hai mươi mốt | Kim Thạch Tây Mạc: Bàn Thạch Cốc, Kỳ Bàn Trận Đồ, Thiên Cơ Phường | Tìm ai đặt làm rối. Bàn cờ hoá ra là bản đồ | Bách Thủ Khôi |
-| 4. Sen không nở | Thanh Mộc Đông Vực: Trúc Lâm, Linh Trì, Trúc Âm Hồ | Linh mạch cạn. Lấy ấn đi thì đất héo | Khoan Mạch Thú |
-| 5. Kiếm về trước người | Hàn Uyên Bắc Cảnh: Kiếm Trủng, Tuyết Nguyên | Tịch Nhan đọc được cái tên trên kiếm | Hàn Châu |
-| 6. Số chín trăm | Xích Diễm Nam Cương: Huyết Nguyệt Nhai, Xích Uyên | Phá ngục. Tạ Vô Ước cướp ấn và cạo tên bạn | Vạn Xiềng Ngục Chủ |
-| 7. Cái tên bị cạo | U Minh Hải: Bờ Vong Xuyên | Không ai nhớ bạn. Khắc lại tên, biết sự thật | Vô Diện Phán Quan |
-| 8. Đại hội Vấn Kiếm | Vân Trung Châu: Vân Khê Thôn, Đạo Đàn, Vấn Kiếm Đài | Mỗi trận đấu đang bơm kiếm ý cho Đài Chủ | Đài Chủ Tạ Vô Ước |
-| 9. Người gõ cửa | Khư Nhãn *(map mới)* | Trả ký ức, mở cửa, chọn kết thúc | Tạ Vô Ước, rồi Yến Vấn |
-
-Truyện dùng đủ 15 map đang có, tính cả Ngã Bảy, và chỉ cần vẽ thêm hai map. Địa cung ở Chương 2 có thể là Vấn Kiếm Đài lật ngược, đổi sang bảng màu tối.
-
-## Boss
-
-Mỗi Boss có một trò riêng để trận nào cũng khác. Phần lớn ghép từ đòn và chiêu đã có. Máu và sát thương để phần làm game cân.
-
-| Boss | Trò riêng | Dùng lại được gì |
+| Tộc | Nơi bắt đầu | Người bị bắt |
 | --- | --- | --- |
-| Ảnh Kiếm (chương 2) | Bản sao của chính bạn: cùng vũ khí, cùng chiêu đang mang lúc vào trận | Dữ liệu nhân vật người chơi |
-| Bách Thủ Khôi (chương 3) | Treo trên dây. Đỡ chuẩn thì đứt một dây, đứt đủ dây thì nó sập | Cơ Quan Nỏ, Phi Phủ |
-| Khoan Mạch Thú (chương 4) | Chui xuống đất rồi trồi lên dưới chân. Nhử nó khoan trúng đá thì choáng | Địa Liệt, Xung Trận |
-| Hàn Châu (chương 5) | To bằng người. Chỉ dùng kiếm, đỡ rất giỏi, mỗi lần bạn đỡ chuẩn thì hắn chậm lại như sắp nhớ ra | Bộ chiêu kiếm |
-| Vạn Xiềng Ngục Chủ (chương 6) | Ném xích kéo bạn về phía dung nham | Dung Nham Trào, Bạt Sơn Trảo |
-| Tạ Vô Ước, trận cầm cự (chương 6) | Chưa thắng được. Trụ 60 giây cho tù nhân thoát | Đòn của trận chương 8 |
-| Vô Diện Phán Quan (chương 7) | Cạo tên một chiêu của bạn, ô đó khoá 10 giây | Chấn Hồn Chung |
-| Đài Chủ Tạ Vô Ước (chương 8) | Mượn chiêu của cả bảy phái, đổi phái mỗi khi mất một phần máu | Chiêu của bảy kiểu tu |
-| Tạ Vô Ước (chương 9) | Ba chặng. Nhận lại ký ức thì bỏ hết chiêu mượn, chỉ còn thanh kiếm thời trẻ, nhanh và sạch | Bộ chiêu kiếm, tăng nhịp |
-| Yến Vấn (chương 9, trận ẩn) | Đấu tay đôi công bằng, không có thanh máu Boss | Luật đấu 1v1 |
+| Nhân | Vân Khê Thôn | A Niệm, em nuôi của bạn |
+| Yêu | Trúc Lâm | Tiểu Thỏ, đứa bạn cứu từ nhỏ |
+| Ma | Xích Uyên | A Cốt, bạn tù duy nhất |
+| Linh | Linh Trì | Tiểu Thạch, sinh cùng một mạch đất |
+| Quỷ | Vong Xuyên | Hồn nhỏ, người đầu tiên gọi tên bạn |
+| Long | Tuyết Nguyên | Quả trứng rồng cuối cùng |
 
-## Lựa chọn và kiếm ước
+**Cả sáu vụ bắt cóc đều xảy ra trong thế giới của mọi người chơi.** Bạn chỉ chứng kiến vụ ở quê mình. Đi tới vùng khác, bạn gặp người nhà của năm nạn nhân kia.
 
-Mỗi chương từ 2 đến 7 có một lần chọn. Một bên là **giữ một lời hứa**, một bên là **lấy lợi thế ngay**. Cả hai đều có lợi, nhưng số lời hứa đã giữ quyết định kết thúc nào mở ra.
+Phế linh căn cũng giải thích luật chơi: bạn có đủ năm hành, mỗi hành một ít, nên **được tự chọn linh căn chính, kiểu tu và vũ khí**. Người khác thì không.
 
-| Chương | Giữ lời | Lấy lợi thế |
-| --- | --- | --- |
-| 2 | Gõ lại ba tiếng | Im lặng, ghi nhịp gõ: vào chương 3 với đầy kiếm ý |
-| 3 | Mang yêu đan về Trúc Lâm | Nhờ Mộc Lão Quái lắp thành rối: giúp một lần ở Boss chương 4 |
-| 4 | Ở lại một đêm vá linh mạch | Đi ngay: mang theo một bình linh dịch, hồi máu một lần |
-| 5 | Để Tịch Nhan ra nhát cuối | Tự kết thúc: nhận kiếm ý của Hàn Châu |
-| 6 | Giữ cổng tới khi người cuối cùng ra | Uống chén máu của Giáo Chủ: mạnh hơn trong trận cầm cự |
-| 7 | Khắc tên hồn nhỏ trước | Khắc tên mình trước: vào Boss với đủ chiêu |
+## Mạch chính: năm quyển, năm cảnh giới
 
-Lựa chọn ở phần khởi đầu cũng tính: che chở người khác được một kiếm ước. Tổng cộng có bảy, **giữ từ bốn trở lên** thì mở kết thúc Chung ước. Ở Chương 7, mỗi lời hứa đã giữ thành một ngọn đèn trôi trên sông, nên người chơi biết mình đang có bao nhiêu.
+### Quyển 1. Luyện Khí: phế vật vào tông môn
+
+- **Đi đâu:** Vân Trung Châu, từ Ngã Bảy tới Vấn Kiếm Đài.
+- **Chuyện chính:** vào phái với thân phận thấp nhất, bị coi thường, rồi lên đài trong đại hội tỉ thí. Đối thủ và cũng là bạn đồng hành là Tịch Nhan. Minh chủ chính đạo khen bạn trước mọi người và hứa giúp tìm người thân.
+- **Boss:** Tịch Nhan, rồi Huyết Giáp Khôi. Dùng lại được Chương 1 đang có.
+- **Cuối quyển:** trong Huyết Giáp Khôi có mặt nạ trắng.
+
+### Quyển 2. Trúc Cơ: sáu vụ mất tích
+
+- **Đi đâu:** Đông Vực và Tây Mạc, vì hai nơi đó cũng có người mất.
+- **Chuyện chính:** phá án cùng Tịch Nhan. Mọi dấu vết ban đầu chỉ về ma đạo, nhưng thợ làm mặt nạ lại nhận tiền từ kho của chính đạo.
+- **Boss:** kẻ săn người ở rừng trúc, khôi lỗi khổng lồ ở Thiên Cơ Phường.
+- **Cú lật:** bạn đem bằng chứng về báo cho Minh chủ. Sáng hôm sau, chính bạn bị kết tội là gian tế ma đạo.
+
+### Quyển 3. Kim Đan: đứng ở phía bên kia
+
+- **Đi đâu:** Nam Cương, vì chỉ còn ma đạo dám chứa bạn.
+- **Chuyện chính:** ma đạo không tốt, nhưng cũng không phải thủ phạm. Bạn tìm được người thân: họ đã lớn mạnh, đeo mặt nạ trắng và **không nhận ra bạn**.
+- **Boss:** người thân của bạn. Thắng rồi cũng không đưa về được.
+- **Cú lật:** Tịch Nhan ở lại chặn đường cho bạn chạy, và ngã xuống.
+
+### Quyển 4. Nguyên Anh: người thầy trong ngọc
+
+- **Đi đâu:** U Minh Hải, để giành lại hồn của Tịch Nhan.
+- **Chuyện chính:** người chết ở đây nhận ra giọng nói trong ngọc. Ba trăm năm trước, chính ông viết ra cách mở Thiên Môn bằng sáu thiên linh căn. Minh chủ là học trò đã giết ông để giành công trình đó.
+- **Cú lật:** ông chọn bạn vì phế linh căn là thân xác trống, dễ đoạt xá nhất. Nhưng sau bao nhiêu trận, ông không nỡ ra tay.
+- **Boss:** quỷ tướng giữ hồn, rồi trận trong thức hải với bản sao của chính bạn. Sau trận, bạn quyết định giữ hay phá mảnh ngọc.
+
+### Quyển 5. Hóa Thần: Thiên Môn
+
+- **Đi đâu:** Bắc Cảnh. Thiên Môn nằm trên cánh đồng xương rồng, nơi cả tộc rồng chết khi cửa đóng lại.
+- **Chuyện chính:** ba ngàn năm nay cửa đóng nên linh khí cạn dần. Minh chủ nói thật: không mở thì cả giới chết, mở thì chỉ mất sáu người. Ông ta tin mình đúng.
+- **Boss:** Minh chủ, hai chặng.
+- **Lựa chọn cuối:** xem bên dưới.
 
 ## Ba kết thúc
 
-| Kết thúc | Điều kiện | Chuyện xảy ra | Hình cuối |
-| --- | --- | --- | --- |
-| **Chung ước** | Giữ từ 4 kiếm ước | Cả sáu vực cùng gõ. Kiếm ý ở lại với mọi người, mỗi trận đấu trên đài góp một phần giữ Khư Nhãn. Tạ Vô Ước ngồi ca đầu. Yến Vấn bước ra ngoài | Nàng uống nốt nửa vò rượu, nhìn trời, rồi hỏi: “Ai đấu trước?” |
-| **Thay ca** | Luôn có | Bạn ngồi xuống thay Yến Vấn, hẹn mười năm. Tịch Nhan hứa sẽ tới | Mười năm sau có tiếng gõ. “Ta tới sớm một ngày.” |
-| **Độc ý** | Luôn có | Bạn lấy hết kiếm ý, tự bịt Khư Nhãn và thành Đài Chủ mới | Có tiếng gõ dưới sàn. Bạn rót trà: “Chỉ là gió thôi.” |
+| Kết thúc | Chuyện xảy ra |
+| --- | --- |
+| **Góp** (kết đẹp nhất) | Không ai phải chết. Những người bạn từng giúp ở sáu tộc mỗi người góp một phần tu vi để mở cửa. Bạn cũng mất phần lớn tu vi |
+| **Hiến** | Cửa mở bằng sáu mạng người. Thế giới được cứu, bạn đi tiếp một mình |
+| **Phá** | Bạn cứu được người thân và đập cửa. Linh khí tắt dần, mọi người trở lại làm phàm nhân |
 
-Chung ước cũng giải thích vì sao phần đấu 1v1 kéo dài mãi: **mỗi trận đấu là một lần giữ thế giới lại**. Sau kết thúc này, Yến Vấn đứng trên đài làm đối thủ ẩn.
+Muốn làm tiếp thì đã có đường: bên kia cửa là **Linh giới**, rộng hơn, và bạn lại bắt đầu từ kẻ yếu. Đó cũng là vòng lặp giúp truyện tu tiên đi được rất dài.
 
-## Nên làm theo thứ tự nào
+## Kiểm tra: về sau có hợp lý không
 
-1. **Cảnh quán trà và Chương 2.** Ít việc nhất vì Boss là bản sao người chơi, lại đặt được cái móc cho cả truyện.
-2. **Chương 5.** Trận Hàn Châu gần với lối đấu hiện tại nhất và là đoạn xúc động nhất, nên hợp để thử xem truyện có vào lòng người không.
-3. **Chương 3 và 4**, rồi 6, 7, 8, 9 theo đúng thứ tự.
+| Câu hỏi | Trả lời đã chốt sẵn |
+| --- | --- |
+| Sao kẻ địch không giết bạn từ đầu? | Chúng chỉ cần thiên linh căn. Phế linh căn không đáng để tâm |
+| Sao phế vật lại mạnh lên được? | Có người thầy giỏi nhất ba trăm năm trước, và thân thể chứa được cả năm hành |
+| Sao người thầy lại giúp? | Ông cần thân xác mới và muốn trả thù học trò |
+| Sao đúng sáu người, sáu tộc? | Thiên Môn do sáu tộc cùng dựng, mỗi tộc giữ một ổ khoá |
+| Sao Minh chủ tốt với bạn? | Ông ta nhận ra mảnh ngọc của thầy mình và muốn theo dõi nó |
+| Sao người thân quên bạn? | Muốn làm chìa khoá thì phải rửa sạch ký ức. Đánh trúng những đòn quen thì họ nhớ lại từng chút |
+| Sao cứ phải đi vùng mới? | Mỗi quyển có một lý do buộc phải đi, không phải vì hết quái |
 
-Khi phát hành thì vẫn chơi từ 1 đến 9. Thứ tự trên chỉ là thứ tự làm.
+## Chừa chỗ cho hệ thống game
 
-Một câu nên thêm vào Chương 1 đang có, để Chương 5 đau hơn: sau câu “Ta đợi một người đã hẹn lên đây so kiếm”, Tịch Nhan nói tiếp “Lạ là ta không nhớ nổi tên hắn.”
+Truyện chỉ cần năm thứ từ phần thiết kế game: sáu tộc, các kiểu tu, cảnh giới tăng theo quyển, trận 1v1 và Boss. Tên chiêu, số cảnh giới nhỏ, trang bị hay cách tu luyện đổi thế nào thì dàn ý vẫn giữ nguyên.
+
+Nên làm xong **Quyển 1** cho thật hay rồi mới làm tiếp.
+
+## Hai hướng khác nếu bạn không thích hướng này
+
+- **Trọng sinh:** mở đầu bằng trận cuối, bạn đủ chiêu nhưng bị người thân tín phản bội và chết. Tỉnh dậy ở quê nhà nhiều năm trước, biết trước ai là kẻ phản. Mở màn rất mạnh, nhưng phải viết chặt vì bạn đã biết tương lai.
+- **Ma đầu trở về:** cả thiên hạ tin bạn là đại ma đầu đã chết. Bạn sống lại trong thân xác khác và đi tìm ai đã hại mình. Bí ẩn hay, nhưng sáu khởi đầu theo tộc sẽ yếu đi vì ai cũng chung một quá khứ.
+
+## Ghi chú nguồn
+
+Các trang được đọc ngày 25/12/2026, phần lớn là bài tóm tắt và đánh giá, không phải nguyên tác. Riêng Ma Đạo Tổ Sư, trang tóm tắt chỉ có tập đầu.
