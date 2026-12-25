@@ -22,7 +22,8 @@ function taiHinh(tienDo) {
     const im = new Image();
     im.onload = () => { H[k] = im; tienDo(++xong / ds.length); ok(); };
     im.onerror = () => loi(new Error('Không tải được ' + u));
-    im.src = u;
+    const goi = typeof GOI_HINH !== 'undefined' && GOI_HINH[u];   // bản đóng gói, xem ve/dong-goi.py
+    im.src = goi ? 'data:image/png;base64,' + goi : u;
   })));
 }
 
