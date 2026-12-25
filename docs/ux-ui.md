@@ -2,18 +2,19 @@
 
 *Cập nhật 25/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/55czexpvEUa24yVKr93Jfg).*
 
-Đề xuất: lúc đánh chỉ để lại nút đánh và thanh máu, còn mọi bảng tu luyện nằm ngoài trận, theo cách các game tu tiên hay làm. Tài liệu này bổ sung phần giao diện mà [Hệ thống tu luyện](he-thong-tu-luyen.md) và [Sổ tay ý tưởng](so-tay-y-tuong.md) chưa có.
+Game nhìn chếch từ trên xuống, nhân vật đi được mọi hướng. Lúc đánh chỉ có cụm nút và thanh máu, còn mọi bảng tu luyện nằm ngoài trận. Tài liệu này bổ sung phần giao diện mà [Hệ thống tu luyện](he-thong-tu-luyen.md) và [Sổ tay ý tưởng](so-tay-y-tuong.md) chưa có.
 
-- **Trong trận:** cần bên trái, cụm nút bên phải, Đánh to nhất, Né và Đỡ nằm sát ngón cái.
-- **Báo đòn bằng màu:** địch sáng xanh thì đỡ được, sáng đỏ thì phải né, như The Hidden Ones.
-- **Ngoài trận:** nhân vật đứng giữa, mỗi màn chỉ có một nút đỏ là việc chính.
-- **Bản vẽ:** 9 màn hình bấm qua lại được ở [Bản vẽ giao diện game tu tiên](https://claude.ai/artifact/VdRMHWM4RNkiZnMBqpDAUk).
+- **Di chuyển:** cần bên trái đẩy được 360 độ, né lướt theo hướng đang đẩy.
+- **Nhắm chiêu:** chạm nút thì tự nhắm vào địch, giữ rồi kéo thì tự chọn hướng.
+- **Báo đòn trên mặt đất:** vùng xanh thì đỡ được, vùng đỏ thì phải né, theo luật màu của The Hidden Ones.
+- **Ngoài trận:** mỗi màn chỉ có một nút đỏ là việc chính.
+- **Bản vẽ:** 11 màn hình bấm qua lại được ở [Bản vẽ giao diện game tu tiên](https://claude.ai/artifact/VdRMHWM4RNkiZnMBqpDAUk).
 
-Tất cả là đề xuất, chưa chốt. Tên chiêu, số liệu và nhân vật trong hình chỉ để minh hoạ.
+Góc nhìn từ trên xuống đã chốt ngày 25/12/2026. Phần còn lại là đề xuất, chưa chốt. Tên chiêu, số liệu và nhân vật trong hình chỉ để minh hoạ.
 
 ## Hai game tu tiên làm mẫu
 
-Bảng nhân vật, màn vào game và cài đặt của Tàn Đăng Vấn Tiên rõ ràng, nên lấy làm mẫu. Màn chơi của game này thì rối, vì nút, nhãn sự kiện và thông báo cùng đè lên cảnh.
+Tàn Đăng Vấn Tiên là mẫu gần nhất: cũng nhìn chếch từ trên xuống, cần bên trái, chiêu xếp vòng cung quanh nút Trảm, có nút Khoá để giữ mục tiêu. Bảng nhân vật, màn vào game và cài đặt cũng rõ ràng. Riêng màn chơi thì rối, vì nhãn sự kiện và thông báo đè lên cảnh.
 
 | Game | Nên học | Nên tránh |
 | --- | --- | --- |
@@ -39,6 +40,18 @@ Game tu tiên giống nhau ở cách bày ngoài trận, còn game đấu tay đ
 
 Hai game The Hidden Ones và Where Winds Meet ở đây được tìm hiểu qua bài hướng dẫn và đánh giá bằng chữ. Vị trí nút trên hình là đề xuất dựa theo các bài đó, không phải chép từ ảnh chụp trận đấu.
 
+### Mẫu cho góc nhìn từ trên xuống
+
+Khi địch có thể ở mọi hướng, cách nhắm chiêu quan trọng hơn số nút.
+
+| Mẫu | Thấy ở đâu | Đưa vào game mình |
+| --- | --- | --- |
+| Có hai cách ra chiêu: thả nhanh vào mục tiêu đang khoá, hoặc kéo để thấy tầm và chọn chỗ. Kéo tới vùng huỷ thì bỏ chiêu. | Vương Giả Vinh Diệu ([cài đặt thao tác](https://www.18183.com/yxzjol/201704/835827.html)) | Chạm là tự nhắm, giữ rồi kéo là nhắm tay, có nút Huỷ. |
+| Ở gần thì tự nhắm, ở xa thì tự kéo. Cần di chuyển nên cố định, chiêu lớn đặt gần nút đánh. | Brawl Stars ([hướng dẫn cài đặt](https://ar-pay.com/blog/en/articles/brawl-stars/)) | Đánh thường luôn tự quay về phía địch. |
+| WASD để đi, hai nút chuột cho đòn chính, Space, Q, E, R, F cho phần còn lại. | Battlerite, đấu trường nhìn từ trên ([bảng phím](https://www.magicgameworld.com/controls-for-battlerite/)) | Bố cục phím PC mới, nhắm bằng chuột. |
+| Mỗi hình trên đất mang một nghĩa: đường thẳng là đòn lao, quạt là đòn quét, vòng tròn là đòn nổ. | [Bài về hình báo đòn](https://gamineai.com/blog/enemy-telegraph-shape-language-top-down-boss-fights-fast-visual-consistency-audit-2026) | Dùng đúng ba hình này cho mọi phái. |
+| Ngón tay không cảm được tâm của cần ảo, nên cần dễ bị lệch. | [Bài về hai cần ảo](https://gamedeveloper.com/design/virtual-dual-stick-controls-usability) | Tâm cần tính từ chỗ ngón cái chạm xuống. |
+
 ## Các màn hình và đường đi
 
 Bản đầu cần 8 màn. Người chơi luôn về được sảnh, và thua xong thì đấu lại ngay bằng một chạm.
@@ -60,41 +73,54 @@ flowchart TD
   end
 ```
 
-Túi đồ, Bản đồ và Tông môn đã có nút ở sảnh nhưng chưa vẽ, vì còn chờ phần map và phái. Màn thứ 9 trong bản vẽ là trận đấu lúc địch ra chiêu.
+Túi đồ, Bản đồ và Tông môn đã có nút ở sảnh nhưng chưa vẽ, vì còn chờ phần map và phái. Ba màn còn lại trong bản vẽ là trận đấu lúc nhắm chiêu, lúc đỡ và lúc né.
 
 ## Màn đấu 1v1
 
-Ngón cái phải nằm trên nút Đánh, nhích nhẹ là tới Né hoặc Đỡ. Khung vẽ là 844 x 390 px, cỡ điện thoại cầm ngang.
+Trận đấu nhìn chếch từ trên xuống, thấy trọn mặt lôi đài, hai người đi được mọi hướng. Khung vẽ là 844 x 390 px, cỡ điện thoại cầm ngang.
 
-![Màn đấu 1v1: máu ở mép trên, cần bên trái, cụm nút bên phải](anh/ux-ui/3-tran-dau.png)
+![Màn đấu 1v1 nhìn từ trên xuống: máu ở mép trên, cần bên trái, cụm nút bên phải](anh/ux-ui/3-tran-dau.png)
 
-| Nút | Cỡ | Điện thoại | Phím PC |
+| Nút | Cỡ | Điện thoại | PC |
 | --- | --- | --- | --- |
-| Di chuyển | 116 px | Cần bên trái, gạt lên để nhảy | A, D, W nhảy |
-| Đánh | 88 px | Chạm liên tục ra combo, giữ ra đòn nặng | J |
-| Né | 60 px | Chạm, tốn 1 trong 3 vạch thể lực | L |
-| Đỡ | 60 px | Giữ để đỡ, bấm đúng nhịp để phản đòn | K |
-| Ba chiêu | 52 px | Chạm, số giữa nút là giây hồi chiêu | U, I, O |
-| Tuyệt chiêu | 56 px | Sáng viền khi đủ linh lực | P |
+| Di chuyển | 116 px | Cần bên trái, đẩy 360 độ, đẩy nhẹ là đi chậm | W, A, S, D |
+| Đánh | 88 px | Chạm liên tục ra combo, giữ ra đòn nặng | Chuột trái |
+| Né | 60 px | Lướt theo hướng cần, tốn 1 trong 3 vạch thể lực | Space |
+| Đỡ | 60 px | Giữ để đỡ, bấm đúng nhịp để phản đòn | Chuột phải |
+| Ba chiêu | 52 px | Chạm để tự nhắm, giữ rồi kéo để chọn hướng | Q, E, R |
+| Tuyệt chiêu | 56 px | Như chiêu, sáng viền khi đủ linh lực | F |
 
-Phím trên PC là đề xuất, cho đổi trong Cài đặt.
+Nhìn từ trên thì không cần nút Nhảy. Phím trên PC là đề xuất, cho đổi trong Cài đặt.
+
+### Nhắm chiêu
+
+![Giữ nút chiêu rồi kéo: hình quạt màu ngọc hiện trên đất, nút Huỷ ở mép phải](anh/ux-ui/4-nham-chieu.png)
+
+- **Chạm nhanh:** chiêu tự bay về phía địch. Đấu 1v1 chỉ có một mục tiêu nên cách này đủ dùng cho người mới.
+- **Giữ rồi kéo:** tầm và hình chiêu hiện trên đất, thả tay là ra chiêu. Dùng để đón đầu lúc địch đang chạy.
+- **Đổi ý:** kéo vào nút Huỷ màu đỏ, không mất linh lực.
+- **PC:** chiêu bay theo con trỏ chuột.
 
 ### Báo đòn
 
-![Địch sáng viền xanh, thanh vàng báo nhịp phản đòn](anh/ux-ui/4-do-don.png)
+![Đòn xanh: vùng quạt xanh trên đất, thanh vàng trên đầu báo nhịp phản đòn](anh/ux-ui/5-don-xanh.png)
 
-- **Viền xanh:** đỡ được, bấm Đỡ lúc vạch trắng vào ô vàng là phản đòn.
-- **Viền đỏ:** không đỡ được, phải né.
-- **Địch đỡ mãi:** cần có một đòn phá đỡ. Trận chơi thử đang dùng giữ nút Đánh cho việc này.
+![Đòn đỏ: vòng tròn đỏ dưới chân, phải lướt ra ngoài](anh/ux-ui/6-don-do.png)
+
+- **Vùng xanh:** đỡ được. Bấm Đỡ lúc vạch trắng vào ô vàng trên đầu nhân vật là phản đòn.
+- **Vùng đỏ:** không đỡ được, phải ra khỏi vùng.
+- **Màu đầy dần:** vùng trên đất đầy hẳn là lúc đòn trúng.
+- **Người địch loé cùng màu:** nhìn người hay nhìn đất đều hiểu.
+- **Địch đỡ mãi:** cần có một đòn phá đỡ, đề xuất là giữ nút Đánh.
 - **Không chỉ dựa vào màu:** thêm hình dấu và tiếng khác nhau, để người khó phân biệt xanh đỏ vẫn chơi được.
 
-### Thanh trên màn hình
+### Thanh trên màn hình và camera
 
 - Máu rút dần về giữa màn hình, phần vừa mất đổi màu nhạt một nhịp rồi mới biến mất.
 - Linh lực là thanh mảnh ngay dưới máu.
 - Đồng hồ ở chính giữa. Nếu đấu nhiều hiệp thì đếm bằng hình thoi cạnh đồng hồ.
-- Combo hiện ở mép trái, không đè lên nhân vật.
-- Camera giữ hai người ở khoảng giữa, để cụm nút không che.
+- Vòng dưới chân màu ngọc là mình, màu cam là địch.
+- Camera giữ cả hai người trong nửa trái và giữa màn hình, vì cụm nút che góc phải. Hai người ra xa nhau thì camera lùi lại một chút.
 
 ## Các màn ngoài trận
 
@@ -108,39 +134,39 @@ Nhân vật đang chơi đứng bên trái, nút Vào game màu đỏ bên phả
 
 ### Sảnh
 
-![Màn sảnh](anh/ux-ui/2-sanh.png)
+![Màn sảnh: sân tông môn nhìn từ trên xuống](anh/ux-ui/2-sanh.png)
 
-Góc trên trái có ảnh, cảnh giới, thanh tu vi và một việc cần làm tiếp. Nút Đột phá chỉ hiện khi đủ tu vi. Lại gần nhân vật nào thì mới hiện nút Nói chuyện.
+Sảnh là sân tông môn đi lại được, cùng góc nhìn và cùng cần với trận đấu. Góc trên trái có ảnh, cảnh giới, thanh tu vi và một việc cần làm tiếp. Nút Đột phá chỉ hiện khi đủ tu vi. Lại gần nhân vật nào thì mới hiện nút Nói chuyện.
 
 ### Kết quả
 
-![Màn kết quả](anh/ux-ui/5-ket-qua.png)
+![Màn kết quả](anh/ux-ui/7-ket-qua.png)
 
 So sánh hai bên bằng bốn con số, để người thua biết mình thiếu gì. Đấu lại là nút lớn nhất.
 
 ### Nhân vật
 
-![Màn nhân vật](anh/ux-ui/6-nhan-vat.png)
+![Màn nhân vật](anh/ux-ui/8-nhan-vat.png)
 
 Sáu ô trang bị quanh nhân vật, ô trống thì mờ đi. Tu vi, khí huyết, linh lực và thế thủ (sức đỡ đòn) nằm bên phải.
 
 ### Công pháp
 
-![Màn công pháp](anh/ux-ui/7-cong-phap.png)
+![Màn công pháp](anh/ux-ui/9-cong-phap.png)
 
 Chiêu mang theo được xếp đúng vị trí nút trong trận, nên chọn xong là biết bấm ở đâu. Bên phải là năm bậc thuần thục, từ Sơ khuy môn kính tới Đăng phong tạo cực, và nút Thử chiêu.
 
 ### Đột phá
 
-![Màn đột phá](anh/ux-ui/8-dot-pha.png)
+![Màn đột phá](anh/ux-ui/10-dot-pha.png)
 
 Nói trước bốn điều: cần gì, cơ hội bao nhiêu, lên cảnh giới thì mở gì, thất bại thì mất gì. Phần thưởng là lựa chọn mới, không phải sát thương, để đấu 1v1 vẫn công bằng.
 
 ### Cài đặt
 
-![Màn cài đặt](anh/ux-ui/9-cai-dat.png)
+![Màn cài đặt](anh/ux-ui/11-cai-dat.png)
 
-Kéo nút để đổi chỗ, đổi bên cho người thuận tay trái, giảm chớp sáng, tắt rung.
+Kéo nút để đổi chỗ, bật hoặc tắt tự nhắm, đổi bên cho người thuận tay trái, giảm chớp sáng, tắt rung.
 
 ## Quy tắc hình thức
 
