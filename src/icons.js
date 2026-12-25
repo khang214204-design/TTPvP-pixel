@@ -39,5 +39,5 @@ export function drawIcon(cv, name, col) {
   c.putImageData(im, 0, 0);
 }
 const WS = new Set(Object.values(WEAPONS).flatMap(w => w.skills));
-export const skillColor = id => MOVES[id].type === 'ult' ? '#ffc65c' : WS.has(id) ? '#7cc8ff' : ['linhDan', 'dapVan', 'hoiXuan', 'chanKhi'].includes(id) ? '#9be88a' : '#ff9a7a';
+export const skillColor = v => { const id = MOVES[v].base || v; return MOVES[id].type === 'ult' ? '#ffc65c' : WS.has(id) ? '#7cc8ff' : ['linhDan', 'dapVan', 'hoiXuan', 'chanKhi'].includes(id) ? '#9be88a' : '#ff9a7a'; };
 export function icon(name, col, cls = '') { const cv = document.createElement('canvas'); cv.width = cv.height = 12; cv.className = 'pi ' + cls; drawIcon(cv, name, col); return cv; }

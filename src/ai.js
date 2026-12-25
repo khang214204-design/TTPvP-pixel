@@ -77,8 +77,8 @@ export class AI {
       if (m.use === 'heal') return !hot && gap > 50 && me.hp < me.hpMax * .6;
       if (m.use === 'buff') return !hot && gap > 34 && !(b.power || b.armorT || b.shield > 40) && !(m.self?.some(s => s.drain) && me.hp < me.hpMax * .35);
       if (m.use === 'summon') return !hot && !this.w.dollOf(me) && gap > 26;
-      if (id === 'khoiBao') { const q = this.w.dollOf(me); if (q) return Math.hypot(foe.x - q.x, foe.y - q.y) < 46; }
-      if (id === 'theThan') return hot && gap < 40;
+      if ((m.base || id) === 'khoiBao') { const q = this.w.dollOf(me); if (q) return Math.hypot(foe.x - q.x, foe.y - q.y) < 46; }
+      if ((m.base || id) === 'theThan') return hot && gap < 40;
       if (m.use === 'move') return !hot && gap > 110;
       if (m.self?.some(s => s.cost) && me.hp < 120) return false;
       if (foe.inv > 20) return false;

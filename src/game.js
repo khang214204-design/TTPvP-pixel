@@ -1,20 +1,23 @@
 // Vòng lặp chính: nối luật trận đấu, hình, tiếng, nút bấm và giao diện.
-import { MOVES, RULES, SLOTS, WEAPONS, moveKind } from './moves.js';
+import { MOD, MOVES, RULES, SLOTS, WEAPONS, moveKind } from './moves.js';
 import { World, equip, makeFighter } from './sim.js';
 import { AI } from './ai.js';
 import { Actor, Raster, drawActor, portrait } from './rig.js';
 import { DOLL_LOOK, NPC, buildLook } from './look.js';
-import { ELEMENTS, RACES, defaultChar, fighterDef, pathOf, randomChar, randomLook } from './chars.js';
+import { ELEMENTS, RACES, atRealm, defaultChar, fighterDef, pathOf, randomChar, randomLook } from './chars.js';
+import { BRANCH, REALMS, TIERS, XP_MAX, baseOf, canBreak, gainTv, study, tierOf } from './cultivate.js';
 import { Stage, MAPS } from './stage.js';
 import { bayer, canvas } from './px.js';
 import { Fx, PAL, color, palette } from './fx.js';
 import { Input } from './input.js';
 import { at, fit, view } from './view.js';
 import { MAX_CHARS, roster, store } from './store.js';
-import { describe, face, h, openCreator, rosterBody, skillPicker, weaponPicker } from './create.js';
+import { face, openCreator, rosterBody } from './create.js';
+import { birthView, describe, fateView, h, lifeView, menhCard, meter, realmName, realmView, skillView, tamView, weaponView } from './sheet.js';
 import { drawIcon, skillColor } from './icons.js';
 import * as audio from './audio.js';
 import { CHAPTERS, duel, roam, train } from './story.js';
+import { kiep } from './kiep.js';
 import { PLACES, REGIONS, WORLD, drawWorld, regionOf, roadsOf } from './world.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], B = document.body.classList;
@@ -127,7 +130,7 @@ const SWING = {
   bossArc(f, a, R, P, K, e) { fx.arc(f.x, f.y, 24, a, 1.6, R + 10, 30, e.n ? 1 : -1, P, 15); fx.scarArc(f.x, f.y, a, 1.3, R, 5, K); fx.dust(f.x + Math.cos(a) * 60, f.y + Math.sin(a) * 60, 10, 2, a); shake(6); },
   bossRush(f, a, R, P) { fx.streak(f.x, f.y, 26, a, 120, 9, P, 18); fx.dust(f.x, f.y, 14, 2.4, a + Math.PI); shake(5); },
 };
-// Bốn nhịp của tuyệt kỹ, mỗi kiểu tu một cảnh
+// Bốn nhịp của thần thông, mỗi kiểu tu một cảnh
 const CUT = {
   cut(f, g, n, P, K) { const a = f.a + [0, .9, -.8, 2.2][n], L = 130; fx.streak(g.x - Math.cos(a) * L / 2, g.y - Math.sin(a) * L / 2, 20, a, L, 6, PAL.gold, 24); fx.scarLine(g.x, g.y, a, 120, 2.4, K); },
   rain(f, g, n, P, K) { for (let i = 0; i < 3; i++) { const q = n * 1.3 + i * 2.1, r = 12 + i * 16, x = g.x + Math.cos(q) * r, y = g.y + Math.sin(q) * r; if (i === n % 3) { fx.bolt(x, y, P); G.sfx('bolt'); } else fx.column(x, y, P, 18, 8); fx.ring(x, y, 2, 4, 26, 5, P, 14); fx.scarCrater(x, y, 20, K); } },
@@ -142,7 +145,7 @@ function onEvent(e) {
   const sfx = G.sfx;
   switch (e.type) {
     case 'start': {
-      const m = MOVES[e.id], k = moveKind(m); if (!me && G.w.peace) break;
+      const m = MOVES[e.id], k = moveKind(m); if (!me && G.w.peace) break; if (me && G.w.live) practise(e.id, f);
       if (k === 'buff') { fx.ring(f.x, f.y, 14, 30, 8, 3, p, 14); sfx('cast'); }
       else if (k !== 'normal') { fx.star(f.x, f.y, 26 * s, 16 * s, k === 'red' ? PAL.red : PAL.blue, 10); if (!me) sfx(k === 'red' ? 'tellRed' : 'tellBlue'); else if (!m.hits.length) sfx(m.anim === 'flute' ? 'flute' : 'cast'); }
       if (m.type === 'ult') { sfx('ult'); fx.light(f.x, f.y, 20, 80, '#ffd080', 30); }
@@ -160,7 +163,7 @@ function onEvent(e) {
     case 'shothit': fx.star(e.x, e.y, 17, 15, p, 7); fx.sparks(e.x, e.y, 17, 0, 8, p, 2.6, 3.2); break;
     case 'wave': fx.light(f.x, f.y, 16, 100, hot(f), 20); sfx(f.def.heavy ? 'ring' : 'flute'); break;
     case 'zone': if (e.fx === 'seal' || e.fx === 'bagua') fx.light(e.x, e.y, 4, e.r * 1.8, hot(f), 24); break;
-    case 'tick': fx.num(f.x, f.y, f.def.heavy ? 84 : 46, e.dmg, color(me ? '#ff9a80' : '#ffd8a0'), false); if (e.k === 'burn') for (let i = 0; i < 4; i++) fx.ember(f.x + (Math.random() - .5) * 16, f.y, 8 + Math.random() * 20, PAL.hoa, .8); else fx.sparks(f.x, f.y, 16, 0, 5, PAL.white, 2, 3.2); break;
+    case 'tick': fx.num(f.x, f.y, f.def.heavy ? 84 : 46, e.dmg, color(me ? '#ff9a80' : '#ffd8a0'), false); if (e.k === 'burn' || e.k === 'bleed') for (let i = 0; i < 4; i++) fx.ember(f.x + (Math.random() - .5) * 16, f.y, 8 + Math.random() * 20, e.k === 'bleed' ? PAL.blood : PAL.hoa, .8); else fx.sparks(f.x, f.y, 16, 0, 5, PAL.white, 2, 3.2); break;
     case 'element': { const g = e.e; for (let i = 0; i < 8; i++) fx.ember(g.x + (Math.random() - .5) * 20, g.y + (Math.random() - .5) * 10, 6 + Math.random() * 26, PAL[e.el], .7); break; }
     case 'shieldbreak': fx.ring(f.x, f.y, 18, 20, 46, 5, PAL.white, 14); fx.sparks(f.x, f.y, 20, 0, 18, PAL.white, 3.4, 3.2); sfx('crack'); break;
     case 'undying': fx.column(f.x, f.y, PAL.thuy, 30, 14); fx.ring(f.x, f.y, 10, 6, 70, 7, PAL.thuy, 24); sfx('gong'); flash(.4); ui.toast(me ? 'Quỷ thân chưa tan!' : 'Đối thủ chưa chịu tan', '#9ae0ff'); break;
@@ -205,7 +208,7 @@ function onEvent(e) {
 const shake = n => { G.shake = Math.max(G.shake, n); }, flash = a => { if (!opt.calm) flashA = Math.max(flashA, a); }; let flashA = 0;
 
 // ---------- Giao diện ----------
-const hud = { hp: $$('.side .hp .now'), lag: $$('.side .hp .lag'), sh: $$('.side .hp .sh'), nm: $$('.side .nm'), sta: $$('.side .sta'), brk: $$('.side .brk'), fxs: $$('.side .fxs'), pos: $('.pos i') };
+const hud = { face: $$('.side .face'), rl: $$('.side .rl'), hp: $$('.side .hp .now'), lag: $$('.side .hp .lag'), sh: $$('.side .hp .sh'), nm: $$('.side .nm'), sta: $$('.side .sta'), brk: $$('.side .brk'), fxs: $$('.side .fxs'), pos: $('.pos i') };
 hud.sta.forEach(s => s.innerHTML = '<u></u>'.repeat(RULES.staMax)); const pips = hud.sta.map(s => [...s.children]), last = {};
 const css = (el, k, v, id) => { if (last[id] !== v) { last[id] = v; el.style.setProperty(k, v); } };
 const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
@@ -233,11 +236,12 @@ const ui = G.ui = {
 };
 const padB = Object.fromEntries($$('#pad button').map(b => [b.dataset.k, b]));
 G.label = (k, after = '', before = 'Bấm') => `${before} <em>${padB[k].querySelector('span').textContent}${B.contains('touch') ? '' : ` (${padB[k].querySelector('kbd').textContent})`}</em> ${after}`;
-const STATUS = [['armorT', 'Kim thân', 1], ['power', 'Cường lực', 1], ['regen', 'Hồi phục', 1], ['slow', 'Chậm'], ['root', 'Giữ chân'], ['burn', 'Cháy']];
+const STATUS = [['armorT', 'Kim thân', 1], ['power', 'Cường lực', 1], ['regen', 'Hồi phục', 1], ['slow', 'Chậm'], ['root', 'Giữ chân'], ['burn', 'Cháy'], ['bleed', 'Chảy máu']];
 function drawHud() {
   G.w.f.forEach((f, s) => {
     const k = 'scaleX(' + Math.max(0, f.hp / f.hpMax).toFixed(3) + ')'; css(hud.hp[s], 'transform', k, 'h' + s); css(hud.lag[s], 'transform', k, 'l' + s); css(hud.sh[s], 'transform', `scaleX(${Math.min(1, f.buff.shield / f.hpMax).toFixed(3)})`, 'v' + s);
     if (last['n' + s] !== f.name) hud.nm[s].textContent = last['n' + s] = f.name;
+    const rl = f.def.char ? realmName(f.def.char) : f.def.heavy ? 'Boss' : '', lk = G.actors[s].look; if (last['r' + s] !== rl) hud.rl[s].textContent = last['r' + s] = rl; if (last['f' + s] !== lk) { last['f' + s] = lk; const ok = !!lk.face; hud.face[s].style.visibility = ok ? '' : 'hidden'; if (ok) portrait(lk, hud.face[s]); }
     pips[s].forEach((u, i) => css(u, '--v', Math.max(0, Math.min(1, f.sta - i)).toFixed(2), 's' + s + i));
     const ok = f.breakCd <= 0; if (last['b' + s] !== ok) { last['b' + s] = ok; hud.brk[s].classList.toggle('ok', ok); }
     const on = STATUS.filter(([b]) => f.buff[b] > 0), key = on.map(q => q[1]).join(); if (last['x' + s] !== key) { last['x' + s] = key; hud.fxs[s].replaceChildren(...on.map(q => h('i', { className: q[2] ? 'up' : 'dn' }, q[1]))); }
@@ -253,23 +257,56 @@ function drawPad(a) {
   const key = a.weapon + Object.values(a.slots).join(); if (last.pad === key) return; last.pad = key;
   const put = (k, ic, col, t) => { drawIcon(padB[k].querySelector('canvas'), ic, col); if (t) { padB[k].querySelector('span').textContent = t; padB[k].setAttribute('aria-label', t); } };
   put('atk', a.weapon, '#f3cfa8'); put('swap', a.def.kit.weapons[1 - a.wi], '#f3cfa8', 'Đổi ' + WEAPONS[a.def.kit.weapons[1 - a.wi]].short);
-  for (const s of [...SLOTS, 'ult']) put(s, MOVES[a.slots[s]].icon, skillColor(a.slots[s]), s === 'ult' ? 'Tuyệt kỹ' : MOVES[a.slots[s]].short);
+  for (const s of [...SLOTS, 'ult']) put(s, MOVES[a.slots[s]].icon, skillColor(a.slots[s]), s === 'ult' ? 'Thần thông' : MOVES[a.slots[s]].short);
 }
 drawIcon(padB.guard.querySelector('canvas'), 'guard', '#f3cfa8'); drawIcon(padB.dash.querySelector('canvas'), 'dash', '#f3cfa8');
 
+// ---------- Tu hành: luyện chiêu và tu vi ----------
+// Mỗi lần tung chiêu là một lần luyện. Lên bậc thì báo, bậc cao thì chiêu có thêm hào quang.
+function practise(id, f) {
+  const c = G.me, b = baseOf(id); if (!BRANCH[b] || G.mode === 'create' || G.mode === 'menu') return; const was = tierOf(c.xp[b] || 0);
+  if (was >= 3) { ghost(act(f), hot(f)); fx.ring(f.x, f.y, 4, 6, 30 + was * 5, 3, PAL.gold, 14); }
+  if (!roster.has(c)) return;
+  // Thuần thục gấp rưỡi thì lượt cộng 1, lượt cộng 2, để số luôn nguyên
+  const n = c.xp[b] || 0; c.xp[b] = Math.min(XP_MAX, n + (study(c) > 1 && n % 3 === 1 ? 2 : 1)); const t = tierOf(c.xp[b]);
+  if (t > was) { roster.save(c); ui.toast(`${MOVES[b].name}: ${TIERS[t][0]}`, '#ffc65c'); if (t < 3) setTimeout(() => ui.toast('Mở nhánh mới, xem trong Tu hành', '#9be88a'), 1100); }
+}
+G.earn = n => { const c = G.me; G.gain = 0; if (!roster.has(c)) return; G.gain = gainTv(c, n); roster.save(c); if (G.gain && G.mode === 'roam') ui.toast(canBreak(c) ? 'Tu vi đã đầy, có thể độ kiếp' : `+${G.gain} tu vi`, '#9be88a'); $('#daob').classList.toggle('ready', canBreak(c)); };
+const breakUp = () => start('kiep', {});
+const gainBox = () => { const c = G.me, n = G.gain; G.gain = 0; if (!roster.has(c) || !n && !canBreak(c)) return null; const R = REALMS[c.realm]; return h('div', { className: 'gain' }, h('span', {}, h('b', {}, n ? `+${n} tu vi` : 'Tu vi đã đầy'), h('small', {}, `${R.name} ${c.tv}/${R.need}`), meter(c.tv, R.need, 'jade')), canBreak(c) && h('button', { className: 'go ready', onclick: () => { G.sfx('ui'); breakUp(); } }, 'Độ kiếp')); };
+G.choose = function* (ids, clean, next) {
+  let got = null; panel('Nghịch thiên cải mệnh', [h('p', {}, `${clean ? 'Không trúng tia sét nào, trời cho xem thêm một lối. ' : ''}Bước vào ${next.name}, chọn một lối đi. Đã chọn thì không đổi được.`), h('div', { className: 'cards' }, ids.map(id => menhCard(id, () => { G.sfx('perfect'); got = id; closePanel(); })))], [], null, 'wide');
+  while (!got) yield; return got;
+};
+G.broke = (ok, name) => { const R = REALMS[G.me.realm]; ok ? panel('Bước vào ' + R.name, [h('p', {}, `Cải mệnh: ${name}.`), h('p', {}, `Vừa mở: ${R.opens}`)], [['Xem Tu hành', () => { menu(); dao(closePanel, G.me.realm > 1 ? 'tam' : 'sk'); }], ['Về màn hình chính', menu]]) : panel('Độ kiếp chưa thành', 'Sét đánh trúng quá nhiều. Tu vi vẫn còn nguyên, nghỉ một hơi rồi thử lại.', [['Thử lại', again], ['Về màn hình chính', menu]]); };
+// Bảng Tu hành. Giữa trận thì chỉ cho đổi vũ khí, công pháp và tâm pháp.
+const DAO = [['realm', 'Cảnh giới'], ['wp', 'Vũ khí'], ['sk', 'Công pháp'], ['tam', 'Tâm pháp'], ['life', 'Khí vận']];
+function dao(back, tab = 'realm', { title = 'Tu hành', only = null, ok } = {}) {
+  const c = G.me === quick && roster.cur || G.me, ed = {}, free = G.mode === 'train', tabs = DAO.filter(t => !only || only.includes(t[0])), box = h('div', { className: 'cbody flat' }), rail = h('div', { className: 'rail' }); if (!tabs.some(t => t[0] === tab)) tab = tabs[0][0];
+  const change = real => { if (real) { const f = G.w.f[0], d = fighterDef(c, { free }); if (f.def.char === c) { f.def.kit = d.kit; f.mod = { ...MOD, ...d.mod }; equip(f, f.wi); } roster.save(c); } draw(); }, ctx = { free, change };
+  const view = { wp: () => weaponView(c, ed, ctx), sk: () => [free && h('p', { className: 'note' }, 'Đang ở Tập chiêu: nhánh nào cũng thử được. Ra ngoài thì nhánh chưa mở sẽ về bản gốc.'), skillView(c, ed, ctx)], tam: () => tamView(c, ed, ctx), realm: () => realmView(c, face(buildLook(c)), { breakUp, fight: () => { if (G.mode !== 'menu') menu(); duelSetup(); } }),
+    life: () => c.birth && c.fate.length && !ed.roll ? lifeView(c) : [h('p', { className: 'note' }, 'Nhân vật này tạo từ trước khi có khí vận, nên giờ được chọn bù một lần.'), !c.birth || ed.b ? (ed.b = true, birthView(c, ctx)) : null, fateView(c, ed, ctx)] };
+  const draw = () => { rail.replaceChildren(...tabs.map(([k, t]) => h('button', { className: k === tab ? 'sel' : '', 'aria-pressed': k === tab, onclick: () => { G.sfx('ui'); tab = k; draw(); $('#panel .scr').scrollTop = 0; } }, t, k === 'realm' && canBreak(c) && h('i', { className: 'dot' })))); box.replaceChildren(...[view[tab]()].flat(9).filter(Boolean)); };
+  draw(); panel(title, h('div', { className: 'dao' }, rail, box), ok ? [[ok, back]] : [], back, 'wide tuhanh'); $('#panel h2').append(h('small', {}, `${c.name} · ${describe(c)}`));
+}
+$('#daob').onclick = () => { if (G.mode === 'roam' && !panelEl.classList.contains('on') && !B.contains('cine')) dao(closePanel); };
+
 // ---------- Màn hình và chế độ ----------
 const quick = randomChar(); quick.name = 'Khách qua đường';
+// Đối thủ được nâng lên cùng cảnh giới với người chơi cho ngang sức
+const level = c => (c.realm || 0) < G.me.realm || !c.menh ? { ...atRealm(c, G.me.realm), id: c.id } : c;
+G.match = key => level(NPC[key]);
 const mine = () => roster.cur || quick;
 G.speaker = (c, side) => ({ name: c.name, look: buildLook(c), side });
 // Thêm một người trong truyện vào map. Đứng yên cho tới khi kịch bản bảo làm gì.
 G.addNpc = (key, x, y, a = Math.PI / 2, anim = 'calm') => { const c = NPC[key] || key, f = makeFighter(fighterDef(c), x, y, a); f.st = 'puppet'; f.anim = anim; f.side = 1; const ac = new Actor(f, buildLook(c)); ac.still = true; ac.update(); f.ac = ac; f.who = { name: c.name, look: ac.look, side: 'r' }; G.extras.push(ac); return f; };
 G.setFoe = (f, look) => { f.side = 1; G.w.f[1] = f; const ac = f.ac && !look ? f.ac : new Actor(f, look); ac.still = false; G.actors[1] = ac; G.extras = G.extras.filter(q => q !== ac); return f; };
 function setup(mode, { me = mine(), foe = NPC.tichNhan, map = null } = {}) {
-  G.me = me; const a = makeFighter(fighterDef(me), -70, 20, 0), b = makeFighter(fighterDef(foe), 70, -10, Math.PI);
+  G.me = me; const a = makeFighter(fighterDef(me, { free: mode === 'train' }), -70, 20, 0), b = makeFighter(fighterDef(foe), 70, -10, Math.PI);
   G.w = new World(a, b, Math.random() * 1e9 | 0); if (map) G.load(map); G.w.arena = stage.R;
   G.actors = [new Actor(a, buildLook(me)), new Actor(b, buildLook(foe))]; G.w.live = mode === 'menu'; G.extras = []; G.mob = []; G.spots = []; dolls.clear(); G.ai = G.ai0 = null; G.focus = null; G.slowmo = 1; G.skip = false; G.mood = 'day'; G.rage = false; G.mode = mode; G.shake = 0; G.dir = G.next = null; G.auto = null; G.glow = []; G.here = null;
   fx.clear(); ghosts.length = 0; ui.hint(null); ui.goal(null); ui.talk(null); ui.boss(false); ui.peace(false); ui.cine(false); ui.pips(null); ui.veil(null); $('#big').classList.remove('on'); $('#toast').classList.remove('on'); $('#combo').classList.remove('on'); comboT = 0;
-  B.toggle('menu', mode === 'menu'); B.toggle('train', mode === 'train'); B.toggle('roam', mode === 'roam'); B.toggle('create', mode === 'create'); input.reset(); input.enabled = mode !== 'menu' && mode !== 'create'; closePanel(); acc = 0;
+  B.toggle('menu', mode === 'menu'); B.toggle('train', mode === 'train'); B.toggle('roam', mode === 'roam'); B.toggle('create', mode === 'create'); $('#daob').classList.toggle('ready', roster.has(me) && canBreak(me)); input.reset(); input.enabled = mode !== 'menu' && mode !== 'create'; closePanel(); acc = 0;
 }
 function menu() {
   setup('menu', { foe: randomChar(), map: RACES[mine().race].map }); audio.setMood(0); G.dir = (function* () { while (true) { G.ai0 = new AI(G.w, 0, 'hard'); G.ai = new AI(G.w, 1, 'hard'); while (!G.w.f.some(f => f.st === 'ko')) yield; for (let i = 0; i < 160; i++) yield; for (const f of G.w.f) { f.hp = f.hpMax; f.qi = 0; G.w.set(f, 'idle'); } } })(); titleCard(); G.cut();
@@ -277,7 +314,7 @@ function menu() {
 let again = menu;
 function start(mode, arg = {}) {
   audio.unlock(); setup(mode, arg); again = () => start(mode, arg); G.cp = arg.from || 0; G.chapter = arg.chapter;
-  if (mode === 'story') { ui.veil(' '); G.dir = CHAPTERS[arg.chapter].run(G, G.cp); } else if (mode === 'roam') { ui.veil(' '); G.dir = roam(G, arg); } else { G.dir = mode === 'duel' ? duel(G, arg) : train(G); G.cut(); }
+  if (mode === 'kiep') { ui.veil(' '); G.dir = kiep(G); } else if (mode === 'story') { ui.veil(' '); G.dir = CHAPTERS[arg.chapter].run(G, G.cp); } else if (mode === 'roam') { ui.veil(' '); G.dir = roam(G, arg); } else { G.dir = mode === 'duel' ? duel(G, arg) : train(G); G.cut(); }
 }
 G.drill = m => { $$('#drill button').forEach(b => b.classList.toggle('sel', b.dataset.m === m)); G.ai = new AI(G.w, 1, opt.level, m); G.ai.wait = 40; };
 
@@ -286,22 +323,17 @@ function panel(title, body, acts, back = null, cls = '') { panelBack = back; act
 $('#panel .back').onclick = () => { G.sfx('ui'); panelBack?.(); };
 function closePanel() { panelEl.classList.remove('on'); panelBack = null; G.paused = false; input.enabled = G.mode !== 'menu' && G.mode !== 'create'; }
 const statList = a => h('dl', { className: 'stats' }, [['Parry', a.stats.parry], ['Né chuẩn', a.stats.dodge], ['Combo dài nhất', a.stats.maxCombo], ['Sát thương', Math.round(a.stats.dmg)]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v))));
-G.result = (t, sub, a, acts) => panel(t, [h('p', {}, sub), statList(a)], [...(acts || [['Đấu lại', again], ['Đổi vũ khí, chiêu', () => loadout(() => G.result(t, sub, a, acts))]]), ['Về màn hình chính', menu]]);
-G.lost = cp => panel('Bạn gục ngã', 'Chơi lại từ đoạn vừa rồi, đổi vũ khí hay chiêu khác cho hợp, hoặc vào Tập chiêu để quen nhịp parry.', [['Thử lại đoạn này', () => play(G.chapter, cp)], ['Đổi vũ khí, chiêu', () => loadout(() => G.lost(cp))], ['Tập chiêu', () => start('train')], ['Về màn hình chính', menu]]);
+G.result = (t, sub, a, acts) => panel(t, [h('p', {}, sub), gainBox(), statList(a)], [...(acts || [['Đấu lại', again], ['Vũ khí, công pháp', () => loadout(() => G.result(t, sub, a, acts))]]), ['Về màn hình chính', menu]]);
+G.lost = cp => panel('Bạn gục ngã', 'Chơi lại từ đoạn vừa rồi, đổi vũ khí hay chiêu khác cho hợp, hoặc vào Tập chiêu để quen nhịp parry.', [['Thử lại đoạn này', () => play(G.chapter, cp)], ['Vũ khí, công pháp', () => loadout(() => G.lost(cp))], ['Tập chiêu', () => start('train')], ['Về màn hình chính', menu]]);
 const play = G.play = (chapter, from = 0) => start('story', { chapter, from, map: null });
 function help(back) { panel('Cách chơi', [...$('#helpT').content.cloneNode(true).childNodes], [], back); }
 function pauseGame() {
   if (G.mode === 'menu' || G.mode === 'create' || panelEl.classList.contains('on')) return; G.paused = true; const back = () => { closePanel(); pauseGame(); };
-  panel('Tạm dừng', null, [['Tiếp tục', closePanel], G.mode === 'roam' && ['Bản đồ thế giới', () => atlas(closePanel)], ['Đổi vũ khí, chiêu', () => loadout(back)], G.mode !== 'story' && [G.me.path ? 'Đổi kiểu tu, linh căn' : 'Chọn kiểu tu, linh căn', () => cultivate(G.mode === 'roam' ? (at => () => start('roam', { map: at }))(G.here || 'ngaBay') : again)], G.mode !== 'roam' && ['Chơi lại từ đầu', () => G.mode === 'story' ? play(G.chapter) : again()], ['Cách chơi', () => help(back)], ['Về màn hình chính', menu]], closePanel);
+  panel('Tạm dừng', null, [['Tiếp tục', closePanel], G.mode === 'roam' && ['Tu hành', () => dao(back)], G.mode === 'roam' && ['Bản đồ thế giới', () => atlas(closePanel)], G.mode !== 'roam' && ['Vũ khí, công pháp', () => loadout(back)], !['story', 'kiep'].includes(G.mode) && [G.me.path ? 'Đổi kiểu tu, linh căn' : 'Chọn kiểu tu, linh căn', () => cultivate(G.mode === 'roam' ? (at => () => start('roam', { map: at }))(G.here || 'ngaBay') : again)], G.mode !== 'roam' && ['Chơi lại từ đầu', () => G.mode === 'story' ? play(G.chapter) : again()], ['Cách chơi', () => help(back)], ['Về màn hình chính', menu]], closePanel);
 }
-// Đổi vũ khí và chiêu bất cứ lúc nào, kể cả giữa trận. Hồi chiêu tính theo từng chiêu nên đổi qua lại không làm mới được.
+// Đổi vũ khí và công pháp bất cứ lúc nào, kể cả giữa trận. Hồi chiêu tính theo từng chiêu nên đổi qua lại không làm mới được.
 G.arm = title => loadout(closePanel, title, 'Xong');
-function loadout(back, title = 'Vũ khí và chiêu', ok) {
-  const c = G.me, ed = {}, box = h('div', { className: 'cbody flat' }), seg = h('div', { className: 'seg two' }); let tab = 'wp';
-  const change = real => { draw(); if (real) { const f = G.w.f[0], d = fighterDef(c); if (f.def.char === c) { f.def.kit = d.kit; equip(f, f.wi); } roster.save(c); } };
-  const draw = () => { seg.replaceChildren(...[['wp', 'Vũ khí'], ['sk', 'Chiêu']].map(([k, t]) => h('button', { className: k === tab ? 'sel' : '', onclick: () => { tab = k; draw(); } }, t))); box.replaceChildren(...[(tab === 'wp' ? weaponPicker : skillPicker)(c, ed, change)].flat(9).filter(Boolean)); };
-  draw(); panel(title, [seg, box], ok ? [[ok, back]] : [], back, 'wide');
-}
+function loadout(back, title = 'Vũ khí và công pháp', ok) { dao(back, 'wp', { title, only: ['wp', 'sk', 'tam'], ok }); }
 function opts() { const o = k => $(`.opts [data-o=${k}]`); o('sound').textContent = 'Âm thanh: ' + (opt.sound ? 'bật' : 'tắt'); o('view').textContent = 'Góc nhìn: ' + (opt.low ? 'thấp' : 'từ trên'); o('calm').textContent = 'Rung, chớp: ' + (opt.calm ? 'ít' : 'đủ'); o('full').textContent = document.fullscreenElement ? 'Thu nhỏ' : 'Toàn màn hình'; o('full').hidden = !document.fullscreenEnabled; o('land').hidden = !B.contains('touch'); o('land').textContent = 'Màn hình: ' + (opt.land ? 'luôn ngang' : 'theo máy'); }
 $('.opts').onclick = async e => {
   const k = e.target.dataset.o; if (!k) return; audio.unlock();
@@ -326,13 +358,14 @@ function creator(c, back, tu = false) {
   const old = c, home = tu ? 'ngaBay' : RACES[c?.race || 'nhan'].map; setup('create', { me: c || { ...defaultChar(), look: { ...randomLook('nhan'), acc: 0 } }, map: home }); const w = G.w, a = () => w.f[0], b = w.f[1]; let turn = Math.PI / 2 - .35, zoom = 1.9, demoT = 0, wait = 0; w.peace = true; w.live = true; G.actors[1] = new Actor(b, DOLL_LOOK); b.def.kit = null; b.slots = {}; b.weapon = null; b.immortal = true;
   const rest = () => { demoT = 0; w.clearAir(); w.cine = null; w.slow = 0; b.gone = true; w.set(b, 'puppet'); b.x = b.y = 900; w.peace = true; const f = a(); Object.assign(f, { x: 0, y: 0, z: 0, vx: 0, vy: 0, a: turn, inv: 0, cd: {}, qi: 0, hp: f.hpMax }); f.buff = { ...f.buff, shield: 0, power: 0, haste: 0, armorT: 0, regen: 0, drain: 0 }; w.set(f, 'idle'); G.auto = null; G.mob = []; ui.cine(false); }; rest();
   const show = (q, kind, t) => {
-    if (kind === 'tab') { zoom = { mat: 3.1, toc: 2.7, race: 1.9, yphuc: 2.1, dang: 2.1 }[t] || 1.9; if (demoT) rest(); if (['mat', 'toc', 'dang', 'yphuc', 'race'].includes(t)) turn = Math.PI / 2 - .35; a().a = turn; return; }
+    if (kind === 'tab') { zoom = { mau: 2.4, mat: 3.1, toc: 2.7, race: 1.9, yphuc: 2.1, dang: 2.1 }[t] || 1.9; if (demoT) rest(); if (['mau', 'mat', 'toc', 'dang', 'yphuc', 'race'].includes(t)) turn = Math.PI / 2 - .35; a().a = turn; return; }
     const want = tu ? home : RACES[q.race].map; if (kind === 'race' && stage.id !== want) { clearTimeout(wait); wait = setTimeout(() => { if (G.w === w) G.load(want); }, 40); }
     G.me = q; if (demoT && kind !== 'kit') rest(); const f = makeFighter(fighterDef(q), a().x, a().y, a().a), ac = G.actors[0]; f.wi = 0; w.f[0] = f; ac.f = f; ac.look = buildLook(q); if (demoT) rest();
   };
   // Diễn thử: hiện một bù nhìn gỗ rồi ra chiêu thật lên nó
   const demo = (id, wp) => {
-    rest(); const f = a(), m = MOVES[id], i = Math.max(0, f.def.kit.weapons.indexOf(wp ?? f.weapon)); equip(f, i); const far = !m.hits.length ? 105 : m.lunge?.[2] > 5 ? 95 : 52;
+    rest(); if (id === 'dash') { const f = a(); f.x = -70; f.a = 0; w.dash(f, { mx: 1, my: 0 }); demoT = 60; return; }
+    const f = a(), m = MOVES[id], i = Math.max(0, f.def.kit.weapons.indexOf(wp ?? f.weapon)); equip(f, i); const far = !m.hits.length ? 105 : m.lunge?.[2] > 5 ? 95 : 52;
     w.peace = false; b.gone = false; Object.assign(b, { x: far / 2, y: 0, a: Math.PI, vx: 0, vy: 0, hp: b.hpMax, inv: 0, taken: 0 }); w.set(b, 'idle'); Object.assign(f, { x: -far / 2, y: 0, a: 0, sta: 5, qi: 100 }); f.hp = m.use === 'heal' ? f.hpMax * .5 : f.hpMax; demoT = m.type === 'ult' ? 260 : m.type === 'light' ? 150 : 190; w.start(f, id); f.qi = 0; let n = 0; G.auto = () => ({ mx: 0, my: 0, atk: m.type === 'light' && ++n % 5 === 0 && n < 95 });
   };
   G.dir = (function* () { while (true) { const f = a(); if (demoT > 0 && --demoT === 0) rest(); G.focus = demoT ? { x: 0, y: -8, z: port ? 1.1 : 1.35, k: .16 } : { x: 0, y: -4 - (zoom > 2.4 ? 26 / G.view.K * G.view.Z * .55 : 14), z: zoom, k: .16 }; if (!demoT && spin) f.a = turn; yield; } })();
@@ -367,9 +400,9 @@ function duelSetup() {
   const row = (t, list, get, set) => { const box = h('div', { className: 'chips' }), draw = () => box.replaceChildren(...list.map(([k, n]) => h('button', { className: get() === k ? 'sel' : '', 'aria-pressed': get() === k, onclick: () => { set(k); draw(); } }, n))); draw(); return [h('h3', {}, t), box]; };
   const others = roster.list.filter(c => c !== roster.cur);
   panel('Đấu 1v1 với máy', [row('Độ khó', LEVEL, () => opt.level, k => { opt.level = k; store.set('level', k); }), row('Đối thủ', [['rand', 'Ngẫu nhiên'], ['tichNhan', 'Tịch Nhan'], ...others.map(c => [c.id, c.name])], () => pickDuel.foe, k => { pickDuel.foe = k; }), row('Map', [['rand', 'Ngẫu nhiên'], ...Object.entries(MAPS).map(([k, m]) => [k, m.name])], () => pickDuel.map, k => { pickDuel.map = k; })],
-    [['Vào trận', () => { const ids = Object.keys(MAPS); start('duel', { level: opt.level, foe: pickDuel.foe === 'rand' ? randomChar() : NPC[pickDuel.foe] || others.find(c => c.id === pickDuel.foe) || randomChar(), map: pickDuel.map === 'rand' ? ids[Math.random() * ids.length | 0] : pickDuel.map }); }]], closePanel, 'wide');
+    [['Vào trận', () => { const ids = Object.keys(MAPS); start('duel', { level: opt.level, foe: pickDuel.foe === 'rand' ? randomChar(Math.random, mine().realm) : level(NPC[pickDuel.foe] || others.find(c => c.id === pickDuel.foe) || randomChar()), map: pickDuel.map === 'rand' ? ids[Math.random() * ids.length | 0] : pickDuel.map }); }]], closePanel, 'wide');
 }
-$('#title').onclick = e => { const g = e.target.closest('button')?.dataset.go; if (!g) return; audio.unlock(); ({ duel: duelSetup, story: () => roster.cur ? chapters() : creator(null), train: () => start('train', { map: pathOf(mine()).map }), map: () => atlas(closePanel), chars, help: () => help(closePanel) })[g](); };
+$('#title').onclick = e => { const g = e.target.closest('button')?.dataset.go; if (!g) return; audio.unlock(); ({ duel: duelSetup, story: () => roster.cur ? chapters() : creator(null), train: () => start('train', { map: pathOf(mine()).map }), map: () => atlas(closePanel), dao: () => roster.cur ? dao(closePanel) : creator(null), chars, help: () => help(closePanel) })[g](); };
 $('#drill').onclick = e => { if (e.target.dataset.m) { G.drill(e.target.dataset.m); e.target.blur(); } };
 $('#pause').onclick = pauseGame; $('#skip').onclick = () => { G.skip = true; };
 $('#talk').addEventListener('pointerdown', e => { if (!e.target.closest('#choices')) input.any = true; });
@@ -419,5 +452,5 @@ function loop(t) {
   if (G.paused || panelEl.classList.contains('on') && G.mode !== 'menu') { clock = 0; return; }
   let n = 0; while (clock >= 16.4 && n++ < 4) { clock -= 16.667; tick(); } if (n > 3) clock = 0; if (n) { render(); drawHud(); }
 }
-G.tick = tick; G.render = () => { render(); drawHud(); }; G.start = start; G.menu = menu; G.creator = creator;
+G.tick = tick; G.render = () => { render(); drawHud(); }; G.start = start; G.menu = menu; G.dao = dao; G.creator = creator;
 menu(); requestAnimationFrame(loop);

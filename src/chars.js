@@ -1,6 +1,7 @@
 // Dữ liệu tạo nhân vật: tộc, kiểu tu, linh căn, ngoại hình, bộ chiêu mang theo.
 // Không đụng tới hình ảnh hay trình duyệt, nên máy chủ sau này kiểm tra nhân vật bằng chính file này.
-import { COMMON, MOVES, WEAPONS } from './moves.js';
+import { COMMON, MOD, MOVES, WEAPONS } from './moves.js';
+import { BIRTHS, BRANCH, FATES, MENHS, REALMS, STEPS, TAMS, TOP_REALM, XP_MAX, fateOk, mergeMods, randomFates, tamSlots, withBranch } from './cultivate.js';
 
 // Mỗi tộc có một điểm mạnh và một điểm yếu, kèm nơi bắt đầu câu chuyện.
 export const RACES = {
@@ -26,7 +27,7 @@ export const RACES = {
 
 export const PATHS = {
   kiemTu: { name: 'Kiếm tu', map: 'trung', skills: ['kiemQuang', 'nguKiem', 'kiemTam'], ult: 'doanVan', mod: { parry: 2, qi: 1.05 }, good: 'Parry dễ hơn, kiếm ý tích nhanh hơn 5%', desc: 'Một kiếm một đạo. Cầm vũ khí gì thì trong lòng vẫn là kiếm.', sect: 'Tùng Tuyết Kiếm Tông' },
-  phapTu: { name: 'Pháp tu', map: 'dan', skills: ['linhCau', 'thienLoi', 'linhThuan'], ult: 'vanPhap', mod: { cd: .9, light: .94 }, good: 'Hồi chiêu nhanh hơn 10%, đánh thường yếu hơn 6%', desc: 'Mượn linh lực trời đất, đánh từ xa và có khiên giữ mình.', sect: 'Ngũ Hành Đạo Viện' },
+  phapTu: { name: 'Pháp tu', map: 'dan', skills: ['linhCau', 'thienLoi', 'linhThuan'], ult: 'vanPhap', mod: { cd: .88, light: .96, skill: 1.03 }, good: 'Hồi chiêu nhanh hơn 12%, chiêu mạnh hơn 3%, đánh thường yếu hơn 4%', desc: 'Mượn linh lực trời đất, đánh từ xa và có khiên giữ mình.', sect: 'Ngũ Hành Đạo Viện' },
   theTu: { name: 'Thể tu', map: 'coc', skills: ['kimCang', 'chanDia', 'batSon'], ult: 'thienQuan', mod: { hp: 1.08, speed: .97 }, good: 'Nhiều hơn 8% máu, đi chậm hơn 3%', desc: 'Thân xác là pháp bảo. Đứng yên chịu đòn rồi trả lại gấp đôi.', sect: 'Bàn Thạch Môn' },
   tranTu: { name: 'Trận tu', map: 'dothi', skills: ['khonTran', 'batQuai', 'satTran'], ult: 'chuThien', mod: { zone: 1.12, light: .97 }, good: 'Vùng trận rộng hơn 12%, đánh thường yếu hơn 3%', desc: 'Vẽ trận xuống đất rồi ép người ta bước vào.', sect: 'Bát Trận Đồ Các' },
   amTu: { name: 'Âm tu', map: 'ho', skills: ['phaAm', 'nhiepHon', 'thanhTam'], ult: 'cuuTieu', mod: { sta: 1.12, skill: .98 }, good: 'Thể lực hồi nhanh hơn 12%, chiêu yếu hơn 2%', desc: 'Tiếng sáo đi trước, người ngã theo sau.', sect: 'Trúc Âm Các' },
@@ -74,8 +75,10 @@ const HO = ['Lâm', 'Diệp', 'Tần', 'Cố', 'Mạc', 'Lục', 'Bạch', 'Th�
 const TEN = [['Phong', 'Dạ', 'Trường Ca', 'Vô Trần', 'Cảnh', 'Thanh Sơn', 'Mặc', 'Tử Kỳ', 'Hạo', 'Trầm Uyên', 'Nhất Hành', 'Tịch'], ['Nguyệt', 'Thanh Loan', 'Tuyết', 'Như Sương', 'Yên', 'Linh Khê', 'Vãn', 'Tử Y', 'Dao', 'Ngưng Hương', 'Hoài An', 'Tịnh Thu']];
 export const randomName = (body = 0, r = Math.random) => pick(HO, r) + ' ' + pick(TEN[body], r);
 
+// Phần tu hành. xp: số lần đã tung mỗi chiêu. nhanh: nhánh đang chọn của mỗi chiêu
+const freshDao = () => ({ birth: null, fate: [], step: 'khinhThan', tam: [], realm: 0, tv: 0, menh: [], xp: {}, nhanh: {} });
 export function defaultChar() {
-  return { v: 1, name: '', race: 'nhan', path: null, el: null, weapons: ['kiem', 'dao'], slots: null, stage: 0, karma: null,
+  return { v: 1, name: '', race: 'nhan', path: null, el: null, weapons: ['kiem', 'dao'], slots: null, stage: 0, karma: null, ...freshDao(),
     look: { body: 0, build: 1, tall: 1, skin: 1, face: 0, eyes: 0, eyeCol: 0, brow: 0, mouth: 0, mark: 0, markCol: 0, beard: 0, hair: 0, hairCol: 0, outfit: 0, coat: 0, sash: 0, acc: 0, feat: 0 } };
 }
 export function randomLook(race, r = Math.random) {
@@ -85,9 +88,16 @@ export function randomLook(race, r = Math.random) {
   if (r() < .55) l.mark = 0; if (l.body || r() < .65) l.beard = 0; if (r() < .5) l.acc = 0; if (l.hair === 10 && r() < .7) l.hair = 1;
   return l;
 }
-export function randomChar(r = Math.random) {
+// Cho một người có đủ thứ của cảnh giới realm, để đấu ngang sức với người chơi
+export function atRealm(c, realm, r = Math.random) {
+  const o = { ...freshDao(), ...c, realm, xp: {}, nhanh: {} }, open = l => Object.keys(l).filter(id => (l[id].realm || 0) <= realm), some = (l, n) => { const a = [...l], out = []; while (a.length && out.length < n) out.push(a.splice(r() * a.length | 0, 1)[0]); return out; };
+  o.menh = some(Object.keys(MENHS), realm); o.tam = some(open(TAMS), tamSlots(o)); o.step = pick(open(STEPS), r);
+  if (!c.slots && c.path) { const two = some(PATHS[c.path].skills, 2); o.slots = [...two, ...some(skillPool(c.path).filter(id => !two.includes(id)), 1)]; }
+  if (realm) for (const id in BRANCH) if (r() < .25 * realm) { o.nhanh[id] = r() < .5 ? 'a' : 'b'; o.xp[id] = 90; } return o;
+}
+export function randomChar(r = Math.random, realm = 0) {
   const race = pick(Object.keys(RACES), r), path = pick(Object.keys(PATHS), r), W = Object.keys(WEAPONS), a = pick(W, r), look = randomLook(race, r);
-  return { v: 1, name: randomName(look.body, r), race, path, el: pick(Object.keys(ELEMENTS), r), weapons: [a, pick(W.filter(w => w !== a), r)], slots: null, stage: 0, karma: null, look };
+  return atRealm({ v: 1, name: randomName(look.body, r), race, path, el: pick(Object.keys(ELEMENTS), r), weapons: [a, pick(W.filter(w => w !== a), r)], slots: null, stage: 0, karma: null, look, birth: pick(Object.keys(BIRTHS), r), fate: randomFates(r), tv: 0 }, realm, r);
 }
 
 // Chiêu mang theo: ba ô tự chọn trong bộ của kiểu tu và các chiêu nhập môn
@@ -106,30 +116,56 @@ export function cleanChar(c) {
   const pool = skillPool(o.path); if (Array.isArray(c.slots) && c.slots.length === 3 && c.slots.every(s => pool.includes(s)) && new Set(c.slots).size === 3) o.slots = [...c.slots];
   for (const k of LOOK_KEYS) { const n = c.look?.[k], max = k === 'feat' ? 3 : OPTS[k].length; if (Number.isInteger(n) && n >= 0 && n < max) o.look[k] = n; }
   if (Number.isInteger(c.stage)) o.stage = Math.max(0, Math.min(none ? 1 : 3, c.stage)); if (c.karma === 0 || c.karma === 1) o.karma = c.karma;
-  if (typeof c.at === 'string') o.at = c.at.slice(0, 12);
+  dao(o, c, has); if (typeof c.at === 'string') o.at = c.at.slice(0, 12);
   if (typeof c.id === 'string') o.id = c.id.slice(0, 24);
   return o;
+}
+
+function dao(o, c, has) {
+  const list = (l, v, n) => Array.isArray(v) ? [...new Set(v.filter(id => has(l, id)))].slice(0, n) : [], whole = (v, max) => Number.isInteger(v) ? Math.max(0, Math.min(max, v)) : 0;
+  o.realm = whole(c.realm, TOP_REALM); o.tv = whole(c.tv, REALMS[o.realm].need); if (has(BIRTHS, c.birth)) o.birth = c.birth;
+  const fate = list(FATES, c.fate, 9); o.fate = fateOk(fate) ? fate : []; o.menh = list(MENHS, c.menh, o.realm);
+  if (has(STEPS, c.step) && STEPS[c.step].realm <= o.realm) o.step = c.step; o.tam = list(TAMS, c.tam, 9).filter(id => TAMS[id].realm <= o.realm).slice(0, tamSlots(o));
+  o.xp = {}; o.nhanh = {}; for (const id in BRANCH) { const n = whole(c.xp?.[id], XP_MAX), k = c.nhanh?.[id]; if (n) o.xp[id] = n; if (k === 'a' || k === 'b') o.nhanh[id] = k; }
 }
 
 // Mã nhân vật: chuỗi ngắn để chép sang máy khác
 export function encodeChar(c) {
   const R = Object.keys(RACES), P = Object.keys(PATHS), E = Object.keys(ELEMENTS), W = Object.keys(WEAPONS), pool = skillPool(c.path);
   const at = (a, k) => k ? a.indexOf(k) : 35, n = [1, R.indexOf(c.race), at(P, c.path), at(E, c.el), W.indexOf(c.weapons[0]), W.indexOf(c.weapons[1]), ...slotsOf(c).map(s => pool.indexOf(s)), c.stage | 0, c.karma ?? 2, ...LOOK_KEYS.map(k => c.look[k])];
-  return 'TT' + n.map(x => x.toString(36)).join('') + '.' + [...new TextEncoder().encode(c.name)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return 'TT' + n.map(x => x.toString(36)).join('') + '.' + [...new TextEncoder().encode(c.name)].map(b => b.toString(16).padStart(2, '0')).join('') + '.' + encodeDao(c);
+}
+// Đoạn sau cùng của mã: phần tu hành. Danh sách nào dài thêm thì chỉ được thêm vào cuối, để mã cũ vẫn đọc đúng
+const B36 = (n, w = 1) => n.toString(36).padStart(w, '0'), KEYS = [BIRTHS, STEPS, TAMS, FATES, MENHS].map(o => Object.keys(o)), BR = Object.keys(BRANCH);
+function encodeDao(c) {
+  const [B, S, T, F, M] = KEYS, at = (l, id) => id ? B36(l.indexOf(id)) : 'z', fill = (l, v, n) => Array.from({ length: n }, (_, i) => at(l, v[i])).join('');
+  return at(B, c.birth) + at(S, c.step) + fill(T, c.tam, 2) + B36(c.realm) + B36(c.tv, 2) + fill(F, c.fate, 3) + fill(M, c.menh, TOP_REALM) + BR.map((id, i) => c.xp[id] || c.nhanh[id] ? B36(i, 2) + B36(c.xp[id] || 0, 2) + ({ a: 1, b: 2 }[c.nhanh[id]] || 0) : '').join('');
+}
+function decodeDao(s) {
+  const [B, S, T, F, M] = KEYS; let i = 0; const n = (w = 1) => parseInt(s.slice(i, i += w), 36), id = l => l[n()], ids = (l, k) => Array.from({ length: k }, () => id(l)).filter(Boolean);
+  const o = { birth: id(B), step: id(S), tam: ids(T, 2), realm: n(), tv: n(2), fate: ids(F, 3), menh: ids(M, TOP_REALM), xp: {}, nhanh: {} };
+  while (i + 5 <= s.length) { const k = BR[n(2)], x = n(2), b = n(); if (!k) continue; if (x) o.xp[k] = x; if (b) o.nhanh[k] = 'ab'[b - 1]; } return o;
 }
 export function decodeChar(s) {
-  const m = /^TT([0-9a-z]+)\.((?:[0-9a-f]{2})*)$/.exec(String(s).trim()); if (!m || m[1].length !== 11 + LOOK_KEYS.length) return null;
+  const m = /^TT([0-9a-z]+)\.((?:[0-9a-f]{2})*)(?:\.([0-9a-z]*))?$/.exec(String(s).trim()); if (!m || m[1].length !== 11 + LOOK_KEYS.length) return null;
   const n = [...m[1]].map(x => parseInt(x, 36)); if (n[0] !== 1) return null;
   const R = Object.keys(RACES), P = Object.keys(PATHS), E = Object.keys(ELEMENTS), W = Object.keys(WEAPONS), path = n[2] === 35 ? null : P[n[2]]; if (path === undefined) return null;
   const pool = skillPool(path), look = {}; LOOK_KEYS.forEach((k, i) => { look[k] = n[11 + i]; });
-  return cleanChar({ race: R[n[1]], path, el: E[n[3]], weapons: [W[n[4]], W[n[5]]], slots: [pool[n[6]], pool[n[7]], pool[n[8]]], stage: n[9], karma: n[10], look, name: new TextDecoder().decode(Uint8Array.from((m[2].match(/../g) || []).map(h => parseInt(h, 16)))) });
+  return cleanChar({ ...(m[3] ? decodeDao(m[3]) : {}), race: R[n[1]], path, el: E[n[3]], weapons: [W[n[4]], W[n[5]]], slots: [pool[n[6]], pool[n[7]], pool[n[8]]], stage: n[9], karma: n[10], look, name: new TextDecoder().decode(Uint8Array.from((m[2].match(/../g) || []).map(h => parseInt(h, 16)))) });
 }
 
-// Biến nhân vật thành đấu sĩ cho luật trận đấu
-export function fighterDef(c, over = {}) {
-  const mod = {};
-  for (const src of [RACES[c.race].mod, pathOf(c).mod]) for (const k in src) mod[k] = ['steal', 'parry', 'perfect', 'undying'].includes(k) ? (mod[k] || 0) + src[k] : (mod[k] ?? 1) * src[k];
-  const [s3, s4, s5] = slotsOf(c);
-  return { id: 'char', name: c.name, char: c, hp: Math.round(1000 * (mod.hp ?? 1)), r: 11, speed: 1.9, el: c.el, mod, kit: { weapons: [...c.weapons], s3, s4, s5, ult: pathOf(c).ult }, ...over };
+// Mọi nguồn chỉ số của một nhân vật, gộp lại thành một bộ
+export const modsOf = c => mergeMods([RACES[c.race].mod, pathOf(c).mod, BIRTHS[c.birth]?.mod, ...(c.fate || []).map(id => FATES[id].mod), ...(c.tam || []).map(id => TAMS[id].mod), ...(c.menh || []).map(id => MENHS[id].mod)].filter(Boolean));
+// Sáu tư chất để vẽ hình lục giác, 0 tới 1, bình thường là 0.5
+export const TRAITS = ['Công', 'Thủ', 'Thân', 'Lực', 'Linh', 'Dưỡng'];
+export function traits(c) {
+  const m = { ...MOD, ...modsOf(c) }, at = v => Math.max(.12, Math.min(1, .5 + v));
+  return [at((m.light + m.skill - 2) * 3 + m.lowPow + m.comboPow + m.nearPow * 2 + m.flySword * .1 + m.swapPow / 900), at((m.hp - 1) * 3 + (1 - m.taken) * 4 + m.startShield / 300 + m.undying * .14 + m.hitShield / 350 + m.parry * .02), at((m.speed - 1) * 4 + m.perfect * .035 + m.dodgePow / 900 + m.dashBlade * .1),
+    at((m.sta - 1) * 1.2 + m.skillSta * .25), at((m.qi - 1) * 1.6 + (1 - m.cd) * 3 + m.startQi / 200 + m.ultBack / 250 + m.lightCd / 60 + (m.zone - 1)), at((m.heal - 1) * .8 + m.steal * 3 + m.idleHeal * 2.5 + m.parryHeal / 180)];
+}
+// Biến nhân vật thành đấu sĩ cho luật trận đấu. free: Tập chiêu, nhánh chiêu nào cũng dùng thử được
+export function fighterDef(c, { free = false, ...over } = {}) {
+  const mod = modsOf(c), [s3, s4, s5] = slotsOf(c).map(id => withBranch(c, id, free)), nhanh = Object.fromEntries(Object.values(WEAPONS).flatMap(w => w.skills).map(id => [id, withBranch(c, id, free)]));
+  return { id: 'char', name: c.name, char: c, hp: Math.round(1000 * (mod.hp ?? 1)), r: 11, speed: 1.9, el: c.el, mod, kit: { weapons: [...c.weapons], nhanh, step: STEPS[c.step] || STEPS.khinhThan, s3, s4, s5, ult: pathOf(c).ult }, ...over };
 }
 for (const p of [...Object.values(PATHS), PHAM]) for (const s of [...p.skills, p.ult]) if (!MOVES[s]) throw new Error('Thiếu chiêu ' + s);

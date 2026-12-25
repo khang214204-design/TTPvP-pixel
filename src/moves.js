@@ -12,7 +12,7 @@
 //   waves: vòng sóng loang từ chỗ đứng ra tới bán kính r
 //   self:  tác động lên chính mình (hồi máu, khiên, tăng sức, dịch chuyển)
 // lunge: [khung bắt đầu, khung kết thúc, tốc độ px/khung]. Tốc độ âm là lùi.
-// st: trạng thái gây ra khi trúng, tính bằng khung (slow, root, burn)
+// st: trạng thái gây ra khi trúng, tính bằng khung (slow, root, burn, bleed)
 
 const deg = d => d * Math.PI / 180;
 const arc = (r, half) => ({ arc: r, half: deg(half) }), circle = r => ({ circle: r });
@@ -208,7 +208,12 @@ export const COMMON = ['linhDan', 'dapVan', 'hoiXuan', 'chanKhi'];
 export const SLOTS = ['s1', 's2', 's3', 's4', 's5'];
 
 // Chỉ số nhân. Tộc và kiểu tu chỉnh các số này, mọi thứ khác giữ nguyên.
-export const MOD = { hp: 1, speed: 1, light: 1, skill: 1, taken: 1, sta: 1, qi: 1, cd: 1, heal: 1, steal: 0, parry: 0, perfect: 0, zone: 1, undying: 0 };
+export const MOD = { hp: 1, speed: 1, light: 1, skill: 1, taken: 1, sta: 1, qi: 1, cd: 1, heal: 1, steal: 0, parry: 0, perfect: 0, zone: 1, undying: 0,
+  // Bị động cộng dồn: khí vận, tâm pháp, cải mệnh
+  startShield: 0, startQi: 0, resist: 0,          // có sẵn khi vào trận, và rút ngắn trạng thái xấu
+  lowPow: 0, comboPow: 0, nearPow: 0, farPow: 0,  // mạnh hơn khi máu thấp, từ đòn thứ tư, khi áp sát, khi ở xa
+  parryHeal: 0, parryPow: 0, dodgePow: 0, thorn: 0, idleHeal: 0,
+  flySword: 0, hitShield: 0, dashBlade: 0, ultBack: 0, swapPow: 0, elFast: 0, skillSta: 0, lightCd: 0 };
 
 const KIT = { weapons: ['kiem', 'dao'], s3: 'kiemQuang', s4: 'nguKiem', s5: 'linhDan', ult: 'doanVan' };
 export const FIGHTERS = {
@@ -224,7 +229,8 @@ export const RULES = {
   parryRest: 20,       // phải thả nút lâu hơn mức này thì parry mới đủ dài lại
   parryMash: 4,        // cửa sổ parry khi bấm liên tục
   guardMin: 12,
-  dash: 20, dashInv: 13, dashSpeed: 6.4,
+  step: { len: 20, inv: 13, speed: 6.4, cost: 1, go: 11 },   // bước lướt gốc, thân pháp thay bộ số này
+  lowHp: .35, near: 34, far: 110, idleHeal: 240, swordHits: 8, shieldHits: 8,
   perfect: 11,         // né chuẩn: đòn chạm trong số khung này
   breakCost: 2, breakCd: 540,
   maxCombo: 11,

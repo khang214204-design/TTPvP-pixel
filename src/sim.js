@@ -9,13 +9,14 @@ const PRESS = ['ult', 's1', 's2', 's3', 's4', 's5', 'swap', 'dash', 'atk'];
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
 // Trạng thái tạm thời, mỗi số là số khung còn lại (trừ shield là lượng máu khiên)
-export const freshBuff = () => ({ shield: 0, shieldT: 0, power: 0, haste: 0, armorT: 0, regen: 0, regenAmt: 0, drain: 0, slow: 0, root: 0, burn: 0 });
+export const freshBuff = () => ({ shield: 0, shieldT: 0, power: 0, haste: 0, armorT: 0, regen: 0, regenAmt: 0, drain: 0, slow: 0, root: 0, burn: 0, bleed: 0 });
 
 // Vũ khí quyết định chuỗi đánh thường và hai ô chiêu đầu
 export function equip(f, i) {
   const k = f.def.kit; if (!k) { f.slots = {}; return; }
   f.wi = i; f.weapon = k.weapons[i]; const W = WEAPONS[f.weapon];
-  f.combo = W.combo; f.slots = { s1: W.skills[0], s2: W.skills[1], s3: k.s3, s4: k.s4, s5: k.s5, ult: k.ult };
+  const br = k.nhanh || {}, [a, b] = W.skills; f.step = k.step || R.step;
+  f.combo = W.combo; f.slots = { s1: br[a] || a, s2: br[b] || b, s3: k.s3, s4: k.s4, s5: k.s5, ult: k.ult };
 }
 
 export function makeFighter(def, x, y, a, over = {}) {
@@ -23,15 +24,20 @@ export function makeFighter(def, x, y, a, over = {}) {
     def, name: def.name, x, y, z: 0, vx: 0, vy: 0, a, side: 0,
     st: 'idle', t: 0, move: null, hitMask: 0, landed: false, moving: 0,
     hp: def.hp, hpMax: def.hp, sta: R.staMax, staWait: 0, qi: 0, cd: {}, swapCd: 0,
-    mod: { ...MOD, ...def.mod }, el: def.el || null, buff: freshBuff(), elWait: 0, undying: !!def.mod?.undying,
+    mod: { ...MOD, ...def.mod }, el: def.el || null, buff: freshBuff(), elWait: 0, undying: def.mod?.undying || 0, step: R.step, own: { hits: 0, hurt: 0, calm: 0, blade: 0, swap: 0, sta: 0 },
     inv: 0, guardAge: 0, sinceGuard: 99, parryLen: R.parry, breakCd: 0,
     taken: 0, takenDmg: 0, posture: 0, postureWait: 0,
     buf: null, bufT: 0, immortal: false, floor: 0, atkId: 0, anim: 'idle',
     stats: { parry: 0, dodge: 0, maxCombo: 0, dmg: 0 },
     ...over,
   };
-  equip(f, 0);
+  equip(f, 0); opening(f);
   return f;
+}
+// Phần có sẵn khi vào trận, gọi lại mỗi hiệp
+export function opening(f) {
+  const m = f.mod; f.undying = m.undying; f.qi = Math.max(f.qi, m.startQi); f.own = { hits: 0, hurt: 0, calm: 0, blade: 0, swap: 0, sta: 0 };
+  if (m.startShield) { f.buff.shield = m.startShield; f.buff.shieldT = 1200; }
 }
 
 export class World {
@@ -77,7 +83,7 @@ export class World {
     f.st = 'attack'; f.t = 0; f.move = id; f.hitMask = 0; f.landed = false; f.atkId++;
     const m = MOVES[id];
     if (m.cd) f.cd[id] = Math.round(m.cd * f.mod.cd);
-    if (m.type === 'ult') f.qi = 0;
+    if (m.type === 'ult') f.qi = f.mod.ultBack;
     if (m.dodge) f.inv = Math.max(f.inv, m.dodge);
     if (m.steer && Math.hypot(i.mx, i.my) > .2) f.a = Math.atan2(i.my, i.mx); else this.face(f, 1);
     this.emit('start', { f, id });
@@ -91,11 +97,11 @@ export class World {
   spend(f, n) { if (f.sta < n) { this.emit('nosta', { f }); return false; } f.sta -= n; f.staWait = R.staDelay; return true; }
 
   dash(f, i) {
-    if (!this.spend(f, 1)) return false;
-    this.set(f, 'dash');
+    const p = f.step; if (!this.spend(f, p.cost)) return false;
+    this.set(f, 'dash'); f.gait = p;
     let dx = i.mx, dy = i.my;
     if (Math.hypot(dx, dy) < .2) { dx = -Math.cos(f.a); dy = -Math.sin(f.a); }
-    const l = Math.hypot(dx, dy); f.dx = dx / l; f.dy = dy / l; f.inv = R.dashInv; f.didPerfect = false;
+    const l = Math.hypot(dx, dy); f.dx = dx / l; f.dy = dy / l; f.inv = p.inv; f.didPerfect = false;
     this.emit('dash', { f });
     return true;
   }
@@ -119,6 +125,7 @@ export class World {
     if (!f.def.kit || f.swapCd > 0) return false;
     equip(f, 1 - f.wi); f.swapCd = R.swapCd;
     if (f.st === 'attack') this.set(f, 'idle');
+    if (f.mod.swapPow && f.own.swap <= 0) { f.own.swap = 360; f.buff.power = Math.max(f.buff.power, f.mod.swapPow); f.buff.haste = Math.max(f.buff.haste, f.mod.swapPow); }
     this.emit('swap', { f }); return f.st !== 'idle';
   }
 
@@ -127,10 +134,11 @@ export class World {
     const b = f.buff;
     if (s.heal) this.heal(f, s.heal);
     if (s.cost) f.hp = Math.max(1, f.hp - s.cost);
-    if (s.shield) { b.shield = s.shield; b.shieldT = s.shieldT; }
+    if (s.shield) { b.shield = Math.max(b.shield, s.shield); b.shieldT = Math.max(b.shieldT, s.shieldT); }
     for (const k of ['power', 'haste', 'armorT', 'drain']) if (s[k]) b[k] = s[k];
     if (s.regen) { b.regen = s.regen; b.regenAmt = s.regenAmt; }
-    if (s.cleanse) b.slow = b.root = b.burn = 0;
+    if (s.qi) f.qi = Math.min(100, f.qi + s.qi);
+    if (s.cleanse) b.slow = b.root = b.burn = b.bleed = 0;
     if (s.doll) { const old = this.dollOf(f), a = f.a; if (old) this.dolls = this.dolls.filter(q => q !== old); this.addDoll(f, f.x + Math.cos(a) * 26, f.y + Math.sin(a) * 26, s.doll); }
     if (s.switchDoll) {
       const q = this.dollOf(f), x0 = f.x, y0 = f.y;
@@ -174,7 +182,9 @@ export class World {
     if (b.shieldT > 0 && --b.shieldT === 0) b.shield = 0;
     if (b.regen > 0) { b.regen--; this.heal(f, b.regenAmt); }
     if (b.drain > 0) { b.drain--; f.hp = Math.max(1, f.hp - .16); }
-    if (b.burn > 0 && --b.burn % 24 === 0) { this.hurt(e, f, 6); this.emit('tick', { f, dmg: 6, k: 'burn' }); }
+    for (const k of ['burn', 'bleed']) if (b[k] > 0 && --b[k] % 24 === 0) { this.hurt(e, f, 6); this.emit('tick', { f, dmg: 6, k }); }
+    const o = f.own; for (const k of ['blade', 'swap', 'sta']) if (o[k] > 0) o[k]--;
+    if (++o.calm > R.idleHeal && f.mod.idleHeal && !this.peace) this.heal(f, f.mod.idleHeal);
   }
 
   act(f, i) {
@@ -233,10 +243,11 @@ export class World {
         break;
       }
       case 'dash': {
-        const k = f.t < 12 ? 1 : 1 - (f.t - 12) / (R.dash - 12);
-        f.vx = f.dx * R.dashSpeed * k; f.vy = f.dy * R.dashSpeed * k; acc = 0;
-        if (f.t > 11 && f.buf && f.buf !== 'dash' && this.tryAction(f, i)) break;
-        if (f.t >= R.dash) this.set(f, 'idle');
+        const p = f.gait, on = p.len * .6, k = f.t < on ? 1 : 1 - (f.t - on) / (p.len - on);
+        f.vx = f.dx * p.speed * k; f.vy = f.dy * p.speed * k; acc = 0;
+        if (f.t === p.go) this.landStep(f, p);
+        if (f.t > p.go && f.buf && f.buf !== 'dash' && this.tryAction(f, i)) break;
+        if (f.t >= p.len) this.set(f, 'idle');
         break;
       }
       case 'hit':
@@ -244,7 +255,7 @@ export class World {
         if (f.buf === 'dash' && f.breakCd <= 0 && f.sta >= R.breakCost) {
           this.take(f); this.spend(f, R.breakCost); f.breakCd = R.breakCd;
           const e = this.foe(f), a = Math.atan2(f.y - e.y, f.x - e.x);
-          this.set(f, 'dash'); f.dx = Math.cos(a); f.dy = Math.sin(a); f.inv = 26; f.didPerfect = true; this.endCombo(f);
+          this.set(f, 'dash'); f.gait = R.step; f.dx = Math.cos(a); f.dy = Math.sin(a); f.inv = 26; f.didPerfect = true; this.endCombo(f);
           this.emit('break', { f }); break;
         }
         if (f.t >= f.stun) { this.set(f, 'idle'); this.endCombo(f); }
@@ -270,6 +281,17 @@ export class World {
       case 'puppet': acc = 0; f.moving = f.anim === 'walk' ? 1 : 0; break;
     }
     if (acc) { f.vx += (tx - f.vx) * acc; f.vy += (ty - f.vy) * acc; }
+  }
+
+  // Vừa hết lướt: thân pháp và cải mệnh có thể thêm giáp hoặc một lưỡi gió
+  landStep(f, p) {
+    if (p.armor) f.buff.armorT = Math.max(f.buff.armorT, p.armor);
+    if (f.mod.dashBlade && f.own.blade <= 0 && !this.peace) { f.own.blade = 180; this.autoShot(f, 'blade', 30); }
+  }
+  // Đạn tự bay ra, không cần bấm. auto: không tính vào chuỗi đếm đòn để khỏi tự nuôi mình
+  autoShot(f, look, dmg) {
+    const e = this.foe(f), a = Math.atan2(e.y - f.y, e.x - f.x), h = { speed: 6, r: 8, life: 46, home: .03, kind: 'blue', dmg, stun: 14, kb: .8, look, auto: true };
+    this.shots.push({ f, h, x: f.x + Math.cos(a) * f.def.r * 1.4, y: f.y + Math.sin(a) * f.def.r * 1.4, a, t: 0, id: 'auto', dead: false }); this.emit('shot', { f, s: h });
   }
 
   endCombo(f) { f.taken = 0; f.takenDmg = 0; }
@@ -369,7 +391,7 @@ export class World {
     }
     if (k >= z.dur) q.dead = true;
   }
-  status(e, st) { if (!st || e.def.heavy && st.root) return; for (const k in st) e.buff[k] = Math.max(e.buff[k], st[k]); }
+  status(e, st) { if (!st || e.def.heavy && st.root) return; for (const k in st) e.buff[k] = Math.max(e.buff[k], Math.round(st[k] * (1 - e.mod.resist))); }
 
   // Trả về true khi đòn đã được tính (trúng, bị đỡ hoặc né chuẩn).
   resolve(f, e, h, a, zone = false) {
@@ -377,7 +399,7 @@ export class World {
     if (e.inv > 0) {
       if (e.st === 'dash' && !e.didPerfect && e.t <= R.perfect + e.mod.perfect) {
         e.didPerfect = true; e.qi = Math.min(100, e.qi + 14); e.sta = Math.min(R.staMax, e.sta + 1);
-        e.stats.dodge++; this.slow = 34; this.emit('perfect', { f: e });
+        e.stats.dodge++; if (e.mod.dodgePow) e.buff.power = Math.max(e.buff.power, e.mod.dodgePow); this.slow = 34; this.emit('perfect', { f: e });
         return true;
       }
       return false;   // vẫn có thể trúng nếu hết bất tử khi đòn còn hiệu lực
@@ -391,6 +413,7 @@ export class World {
       }
       e.vx = Math.cos(a) * 3; e.vy = Math.sin(a) * 3; f.landed = true; this.stop = 4;
       e.qi = Math.min(100, e.qi + 3);
+      if (e.mod.thorn) { this.hurt(e, f, e.mod.thorn); this.emit('tick', { f, dmg: e.mod.thorn, k: 'thorn' }); }
       this.emit('block', { f, e, a, zone }); return true;
     }
     if (h.ult) { this.beginUlt(f, e, h); return true; }
@@ -401,6 +424,7 @@ export class World {
 
   parry(f, e, zone) {
     e.qi = Math.min(100, e.qi + 20); e.sta = Math.min(R.staMax, e.sta + 1); e.stats.parry++;
+    if (e.mod.parryHeal) this.heal(e, e.mod.parryHeal); if (e.mod.parryPow) e.buff.power = Math.max(e.buff.power, e.mod.parryPow);
     this.set(e, 'idle'); e.inv = 14; e.sinceGuard = 99; this.stop = 10; this.slow = 20;
     if (!zone) {
       if (f.def.heavy) { this.addPosture(f, 34); f.vx = -Math.cos(f.a) * 2; f.vy = -Math.sin(f.a) * 2; }
@@ -423,12 +447,13 @@ export class World {
     if (e.def.heavy && e.st === 'broken') dmg *= 1.35;
     if (m && armored && !e.def.heavy && (m.superArmor || m.armor && h.kind === 'normal')) dmg *= .6;
     if (b.armorT > 0) dmg *= .7;
-    dmg *= (skill ? f.mod.skill : f.mod.light) * e.mod.taken * (f.buff.power > 0 ? R.power : 1) * (skill && f.el === 'kim' ? 1.1 : 1);
+    dmg *= (skill ? f.mod.skill : f.mod.light) * e.mod.taken * (f.buff.power > 0 ? R.power : 1) * (skill && f.el === 'kim' ? 1.1 : 1) * this.edge(f, e);
     dmg = Math.round(dmg);
     this.hurt(f, e, dmg);
     this.status(e, h.st);
     const steal = f.mod.steal + (h.steal || 0); if (steal) this.heal(f, dmg * steal);
     if (skill && f.el && f.elWait <= 0) this.element(f, e, dmg);
+    this.proc(f, e, h, skill);
     f.stats.maxCombo = Math.max(f.stats.maxCombo, e.taken);
     f.qi = Math.min(100, f.qi + dmg * .075 * f.mod.qi); e.qi = Math.min(100, e.qi + dmg * .05 * e.mod.qi);
     const big = h.dmg >= 55;
@@ -449,9 +474,23 @@ export class World {
     else { this.set(e, 'hit'); e.stun = Math.max(12, h.stun - Math.max(0, e.taken - 4) * 1.5); }
   }
 
+  // Bị động làm đòn mạnh yếu theo tình thế
+  edge(f, e) {
+    const m = f.mod, gap = Math.hypot(e.x - f.x, e.y - f.y) - e.def.r - f.def.r;
+    return 1 + (f.hp < f.hpMax * R.lowHp ? m.lowPow : 0) + (e.taken >= 4 ? m.comboPow : 0) + (gap < R.near ? m.nearPow : gap > R.far ? m.farPow : 0);
+  }
+  // Bị động đếm đòn: phi kiếm, chuông vàng, trả thể lực, rút hồi chiêu
+  proc(f, e, h, skill) {
+    const m = f.mod, o = f.own; e.own.calm = 0;
+    if (!h.auto && m.flySword && ++o.hits >= R.swordHits / m.flySword) { o.hits = 0; this.autoShot(f, 'sword', 32); }
+    if (e.mod.hitShield && ++e.own.hurt >= R.shieldHits) { e.own.hurt = 0; e.buff.shield = Math.max(e.buff.shield, e.mod.hitShield); e.buff.shieldT = 300; this.emit('self', { f: e, s: { shield: 1 } }); }
+    if (skill && m.skillSta && o.sta <= 0) { o.sta = 120; f.sta = Math.min(R.staMax, f.sta + m.skillSta); }
+    if (!skill && m.lightCd) for (const k in f.cd) f.cd[k] = Math.max(0, f.cd[k] - m.lightCd);
+  }
+
   // Linh căn: mỗi hành một hiệu ứng khi chiêu trúng, cách nhau ít nhất 1 giây
   element(f, e, dmg) {
-    f.elWait = 60;
+    f.elWait = 60 - f.mod.elFast;
     if (f.el === 'moc') this.heal(f, dmg * .2);
     else if (f.el === 'thuy') this.status(e, { slow: 110 });
     else if (f.el === 'hoa') this.status(e, { burn: 97 });
@@ -466,7 +505,7 @@ export class World {
     f.stats.dmg += dmg; e.takenDmg += dmg;
     e.hp -= dmg;
     if (e.immortal) { e.hp = Math.max(1, e.hp); return; }
-    if (e.hp <= e.floor && e.undying && !e.floor) { e.undying = false; e.hp = 1; e.inv = Math.max(e.inv, 70); this.emit('undying', { f: e }); return; }
+    if (e.hp <= e.floor && e.undying && !e.floor) { e.undying--; e.hp = 1; e.inv = Math.max(e.inv, 70); this.emit('undying', { f: e }); return; }
     if (e.hp <= e.floor) {
       e.hp = e.floor; this.set(e, 'ko'); this.clearAir(); this.slow = 50; this.stop = 14;
       this.emit('ko', { f: e, by: f });

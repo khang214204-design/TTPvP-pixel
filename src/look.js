@@ -11,11 +11,14 @@ export const rampLight = c => [mix(c, '#5a1c3c', .48), mix(c, '#b04a4a', .2), c,
 
 const METAL = ramp('#5f7d94 #a9cbd6 #eafcff #ffffff'), PLATE = ramp('#36425a #5f7890 #94b0c4 #e0f4ff'), BONE = ramp('#6a5a58 #a8967e #e4d6b0 #fffbe6'), HORN = ramp('#1c1420 #3a2a38 #6a4c5c #a88494'), WOOD = ramp('#3a2030 #6a4038 #9c6a4a #d0a070');
 
+// Viền tay áo, chọn theo màu đai cho hợp
+const TRIM = ['#d8a040', '#5a2030', '#e8d8a0', '#c89038', '#d8b050', '#c83040', '#e8d090', '#f0d8b0'];
+
 export function buildLook(c) {
   const l = c.look, el = ELEMENTS[c.el]?.col || '#7ff5e0', coat = OPTS.coat[l.coat], sash = OPTS.sash[l.sash], skin = OPTS.skin[l.skin], hair = OPTS.hairCol[l.hairCol];
   return {
     scale: [.94, 1, 1.06][l.tall], bulk: [.9, 1, 1.15][l.build], fem: l.body === 1, race: c.race, feat: l.feat, hairStyle: l.hair, outfit: l.outfit, acc: l.acc,
-    skin: rampLight(skin), hair: rampMid(hair), coat: rampMid(coat), inner: ramp('#8d8796 #c9c1c2 #f3ead9 #ffffff'), pants: rampMid(mix(coat, '#231c34', .68)), sash: rampMid(sash), boots: ramp('#120f1c #221c2e #3a3046 #5b4c66'),
+    skin: rampLight(skin), hair: rampMid(hair), coat: rampMid(coat), inner: ramp('#8d8796 #c9c1c2 #f3ead9 #ffffff'), pants: rampMid(mix(coat, '#231c34', .68)), sash: rampMid(sash), trim: rampMid(TRIM[l.sash]), boots: ramp('#120f1c #221c2e #3a3046 #5b4c66'),
     blade: METAL, metal: METAL, plate: PLATE, bone: BONE, horn: HORN, wood: WOOD, accent: rampMid(el), glowHex: el, line: hex('#0c0a18'),
     eye: hex(OPTS.eyeCol[l.eyeCol]), face: { ...l, skinHex: skin, hairHex: hair, eyeHex: OPTS.eyeCol[l.eyeCol], markHex: OPTS.markCol[l.markCol], elHex: el },
   };

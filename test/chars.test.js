@@ -9,7 +9,7 @@ const press = o => ({ ...NO_INPUT, ...o });
 const world = (c, gap = 50, foe = FIGHTERS.rival) => new World(makeFighter(fighterDef(c), -gap / 2, 0, 0), makeFighter(foe, gap / 2, 0, Math.PI));
 
 test('mã nhân vật chép đi chép lại không đổi', () => {
-  for (let i = 0; i < 300; i++) { const c = randomChar(); if (i % 5 === 0) c.path = c.el = null; c.stage = c.path ? i % 4 : i % 2; c.karma = [null, 0, 1][i % 3]; c.slots = skillPool(c.path).slice(i % (c.path ? 4 : 2), i % (c.path ? 4 : 2) + 3); assert.deepEqual(decodeChar(encodeChar(c)), cleanChar(c)); }
+  for (let i = 0; i < 300; i++) { const c = randomChar(Math.random, i % 5); c.tv = i % 3 ? 40 : 0; if (i % 5 === 0) c.path = c.el = null; c.stage = c.path ? i % 4 : i % 2; c.karma = [null, 0, 1][i % 3]; c.slots = skillPool(c.path).slice(i % (c.path ? 4 : 2), i % (c.path ? 4 : 2) + 3); assert.deepEqual(decodeChar(encodeChar(c)), cleanChar(c)); }
 });
 test('mã hỏng hoặc dữ liệu lạ không làm vỡ game', () => {
   for (const s of ['', 'TT', 'TT1', 'xin chào', 'TT' + 'z'.repeat(40) + '.', 'TT1000.zz']) assert.equal(decodeChar(s), null);

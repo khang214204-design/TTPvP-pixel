@@ -1,7 +1,7 @@
 // Kịch bản các chế độ, viết dạng generator: mỗi yield là một khung hình.
 // Cắt cảnh và điều khiển dùng chung một thế giới, nên chuyển qua lại không cần tải cảnh.
 import { FIGHTERS, MOVES, WEAPONS } from './moves.js';
-import { freshBuff, makeFighter } from './sim.js';
+import { freshBuff, makeFighter, opening } from './sim.js';
 import { BOSS_LOOKS, DOLL_LOOK, NPC } from './look.js';
 import { PATHS, RACES, fighterDef, pathOf, randomChar } from './chars.js';
 import { MAPS } from './maps.js';
@@ -11,10 +11,10 @@ import { CHAT, FOLK, NO_FIGHT, WANDER, heading, regionOf, roadsOf } from './worl
 import { CROSS, KARMA_WORD, ORIGINS, RACE_WORD, TRIALS, WEAPON_WORD } from './origins.js';
 
 const face = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
-const puppet = (G, f, anim = 'calm') => { G.w.set(f, 'puppet'); f.anim = anim; f.vx = f.vy = 0; f.z = 0; };
-const free = (G, f) => { G.w.set(f, 'idle'); f.inv = 20; };
-function heal(f, keepQi) { Object.assign(f, { hp: f.hpMax, sta: 5, inv: 0, taken: 0, posture: 0, breakCd: 0, z: 0, vx: 0, vy: 0, cd: {}, buff: freshBuff(), undying: !!f.def.mod?.undying }); if (!keepQi) f.qi = 0; }
-function cine(G, on) { G.w.live = !on; G.ui.cine(on, G.mode === 'story'); if (on) { G.input.reset(); G.w.clearAir(); } else { G.skip = false; G.input.reset(); G.focus = null; } }
+export const puppet = (G, f, anim = 'calm') => { G.w.set(f, 'puppet'); f.anim = anim; f.vx = f.vy = 0; f.z = 0; };
+export const free = (G, f) => { G.w.set(f, 'idle'); f.inv = 20; };
+function heal(f, keepQi) { Object.assign(f, { hp: f.hpMax, sta: 5, inv: 0, taken: 0, posture: 0, breakCd: 0, z: 0, vx: 0, vy: 0, cd: {}, buff: freshBuff()}); if (!keepQi) f.qi = 0; opening(f); }
+export function cine(G, on) { G.w.live = !on; G.ui.cine(on, G.mode === 'story'); if (on) { G.input.reset(); G.w.clearAir(); } else { G.skip = false; G.input.reset(); G.focus = null; } }
 
 export function* wait(G, n) { for (let i = 0; i < n && !G.skip; i++) yield; }
 function* walk(G, f, x, y, sp = 1.1, look = null) {
@@ -42,7 +42,7 @@ function* choose(G, who, text, opts) {
   const i = G.ui.chosen; G.ui.talk(null); return i;
 }
 // Màn đen có tên nơi đến, map được dựng phía sau
-function* travel(G, id, title, sub) {
+export function* travel(G, id, title, sub) {
   G.ui.cine(true); G.w.live = false; G.ui.veil(title, sub); for (let i = 0; i < 14; i++) yield; G.load(id); for (let i = 0; i < 70; i++) yield; G.ui.veil(null);
 }
 // Đi dạo tự do, tới gần người hoặc vật thì bấm Đánh để nói chuyện. Xong khi các chỗ bắt buộc đã xem.
@@ -93,7 +93,7 @@ function* qte(G, foe, move, key, text) {
   G.slowmo = 1; G.ui.hint(null); G.focus = null;
 }
 function* lose(G, cp) { G.ai = null; G.w.live = false; for (let i = 0; i < 130; i++) yield; G.lost(cp); }
-// Đòn kết liễu: người chơi tự bấm, rồi tuyệt kỹ của chính họ diễn nối tiếp
+// Đòn kết liễu: người chơi tự bấm, rồi thần thông của chính họ diễn nối tiếp
 function* finisher(G) {
   const w = G.w, [a, b] = w.f; w.live = false; w.clearAir(); puppet(G, b, 'kneel'); puppet(G, a, 'idle'); a.a = face(a, b); w.slow = 0; b.hp = 1; b.buff = freshBuff();
   const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 60) { const q = face(b, a); a.x = b.x + Math.cos(q) * 62; a.y = b.y + Math.sin(q) * 62; a.a = face(a, b); }
@@ -106,7 +106,8 @@ function* finisher(G) {
   G.fx.dust(b.x, b.y, 22, 1.8); G.sfx('perfect'); b.gone = true; for (let i = 0; i < 50; i++) yield;
   puppet(G, a); G.skip = false; G.ui.boss(false);
 }
-const save = (G, stage) => { const c = G.me; if (c.stage < stage) c.stage = stage; G.roster.save(c); };
+// Xong một phần cốt truyện: lần đầu được tu vi nhiều, chơi lại được ít
+const save = (G, stage) => { const c = G.me, first = c.stage < stage; if (first) c.stage = stage; G.earn(first ? 100 : 20); G.roster.save(c); };
 const storyLevel = G => G.opt.level;
 const easier = l => l === 'hard' ? 'normal' : 'easy';
 
@@ -127,6 +128,7 @@ export function* duel(G, { level, map }) {
     for (let i = 0; i < 60; i++) yield;
     G.ui.pips(wins, 2); G.ui.big(win ? 'Gục ngã' : 'Hạ gục'); G.focus = { x: w.f[win].x, y: w.f[win].y, z: 1.4 };
     for (let i = 0; i < 100; i++) yield;
+    if (wins[win] === 2) G.earn(win ? 20 : { easy: 35, normal: 50, hard: 70 }[level]);
     if (wins[win] === 2) return G.result(win === 0 ? 'Bạn thắng' : 'Bạn thua', `${LEVELS[level].name} · ${b.name} · ${wins[0]} – ${wins[1]}`, a);
   }
 }
@@ -156,12 +158,12 @@ export function* roam(G, { map: id, from }) {
       const back = [f.x, f.y], q = face(a, f); w.peace = false; G.ui.peace(false); G.ui.goal(null); G.setFoe(f); f.x = a.x + Math.cos(q) * 90; f.y = a.y + Math.sin(q) * 90; w.bound(f); heal(a); heal(f); a.floor = f.floor = 1; a.anim = f.anim = 'salute'; a.a = q; f.a = q + Math.PI;
       G.focus = { x: (a.x + f.x) / 2, y: (a.y + f.y) / 2, z: 1.2, k: .08 }; yield* wait(G, 50); begin(G, 1); G.ui.toast('Đấu!'); const win = yield* fight(G, G.opt.level); w.live = false; for (let i = 0; i < 80; i++) yield; G.setMood(0);
       cine(G, true); for (const p of [a, f]) puppet(G, p, p.hp <= 1 ? 'kneel' : 'calm'); yield* wait(G, 30); yield* say(G, f.who, win ? 'Hay. Ta nhận thua, lần sau gặp lại.' : 'Đứng dậy đi. Ngươi còn tiến xa được.'); G.skip = false;
-      heal(a); heal(f); puppet(G, f); [f.x, f.y] = back; f.ac.still = true; G.extras.push(f.ac); w.f[1] = ghost; G.actors[1] = shade;
+      G.earn(win ? 30 : 10); heal(a); heal(f); puppet(G, f); [f.x, f.y] = back; f.ac.still = true; G.extras.push(f.ac); w.f[1] = ghost; G.actors[1] = shade;
     };
     const place = i => { const q = -2.2 + i * 1.5, r = 82 + i * 18; return [Math.cos(q) * r, Math.sin(q) * r]; };
     const add = (f, i) => { cast[f.key] = f; spots.push({ f, x: f.x, y: f.y, name: f.name, act: spar(f) }); };
-    FOLK[id].forEach((key, i) => { const f = G.addNpc(key, ...place(i)); f.key = key; f.word = () => CHAT[key][Math.random() * CHAT[key].length | 0]; add(f, i); });
-    for (let i = 0; i < 2; i++) { const f = G.addNpc(randomChar(), ...place(FOLK[id].length + i)); f.key = 'w' + i; f.word = () => WANDER[Math.random() * WANDER.length | 0]; add(f, i); }
+    FOLK[id].forEach((key, i) => { const f = G.addNpc(G.match(key), ...place(i)); f.key = key; f.word = () => CHAT[key][Math.random() * CHAT[key].length | 0]; add(f, i); });
+    for (let i = 0; i < 2; i++) { const f = G.addNpc(randomChar(Math.random, G.me.realm), ...place(FOLK[id].length + i)); f.key = 'w' + i; f.word = () => WANDER[Math.random() * WANDER.length | 0]; add(f, i); }
     if (at) { const [x, y] = gate(at); Object.assign(a, { x: x * .74, y: y * .74, a: Math.atan2(-y, -x) }); } else Object.assign(a, { x: 0, y: 40, a: -Math.PI / 2 }); G.cut();
     G.glow = spots.filter(q => q.go); yield* explore(G, `${MAPS[id].name}, ${regionOf(id).name}`, spots, cast, true); G.glow = []; at = id; id = leave;
   }
@@ -280,6 +282,6 @@ function* ch1(G, from = 0) {
 
 export const CHAPTERS = {
   origin: { title: c => 'Khởi đầu: ' + RACES[c.race].start, about: c => ORIGINS[c.race].about, run: origin },
-  trial: { title: c => c.path ? 'Thí luyện: ' + MAPS[PATHS[c.path].map].name : 'Ngã Bảy: Bảy đường tu', about: c => !c.path ? 'Tự chọn kiểu tu, linh căn, vũ khí và chiêu, rồi đi thí luyện.' : `Học ba chiêu và tuyệt kỹ của ${PATHS[c.path].name.toLowerCase()}, rồi đấu với người dạy.`, run: trial },
+  trial: { title: c => c.path ? 'Thí luyện: ' + MAPS[PATHS[c.path].map].name : 'Ngã Bảy: Bảy đường tu', about: c => !c.path ? 'Tự chọn kiểu tu, linh căn, vũ khí và chiêu, rồi đi thí luyện.' : `Học ba chiêu và thần thông của ${PATHS[c.path].name.toLowerCase()}, rồi đấu với người dạy.`, run: trial },
   ch1: { title: () => 'Chương 1: Kiếm ước', about: () => 'Vấn Kiếm Đài. Một người đợi ba năm, và thứ bị chôn bên dưới.', run: ch1 },
 };

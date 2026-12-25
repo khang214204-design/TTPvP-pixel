@@ -153,7 +153,9 @@ export class Actor {
     if (wp === 'thuong' && !['cast', 'flute', 'focus', 'push', 'claw', 'roar', 'stomp'].includes(MOVES[f.move]?.anim) && f.st !== 'down' && f.st !== 'ko') { const q = B(11); lh[0] = q[0]; lh[1] = q[1]; lh[2] = q[2]; }
     this.tip = B(len);
     const headU = h + 18, hl = p.lean * .9;
-    const H = (ff, ss, u) => W(p.hf + hl + p.nod * .4 + ff, p.side * .9 + ss, headU - Math.abs(p.nod) * .3 + u);
+    // Ngửa đầu nhẹ về phía máy quay để thấy mặt khi nhìn từ trên xuống
+    const dl = !L.armor && L.scale < 3 && p.fall < .5 ? .36 : 0, cd = Math.cos(dl), sd_ = Math.sin(dl);
+    const H = (ff, ss, u) => { const o = W(p.hf + hl + p.nod * .4, p.side * .9, headU - Math.abs(p.nod) * .3), q = W(p.hf + hl + p.nod * .4 + ff, p.side * .9 + ss, headU - Math.abs(p.nod) * .3 + u); if (!dl) return q; const y = q[1] - o[1], z = q[2] - o[2]; return [q[0], o[1] + y * cd - z * sd_, o[2] + y * sd_ + z * cd]; };
     return { W, T, H, S, B, BL, sh, hipL: W(p.hf, -2.4, h), hipR: W(p.hf, 2.4, h), kL: knee(p.lf, p.ls, p.lu, -2.4), kR: knee(p.rf, p.rs, p.ru, 2.4),
       fL: W(p.lf, p.ls, p.lu + 1.5), fR: W(p.rf, p.rs, p.ru + 1.5), tL: W(p.lf + 3, p.ls - .5, p.lu + 1.2), tR: W(p.rf + 3, p.rs + .5, p.ru + 1.2),
       waist: T(0, 0, h + 1), chest: T(0, 0, ch - .5), sL: T(0, -sh, ch), sR: T(0, sh, ch), eL: elbow(p.lhf, p.lhs, p.lhu, -1), eR: elbow(p.rhf, p.rhs, p.rhu, 1), lh, rh, grip: B(-4), guard: B(2.5), tip: this.tip, mid: B(len * .55),
@@ -186,7 +188,7 @@ export class Raster {
     this.ox = size >> 1; this.oy = Math.round(size * .72);
   }
   clear() { this.px.fill(0); this.zb.fill(-1e9); this.x0 = this.y0 = 1e9; this.x1 = this.y1 = -1; }
-  cap(a, b, ra, rb, ramp, bias = 0) {
+  cap(a, b, ra, rb, ramp, bias = 0, o = null) {
     const { w, h, px, zb } = this, dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1e-6, rm = Math.max(ra, rb);
     const x0 = Math.max(1, Math.floor(Math.min(a[0], b[0]) - rm)), x1 = Math.min(w - 2, Math.ceil(Math.max(a[0], b[0]) + rm)), y0 = Math.max(1, Math.floor(Math.min(a[1], b[1]) - rm)), y1 = Math.min(h - 2, Math.ceil(Math.max(a[1], b[1]) + rm));
     if (x0 < this.x0) this.x0 = x0; if (x1 > this.x1) this.x1 = x1; if (y0 < this.y0) this.y0 = y0; if (y1 > this.y1) this.y1 = y1;
@@ -197,6 +199,11 @@ export class Raster {
       const nz = Math.sqrt(1 - d2 / (r * r)), z = a[2] + (b[2] - a[2]) * t + nz * r + bias, i = y * w + x;
       if (z <= zb[i]) continue;
       zb[i] = z;
+      if (o) {
+        if (o.trim && ((qx * dx + qy * dy) / l2 - 1) * Math.sqrt(l2) > r * o.at) { px[i] = o.trim[ex < -r * .2 ? 2 : ex > r * .5 ? 0 : 1]; continue; }
+        if (o.strand) { const v = (qx * dy - qy * dx) / Math.sqrt(l2) / r, q = dy < 0 ? -v : v; px[i] = ramp[q > .45 ? (o.hi && t > .2 ? 3 : 2) : q > -.35 ? 1 : 0]; continue; }
+        if (o.shine) { const u = -ey / r, e = Math.abs(ex / r); if (u > .3 - e * .25 && u < .52 - e * .25 && e < .74 && ((x * 7 & 7) !== 3)) { px[i] = ramp[3]; continue; } const l2_ = -.5 * ex / r - .55 * ey / r + .5 * nz; px[i] = ramp[l2_ > .62 ? 2 : l2_ > .12 ? 1 : 0]; continue; }
+      }
       const lit = -.62 * ex / r - .5 * ey / r + .6 * nz;       // nắng từ trên bên trái
       px[i] = ramp[lit > .86 ? 3 : lit > .42 ? 2 : lit > -.05 ? 1 : 0];
     }
@@ -224,7 +231,7 @@ export class Raster {
     }
   }
   dot(p, col, tol = 3) { const x = Math.floor(p[0]), y = Math.floor(p[1]); if (x < 1 || y < 1 || x >= this.w - 1 || y >= this.h - 1) return; const i = y * this.w + x; if (p[2] >= this.zb[i] - tol) this.px[i] = col; }
-  finish(line, flash) {
+  finish(line, flash, soft = false) {
     const { w, px, zb } = this, y0 = Math.max(1, this.y0 - 1), y1 = Math.min(this.h - 2, this.y1 + 1), x0 = Math.max(1, this.x0 - 1), x1 = Math.min(w - 2, this.x1 + 1);
     const add = [];
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
@@ -233,7 +240,8 @@ export class Raster {
       else if (zb[i - w] - zb[i] > 5 || zb[i - 1] - zb[i] > 5 || zb[i + 1] - zb[i] > 5) { const c = px[i]; add.push(-i); this.t = c; }
     }
     if (flash) for (let i = 0; i < px.length; i++) if (px[i]) px[i] = flash;
-    for (const i of add) if (i > 0) px[i] = line; else if (!flash) { const c = px[-i]; px[-i] = (255 << 24 | ((c >> 16 & 255) * .55) << 16 | ((c >> 8 & 255) * .5) << 8 | (c & 255) * .5) >>> 0; }
+    const src = px.slice(); const tint = (c, l) => { if (!c || !soft) return l; const f = (a, b) => Math.round(a * .12 + b * .88); return (255 << 24 | f(c >> 16 & 255, l >> 16 & 255) << 16 | f(c >> 8 & 255, l >> 8 & 255) << 8 | f(c & 255, l & 255)) >>> 0; };
+    for (const i of add) if (i > 0) { px[i] = tint(src[i + 1] || src[i - 1] || src[i - w] || src[i + w], line); } else if (!flash) { const c = px[-i]; px[-i] = (255 << 24 | ((c >> 16 & 255) * .55) << 16 | ((c >> 8 & 255) * .5) << 8 | (c & 255) * .5) >>> 0; }
     this.cx.putImageData(this.img, 0, 0);
   }
 }
@@ -265,8 +273,8 @@ export function drawActor(ra, sh, ac, view) {
   const X = Math.round(f.x), Y = Math.round(f.y * view.K);
   const pr = p => [p[0] - X + ra.ox, p[1] * view.K - p[2] * view.Z - Y + ra.oy, p[1] * view.Z + p[2] * view.K];
   ra.clear();
-  const cap = (a, b, r1, r2, rp, bias) => ra.cap(pr(a), pr(b), r1 * S, r2 * S, rp, bias);
-  const chain = (name, root, n, len, r0, r1, rp, wind = 1, tip = null) => { const c = ac.chain(name, root, n, len * S, wind); for (let i = 1; i < n; i++) cap(c[i - 1], c[i], r0 + (r1 - r0) * (i - 1) / (n - 1), r0 + (r1 - r0) * i / (n - 1), tip && i > n - 4 ? tip : rp); return c; };
+  const cap = (a, b, r1, r2, rp, bias, o) => ra.cap(pr(a), pr(b), r1 * S, r2 * S, rp, bias, o), nu = !big && !L.armor, ST = nu ? { strand: 1, hi: 1 } : null, gold = L.trim;
+  const chain = (name, root, n, len, r0, r1, rp, wind = 1, tip = null) => { const c = ac.chain(name, root, n, len * S, wind); for (let i = 1; i < n; i++) cap(c[i - 1], c[i], r0 + (r1 - r0) * (i - 1) / (n - 1), r0 + (r1 - r0) * i / (n - 1), tip && i > n - 4 ? tip : rp, 0, nu ? { strand: 1 } : null); return c; };
   // Chân dung phóng lớn thì mảng sáng tối trên da phải nhẹ hơn, không thì mặt loang lổ
   const skin = big ? [L.skin[1], L.skin[2], L.skin[2], L.skin[2]] : L.skin, O = L.outfit, robe = O === 0 || O === 3 || O === 4 || O === 5, armP = O === 5 ? L.skin : L.coat, fw = L.fem ? .86 : 1;
   // chân
@@ -281,29 +289,29 @@ export function drawActor(ra, sh, ac, view) {
   cap(J.waist, J.chest, 4.1 * k * fw, 4.9 * k * (L.fem ? .9 : 1), L.coat);
   if (L.fem) cap(J.T(2.6, -1.9, h0 + 7), J.T(2.6, 1.9, h0 + 7), 2.6, 2.6, L.coat, .2);
   if (big) { cap(J.T(3, 0, h0 + 6), J.T(1.4, 0, h0 + 12), 2.6, 2.4, [L.skin[0], L.skin[1], L.skin[1], L.skin[1]], .6); for (const q of [-1, 1]) for (const [w, rp, b] of [[1.5, L.inner, 1], [1.2, L.sash, 1.6]]) cap(J.T(1.2, q * (rp === L.sash ? 4.4 : 3), h0 + 12.6), J.T(4.6, q * (rp === L.sash ? 1.6 : .2), h0 + 5), w, w, rp, b); }
-  else cap(J.T(2.2, 0, h0 + 2), J.T(2.6, 0, h0 + 10), 2.2 * k, 2.6 * k, O === 5 ? L.skin : L.inner, L.fem ? 1.4 : 0);
+  else cap(J.T(2.2, 0, h0 + 2), J.T(2.4, 0, h0 + (nu && O !== 5 ? 7.6 : 10)), 2.2 * k, 2.6 * k, O === 5 ? L.skin : L.inner, L.fem ? 1.4 : 0);
   if (O === 2) { cap(J.T(2.4, -2.2, h0 + 7), J.T(2.4, 2.2, h0 + 7), 3, 3, L.plate, 1); cap(J.T(2.8, 0, h0 + 7), J.T(2.8, 0, h0 + 7), 1.4, 1.4, L.accent, 3.2); }
   if (O === 5 && !L.armor) { cap(J.T(1, 4, h0 + 9), J.T(1, -3, h0 + 3), 2.6, 2.6, L.coat, 1.4); for (let i = 0; i < 9; i++) { const q = i / 8 * Math.PI, p = J.T(4 + Math.sin(q) * 1.4, Math.cos(q) * 4, h0 + 10 - Math.sin(q) * 5); cap(p, p, .95, .95, L.wood, 2.4); } }
   cap(J.T(0, -2.4, h0 + 1.5), J.T(0, 2.4, h0 + 1.5), 3.4 * fw * k, 3.4 * fw * k, L.sash);
   // tay
   const sl = O === 4 ? [2.6, 4.3] : O === 1 || O === 2 ? [2, 1.8] : O === 5 ? [2.1, 1.9] : [2.3, 3], fore = O === 1 ? L.sash : O === 2 ? L.plate : armP, hr = f.weapon === 'quyen' && !L.armor ? 0 : 1.8;
-  cap(J.sL, J.eL, 2.4 * k, 2.4 * k, L.coat); cap(J.eL, J.lh, sl[0], sl[1], O === 5 ? L.coat : fore); cap(J.sR, J.eR, 2.4 * k, 2.4 * k, armP); cap(J.eR, J.rh, sl[0], sl[1] * .97, fore);
+  const so = nu && robe && O !== 5 ? { trim: gold, at: .5 } : null; cap(J.sL, J.eL, 2.4 * k, 2.4 * k, L.coat); cap(J.eL, J.lh, sl[0], sl[1], O === 5 ? L.coat : fore, 0, so); cap(J.sR, J.eR, 2.4 * k, 2.4 * k, armP); cap(J.eR, J.rh, sl[0], sl[1] * .97, fore, 0, so);
   if (hr) { cap(J.lh, J.lh, hr, hr, L.skin, 2); cap(J.rh, J.rh, hr, hr, L.skin, 2); }
   if (O === 2 && !L.armor) for (const [a, s] of [[J.sL, -1], [J.sR, 1]]) cap(a, J.T(0, s * (J.sh + 1.5), h0 + 9.8), 3, 2.6, L.plate, .5);
   if (L.armor) { const u = h0 + 11; cap(J.sL, J.T(0, -8, u), 4, 3, L.sash); cap(J.sR, J.T(0, 8, u), 4, 3, L.sash); cap(J.T(2, -2, h0 + 6), J.T(2, 2, h0 + 6), 2.2, 2.2, L.inner, 2.5); }
   if (O === 3) for (const s of [-3.6, 0, 3.6]) chain('cape' + s, J.T(-3.6, s, h0 + 9.5), 6, 3.7, 2.6, 3.4, L.sash, 1.5);
   // đầu
-  const H = J.H, hc = q => cap(H(q[0], q[1], q[2]), H(q[3], q[4], q[5]), q[6], q[7], L.hair);
+  const H = J.H, hc = q => cap(H(q[0], q[1], q[2]), H(q[3], q[4], q[5]), q[6], q[7], L.hair, 0, ST);
   const F = L.face?.face ?? 0, jaw = [[1.2, 0, -2.8, 3.7], [.8, 0, -1.8, 4.7], [1.2, 0, -3.1, 4.4], [1.4, 0, -3.6, 2.9]][F];
-  cap(J.chest, H(0, 0, -3), 2, 2, big ? [L.skin[0], L.skin[1], L.skin[1], L.skin[1]] : skin);
+  if (nu) cap(J.T(1.2, 0, h0 + 9.6), J.T(1.8, 0, h0 + 12), 2.3, 2, [L.skin[0], L.skin[0], L.skin[1], L.skin[1]], 1.6); cap(J.chest, H(0, 0, -3), 2, 2, big ? [L.skin[0], L.skin[1], L.skin[1], L.skin[1]] : skin);
   const h1 = H(0, 0, 0), h2 = H(.4, 0, -.6), h3 = H(jaw[0], jaw[1], jaw[2]);
-  cap(h1, h2, 5.6, 5.2, skin); if (!L.armor) cap(h2, h3, 5.1, jaw[3], skin);
+  const fs = nu ? [L.skin[1], L.skin[2], L.skin[2], L.skin[2]] : skin; cap(h1, h2, 5.6, 5.2, fs); if (!L.armor) cap(h2, h3, 5.1, jaw[3], fs);
   if (L.armor) bossHead(cap, H, L); else {
-    if (!st.bald) cap(H(-1.6, 0, 1.5), H(-1.2, 0, 1.2), 5.9, 5.9, L.hair);
+    if (!st.bald) cap(H(-1.6, 0, 1.5), H(-1.2, 0, 1.2), 5.9, 5.9, L.hair, 0, nu ? { shine: 1 } : null);
     st.caps.forEach(hc);
     if (st.tie) cap(H(st.tie[0], -1.2, st.tie[1]), H(st.tie[0], 1.2, st.tie[1]), st.tie[2] + .3, st.tie[2] + .3, L.sash, 1);
     if (st.tie2) for (const s of [-1, 1]) cap(H(-.4, s * 4.4, 4.4), H(-.4, s * 4.8, 5), 1.5, 1.5, L.sash, 1.4);
-    st.chains.forEach((q, i) => { const c = ac.chain('h' + i, H(q[0], q[1], q[2]), q[3], q[4] * S, 1), n = q[3]; for (let j = 1; j < n; j++) { const r = q[5] + (q[6] - q[5]) * j / n; cap(c[j - 1], c[j], st.braid ? r * (j & 1 ? 1.15 : .8) : r, st.braid ? r * (j & 1 ? .8 : 1.15) : r, L.hair); } if (st.braid) cap(c[n - 1], c[n - 1], 1.5, 1.5, L.sash, 1); });
+    st.chains.forEach((q, i) => { const c = ac.chain('h' + i, H(q[0], q[1], q[2]), q[3], q[4] * S, 1), n = q[3]; for (let j = 1; j < n; j++) { const r = q[5] + (q[6] - q[5]) * j / n; cap(c[j - 1], c[j], st.braid ? r * (j & 1 ? 1.15 : .8) : r, st.braid ? r * (j & 1 ? .8 : 1.15) : r, L.hair, 0, ST); } if (st.braid) cap(c[n - 1], c[n - 1], 1.5, 1.5, L.sash, 1); });
     raceFeatures(cap, chain, J, L, ac, big); accessory(cap, chain, H, L, st);
   }
   if (!(O === 3) && !L.doll) chain('tails', J.T(-3, -2, h0 + 2), 7, 3.2, 1.3, 1, L.sash, 1.7);
@@ -317,10 +325,16 @@ export function drawActor(ra, sh, ac, view) {
     ra.capTex(q, pr(h2), 5.6 * S, 5.2 * S, view, tex); ra.capTex(pr(h2), pr(h3), 5.1 * S, jaw[3] * S, view, tex);
   } else if (cur.fall < .5) {
     const a = L.face?.acc, m = L.face?.mark, eye = L.doll ? L.accent[3] : 0;
-    for (const s of [-2.2, 2.2]) { if (a === 4 && s > 0) continue; const p = pr(H(5.4, s, -.2)), q = pr(H(5.4, s, -1.2)); ra.dot(p, eye || EYE, 2.2 * S); ra.dot(q, eye || L.eye, 2.2 * S); }
+    const c0 = pr(H(0, 0, 0)), WH = 0xffffffff, lash = hex('#1c1024');
+    for (const s of [-2.5, 2.5]) {
+      if (a === 4 && s > 0) continue; const p = pr(H(5, s, -1)); if (p[2] < c0[2] + 1.6) continue;
+      const x = Math.floor(p[0]), y = Math.floor(p[1]), out = x < c0[0] ? -1 : 1, near = Math.abs(p[0] - c0[0]) < 5, put = (dx, dy, col) => ra.dot([x + dx, y + dy, p[2]], col, 7);
+      const iris = eye || L.eye, w = near ? [0, -out] : [0];
+      for (const d of w) { put(d, -1, lash); put(d, 0, iris); put(d, 1, iris); } put(w[w.length - 1], 0, WH); put(0, 1, lash); if (near) put(out, -1, lash);
+    }
     if (m === 1 || m === 5) ra.dot(pr(H(5.6, 0, 1.6)), hex(L.face.markHex), 2); if (m === 6) for (const s of [-3.4, 3.4]) ra.dot(pr(H(4.6, s, -2.2)), hex(L.face.markHex), 2);
   }
-  ra.finish(L.line, ac.flash > 0 ? WHITE : 0);
+  ra.finish(L.line, ac.flash > 0 ? WHITE : 0, nu);
   if (!sh) return { X, Y };
 
   // bóng đổ dài theo nắng chiều
