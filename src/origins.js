@@ -1,6 +1,6 @@
 // Lời thoại và sắp xếp của phần khởi đầu theo tộc, và phần thí luyện theo kiểu tu.
 // Người nói: 'me' là người chơi, '' là lời kể, còn lại là khoá trong bảng NPC.
-const BOSS = (id, name, special, pal) => ({ id, name, hp: 1250, r: 22, speed: 1.15, heavy: true, pal, mod: { skill: .8 }, moves: ['b1', 'b2', 'b3', 'b4', special] });
+const BOSS = (id, name, special, pal) => ({ id, name, hp: 1170, r: 22, speed: 1.15, heavy: true, pal, mod: { skill: .8 }, moves: ['b1', 'b2', 'b3', 'b4', special] });
 
 export const ORIGINS = {
   nhan: {
@@ -103,6 +103,15 @@ export const TRIALS = {
     skills: ['Thả nó ra đi. Nó sẽ tự tìm người mà gõ.', 'Rối hỏng thì đừng khóc, cho nổ. Làm con khác.', 'Thế thân. Họ chém trúng ngươi, rồi nhận ra là gỗ. Ta mê nhất lúc đó.'], ult: 'Gọi hết đồ đạc trong nhà ra. Đông vui.', pass: ['Hỏng của ta ba con rối. Đỗ, mà phải đền.', 'Dây tơ này cho ngươi. Buộc được gỗ, buộc được người, đừng buộc nhầm mình.'] },
   maTu: { by: 'maSu', greet: ['Người tới đây đều vì vội. Ngươi vội chuyện gì?', 'Huyết Nguyệt Giáo không hỏi chính tà. Chỉ hỏi ngươi trả nổi giá không.'],
     skills: ['Huyết ảnh trảm. Mất chút máu, đổi một nhát không ai đỡ nổi.', 'Phệ hồn. Lấy lại phần máu vừa mất, lấy từ người khác.', 'Cuồng huyết. Năm giây thôi. Quá năm giây thì ta không cứu.'], ult: 'Biến thành biển máu. Nhớ đường mà quay lại.', pass: ['Ngươi dừng tay đúng lúc. Đỗ, vì điều đó chứ không vì sức mạnh.', 'Nhiều người vào được đây. Ít người bước ra mà còn nhớ tên mình.'] },
+};
+// Ngã Bảy: câu trên từng tấm biển, hiện trong bảng chọn kiểu tu
+export const SIGNS = {
+  kiemTu: 'Lên núi tuyết. Mang theo một câu hỏi, đừng mang theo câu trả lời.', phapTu: 'Qua năm cây trụ. Tóc cháy thì tự chịu.', theTu: 'Xuống cốc đá. Có cơm.', tranTu: 'Đi ba bước, rẽ trái, lùi một. Đúng rồi đó.',
+  amTu: 'Ra hồ. Đi nhẹ thôi.', khoiTu: 'Theo tiếng bánh răng. Người chào ngươi chưa chắc là người.', maTu: 'Đường này ngắn nhất. Hỏi giá trước khi đi.',
+};
+export const CROSS = {
+  before: [['hangRong', 'Đi học nghề hả? Bảy đường, bảy ông thầy. Đường nào cũng nói đường mình đúng.'], ['me', 'Vậy đường nào đúng?'], ['hangRong', 'Đường ngươi đi tới cuối. Lại đây, xem biển đi, rồi chạm thử viên đá này.']],
+  after: [['hangRong', 'Màu đẹp. Người ta cứ bảo đá chọn người, ta bán đá ba mươi năm, toàn thấy người chọn đá.'], ['me', 'Bao nhiêu tiền?'], ['hangRong', 'Khi nào nổi tiếng thì nhớ nói mua ở sạp ta. Muốn đổi thì cứ quay lại.']],
 };
 export const RACE_WORD = { nhan: 'Nhân tộc. Yếu nhất, và chịu học nhất.', yeu: 'Yêu tộc, tai còn động đậy kìa. Ở đây không ai cướp yêu đan của ngươi.', ma: 'Ma tộc từ Xích Uyên mà đứng thẳng lưng được. Hiếm.', linh: 'Linh tộc rời hồ là chuyện lớn. Chắc nước ở nhà có chuyện.', quy: 'Ngươi không có bóng. Không sao, ngồi xa đèn ra một chút.', long: 'Sừng rồng! Ta tưởng chỉ còn trong tranh.' };
 export const WEAPON_WORD = { kiem: 'Kiếm thì ai cũng cầm, ít người cầm cho ra.', dao: 'Đại đao, vung chậm thôi, nhưng vung là phải trúng.', thuong: 'Trường thương, giữ khoảng cách cho tốt. Để người ta lọt vào trong là xong.', song: 'Song nhận à? Chân phải nhanh hơn tay.', quyen: 'Đánh tay không. Ta thích người không biết sợ gãy ngón.', quat: 'Quạt sắt. Trông nhã nhặn, tới lúc trúng gió mới biết.' };

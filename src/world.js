@@ -6,7 +6,7 @@ import { bayer, hash, noise, paint, rgb } from './px.js';
 export const WORLD = 'Linh Khư Giới';
 const pal = s => s.split(' ').map(rgb);
 export const REGIONS = {
-  trung: { name: 'Vân Trung Châu', at: [146, 112], desc: 'Vùng đất ở giữa, đông người và nhiều chợ nhất. Ai muốn nổi danh đều phải ghé Vấn Kiếm Đài.', col: pal('#3c6c48 #5c9050 #88b45c') },
+  trung: { name: 'Vân Trung Châu', at: [128, 73], desc: 'Vùng đất ở giữa, đông người và nhiều chợ nhất. Ai muốn nổi danh đều phải ghé Vấn Kiếm Đài.', col: pal('#3c6c48 #5c9050 #88b45c') },
   bac: { name: 'Hàn Uyên Bắc Cảnh', at: [112, 22], desc: 'Tuyết không tan bao giờ. Kiếm khách và xương rồng nằm chung dưới lớp băng.', col: pal('#90a8c8 #c0d4e8 #f0f8ff') },
   dong: { name: 'Thanh Mộc Đông Vực', at: [262, 40], desc: 'Rừng trúc, hồ sen, linh mạch dày. Yêu tộc và linh tộc sống ở đây trước loài người.', col: pal('#1c5048 #2c7458 #54a070') },
   tay: { name: 'Kim Thạch Tây Mạc', at: [62, 116], desc: 'Đá, gió và xưởng cơ quan. Nơi người ta tin vào tay nghề hơn là linh căn.', col: pal('#8c6040 #b88858 #e0b878') },
@@ -16,6 +16,7 @@ export const REGIONS = {
 export const PLACES = {
   vanKiem: ['trung', 164, 84, 'Đài đấu nổi trên biển mây. Thắng ở đây thì cả đại lục biết tên.'],
   thon: ['trung', 122, 96, 'Làng nhỏ dưới tán hoa, chỗ khởi đầu của nhân tộc.'],
+  ngaBay: ['trung', 164, 110, 'Ngã bảy giữa đồng, bảy đường tu gặp nhau. Muốn đổi đường thì quay lại đây.'],
   dan: ['trung', 200, 94, 'Năm cây trụ năm hành, nơi Ngũ Hành Đạo Viện thử đệ tử.'],
   trung: ['bac', 150, 44, 'Mộ của những thanh kiếm. Tùng Tuyết Kiếm Tông canh giữ.'],
   tuyet: ['bac', 206, 26, 'Đồng tuyết chôn xương rồng, chỗ khởi đầu của long tộc.'],
@@ -29,7 +30,7 @@ export const PLACES = {
   nguyet: ['nam', 198, 146, 'Vách đá dưới trăng đỏ, đất của Huyết Nguyệt Giáo.'],
   minh: ['minh', 266, 148, 'Bến đò của người chết, chỗ khởi đầu của quỷ tộc.'],
 };
-export const ROADS = [['trung', 'tuyet'], ['trung', 'vanKiem'], ['vanKiem', 'thon'], ['vanKiem', 'dan'], ['dan', 'truc'], ['truc', 'sen'], ['truc', 'ho'], ['ho', 'sen'], ['vanKiem', 'coc'], ['thon', 'coc'], ['coc', 'dothi'], ['coc', 'xuong'], ['xuong', 'dothi'], ['thon', 'ma'], ['ma', 'nguyet'], ['nguyet', 'minh'], ['ho', 'minh']];
+export const ROADS = [['trung', 'tuyet'], ['trung', 'vanKiem'], ['vanKiem', 'thon'], ['vanKiem', 'dan'], ['dan', 'truc'], ['truc', 'sen'], ['truc', 'ho'], ['ho', 'sen'], ['vanKiem', 'coc'], ['thon', 'coc'], ['coc', 'dothi'], ['coc', 'xuong'], ['xuong', 'dothi'], ['thon', 'ngaBay'], ['ngaBay', 'dan'], ['vanKiem', 'ngaBay'], ['ngaBay', 'ma'], ['ma', 'nguyet'], ['nguyet', 'minh'], ['ho', 'minh']];
 export const roadsOf = id => ROADS.filter(r => r.includes(id)).map(r => r[0] === id ? r[1] : r[0]);
 // Hướng của lối đi trong map nhỏ khớp với hướng trên bản đồ lớn
 export const heading = (from, to) => Math.atan2((PLACES[to][2] - PLACES[from][2]) * 1.3, PLACES[to][1] - PLACES[from][1]);
@@ -62,11 +63,12 @@ export function drawWorld() {
 
 // Người gặp khi đi dạo, mỗi người vài câu
 export const FOLK = {
-  thon: ['truongThon', 'aNiem'], truc: ['lao', 'tieuTho'], ma: ['aCot'], sen: ['coLien', 'tieuThach'], minh: ['baLai', 'hon'], tuyet: ['baoBang', 'thoTuyet'], vanKiem: ['tichNhan'], trung: ['kiemSu'], dan: ['phapSu'], coc: ['theSu'], dothi: ['tranSu'], ho: ['amSu'], xuong: ['khoiSu'], nguyet: ['maSu'],
+  ngaBay: ['hangRong'],  thon: ['truongThon', 'aNiem'], truc: ['lao', 'tieuTho'], ma: ['aCot'], sen: ['coLien', 'tieuThach'], minh: ['baLai', 'hon'], tuyet: ['baoBang', 'thoTuyet'], vanKiem: ['tichNhan'], trung: ['kiemSu'], dan: ['phapSu'], coc: ['theSu'], dothi: ['tranSu'], ho: ['amSu'], xuong: ['khoiSu'], nguyet: ['maSu'],
 };
-export const NO_FIGHT = ['truongThon', 'aNiem', 'lao', 'tieuTho', 'baLai', 'hon', 'baoBang', 'coLien', 'tieuThach', 'thoTuyet'];
+export const NO_FIGHT = ['hangRong', 'truongThon', 'aNiem', 'lao', 'tieuTho', 'baLai', 'hon', 'baoBang', 'coLien', 'tieuThach', 'thoTuyet'];
 export const CHAT = {
-  truongThon: ['Năm nay lúa tốt. Ghé ăn bát cơm rồi hẵng đi.', 'Đi đường núi thì đừng tin biển chỉ đường, bọn trẻ hay xoay nó.'], aNiem: ['Mình đếm được mười bốn nơi trên bản đồ rồi. Bạn tới mấy nơi rồi?', 'Ông nói tu tiên phải nhịn ăn. Vậy thôi mình không tu.'],
+  hangRong: ['Bảy đường, bảy ông thầy. Đường nào cũng nói đường mình đúng.', 'Dùng không quen thì đổi, đời còn dài.', 'Sạp ta bán đủ thứ, trừ câu trả lời.'],
+  truongThon: ['Năm nay lúa tốt. Ghé ăn bát cơm rồi hẵng đi.', 'Đi đường núi thì đừng tin biển chỉ đường, bọn trẻ hay xoay nó.'], aNiem: ['Mình đếm được mười lăm nơi trên bản đồ rồi. Bạn tới mấy nơi rồi?', 'Ông nói tu tiên phải nhịn ăn. Vậy thôi mình không tu.'],
   lao: ['Trà lão pha bằng sương trên lá trúc. Uống xong ngủ ba ngày.', 'Đi về phía hồ, nghe tiếng sáo thì đi chậm lại.'], tieuTho: ['Em gỡ được hai mươi cái bẫy rồi đó!', 'Người đi lâu quá, em trồng thêm được một hàng trúc.'],
   aCot: ['Ta đang tập nhìn trời xanh. Chói mắt thật.', 'Muốn đánh thì đánh, đừng hỏi han.'], coLien: ['Nước đang lên lại, mỗi ngày một đốt tay.', 'Sen nở thì ngồi xuống xem. Việc gì cũng đợi được.'], tieuThach: ['Mình nặng thêm hai cân. Vui ghê.', 'Có viên đá nào đẹp thì mang về làm bạn với mình nha.'],
   baLai: ['Đò còn chỗ. Người sống đi thì trả bằng một câu chuyện.', 'Đừng soi mặt xuống sông. Nó sẽ nhớ mặt ngươi.'], hon: ['Em nhớ ra được một chữ trong tên em rồi.', 'Đèn hôm nay sáng hơn hôm qua.'], baoBang: ['Ta vẫn còn đây. Tàn hồn thì tàn lâu lắm.', 'Ngày xưa bầu trời này chật kín rồng.'], thoTuyet: ['Hai con lừa về rồi! Tự tìm đường về luôn.', 'Tuyết phía tây mỏng, đi khéo kẻo lọt.'],

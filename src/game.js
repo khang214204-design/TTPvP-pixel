@@ -4,7 +4,7 @@ import { World, equip, makeFighter } from './sim.js';
 import { AI } from './ai.js';
 import { Actor, Raster, drawActor, portrait } from './rig.js';
 import { DOLL_LOOK, NPC, buildLook } from './look.js';
-import { ELEMENTS, PATHS, RACES, fighterDef, randomChar } from './chars.js';
+import { ELEMENTS, RACES, defaultChar, fighterDef, pathOf, randomChar, randomLook } from './chars.js';
 import { Stage, MAPS } from './stage.js';
 import { bayer, canvas } from './px.js';
 import { Fx, PAL, color, palette } from './fx.js';
@@ -267,7 +267,7 @@ G.setFoe = (f, look) => { f.side = 1; G.w.f[1] = f; const ac = f.ac && !look ? f
 function setup(mode, { me = mine(), foe = NPC.tichNhan, map = null } = {}) {
   G.me = me; const a = makeFighter(fighterDef(me), -70, 20, 0), b = makeFighter(fighterDef(foe), 70, -10, Math.PI);
   G.w = new World(a, b, Math.random() * 1e9 | 0); if (map) G.load(map); G.w.arena = stage.R;
-  G.actors = [new Actor(a, buildLook(me)), new Actor(b, buildLook(foe))]; G.w.live = mode === 'menu'; G.extras = []; G.mob = []; G.spots = []; dolls.clear(); G.ai = G.ai0 = null; G.focus = null; G.slowmo = 1; G.skip = false; G.mood = 'day'; G.rage = false; G.mode = mode; G.shake = 0; G.dir = null; G.auto = null; G.glow = []; G.here = null;
+  G.actors = [new Actor(a, buildLook(me)), new Actor(b, buildLook(foe))]; G.w.live = mode === 'menu'; G.extras = []; G.mob = []; G.spots = []; dolls.clear(); G.ai = G.ai0 = null; G.focus = null; G.slowmo = 1; G.skip = false; G.mood = 'day'; G.rage = false; G.mode = mode; G.shake = 0; G.dir = G.next = null; G.auto = null; G.glow = []; G.here = null;
   fx.clear(); ghosts.length = 0; ui.hint(null); ui.goal(null); ui.talk(null); ui.boss(false); ui.peace(false); ui.cine(false); ui.pips(null); ui.veil(null); $('#big').classList.remove('on'); $('#toast').classList.remove('on'); $('#combo').classList.remove('on'); comboT = 0;
   B.toggle('menu', mode === 'menu'); B.toggle('train', mode === 'train'); B.toggle('roam', mode === 'roam'); B.toggle('create', mode === 'create'); input.reset(); input.enabled = mode !== 'menu' && mode !== 'create'; closePanel(); acc = 0;
 }
@@ -292,14 +292,15 @@ const play = G.play = (chapter, from = 0) => start('story', { chapter, from, map
 function help(back) { panel('Cách chơi', [...$('#helpT').content.cloneNode(true).childNodes], [], back); }
 function pauseGame() {
   if (G.mode === 'menu' || G.mode === 'create' || panelEl.classList.contains('on')) return; G.paused = true; const back = () => { closePanel(); pauseGame(); };
-  panel('Tạm dừng', null, [['Tiếp tục', closePanel], G.mode === 'roam' && ['Bản đồ thế giới', () => atlas(closePanel)], ['Đổi vũ khí, chiêu', () => loadout(back)], G.mode !== 'roam' && ['Chơi lại từ đầu', () => G.mode === 'story' ? play(G.chapter) : again()], ['Cách chơi', () => help(back)], ['Về màn hình chính', menu]], closePanel);
+  panel('Tạm dừng', null, [['Tiếp tục', closePanel], G.mode === 'roam' && ['Bản đồ thế giới', () => atlas(closePanel)], ['Đổi vũ khí, chiêu', () => loadout(back)], G.mode !== 'story' && [G.me.path ? 'Đổi kiểu tu, linh căn' : 'Chọn kiểu tu, linh căn', () => cultivate(G.mode === 'roam' ? (at => () => start('roam', { map: at }))(G.here || 'ngaBay') : again)], G.mode !== 'roam' && ['Chơi lại từ đầu', () => G.mode === 'story' ? play(G.chapter) : again()], ['Cách chơi', () => help(back)], ['Về màn hình chính', menu]], closePanel);
 }
 // Đổi vũ khí và chiêu bất cứ lúc nào, kể cả giữa trận. Hồi chiêu tính theo từng chiêu nên đổi qua lại không làm mới được.
-function loadout(back) {
+G.arm = title => loadout(closePanel, title, 'Xong');
+function loadout(back, title = 'Vũ khí và chiêu', ok) {
   const c = G.me, ed = {}, box = h('div', { className: 'cbody flat' }), seg = h('div', { className: 'seg two' }); let tab = 'wp';
   const change = real => { draw(); if (real) { const f = G.w.f[0], d = fighterDef(c); if (f.def.char === c) { f.def.kit = d.kit; equip(f, f.wi); } roster.save(c); } };
   const draw = () => { seg.replaceChildren(...[['wp', 'Vũ khí'], ['sk', 'Chiêu']].map(([k, t]) => h('button', { className: k === tab ? 'sel' : '', onclick: () => { tab = k; draw(); } }, t))); box.replaceChildren(...[(tab === 'wp' ? weaponPicker : skillPicker)(c, ed, change)].flat(9).filter(Boolean)); };
-  draw(); panel('Vũ khí và chiêu', [seg, box], [], back, 'wide');
+  draw(); panel(title, [seg, box], ok ? [[ok, back]] : [], back, 'wide');
 }
 function opts() { const o = k => $(`.opts [data-o=${k}]`); o('sound').textContent = 'Âm thanh: ' + (opt.sound ? 'bật' : 'tắt'); o('view').textContent = 'Góc nhìn: ' + (opt.low ? 'thấp' : 'từ trên'); o('calm').textContent = 'Rung, chớp: ' + (opt.calm ? 'ít' : 'đủ'); o('full').textContent = document.fullscreenElement ? 'Thu nhỏ' : 'Toàn màn hình'; o('full').hidden = !document.fullscreenEnabled; o('land').hidden = !B.contains('touch'); o('land').textContent = 'Màn hình: ' + (opt.land ? 'luôn ngang' : 'theo máy'); }
 $('.opts').onclick = async e => {
@@ -318,13 +319,16 @@ function titleCard() {
   const c = roster.cur, box = $('#card'); box.hidden = !c; if (c) box.replaceChildren(face(buildLook(c)), h('span', {}, h('b', {}, c.name), h('small', {}, describe(c)), h('small', {}, c.weapons.map(w => WEAPONS[w].name).join(' và '))));
   $('#title [data-go=story]').textContent = c ? c.stage > 2 ? 'Cốt truyện' : c.stage ? 'Tiếp tục cốt truyện' : 'Bắt đầu cốt truyện' : 'Tạo nhân vật'; $('#title .menu [data-go=chars]').hidden = !c;
 }
-function creator(c, back) {
-  const old = c; setup('create', { me: c || { ...randomChar(), race: 'nhan' }, map: RACES[c?.race || 'nhan'].map }); const w = G.w, a = () => w.f[0], b = w.f[1]; let turn = Math.PI / 2 - .35, zoom = 1.9, demoT = 0, wait = 0; w.peace = true; w.live = true; G.actors[1] = new Actor(b, DOLL_LOOK); b.def.kit = null; b.slots = {}; b.weapon = null; b.immortal = true;
+// Màn hình chọn đường tu trong game: xem diễn thử chiêu rồi mới quyết. Xong thì chạy after.
+function cultivate(after) { const c = G.me; if (roster.has(c)) creator(c, after, true); else { menu(); creator(null); } }
+G.cultivate = after => { G.next = () => cultivate(after); };
+function creator(c, back, tu = false) {
+  const old = c, home = tu ? 'ngaBay' : RACES[c?.race || 'nhan'].map; setup('create', { me: c || { ...defaultChar(), look: { ...randomLook('nhan'), acc: 0 } }, map: home }); const w = G.w, a = () => w.f[0], b = w.f[1]; let turn = Math.PI / 2 - .35, zoom = 1.9, demoT = 0, wait = 0; w.peace = true; w.live = true; G.actors[1] = new Actor(b, DOLL_LOOK); b.def.kit = null; b.slots = {}; b.weapon = null; b.immortal = true;
   const rest = () => { demoT = 0; w.clearAir(); w.cine = null; w.slow = 0; b.gone = true; w.set(b, 'puppet'); b.x = b.y = 900; w.peace = true; const f = a(); Object.assign(f, { x: 0, y: 0, z: 0, vx: 0, vy: 0, a: turn, inv: 0, cd: {}, qi: 0, hp: f.hpMax }); f.buff = { ...f.buff, shield: 0, power: 0, haste: 0, armorT: 0, regen: 0, drain: 0 }; w.set(f, 'idle'); G.auto = null; G.mob = []; ui.cine(false); }; rest();
   const show = (q, kind, t) => {
     if (kind === 'tab') { zoom = { mat: 3.1, toc: 2.7, race: 1.9, yphuc: 2.1, dang: 2.1 }[t] || 1.9; if (demoT) rest(); if (['mat', 'toc', 'dang', 'yphuc', 'race'].includes(t)) turn = Math.PI / 2 - .35; a().a = turn; return; }
-    const want = RACES[q.race].map; if (kind === 'race' && stage.id !== want) { clearTimeout(wait); wait = setTimeout(() => { if (G.w === w) G.load(want); }, 40); }
-    G.me = q; if (demoT && kind !== 'kit') rest(); const f = makeFighter(fighterDef(q), a().x, a().y, a().a), ac = G.actors[0]; f.wi = 0; w.f[0] = f; ac.f = f; ac.look = buildLook(q); ac.hair = ac.tails = null; if (demoT) rest();
+    const want = tu ? home : RACES[q.race].map; if (kind === 'race' && stage.id !== want) { clearTimeout(wait); wait = setTimeout(() => { if (G.w === w) G.load(want); }, 40); }
+    G.me = q; if (demoT && kind !== 'kit') rest(); const f = makeFighter(fighterDef(q), a().x, a().y, a().a), ac = G.actors[0]; f.wi = 0; w.f[0] = f; ac.f = f; ac.look = buildLook(q); if (demoT) rest();
   };
   // Diễn thử: hiện một bù nhìn gỗ rồi ra chiêu thật lên nó
   const demo = (id, wp) => {
@@ -333,8 +337,8 @@ function creator(c, back) {
   };
   G.dir = (function* () { while (true) { const f = a(); if (demoT > 0 && --demoT === 0) rest(); G.focus = demoT ? { x: 0, y: -8, z: port ? 1.1 : 1.35, k: .16 } : { x: 0, y: -4 - (zoom > 2.4 ? 26 / G.view.K * G.view.Z * .55 : 14), z: zoom, k: .16 }; if (!demoT && spin) f.a = turn; yield; } })();
   let spin = null; const el = $('#stage'); el.onpointerdown = e => { if (G.mode === 'create' && !demoT) spin = { x: at(e).x, a: turn }; }; onpointermove = e => { if (spin) turn = spin.a - (at(e).x - spin.x) * .012; }; onpointerup = onpointercancel = () => { spin = null; };
-  openCreator($('#create'), { char: c, editing: !!c, show, demo, sfx: n => audio.play(n),
-    cancel: () => back ? back() : menu(),
+  openCreator($('#create'), { char: c, editing: !!c, tu, show, demo, sfx: n => audio.play(n),
+    cancel: () => back && !tu ? back() : tu && c.path ? back() : menu(),
     done(q) { if (old) { Object.assign(old, q); roster.save(old); return back ? back() : menu(); } if (!roster.add(q)) { menu(); return panel('Đầy chỗ', `Chỉ lưu được ${MAX_CHARS} nhân vật, hãy xoá bớt rồi tạo lại.`, [['Xem nhân vật', chars]], closePanel); } play('origin'); } });
   G.cut(); cam.z = zoom;
 }
@@ -345,7 +349,7 @@ function chapters() {
   panel('Cốt truyện', h('div', { className: 'rows' }, list.map(([id, q], i) => h('button', { className: 'row' + (i === at ? ' sel' : ''), disabled: i > c.stage, onclick: () => play(id) }, h('span', {}, h('b', {}, q.title(c)), h('span', { className: 'd' }, i > c.stage ? 'Xong phần trước mới mở.' : q.about(c))), i < c.stage && h('em', {}, 'Đã xong')))), [[c.stage > at ? 'Chơi lại' : 'Tiếp tục', () => play(list[at][0])]], closePanel);
 }
 // Bản đồ thế giới: chọn một nơi để tới dạo, đấu, hoặc làm tiếp cốt truyện
-const nextPlace = c => [RACES[c.race].map, PATHS[c.path].map, 'vanKiem'][Math.min(2, c.stage)];
+const nextPlace = c => [RACES[c.race].map, pathOf(c).map, 'vanKiem'][Math.min(2, c.stage)];
 function atlas(back) {
   const c = roster.cur, quest = c && nextPlace(c); let at = G.here || c?.at || quest || 'vanKiem'; if (!PLACES[at]) at = 'vanKiem';
   const info = h('div', { className: 'info' }), pins = h('div', { className: 'pins' }), cv = drawWorld(); cv.className = 'land';
@@ -365,7 +369,7 @@ function duelSetup() {
   panel('Đấu 1v1 với máy', [row('Độ khó', LEVEL, () => opt.level, k => { opt.level = k; store.set('level', k); }), row('Đối thủ', [['rand', 'Ngẫu nhiên'], ['tichNhan', 'Tịch Nhan'], ...others.map(c => [c.id, c.name])], () => pickDuel.foe, k => { pickDuel.foe = k; }), row('Map', [['rand', 'Ngẫu nhiên'], ...Object.entries(MAPS).map(([k, m]) => [k, m.name])], () => pickDuel.map, k => { pickDuel.map = k; })],
     [['Vào trận', () => { const ids = Object.keys(MAPS); start('duel', { level: opt.level, foe: pickDuel.foe === 'rand' ? randomChar() : NPC[pickDuel.foe] || others.find(c => c.id === pickDuel.foe) || randomChar(), map: pickDuel.map === 'rand' ? ids[Math.random() * ids.length | 0] : pickDuel.map }); }]], closePanel, 'wide');
 }
-$('#title').onclick = e => { const g = e.target.closest('button')?.dataset.go; if (!g) return; audio.unlock(); ({ duel: duelSetup, story: () => roster.cur ? chapters() : creator(null), train: () => start('train', { map: PATHS[mine().path].map }), map: () => atlas(closePanel), chars, help: () => help(closePanel) })[g](); };
+$('#title').onclick = e => { const g = e.target.closest('button')?.dataset.go; if (!g) return; audio.unlock(); ({ duel: duelSetup, story: () => roster.cur ? chapters() : creator(null), train: () => start('train', { map: pathOf(mine()).map }), map: () => atlas(closePanel), chars, help: () => help(closePanel) })[g](); };
 $('#drill').onclick = e => { if (e.target.dataset.m) { G.drill(e.target.dataset.m); e.target.blur(); } };
 $('#pause').onclick = pauseGame; $('#skip').onclick = () => { G.skip = true; };
 $('#talk').addEventListener('pointerdown', e => { if (!e.target.closest('#choices')) input.any = true; });
@@ -388,6 +392,7 @@ function syncDolls() {
 }
 function tick() {
   frame++; const w = G.w;
+  if (G.next) { const go = G.next; G.next = null; go(); return; }   // kịch bản nhờ đổi màn hình, làm ở đầu khung sau
   if (G.dir && G.dir.next().done) G.dir = null;
   if (G.w !== w) return;
   acc += G.slowmo * (w.slow > 0 && !w.cine ? .42 : 1);

@@ -163,7 +163,7 @@ export class Actor {
   // Tóc và dải lụa: chuỗi điểm kéo theo, bị gió thổi nhẹ
   chain(name, root, n, len, wind) {
     let c = this[name];
-    if (!c || Math.hypot(c[0][0] - root[0], c[0][1] - root[1]) > 60) c = this[name] = Array.from({ length: n }, (_, i) => [root[0], root[1], root[2] - i * len, root[0], root[1], root[2] - i * len]);
+    if (!c || c.length !== n || Math.hypot(c[0][0] - root[0], c[0][1] - root[1]) > 60) c = this[name] = Array.from({ length: n }, (_, i) => [root[0], root[1], root[2] - i * len, root[0], root[1], root[2] - i * len]);
     c[0][0] = root[0]; c[0][1] = root[1]; c[0][2] = root[2];
     for (let i = 1; i < n; i++) {
       const q = c[i], w = Math.sin(this.time * .06 + i * .7) * .05 + .06;

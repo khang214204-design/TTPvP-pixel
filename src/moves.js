@@ -81,6 +81,9 @@ export const MOVES = {
   loanVu: { name: 'Loạn Vũ Cuồng Phong', short: 'Loạn Vũ', icon: 'cyclone', desc: 'Gọi một cơn lốc lên chỗ đối thủ, hút và cắt liên tục.', type: 'skill', total: 40, cancel: 28, track: 14, cd: 540, anim: 'cast',
     zones: [{ t: 12, delay: 30, dur: 110, tick: 18, r: 42, kind: 'blue', dmg: 17, at: 'target', reach: 200, fx: 'cyclone', suck: .9, st: { slow: 20 } }] },
 
+  // ---------- Chưa nhập môn ----------
+  docSuc: { name: 'Dốc Hết Sức', short: 'Dốc Sức', icon: 'ult', desc: 'Chưa học ai, chỉ biết dồn hết sức vào một nhát.', type: 'ult', total: 74, cancel: 99, track: 26, armor: true, superArmor: true, lunge: [28, 38, 10], rush: true, resume: 44, anim: 'ult', vfx: 'dashcut', cine: 'cut',
+    hits: [hit(30, 'red', 240, 40, 0, arc(46, 100), { until: 38, ult: 'docSuc' })] },
   // ---------- Kiếm tu ----------
   kiemQuang: { name: 'Kiếm Quang', short: 'Kiếm Quang', icon: 'sword', desc: 'Đánh dấu một điểm, kiếm giáng từ trời. Không đỡ được.', type: 'skill', total: 34, cancel: 22, track: 14, cd: 600, anim: 's3',
     zones: [{ t: 14, delay: 40, r: 36, kind: 'red', dmg: 120, stun: 40, kb: 2, launch: true, at: 'target', reach: 190, fx: 'sword' }] },

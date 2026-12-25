@@ -3,12 +3,12 @@
 import { FIGHTERS, MOVES, WEAPONS } from './moves.js';
 import { freshBuff, makeFighter } from './sim.js';
 import { BOSS_LOOKS, DOLL_LOOK, NPC } from './look.js';
-import { PATHS, RACES, fighterDef, randomChar } from './chars.js';
+import { PATHS, RACES, fighterDef, pathOf, randomChar } from './chars.js';
 import { MAPS } from './maps.js';
 import { AI, LEVELS } from './ai.js';
 import { PAL } from './fx.js';
 import { CHAT, FOLK, NO_FIGHT, WANDER, heading, regionOf, roadsOf } from './world.js';
-import { KARMA_WORD, ORIGINS, RACE_WORD, TRIALS, WEAPON_WORD } from './origins.js';
+import { CROSS, KARMA_WORD, ORIGINS, RACE_WORD, TRIALS, WEAPON_WORD } from './origins.js';
 
 const face = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
 const puppet = (G, f, anim = 'calm') => { G.w.set(f, 'puppet'); f.anim = anim; f.vx = f.vy = 0; f.z = 0; };
@@ -151,7 +151,7 @@ export function* roam(G, { map: id, from }) {
     let leave = null; const spots = roadsOf(id).map(t => { const [x, y] = gate(t); return { x, y, h: 34, name: MAPS[t].name, go: t, *act() { leave = t; return true; } }; });
     // Tỉ thí ngay tại chỗ, đánh xong lại nói chuyện tiếp
     const spar = f => function* () {
-      yield* talk(G, [[f.key, f.word()]], cast); if (NO_FIGHT.includes(f.key)) return; G.skip = false;
+      yield* talk(G, [[f.key, f.word()]], cast); if (f.key === 'hangRong') { G.skip = false; if (yield* choose(G, f.who, G.me.path ? 'Muốn đổi đường tu à?' : 'Chọn đường tu chưa?', ['Để ta xem bảy tấm biển', 'Để khi khác'])) { G.skip = false; return; } G.cultivate(() => G.start('roam', { map: 'ngaBay' })); while (true) yield; } if (NO_FIGHT.includes(f.key)) return; G.skip = false;
       if (yield* choose(G, f.who, 'Thử sức một trận chứ?', ['Xin tỉ thí', 'Để khi khác'])) { G.skip = false; return; }
       const back = [f.x, f.y], q = face(a, f); w.peace = false; G.ui.peace(false); G.ui.goal(null); G.setFoe(f); f.x = a.x + Math.cos(q) * 90; f.y = a.y + Math.sin(q) * 90; w.bound(f); heal(a); heal(f); a.floor = f.floor = 1; a.anim = f.anim = 'salute'; a.a = q; f.a = q + Math.PI;
       G.focus = { x: (a.x + f.x) / 2, y: (a.y + f.y) / 2, z: 1.2, k: .08 }; yield* wait(G, 50); begin(G, 1); G.ui.toast('Đấu!'); const win = yield* fight(G, G.opt.level); w.live = false; for (let i = 0; i < 80; i++) yield; G.setMood(0);
@@ -180,7 +180,7 @@ function* origin(G, from = 0) {
     const T = O.thing, spots = O.npcs.map(n => ({ f: cast[n.key], x: n.x, y: n.y, name: cast[n.key].name, lines: n.lines, must: true })); spots.push({ x: T.x, y: T.y, h: T.h, name: T.name, lines: T.lines, gain: T.gain });
     yield* explore(G, O.goal, spots, cast);
     const C = O.choice, f = cast[C.by]; G.focus = { x: f.x, y: f.y - 6, z: 1.5, k: .07 }; G.shake = 6; G.sfx('gong'); yield* wait(G, 25);
-    const k = yield* choose(G, f.who, C.ask, C.opts); G.me.karma = k; G.roster.save(G.me); yield* talk(G, C.reply[k], cast); G.skip = false;
+    const k = yield* choose(G, f.who, C.ask, C.opts); G.me.karma = k; G.roster.save(G.me); yield* talk(G, C.reply[k], cast); G.skip = false; G.arm('Chọn vũ khí để đánh'); yield;
     // Kẻ địch đầu tiên
     const [fx, fy] = spot(G, a, 125), foe = cast[O.foe.key] = G.addNpc(O.foe.key, fx * 1.5, fy - 90); yield* scatter(G, [foe]);
     G.focus = { x: fx, y: fy, z: 1.3, k: .06 }; yield* walk(G, foe, fx, fy, 2); foe.a = face(foe, a); a.a = face(a, foe); yield* talk(G, O.foe.lines, cast);
@@ -199,12 +199,22 @@ function* origin(G, from = 0) {
   yield* finisher(G);
   let i = 0; for (const n of O.npcs) { const f = cast[n.key], q = -1.2 + i++ * .9; f.anim = 'calm'; f.x = a.x + Math.cos(q) * 54; f.y = a.y + Math.sin(q) * 54; const d = Math.hypot(f.x, f.y), m = G.stage.R - 16; if (d > m) { f.x *= m / d; f.y *= m / d; } f.a = face(f, a); f.ac.px = f.x; f.ac.py = f.y; }
   G.focus = { x: a.x, y: a.y - 20, z: 1.4, k: .06 }; yield* wait(G, 40); yield* talk(G, O.end, cast); G.skip = false; const p = PATHS[G.me.path];
-  yield* say(G, { name: '' }, `Từ ${map.name}, bạn đi về phía ${p.sect}.`); save(G, 1);
-  G.result('Hết phần khởi đầu', `Tiếp theo: thí luyện ${p.name.toLowerCase()} ở ${MAPS[p.map].name}.`, a, [['Tới nơi thí luyện', () => G.play('trial')], ['Chơi lại', () => G.play('origin')]]);
+  yield* say(G, { name: '' }, p ? `Từ ${map.name}, bạn đi về phía ${p.sect}.` : `Từ ${map.name}, con đường mòn dẫn bạn tới một ngã bảy giữa đồng.`); save(G, 1);
+  G.result('Hết phần khởi đầu', p ? `Tiếp theo: thí luyện ${p.name.toLowerCase()} ở ${MAPS[p.map].name}.` : 'Tiếp theo: Ngã Bảy, nơi bạn tự chọn đường tu.', a, [[p ? 'Tới nơi thí luyện' : 'Tới Ngã Bảy', () => G.play('trial')], ['Chơi lại', () => G.play('origin')]]);
+}
+
+// ---------- Ngã Bảy: tự chọn kiểu tu, linh căn, vũ khí và chiêu ----------
+function* crossroads(G, from) {
+  const w = G.w, a = w.f[0], cast = {}; G.setMood(0); w.f[1].gone = true; puppet(G, a); puppet(G, w.f[1]);
+  yield* travel(G, 'ngaBay', 'Ngã Bảy', from < 0 ? 'Đường đã chọn' : 'Vân Trung Châu'); cine(G, true); const n = cast.hangRong = G.addNpc('hangRong', 62, -74);
+  if (from < 0) { Object.assign(a, { x: 24, y: -36 }); a.a = face(a, n); n.a = face(n, a); G.cut(); yield* talk(G, CROSS.after, cast); G.skip = false; return; }
+  Object.assign(a, { x: -40, y: 170, a: -Math.PI / 2 }); G.focus = { x: 0, y: -90, z: 1 }; G.cut(); yield* wait(G, 50); G.focus = { x: 20, y: -30, z: 1.2, k: .035 }; yield* walk(G, a, 24, -36, 1.7); a.a = face(a, n); n.a = face(n, a);
+  yield* talk(G, CROSS.before, cast); G.skip = false; G.cultivate(() => G.play('trial', -1)); while (true) yield;
 }
 
 // ---------- Thí luyện theo kiểu tu ----------
 function* trial(G, from = 0) {
+  if (from < 0 || !PATHS[G.me.path]) yield* crossroads(G, from); G.extras = [];
   const w = G.w, a = w.f[0], p = PATHS[G.me.path], T = TRIALS[G.me.path], map = MAPS[p.map], cast = {}, lv = storyLevel(G); G.setMood(0);
   w.f[1].gone = true; puppet(G, a); puppet(G, w.f[1]); yield* travel(G, map.id, map.name, p.sect); cine(G, true); const m = cast[T.by] = G.addNpc(T.by, 26, -52), M = t => [T.by, t]; Object.assign(a, { x: -50, y: 150, a: -Math.PI / 2 });
   if (from < 1) {
@@ -232,7 +242,7 @@ function* trial(G, from = 0) {
 // ---------- Chương 1 ----------
 function* ch1(G, from = 0) {
   const w = G.w, a = w.f[0], lv = storyLevel(G), cast = {}; G.setMood(0); w.f[1].gone = true; puppet(G, a); puppet(G, w.f[1]);
-  yield* travel(G, 'vanKiem', 'Vấn Kiếm Đài', 'Chương 1: Kiếm ước'); cine(G, true); const r = cast.r = G.addNpc('tichNhan', 24, -70, -Math.PI / 2), p = PATHS[G.me.path]; let b = G.setFoe(r); G.extras = [];
+  yield* travel(G, 'vanKiem', 'Vấn Kiếm Đài', 'Chương 1: Kiếm ước'); cine(G, true); const r = cast.r = G.addNpc('tichNhan', 24, -70, -Math.PI / 2), p = pathOf(G.me); let b = G.setFoe(r); G.extras = [];
   if (from < 1) {
     heal(a); heal(b); b.hp = b.hpMax = 760; b.floor = 1; Object.assign(a, { x: -60, y: 190, a: -Math.PI / 2 });
     G.focus = { x: 60, y: -260, z: 1 }; G.cut(); yield* wait(G, 20); G.focus = { x: 24, y: -70, z: 1.25, k: .02 }; yield* wait(G, 110);
@@ -270,6 +280,6 @@ function* ch1(G, from = 0) {
 
 export const CHAPTERS = {
   origin: { title: c => 'Khởi đầu: ' + RACES[c.race].start, about: c => ORIGINS[c.race].about, run: origin },
-  trial: { title: c => 'Thí luyện: ' + MAPS[PATHS[c.path].map].name, about: c => `Học ba chiêu và tuyệt kỹ của ${PATHS[c.path].name.toLowerCase()}, rồi đấu với người dạy.`, run: trial },
+  trial: { title: c => c.path ? 'Thí luyện: ' + MAPS[PATHS[c.path].map].name : 'Ngã Bảy: Bảy đường tu', about: c => !c.path ? 'Tự chọn kiểu tu, linh căn, vũ khí và chiêu, rồi đi thí luyện.' : `Học ba chiêu và tuyệt kỹ của ${PATHS[c.path].name.toLowerCase()}, rồi đấu với người dạy.`, run: trial },
   ch1: { title: () => 'Chương 1: Kiếm ước', about: () => 'Vấn Kiếm Đài. Một người đợi ba năm, và thứ bị chôn bên dưới.', run: ch1 },
 };

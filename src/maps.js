@@ -5,6 +5,8 @@ import { hash, noise, rgb } from './px.js';
 const pal = s => s.split(' ').map(rgb);
 const DIRT = pal('#5a3a38 #7c5444 #a07254 #c49468 #e2ba84'), WATER = pal('#123048 #1c4c68 #2c7088 #54a0a8 #b0e4d8'), LAVA = pal('#7a1a18 #c03018 #f06820 #ffb040 #fff0a0'), SLAB = pal('#4c4858 #6c6876 #928e98 #b8b4b8 #dcd8d4');
 const TAU = Math.PI * 2;
+// Màu bảy tấm biển ở Ngã Bảy, theo chiều kim đồng hồ từ hướng bắc: kiếm, âm, pháp, ma, khôi lỗi, thể, trận
+const SEVEN = ['#d8ecff', '#7be0c8', '#8ab0ff', '#e04a4a', '#e0a050', '#c89868', '#f0e0a0'];
 const near = (x, w) => Math.abs(x) < w;
 // Đường mòn uốn nhẹ dọc theo một trục
 const trail = (u, v, w, s) => Math.abs(v + Math.sin(u * .02 + s) * 16) < w + (noise(u * .09, v * .09, 0, s) - .5) * 14;
@@ -69,6 +71,15 @@ export const MAPS = {
     },
     props: [['ribs', 60, -290], ['stele', -120, -226, 0, { snow: 1, col: '#80d8ff' }], ['house', -330, -150, 0, { snow: 1 }], ['crystal', 222, -120, 1, { col: '#90dcff' }], ['crystal', -226, -80, 3, { col: '#90dcff' }], ['crystal', 252, 70, 5, { col: '#90dcff' }]],
     ring: ['rock', 18, { k: .6, snow: 1 }], scatter: [['pine', 48, { snow: 1 }], ['rock', 16, { snow: 1 }], ['bush', 12, { snow: 1 }]] },
+
+  // Bảy lối mòn toả ra từ giữa, mỗi lối một tấm biển
+  ngaBay: { name: 'Ngã Bảy', kind: 'field', R: 232, base: pal('#3c5440 #5c7844 #8ca04c #bcc05c #e8dc84'), sky: '#80807c #a09c84 #c0b48c #dccc98 #f0dcA4 #f8ecc0 #fffae0', tint: [255, 242, 218], amb: 'leaf', scar: ['#5a3a38', '#e2ba84'], dust: '#f6e2b4 #d9b585 #a88a6a #7a6448',
+    ground(x, y, r) {
+      const k = Math.atan2(y, x) / TAU * 7 + 1.75, d = Math.abs(k - Math.round(k)) / 7 * TAU * r; if (r < 74 + noise(x * .06, y * .06, 0, 3) * 26 || d < 15 + (noise(x * .08, y * .08, 0, 5) - .5) * 14) return [DIRT, .35];
+      const f = hash(x, y, 31); if (f > .9965) return [250, 236, 150 + f * 60]; if (hash(x, y, 14) > .985) return [220, 200, 110];
+    },
+    props: [['stall', 96, -112], ['crate', 146, -116], ['tree', 128, -158, 3, {}], ...SEVEN.map((c, i) => ['sign', Math.cos(i / 7 * TAU - TAU / 4 + .13) * 178, Math.sin(i / 7 * TAU - TAU / 4 + .13) * 178, i, { col: c }])],
+    ring: ['bush', 20], scatter: [['haystack', 8, {}], ['tree', 18, { leaf: 'autumn' }], ['tree', 14, {}], ['bush', 22, { flower: 1 }], ['rock', 10, {}]] },
 
   // ---------- Nơi thí luyện của bảy kiểu tu ----------
   trung: { name: 'Tùng Tuyết Kiếm Trủng', kind: 'field', R: 226, base: pal('#5a3830 #80543c #a8764a #d0a05c #f0cc88'), sky: '#5a3850 #80485c #ac6460 #d48860 #f0b070 #ffd490 #fff0c0', tint: [255, 226, 200], amb: 'leaf', scar: ['#4a2c30', '#f8dca0'], dust: '#fce0a8 #d8a870 #a87850 #785040',

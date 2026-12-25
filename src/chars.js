@@ -34,6 +34,10 @@ export const PATHS = {
   maTu: { name: 'Ma tu', map: 'nguyet', skills: ['huyetTram', 'pheHon', 'cuongHuyet'], ult: 'huyetHai', mod: { steal: .05, hp: .95 }, good: 'Hút 5% sát thương thành máu, ít hơn 5% máu', desc: 'Đi đường tắt, trả giá bằng máu của mình.', sect: 'Huyết Nguyệt Giáo' },
 };
 
+// Nhân vật mới tạo chưa theo đường tu nào: chỉ có vũ khí và chiêu nhập môn. Người chơi tự chọn kiểu tu trong game.
+export const PHAM = { name: 'Chưa nhập môn', map: 'ngaBay', skills: [], ult: 'docSuc', mod: {}, sect: 'chưa vào môn phái nào' };
+export const pathOf = c => PATHS[c.path] || PHAM;
+
 export const ELEMENTS = {
   kim: { name: 'Kim', col: '#ffe08a', effect: 'Chiêu mạnh hơn 10% và phá thế Boss nhanh hơn' },
   moc: { name: 'Mộc', col: '#7be07a', effect: 'Chiêu trúng thì hồi máu bằng 20% sát thương' },
@@ -71,7 +75,7 @@ const TEN = [['Phong', 'Dạ', 'Trường Ca', 'Vô Trần', 'Cảnh', 'Thanh S�
 export const randomName = (body = 0, r = Math.random) => pick(HO, r) + ' ' + pick(TEN[body], r);
 
 export function defaultChar() {
-  return { v: 1, name: '', race: 'nhan', path: 'kiemTu', el: 'thuy', weapons: ['kiem', 'dao'], slots: null, stage: 0, karma: null,
+  return { v: 1, name: '', race: 'nhan', path: null, el: null, weapons: ['kiem', 'dao'], slots: null, stage: 0, karma: null,
     look: { body: 0, build: 1, tall: 1, skin: 1, face: 0, eyes: 0, eyeCol: 0, brow: 0, mouth: 0, mark: 0, markCol: 0, beard: 0, hair: 0, hairCol: 0, outfit: 0, coat: 0, sash: 0, acc: 0, feat: 0 } };
 }
 export function randomLook(race, r = Math.random) {
@@ -87,21 +91,21 @@ export function randomChar(r = Math.random) {
 }
 
 // Chiêu mang theo: ba ô tự chọn trong bộ của kiểu tu và các chiêu nhập môn
-export const skillPool = path => [...PATHS[path].skills, ...COMMON];
-export const defaultSlots = path => [PATHS[path].skills[0], PATHS[path].skills[1], 'linhDan'];
+export const skillPool = path => [...pathOf({ path }).skills, ...COMMON];
+export const defaultSlots = path => PATHS[path] ? [PATHS[path].skills[0], PATHS[path].skills[1], 'linhDan'] : ['linhDan', 'hoiXuan', 'chanKhi'];
 export const slotsOf = c => c.slots || defaultSlots(c.path);
 
 // Sửa dữ liệu hỏng hoặc bị chỉnh tay về giá trị hợp lệ. Trả về null khi không cứu được.
 export function cleanChar(c) {
   if (!c || typeof c !== 'object') return null;
   const d = defaultChar(), has = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), o = { ...d, look: { ...d.look } };
-  if (!has(RACES, c.race) || !has(PATHS, c.path)) return null;
-  o.race = c.race; o.path = c.path; if (has(ELEMENTS, c.el)) o.el = c.el;
+  const none = c.path === null || c.path === undefined; if (!has(RACES, c.race) || !none && !has(PATHS, c.path)) return null;
+  o.race = c.race; o.path = none ? null : c.path; o.el = has(ELEMENTS, c.el) ? c.el : none ? null : 'thuy';
   o.name = String(c.name ?? '').replace(/\s+/g, ' ').trim().slice(0, 18) || 'Vô Danh';
   if (Array.isArray(c.weapons) && has(WEAPONS, c.weapons[0]) && has(WEAPONS, c.weapons[1]) && c.weapons[0] !== c.weapons[1]) o.weapons = [c.weapons[0], c.weapons[1]];
   const pool = skillPool(o.path); if (Array.isArray(c.slots) && c.slots.length === 3 && c.slots.every(s => pool.includes(s)) && new Set(c.slots).size === 3) o.slots = [...c.slots];
   for (const k of LOOK_KEYS) { const n = c.look?.[k], max = k === 'feat' ? 3 : OPTS[k].length; if (Number.isInteger(n) && n >= 0 && n < max) o.look[k] = n; }
-  if (Number.isInteger(c.stage)) o.stage = Math.max(0, Math.min(3, c.stage)); if (c.karma === 0 || c.karma === 1) o.karma = c.karma;
+  if (Number.isInteger(c.stage)) o.stage = Math.max(0, Math.min(none ? 1 : 3, c.stage)); if (c.karma === 0 || c.karma === 1) o.karma = c.karma;
   if (typeof c.at === 'string') o.at = c.at.slice(0, 12);
   if (typeof c.id === 'string') o.id = c.id.slice(0, 24);
   return o;
@@ -110,13 +114,13 @@ export function cleanChar(c) {
 // Mã nhân vật: chuỗi ngắn để chép sang máy khác
 export function encodeChar(c) {
   const R = Object.keys(RACES), P = Object.keys(PATHS), E = Object.keys(ELEMENTS), W = Object.keys(WEAPONS), pool = skillPool(c.path);
-  const n = [1, R.indexOf(c.race), P.indexOf(c.path), E.indexOf(c.el), W.indexOf(c.weapons[0]), W.indexOf(c.weapons[1]), ...slotsOf(c).map(s => pool.indexOf(s)), c.stage | 0, c.karma ?? 2, ...LOOK_KEYS.map(k => c.look[k])];
+  const at = (a, k) => k ? a.indexOf(k) : 35, n = [1, R.indexOf(c.race), at(P, c.path), at(E, c.el), W.indexOf(c.weapons[0]), W.indexOf(c.weapons[1]), ...slotsOf(c).map(s => pool.indexOf(s)), c.stage | 0, c.karma ?? 2, ...LOOK_KEYS.map(k => c.look[k])];
   return 'TT' + n.map(x => x.toString(36)).join('') + '.' + [...new TextEncoder().encode(c.name)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 export function decodeChar(s) {
   const m = /^TT([0-9a-z]+)\.((?:[0-9a-f]{2})*)$/.exec(String(s).trim()); if (!m || m[1].length !== 11 + LOOK_KEYS.length) return null;
   const n = [...m[1]].map(x => parseInt(x, 36)); if (n[0] !== 1) return null;
-  const R = Object.keys(RACES), P = Object.keys(PATHS), E = Object.keys(ELEMENTS), W = Object.keys(WEAPONS), path = P[n[2]]; if (!path) return null;
+  const R = Object.keys(RACES), P = Object.keys(PATHS), E = Object.keys(ELEMENTS), W = Object.keys(WEAPONS), path = n[2] === 35 ? null : P[n[2]]; if (path === undefined) return null;
   const pool = skillPool(path), look = {}; LOOK_KEYS.forEach((k, i) => { look[k] = n[11 + i]; });
   return cleanChar({ race: R[n[1]], path, el: E[n[3]], weapons: [W[n[4]], W[n[5]]], slots: [pool[n[6]], pool[n[7]], pool[n[8]]], stage: n[9], karma: n[10], look, name: new TextDecoder().decode(Uint8Array.from((m[2].match(/../g) || []).map(h => parseInt(h, 16)))) });
 }
@@ -124,8 +128,8 @@ export function decodeChar(s) {
 // Biến nhân vật thành đấu sĩ cho luật trận đấu
 export function fighterDef(c, over = {}) {
   const mod = {};
-  for (const src of [RACES[c.race].mod, PATHS[c.path].mod]) for (const k in src) mod[k] = ['steal', 'parry', 'perfect', 'undying'].includes(k) ? (mod[k] || 0) + src[k] : (mod[k] ?? 1) * src[k];
+  for (const src of [RACES[c.race].mod, pathOf(c).mod]) for (const k in src) mod[k] = ['steal', 'parry', 'perfect', 'undying'].includes(k) ? (mod[k] || 0) + src[k] : (mod[k] ?? 1) * src[k];
   const [s3, s4, s5] = slotsOf(c);
-  return { id: 'char', name: c.name, char: c, hp: Math.round(1000 * (mod.hp ?? 1)), r: 11, speed: 1.9, el: c.el, mod, kit: { weapons: [...c.weapons], s3, s4, s5, ult: PATHS[c.path].ult }, ...over };
+  return { id: 'char', name: c.name, char: c, hp: Math.round(1000 * (mod.hp ?? 1)), r: 11, speed: 1.9, el: c.el, mod, kit: { weapons: [...c.weapons], s3, s4, s5, ult: pathOf(c).ult }, ...over };
 }
-for (const p of Object.values(PATHS)) for (const s of [...p.skills, p.ult]) if (!MOVES[s]) throw new Error('Thiếu chiêu ' + s);
+for (const p of [...Object.values(PATHS), PHAM]) for (const s of [...p.skills, p.ult]) if (!MOVES[s]) throw new Error('Thiếu chiêu ' + s);

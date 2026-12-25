@@ -30,6 +30,8 @@ export const NPC = {
   truongThon: npc('nhan', { build: 0, tall: 0, skin: 2, face: 2, eyes: 5, brow: 4, beard: 3, hair: 0, hairCol: 4, coat: 11, sash: 3 }, { name: 'Trưởng thôn Lâm' }),
   aNiem: npc('nhan', { body: 1, build: 0, tall: 0, face: 1, eyes: 2, eyeCol: 0, mouth: 5, hair: 4, hairCol: 1, coat: 9, sash: 3, outfit: 1, mark: 9 }, { name: 'A Niệm' }),
   sonTac: npc('nhan', { build: 2, skin: 3, face: 2, eyes: 3, brow: 2, mouth: 3, mark: 2, beard: 4, hair: 3, hairCol: 1, outfit: 1, coat: 11, sash: 0 }, { name: 'Sơn tặc Hắc Phong', el: 'tho', path: 'theTu', weapons: ['dao', 'quyen'] }),
+  // Ngã Bảy
+  hangRong: npc('nhan', { tall: 0, skin: 2, face: 1, eyes: 5, brow: 2, mouth: 1, beard: 1, hair: 3, hairCol: 5, outfit: 0, coat: 6, sash: 2, acc: 1 }, { name: 'Người bán hàng rong' }),
   // Trúc lâm
   lao: npc('yeu', { tall: 0, skin: 1, face: 1, eyes: 5, brow: 2, beard: 1, hair: 8, hairCol: 5, coat: 4, outfit: 0, feat: 1 }, { name: 'Lão Miêu' }),
   tieuTho: npc('yeu', { body: 1, tall: 0, build: 0, skin: 0, face: 1, eyes: 2, eyeCol: 3, mouth: 5, hair: 9, hairCol: 4, coat: 8, sash: 7, outfit: 1, mark: 9, feat: 2 }, { name: 'Tiểu Thỏ' }),
