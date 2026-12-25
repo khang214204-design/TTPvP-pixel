@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nghe thử nhạc TTPvP</title>
+<meta name="claude:search" content="Trang nghe thử nhạc và tiếng động của một game pixel tu tiên. Bấm để nghe nhạc từng vực, nhạc giao đấu, nhạc Boss, tiếng vũ khí và chiêu, đánh dấu Thích hoặc Chưa ổn rồi chép góp ý. Có tranh phong cảnh pixel đổi theo bài đang phát.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14202c;--card:#1d2f3f;--ink:#f3ecd8;--dim:#b3c0c4;--gold:#f2c14e;--good:#8fe0a4;--bad:#ff9a8a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;padding-bottom:190px}
+header{position:relative}
+#scene{display:block;width:100%;height:clamp(220px,46vw,420px);image-rendering:pixelated;object-fit:cover;background:#26384a}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,#0d1620d0)}
+.wrap,.cap>div{max-width:1080px;margin:0 auto}
+.wrap{padding:0 16px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0;font-weight:700}
+h2{font-size:24px;margin:36px 0 4px;line-height:1.2}
+p{margin:4px 0 12px;max-width:66ch}.dim{color:var(--dim)}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid #34506a;border-radius:4px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on{background:var(--gold);color:#22180a;border-color:var(--gold);font-weight:600}
+button.like::after{content:' ✓';color:var(--good)}button.bad::after{content:' ✗';color:var(--bad)}button.on::after{color:inherit!important}
+#songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+#songs button{text-align:left;padding:12px 14px}#songs b{display:inline}#songs small{display:block;font-size:14px;font-weight:400;opacity:.82}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+h3{font-size:16px;margin:14px 0 2px;color:var(--dim);font-weight:600}
+label{display:flex;gap:12px;align-items:center;max-width:460px;min-height:44px}label span{flex:0 0 96px}input[type=range]{flex:1;accent-color:var(--gold);height:32px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#0d1620;border-top:2px solid var(--gold);padding:10px 16px max(10px,env(safe-area-inset-bottom));z-index:5}
+#bar .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#now{flex:1 1 180px;font-weight:600}
+#bar textarea{width:100%;height:44px;margin-top:8px;font:16px/1.3 inherit;font-family:inherit;color:inherit;background:var(--card);border:2px solid #34506a;border-radius:4px;padding:9px;resize:none}
+#out{display:none;height:120px!important}
+@media(max-width:600px){#now{flex-basis:100%}#bar .top button{flex:1}}
+#msg{color:var(--gold);font-size:15px}
+</style></head><body>
+<header><canvas id="scene" width="240" height="110" role="img" aria-label="Tranh pixel phong cảnh của vùng đang phát nhạc"></canvas>
+<div class="cap"><div><h1>Nghe thử nhạc và âm thanh</h1><div id="msg" role="status">Bấm một bài bên dưới để nghe. Nên bật to loa hoặc đeo tai nghe.</div></div></div></header>
+<main class="wrap">
+<h2>Nhạc nền</h2><p class="dim">Mỗi bài dài gần một phút rồi tự lặp. Bấm lần nữa để tắt.</p><div id="songs"></div>
+<h2>Nghe như trong game</h2><p class="dim">Chọn nơi đang đứng, rồi chuyển giữa đi dạo và đánh nhau. Mỗi nơi có tiếng gió, nước, côn trùng riêng.</p>
+<div class="row" id="places"></div><div class="row" id="moods"></div>
+<label><span>Nhạc</span><input type="range" id="vMus" min="0" max="1.5" step=".05" value="1"></label><label><span>Tiếng động</span><input type="range" id="vSfx" min="0" max="1.5" step=".05" value="1"></label>
+<h2>Tiếng động</h2><p class="dim">Bấm nhiều lần sẽ nghe hơi khác nhau, để đánh liên tục không bị nhàm.</p><div id="sfx"></div>
+<h2>Nguồn âm thanh</h2><p>Các giai điệu đều tự viết. Đàn tranh, đàn hạc, sáo dọc, cồng, trống, chuông, đe là tiếng thu thật của Versilian Community Sample Library (CC0, dùng tự do). Đàn nhị, sáo ngang, tỳ bà, dàn dây, hợp xướng lấy từ bộ FluidR3 GM của Frank Wen (giấy phép MIT, dùng được trong game bán ra, chỉ cần kèm ghi chú bản quyền). Tiếng gió, nước, lửa và tiếng xé gió là âm tự tổng hợp.</p>
+</main>
+<div id="bar"><div class="top"><span id="now">Chưa nghe gì</span><button id="like">Thích</button><button id="bad">Chưa ổn</button><button id="copy">Chép góp ý</button></div><textarea id="note" aria-label="Ghi chú cho tiếng vừa nghe" placeholder="Ghi chú, ví dụ: chậm quá, trống to quá"></textarea><textarea id="out" readonly aria-label="Góp ý để chép tay"></textarea></div>
+<script type="module">
+import * as au from './src/sound.js';
+const $ = s => document.querySelector(s), el = (t, x, c) => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
+// [mã, tên, mô tả, map đại diện, trạng thái, Boss]
+const SONGS = [['trung', 'Vân Trung Châu', 'Làng quê, sáng sủa: sáo, đàn tranh, đàn nhị', 'thon', 0], ['bac', 'Hàn Uyên Bắc Cảnh', 'Đồng tuyết mênh mông, rất thưa', 'tuyet', 0], ['dong', 'Thanh Mộc Đông Vực', 'Rừng trúc, hồ sen, nhịp ba chậm', 'sen', 0], ['tay', 'Kim Thạch Tây Mạc', 'Đá và gió, tỳ bà với trống da', 'coc', 0], ['nam', 'Xích Diễm Nam Cương', 'Dung nham, ma tộc, nặng và gằn', 'ma', 0], ['minh', 'U Minh Hải', 'Bến đò người chết, lạnh và vắng', 'minh', 0], ['dau', 'Đấu tay đôi', 'Nhanh, đàn tranh chạy, trống dồn', 'vanKiem', 1], ['boss', 'Boss tà khí', 'Hợp xướng, kèn, trống dồn', 'vanKiem', 2, 'boss'], ['nang', 'Boss đá, rối gỗ, dung nham', 'Chậm và nặng, có tiếng đe', 'xuong', 2, 'thach']];
+const PLACES = { thon: 'Làng dưới hoa', vanKiem: 'Vấn Kiếm Đài', dan: 'Đàn ngũ hành', trung: 'Mộ kiếm', tuyet: 'Đồng tuyết', truc: 'Rừng trúc', sen: 'Hồ sen', ho: 'Hồ đêm', coc: 'Thung lũng đá', dothi: 'Bàn cờ', xuong: 'Xưởng rối', ma: 'Vực dung nham', nguyet: 'Vách trăng đỏ', minh: 'Bến U Minh' };
+const SFX = { 'Vung vũ khí': [['swing', 'Kiếm', 0, 'kiem'], ['swing', 'Đao', 0, 'dao'], ['swing', 'Thương', 0, 'thuong'], ['swing', 'Song kiếm', 0, 'song'], ['swing', 'Quyền', 0, 'quyen'], ['swing', 'Quạt', 0, 'quat'], ['swing', 'Đòn nặng', true]],
+  'Trúng đòn và phòng thủ': [['hit', 'Trúng'], ['punch', 'Đấm'], ['heavy', 'Trúng nặng'], ['cut', 'Chém liên hoàn'], ['block', 'Đỡ'], ['parry', 'Parry'], ['guard', 'Thủ thế'], ['crack', 'Vỡ thế'], ['dash', 'Né'], ['perfect', 'Né chuẩn'], ['break', 'Thoát thân'], ['blink', 'Dịch chuyển'], ['step', 'Bước chân']],
+  'Báo chiêu của địch': [['tellBlue', 'Xanh, đỡ được'], ['tellRed', 'Đỏ, phải né']],
+  'Chiêu': [['sword', 'Kiếm khí'], ['bolt', 'Sét'], ['slam', 'Dậm đất'], ['ring', 'Sóng chấn'], ['shot', 'Phi khí'], ['cast', 'Vận công'], ['flute', 'Sáo'], ['heal', 'Hồi máu'], ['shield', 'Khiên'], ['buff', 'Tăng lực'], ['swap', 'Đổi vũ khí'], ['doll', 'Khôi lỗi'], ['ult', 'Tuyệt kỹ']],
+  'Năm hành (mới)': [['cast', 'Kim', 'kim'], ['cast', 'Mộc', 'moc'], ['cast', 'Thủy', 'thuy'], ['cast', 'Hỏa', 'hoa'], ['cast', 'Thổ', 'tho']],
+  'Kết quả và giao diện': [['gong', 'Cồng vào trận'], ['ko', 'Hạ gục'], ['win', 'Thắng (mới)'], ['lose', 'Thua (mới)'], ['dotpha', 'Đột phá (mới)'], ['ui', 'Bấm nút'], ['no', 'Không được'], ['talk', 'Chữ chạy']] };
+let song = null, place = 'thon', mood = 0, item = null, marks = {};
+try { marks = JSON.parse(localStorage.getItem('ttpvp-nghe-thu')) || {}; } catch {}
+const nodes = {};
+const paint = () => { for (const [k, b] of Object.entries(nodes)) { b.classList.toggle('like', marks[k]?.v === 'Thích'); b.classList.toggle('bad', marks[k]?.v === 'Chưa ổn'); } const m = marks[item] || {}; $('#like').classList.toggle('on', m.v === 'Thích'); $('#bad').classList.toggle('on', m.v === 'Chưa ổn'); };
+const save = () => { try { localStorage.setItem('ttpvp-nghe-thu', JSON.stringify(marks)); } catch {} paint(); };
+const pick = name => { item = name; $('#now').textContent = 'Vừa nghe: ' + name; $('#note').value = marks[name]?.n || ''; $('#out').style.display = 'none'; paint(); };
+const on = (box, i) => [...box.children].forEach((b, j) => b.classList.toggle('on', j === i));
+function sync() { on($('#songs'), song ? SONGS.indexOf(song) : -1); on($('#places'), song ? Object.keys(PLACES).indexOf(place) : -1); on($('#moods'), song ? mood : -1); }
+let loading = false;
+let listen = function (s, p, m, boss) { song = s; place = p; mood = m; au.setPlace(p); if (boss) au.setBoss(boss); au.setMood(m); au.unlock(); au.pause(false); loading = true; say('Đang tải nhạc...'); sync(); };
+const say = t => { if ($('#msg').textContent !== t) $('#msg').textContent = t; };
+function stop() { song = null; au.pause(true); sync(); say('Đã tắt nhạc.'); }
+for (const s of SONGS) { const b = document.createElement('button'), h = el('b', s[1]); b.append(h, el('small', s[2])); b.onclick = () => { if (song === s) return stop(); listen(s, s[3], s[4], s[5]); pick(s[1]); }; nodes[s[1]] = h; h.className = ''; $('#songs').append(b); }
+const byState = () => mood === 1 ? SONGS[6] : mood === 2 ? (place === 'xuong' || place === 'ma' || place === 'coc' || place === 'sen' ? SONGS[8] : SONGS[7]) : SONGS.find(s => s[0] === au.PLACE[place][0]);
+const go = () => { const s = byState(); listen(s, place, mood, s[5]); pick(mood ? s[1] : `${s[1]}, ở ${PLACES[place]}`); };
+for (const [k, n] of Object.entries(PLACES)) { const b = el('button', n); b.onclick = () => { place = k; go(); }; $('#places').append(b); }
+['Đi dạo', 'Giao đấu', 'Boss'].forEach((n, i) => { const b = el('button', n); b.onclick = () => { mood = i; go(); }; $('#moods').append(b); });
+
+for (const [g, list] of Object.entries(SFX)) { const r = el('div', '', 'row'); for (const [n, t, a, w] of list) { const b = el('button', t), name = `${t} (${g.replace(' (mới)', '').toLowerCase()})`; nodes[name] = b; b.onclick = () => { pick(name); vol(); au.unlock(); au.pause(false); let n0 = 0; const f = () => { const p = au.playing(); if (p.sfx && p.state === 'running') au.play(n, a, w); else if (n0++ < 100) setTimeout(f, 80); }; f(); }; r.append(b); } $('#sfx').append(el('h3', g), r); }
+const vol = () => au.setVolume(song ? +$('#vMus').value : 0, +$('#vSfx').value, song ? +$('#vSfx').value : 0); $('#vMus').oninput = $('#vSfx').oninput = vol;
+const listen0 = listen; listen = (...a) => { listen0(...a); vol(); };
+const mark = v => { if (!item) return; const m = marks[item] ||= {}; m.v = m.v === v ? '' : v; save(); }; $('#like').onclick = () => mark('Thích'); $('#bad').onclick = () => mark('Chưa ổn');
+$('#note').oninput = e => { if (!item) return; (marks[item] ||= {}).n = e.target.value; save(); };
+$('#copy').onclick = async () => {
+  const L = Object.entries(marks).filter(([, m]) => m.v || m.n).map(([k, m]) => `- ${k}: ${[m.v, m.n].filter(Boolean).join(', ')}`), t = L.length ? 'Góp ý âm thanh:\n' + L.join('\n') : '';
+  if (!t) { $('#now').textContent = 'Chưa có góp ý nào để chép'; return; }
+  try { await navigator.clipboard.writeText(t); $('#now').textContent = 'Đã chép, dán vào khung chat là được'; } catch { const o = $('#out'); o.style.display = 'block'; o.value = t; o.focus(); o.select(); $('#now').textContent = 'Giữ vào ô bên dưới để chép'; }
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) au.pause(true); else if (song) au.pause(false); });
+paint(); sync();
+// ---------- Tranh pixel: trời, trăng, ba lớp núi, hạt bay, đổi màu theo vùng và nhún theo nhạc ----------
+const PAL = { trung: ['#7cc0d8', '#f8e0b0', '#5c9050', '#3c6c48', '#28483c', '#ffb8cc', '#fff0c0'], bac: ['#5878a8', '#d0e0f0', '#a8c0dc', '#7890b4', '#48608c', '#ffffff', '#f0f8ff'], dong: ['#2c6c6c', '#c0e8c0', '#54a070', '#2c7458', '#143c38', '#d8ffa0', '#f0ffd8'], tay: ['#d89858', '#f8e0a0', '#b88858', '#8c6040', '#54382c', '#ffe8b0', '#fff4d0'], nam: ['#401824', '#e05830', '#8c3830', '#582030', '#280e1c', '#ffa040', '#ff6040'], minh: ['#141030', '#4c4c84', '#383058', '#201c38', '#100c20', '#70c8ff', '#b0d0ff'], dau: ['#c85850', '#ffd078', '#88485c', '#543050', '#281c38', '#ffe0a0', '#fff0b0'], boss: ['#200c24', '#a82848', '#58183c', '#34102c', '#14081a', '#ff5070', '#ff3050'], nang: ['#2c2830', '#c07840', '#6c4c40', '#443438', '#201a20', '#ffb050', '#ffc070'] };
+const cv = $('#scene'), c = cv.getContext('2d'), W = 240, H = 110, still = matchMedia('(prefers-reduced-motion: reduce)').matches, h = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5; return x - Math.floor(x); }, ns = (x, s) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return h(i, s) * (1 - u) + h(i + 1, s) * u; };
+const rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; let T = 0, pal = PAL.trung.map(rgb), prev = 0;
+function draw(now) {
+  requestAnimationFrame(draw); if (now - prev < 48) return; prev = now; if (!still) T++;
+  if (loading) { const p = au.playing(); if (song && p.music && !p.wait) { loading = false; say('Đang phát: ' + song[1]); } }
+  const to = PAL[song?.[0] || 'trung']; pal = pal.map((p, i) => { const q = rgb(to[i]); return p.map((v, j) => v + (q[j] - v) * .12); });
+  const m = song ? au.meter() : null, band = (a, b) => { if (!m) return 0; let s = 0; for (let i = a; i < b; i++) s += m[i]; return s / (b - a) / 255; }, lo = band(0, 4), col = p => `rgb(${p.map(Math.round)})`;
+  const im = c.createImageData(W, H), d = im.data; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = Math.min(1, y / 74), q = Math.min(1, Math.floor(k * 7 + B4[(y & 3) * 4 + (x & 3)] / 16) / 7), i = (y * W + x) * 4; for (let j = 0; j < 3; j++) d[i + j] = pal[0][j] + (pal[1][j] - pal[0][j]) * q; d[i + 3] = 255; } c.putImageData(im, 0, 0);
+  c.fillStyle = col(pal[6]); const r = 11 + Math.round(lo * 3); for (let y = -r; y <= r; y++) { const w = Math.floor(Math.sqrt(r * r - y * y)); c.fillRect(178 - w, 26 + y, w * 2, 1); }
+  for (let l = 0; l < 3; l++) { c.fillStyle = col(pal[2 + l]); for (let x = 0; x < W; x += 2) { const u = (x + T * (l + 1) * .08) / (34 - l * 5), b = m ? m[2 + Math.floor(x / W * 46)] / 255 : 0, y = H - 18 + l * 7 - ns(u, l + 1) * (46 - l * 14) - ns(u * 3.1, l + 9) * 8 - (l === 1 ? b * 16 : 0); c.fillRect(x, Math.round(y), 2, H); } }
+  c.fillStyle = col(pal[5]); for (let i = 0; i < 46; i++) { const up = song && ['nam', 'dong', 'minh', 'boss', 'nang'].includes(song[0]) ? -1 : 1, y = ((h(i, 1) * H + up * T * (.25 + h(i, 2) * .5)) % H + H) % H, x = ((h(i, 3) * W + T * .3 + Math.sin(T * .04 + i) * 5) % W + W) % W; c.fillRect(Math.round(x), Math.round(y), h(i, 4) > .7 ? 2 : 1, 1); }
+}
+requestAnimationFrame(draw);
+</script></body></html>
