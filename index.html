@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>TTPvP Pixel: đấu kiếm 1v1</title>
+<meta name="claude:search" content="Game đối kháng pixel tu tiên chơi trên trình duyệt: đấu kiếm 1v1 với máy trên đài đá giữa biển mây lúc hoàng hôn. Có combo, lướt né, parry, ba chiêu và tuyệt kỹ, một chương truyện ngắn có Boss, và chế độ tập chiêu. Chơi bằng bàn phím hoặc cảm ứng.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu">
+<main id="stage"><canvas id="cv"></canvas></main>
+<div id="flash"></div>
+<div class="bar top"></div><div class="bar bot"></div>
+
+<section id="hud" aria-label="Thông tin trận đấu">
+  <div class="side me"><b class="nm"></b><div class="hp"><i class="lag"></i><i class="now"></i></div><div class="sub"><span class="sta"></span><span class="brk" title="Thoát thân">Thoát thân</span></div></div>
+  <div class="mid"><div id="pips"></div><button id="pause" aria-label="Tạm dừng"><i></i><i></i></button></div>
+  <div class="side foe"><b class="nm"></b><div class="hp"><i class="lag"></i><i class="now"></i></div><div class="pos"><i></i></div><div class="sub"><span class="sta"></span><span class="brk">Thoát thân</span></div></div>
+</section>
+
+<div id="combo"><b></b><span>liên hoàn</span></div>
+<div id="toast" role="status"></div>
+<div id="big"></div>
+<div id="hint"></div>
+
+<div id="stickbase"><div id="knob"></div></div>
+<nav id="pad" aria-label="Nút chiêu">
+  <button data-k="atk"><canvas width="12" height="12"></canvas><span>Đánh</span><kbd>J</kbd></button>
+  <button data-k="guard"><canvas width="12" height="12"></canvas><span>Đỡ</span><kbd>K</kbd></button>
+  <button data-k="dash"><canvas width="12" height="12"></canvas><span>Né</span><kbd>L</kbd></button>
+  <button data-k="s1"><canvas width="12" height="12"></canvas><span>Trảm Nguyệt</span><kbd>U</kbd></button>
+  <button data-k="s2"><canvas width="12" height="12"></canvas><span>Hồi Phong</span><kbd>I</kbd></button>
+  <button data-k="s3"><canvas width="12" height="12"></canvas><span>Kiếm Quang</span><kbd>O</kbd></button>
+  <button data-k="ult"><canvas width="12" height="12"></canvas><span>Tuyệt kỹ</span><kbd>H</kbd></button>
+</nav>
+
+<div id="drill"><button data-m="idle">Đứng yên</button><button data-m="guard">Giơ đỡ</button><button data-m="light">Đánh thường</button><button data-m="skill">Tung chiêu</button><button data-m="fight">Đấu thật</button></div>
+
+<div id="talk"><b></b><p></p><small>Bấm để tiếp</small></div>
+<button id="skip">Bỏ qua cảnh</button>
+
+<section id="title">
+  <h1>TTPvP Pixel</h1>
+  <p>Bản chơi thử đấu kiếm 1v1</p>
+  <div class="menu">
+    <button class="main" data-go="duel">Đấu 1v1 với máy</button>
+    <div class="seg" id="level" role="group" aria-label="Độ khó"><button data-l="easy">Dễ</button><button data-l="normal">Vừa</button><button data-l="hard">Khó</button></div>
+    <button data-go="story">Chương 1: Kiếm ước</button>
+    <button data-go="train">Tập chiêu</button>
+    <button data-go="help">Cách chơi</button>
+  </div>
+</section>
+
+<section id="panel" class="sheet"><div class="box">
+  <h2></h2><div class="body"></div><div class="acts"></div>
+  <div class="opts"><button data-o="sound"></button><button data-o="view"></button><button data-o="calm"></button><button data-o="full"></button></div>
+</div></section>
+
+<template id="helpT">
+  <ul class="tells">
+    <li><i class="ic blue"></i><b>Chiêu xanh</b> Giữ Đỡ để chặn. Bấm Đỡ ngay lúc vòng khép lại là parry, đối thủ sẽ choáng.</li>
+    <li><i class="ic red"></i><b>Chiêu đỏ</b> Không đỡ được. Lướt né, hoặc ra khỏi vòng đỏ.</li>
+    <li><i class="ic plain"></i><b>Đánh thường</b> Phá được thế giữ đỡ, nhưng thua chiêu.</li>
+  </ul>
+  <dl>
+    <div><dt>Combo</dt><dd>Đánh 4 lần liên tiếp. Trúng rồi thì bấm chiêu để nối.</dd></div>
+    <div><dt>Né chuẩn</dt><dd>Lướt đúng lúc đòn tới: thời gian chậm lại, được trả thể lực.</dd></div>
+    <div><dt>Thoát thân</dt><dd>Đang bị combo thì bấm Né. Tốn 2 thể lực, 9 giây hồi.</dd></div>
+    <div><dt>Tuyệt kỹ</dt><dd>Đầy kiếm ý mới dùng được. Đối thủ vẫn né được nhát mở đầu.</dd></div>
+  </dl>
+  <p class="keys">Bàn phím: <kbd>WASD</kbd> đi, <kbd>J</kbd> đánh, <kbd>K</kbd> đỡ, <kbd>L</kbd> hoặc <kbd>Space</kbd> né, <kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd> chiêu, <kbd>H</kbd> tuyệt kỹ. Chuột trái đánh, chuột phải đỡ.</p>
+  <p class="touchkeys">Điện thoại: đặt ngón cái trái lên màn hình để đi, bấm nút bên phải để đánh. Cầm ngang sẽ thấy sân rộng hơn.</p>
+</template>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
