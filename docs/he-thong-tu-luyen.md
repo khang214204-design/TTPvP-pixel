@@ -6,7 +6,7 @@ Một hệ tu tiên gọn cho game pixel cần năm trục: **cảnh giới** m�
 
 Mỗi truyện và game tự đặt luật riêng, nên các bảng dưới là quy ước phổ biến, không phải chuẩn chung. Phần ghi “đề xuất” là ý của người viết, chưa được chốt.
 
-Tông môn, chủng tộc, yêu thú, nghề phụ, trận pháp, kiếp nạn và mô típ truyện nằm ở [Thế giới truyện](the-gioi-truyen.md).
+Tông môn, chủng tộc, yêu thú, nghề phụ, trận pháp, kiếp nạn và mô típ truyện nằm ở [Thế giới truyện](the-gioi-truyen.md). Bảng chi tiết để tạo nhân vật nằm ở [Tộc, phái, kiểu tu](toc-phai-kieu-tu.md). Ý lạ từ truyện ít nổi tiếng nằm ở [Ý tưởng từ các bộ truyện](y-tuong-tu-truyen.md).
 
 ## Cảnh giới
 

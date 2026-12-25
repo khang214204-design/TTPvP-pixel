@@ -6,6 +6,8 @@ Truyện tu tiên xoay quanh một vòng: thiếu tài nguyên, đi tranh cơ du
 
 Nội dung được gom từ bài giải nghĩa, bài tổng hợp và trang về thể loại, không phải từ việc đọc trọn các bộ truyện. Ý có link là lấy từ nguồn đó. Ý không có link là hiểu biết chung về thể loại. Cột “Dùng trong game” là đề xuất.
 
+Bảng chi tiết từng tộc, từng phái, từng kiểu tu và vũ khí nằm ở [Tộc, phái, kiểu tu](toc-phai-kieu-tu.md).
+
 ## Các giới
 
 ```mermaid
@@ -61,6 +63,7 @@ Trong game, ba tông môn với màu áo và lối đánh riêng là đủ để
 | Phù tu, trận tu | [Vẽ bùa, bày trận](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy) | Đặt bẫy, giữ vùng |
 | Âm tu | [Dùng âm thanh đánh vào tâm trí](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy) | Sóng âm lan tròn, làm rối |
 | Ngự thú sư | [Thuần và điều khiển thú](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy) | Đánh cùng linh thú |
+| Khôi lỗi sư | Chế tạo và điều khiển con rối chiến đấu | Thả khôi lỗi đánh thay, bản thân yếu |
 | Phật tu | [Phòng thủ mạnh, tụng kinh](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy) | Khiên, hỗ trợ |
 | Cổ tu, độc tu | [Dùng trùng, độc và lời nguyền](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy) | Sát thương theo thời gian |
 | Ma tu, quỷ tu | Dùng ma khí, hồn phách | Mạnh nhưng tự mất máu |
@@ -109,6 +112,13 @@ Trong game, đây là mẫu tốt cho đặc điểm khởi đầu: mỗi đặc
 | Ngự thú sư | Linh thú | Thú đi theo |
 | Linh thực sư | Linh thảo, linh điền | Vườn trong động phủ |
 | Khôi lỗi sư | Con rối chiến đấu | Đối thủ máy để tập |
+
+Truyện còn gọi chung là [“bách nghệ”](https://wap.zol.com.cn/ask/x_33382200.html). Các nghề khác hợp làm nhân vật trong làng hoặc nhiệm vụ:
+
+- **Chế tác:** linh trù (nấu ăn), ủ rượu, chế hương, may pháp y, cơ quan.
+- **Tri thức:** bói toán, phong thủy tìm linh mạch, giám định bảo vật, y thuật.
+- **Nghệ thuật:** thư pháp, vẽ tranh, đàn, cờ.
+- **Bị kiêng kỵ:** luyện thi, nuôi cổ trùng, vu thuật nguyền rủa.
 
 ## Trận pháp
 
