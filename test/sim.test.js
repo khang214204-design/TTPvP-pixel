@@ -14,7 +14,7 @@ test('bấm đánh liên tục ra đủ 4 nhát rồi đánh ngã', () => {
   const w = duel(), ev = run(w, 90, i => press({ atk: i % 6 === 0 }));
   assert.equal(ev.filter(e => e.type === 'hit').length >= 4, true);
   assert.equal(w.f[0].stats.maxCombo, 4);
-  assert.ok(ev.some(e => e.type === 'start' && e.id === 'l4'));
+  assert.ok(ev.some(e => e.type === 'start' && e.id === 'kiem4'));
 });
 test('đỡ đúng lúc thành parry và làm đối thủ choáng', () => {
   const w = duel(60), ev = run(w, 40, once('s1', 0), i => press({ guard: i >= 16 }));
@@ -51,13 +51,13 @@ test('hết thể lực thì không lướt được', () => {
 });
 test('combo nào rồi cũng kết thúc', () => {
   const w = duel(); w.f[1].immortal = true; let max = 0;
-  run(w, 1500, i => { max = Math.max(max, w.f[1].taken); w.f[0].cd.s1 = w.f[0].cd.s2 = 0; return press({ atk: i % 5 === 0, s1: i % 37 === 0, s2: i % 53 === 0 }); });
+  run(w, 1500, i => { max = Math.max(max, w.f[1].taken); w.f[0].cd = {}; return press({ atk: i % 5 === 0, s1: i % 37 === 0, s2: i % 53 === 0 }); });
   assert.ok(max <= RULES.maxCombo + 1, 'combo dài ' + max);
 });
 test('tuyệt kỹ cần đủ kiếm ý và tự kết thúc cảnh diễn', () => {
   const w = duel(70); let ev = run(w, 20, once('ult', 0)); assert.ok(types(ev).includes('notready'));
   w.f[0].qi = 100; ev = run(w, 260, once('ult', 0));
-  assert.ok(types(ev).includes('ultend')); assert.equal(w.cine, null); assert.equal(w.f[1].hp, 1000 - MOVES.ult.hits[0].dmg);
+  assert.ok(types(ev).includes('ultend')); assert.equal(w.cine, null); assert.equal(w.f[1].hp, 1000 - MOVES.doanVan.hits[0].dmg);
 });
 test('parry liên tiếp phá thế Boss', () => {
   const w = duel(80, FIGHTERS.boss); const ev = [];
