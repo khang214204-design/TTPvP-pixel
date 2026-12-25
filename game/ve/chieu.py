@@ -230,6 +230,11 @@ def bt(ten):
         S([(6, 22), (22, 6)], 5, KIEM[1], 2); S([(7, 21), (22, 6)], 2.6, KIEM[4], 1); S([(5, 15), (13, 23)], 2.6, '#e2b95a'); S([(3, 25), (7, 21)], 3, '#c08a2c')
     elif ten == 'chuong':
         ban_tay(s, 13, 16, .42, NGOC, (1, 1, 1))
+    elif ten == 'cau-ngoc':
+        for r, c in ((9, NGOC[1]), (7.4, NGOC[2]), (5, NGOC[3]), (2.6, NGOC[4])):
+            s.fill(s.ell(17, 14, r, r), c)
+        for y, a in ((8, 5), (14, 1), (20, 4)):
+            S([(a, y), (a + 7, y)], 2, NGOC[2], 1)
     elif ten == 'gay':
         S([(5, 24), (18, 10)], 3.6, '#6e4329'); S([(6, 23), (18, 10)], 1.4, '#c98a4a')
         for r, c in ((7, LUA[1]), (5, LUA[2]), (3, LUA[3]), (1.4, LUA[4])):
@@ -259,13 +264,8 @@ def bt(ten):
     elif ten == 'hoa-long':
         s.px[3:25] = np.asarray(Image.fromarray(rong_dau(1).px[0:66, 8:92]).resize((28, 22), Image.BOX))
         s.px[..., 3] = np.where(s.px[..., 3] > 120, 255, 0)
-    elif ten == 'do':
-        m = s.poly([(14, 2, 1), (24, 6, 1), (23, 16), (14, 26, 1), (5, 16), (4, 6, 1)])
-        vien_sang(s, m, ['#5e3b20', '#e2b95a', '#5e3b20', '#b88439'], (1, 1, 1)); s.fill(s.ell(14, 13, 5, 5) & ~s.ell(14, 13, 3.4, 3.4), '#fbe79a'); s.fill(s.ell(14, 13, 1.6, 1.6), '#fbe79a')
-    elif ten == 'ne':
-        for y, a, b in ((8, 4, 20), (14, 1, 25), (20, 7, 18)):
-            S([(a, y), (b, y)], 2.6, '#6d95c8', 2.6); S([(a + 2, y), (b, y)], 1.2, '#eef4fb')
-        S([(20, 7), (26, 14), (20, 21)], 3, '#eef4fb')
+    elif ten in ('do', 'ne'):                              # hai biểu tượng 24x24 lấy từ bộ giao diện chung
+        s.px[2:26, 2:26] = np.asarray(Image.open(Path(__file__).parent / 'bieu-tuong' / f'{ten}.png').convert('RGBA'))
     elif ten == 'nhay':
         S([(6, 14), (14, 5), (22, 14)], 4, '#d6b083'); S([(6, 14), (14, 5), (22, 14)], 1.8, '#fff6e0'); S([(8, 22), (14, 15), (20, 22)], 3, '#927266')
     elif ten == 'dot-mach':
@@ -275,7 +275,7 @@ def bt(ten):
     return s
 
 
-BT = ['kiem', 'chuong', 'gay', 'kiem-khi', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach']
+BT = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'kiem-khi', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach']
 
 
 def tua(txt, size, ten):

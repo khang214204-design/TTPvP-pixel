@@ -183,6 +183,7 @@ const Map_ = (() => {
     dai(g, cam, VW, t, kiep) {
       const f = VW / 2 - cam;
       g.drawImage(H['mat-dai'], Math.round(f - 430), 0);
+      if (f + 430 < VW) { g.save(); g.translate(Math.round(f + 430), 0); g.scale(-1, 1); g.drawImage(H['mat-dai'], 700, 0, 160, 300, -160, 0, 160, 300); g.restore(); }   // sàn nối thêm khi máy quay nhường chỗ cho nút
       const o = g.globalCompositeOperation;
       g.globalCompositeOperation = 'lighter';
       g.globalAlpha = kep(.16 + Math.sin(t * 1.8) * .06 + lucTran * .6 + kiep * .3, 0, 1);
