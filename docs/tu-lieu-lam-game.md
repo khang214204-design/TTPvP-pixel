@@ -4,15 +4,15 @@ Bốn tài liệu tu tiên (`he-thong-tu-luyen.md`, `the-gioi-truyen.md`, `toc-p
 
 ## Hình còn cần tìm
 
-Mỗi dòng chỉ cần 1–3 hình hoặc một clip ngắn. Ba dòng đầu cần trước vì chúng quyết định nhân vật và đòn đánh kế tiếp.
+Game nhìn **từ trên chếch xuống**, nên hình và clip trận đấu cũng cần góc này. Mỗi dòng chỉ cần 1–3 hình hoặc một clip ngắn. Ba dòng đầu cần trước vì chúng quyết định nhân vật và đòn đánh kế tiếp.
 
 | Thứ tự | Cần gì | Hình thế nào thì dùng được | Từ khoá để dán vào ô tìm |
 | --- | --- | --- | --- |
-| 1 | Đòn đánh của đao, côn, tay không, song đao | Clip nhìn ngang, thấy trọn người từ lúc lấy đà tới lúc thu về | 横版 武侠 格斗 刀法; pixel wuxia attack animation |
-| 2 | Trang phục phái ma đạo: Huyết sát, Quỷ tông, Hợp Hoan, Sát thủ lâu | Hình đứng toàn thân, thấy rõ áo và phụ kiện | 仙侠 魔教 角色立绘; 修仙 门派 服饰 |
-| 3 | Yêu thú và trùm | Hình thú nhìn ngang, hoặc clip trùm đang ra chiêu | 山海经 异兽 像素; pixel art chinese monster boss |
-| 4 | Độ kiếp, đột phá | Clip sét đánh xuống người đang ngồi hoặc đứng tu luyện | 渡劫 特效; 修仙 突破 动画 |
-| 5 | Pháp bảo và trận pháp lúc ra chiêu | Clip ấn, chuông, tháp hoặc vòng trận hiện lên | 法宝 特效; 阵法 特效 |
+| 1 | Nhân vật đi và đánh, nhìn từ trên xuống | Clip thấy nhân vật quay xuống, quay lên và quay ngang; có đòn kiếm, đao, thương hoặc côn càng tốt | 俯视角 像素 武侠 战斗; top down pixel sword combat |
+| 2 | Trang phục phái ma đạo: Huyết sát, Quỷ tông, Hợp Hoan, Sát thủ lâu | Hình đứng toàn thân; có thêm mặt sau lưng thì tốt nhất | 仙侠 魔教 角色立绘; 修仙 门派 服饰 |
+| 3 | Yêu thú và trùm, nhìn từ trên xuống | Clip trùm đang ra chiêu, thấy rõ vùng báo trên mặt đất | 鬼谷八荒 BOSS战; top down pixel boss fight |
+| 4 | Độ kiếp, đột phá | Clip sét đánh xuống quanh người, thấy cả mặt đất | 渡劫 特效 俯视角; 修仙 突破 动画 |
+| 5 | Pháp bảo và trận pháp lúc ra chiêu | Vòng trận hiện trên mặt đất, hoặc ấn, chuông, tháp rơi xuống | 阵法 特效 地面; 法宝 特效 |
 | 6 | Khôi lỗi | Hình con rối đứng cạnh người điều khiển | 傀儡 机关 仙侠 设定图 |
 | 7 | Biểu tượng đan, linh thảo, khoáng, phù | Một bảng nhiều món vẽ cùng kiểu | 修仙 像素 图标 丹药 灵草 |
 
@@ -44,7 +44,7 @@ Phong Thần Diễn Nghĩa là tiểu thuyết thời Minh, đã hết bản quy
 | Hạnh Hoàng Kỳ 杏黄旗 | Cờ tam giác vàng nhỏ | Chặn pháp bảo | Khiên chỉ đỡ đạn và pháp bảo |
 | Lạc Bảo Kim Tiền 落宝金钱 | Đồng tiền có cánh | Thu được mọi pháp bảo | Khoá pháp bảo đối thủ vài giây |
 | Định Hải Châu 定海珠 | 24 viên ngọc, sáng năm màu | Làm loá mắt | Chớp sáng che tầm nhìn |
-| Kim Giao Tiễn 金蛟剪 | Hai con giao long thành cây kéo | Cắt đôi mục tiêu | Khép từ hai bên, nhảy lên để né |
+| Kim Giao Tiễn 金蛟剪 | Hai con giao long thành cây kéo | Cắt đôi mục tiêu | Khép từ hai bên, lướt ra trước khi khép |
 | Hỗn Nguyên Tán 混元伞 | Ô kết bằng ngọc | Trời tối, hút vũ khí | Mở ô để nuốt đạn |
 | Lạc Hồn Chung 落魂钟 | Chuông cầm tay | Mất hồn, đứng không vững | Sóng âm phá đỡ |
 | Vạn Nha Hồ 万鸦壶 | Bình bốn tai | Thả quạ phun lửa | Nhiều đạn nhỏ bay lệch nhịp |
@@ -154,22 +154,22 @@ Mịch Trường Sinh có bộ luật rõ và dễ chép cách làm nhất.
 
 ## Vũ khí: cỡ và đường đánh
 
-Nhân vật cao khoảng 105 px. Nếu coi là người cao 1,7 m thì 1 cm bằng khoảng 0,6 px.
+Nhân vật nhìn từ trên xuống chưa chốt cỡ, nên bảng này so vũ khí với chiều cao một người 1,7 m. Chốt cỡ nhân vật xong thì nhân lên là ra số pixel.
 
-| Vũ khí | Cỡ thật | Quy ra pixel |
+| Vũ khí | Cỡ thật | So với chiều cao nhân vật |
 | --- | --- | --- |
-| Kiếm | [Dài 82–109 cm, lưỡi rộng 3–4 cm ở gốc](https://www.bilibili.com/opus/976183432935636999) | 51–67 px, lưỡi 2–3 px |
-| Đao | [Dài 81–107 cm, chuôi 13–20 cm](https://www.bilibili.com/opus/1045845066535403542) | 50–66 px, chuôi 8–12 px |
-| Thương | [Cỡ ngắn khoảng 2,8 m, cỡ dài khoảng 5,5 m](https://en.wikipedia.org/wiki/Chinese_polearm) | 173 px, gần kín khung 176 px |
+| Kiếm | [Dài 82–109 cm, lưỡi rộng 3–4 cm ở gốc](https://www.bilibili.com/opus/976183432935636999) | Khoảng 0,5–0,65 lần |
+| Đao | [Dài 81–107 cm, chuôi 13–20 cm](https://www.bilibili.com/opus/1045845066535403542) | Khoảng 0,5–0,65 lần |
+| Thương | [Cỡ ngắn khoảng 2,8 m, cỡ dài khoảng 5,5 m](https://en.wikipedia.org/wiki/Chinese_polearm) | Khoảng 1,65 lần với cỡ ngắn |
 
-Thương đúng cỡ thật sẽ không vừa khung hình, nên phải vẽ ngắn lại còn khoảng 120 px. Đây là đề xuất.
+Đề xuất vẽ thương ngắn lại, khoảng 1,2 lần chiều cao, để khung hình không quá rộng ở mọi hướng.
 
 [Mười ba đường kiếm cơ bản](https://www.maigoo.com/goomai/739002.html) đủ để ghép chuỗi đánh thường:
 
 - **Công:** đâm (thích), bổ (phách), hất lên (liêu), chấm mũi (điểm), quét thấp (tảo), đánh ngang (kích).
 - **Thủ:** kéo về (đới), rút (trừu), chặn (tiệt), gạt (mạt), móc (quải), đỡ lên (thác), cản (lan).
 
-Đề xuất chuỗi ba nhát: đâm, hất lên, bổ xuống. Đỡ thường dùng “cản”, đỡ hoàn mỹ dùng “móc” rồi đâm trả.
+Đề xuất chuỗi ba nhát: chém ngang, chém ngược lại, đâm tới. Nhìn từ trên xuống, vệt quét ngang và đường đâm thẳng dễ thấy hơn đòn hất lên hay bổ xuống. Đỡ thường dùng “cản”, đỡ hoàn mỹ dùng “móc” rồi đâm trả.
 
 ### Vẽ một đòn đánh
 
@@ -177,6 +177,21 @@ Thương đúng cỡ thật sẽ không vừa khung hình, nên phải vẽ ng�
 - [Thường chỉ cần một khung vệt chém; vệt phải ít và nhanh](https://slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks).
 - [Vũ khí nặng thì giữ khung lấy đà và thu về lâu hơn](https://slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks).
 - [Địch lấy đà phóng đại để báo trước, người chơi lấy đà ngắn để nút bấm nhạy](https://c.m.163.com/news/a/KM84CU2T0526K8VB.html).
+
+### Vẽ nhân vật nhìn từ trên xuống
+
+| Số hướng vẽ | Phải vẽ mấy bộ hình | Nhận xét |
+| --- | --- | --- |
+| Bốn hướng | [Ba bộ: mặt trước, mặt sau, mặt bên; bên trái lật từ bên phải](https://cxong.github.io/2022/03/how-many-sprites-do-different-perspectives-need) | [Vẫn đi được tám hướng, nhiều game 16-bit làm vậy](https://www.slynyrd.com/blog/2019/10/21/pixelblog-22-top-down-character-sprites) |
+| Tám hướng | [Ít nhất năm bộ](https://cxong.github.io/2022/03/how-many-sprites-do-different-perspectives-need); [tóc và đồ lệch một bên thì phải vẽ đủ tám](https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation) | Mượt hơn nhưng tốn công hơn nhiều |
+
+Đề xuất vẽ bốn hướng trước. Khi lật hình, kiếm sẽ đổi tay, nên cần xem có chấp nhận được không.
+
+- **Góc nhìn:** [thấy cả mặt trước lẫn mặt trên của vật](https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation), không nhìn thẳng từ đỉnh đầu.
+- **Đầu:** [chiếm một phần ba đến một nửa thân hình khi vẽ nhỏ](https://www.slynyrd.com/blog/2019/10/21/pixelblog-22-top-down-character-sprites).
+- **Chạy:** [sáu khung, mỗi khung 100 mili giây](https://www.slynyrd.com/blog/2025/10/2/pixelblog-58-top-down-character-animation-part-3).
+- **Đánh:** [sáu khung cho mọi hướng](https://www.slynyrd.com/blog/2025/5/23/pixelblog-56-top-down-character-attack-animation). Kiếm hết 400 mili giây, thương 550, chùy 800.
+- **Đồ mặc:** [vẽ thân trước, áo và vũ khí để lớp riêng](https://www.slynyrd.com/blog/2025/10/2/pixelblog-58-top-down-character-animation-part-3), nhờ vậy đổi được phái và vũ khí.
 
 ## Khôi lỗi
 
