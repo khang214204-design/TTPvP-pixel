@@ -184,7 +184,7 @@ const Map_ = (() => {
     // ---- ánh sáng: phủ một lớp nhân tối lên cảnh, mỗi ngọn lửa và chiêu thức khoét sáng một vùng
     den(x, y, r, mau, a) { dsDen.push([x, y, r, mau, a]); },
     anhSang(g, ox, oy, VW, VH, t, kiep) {
-      const w = Math.ceil(VW / 4), h = Math.ceil(VH / 4); if (lop.width !== w || lop.height !== h) { lop.width = w; lop.height = h; }
+      const w = Math.ceil(VW / 4), h = Math.ceil(VH / 4); if (lop.width < w || lop.height < h) { lop.width = Math.max(w, lop.width); lop.height = Math.max(h, lop.height); }   // chỉ nới, vì ống kính đổi cỡ liên tục
       const D = S.den, lung = (s, k) => 1 + Math.sin(t * s + k) * .04 + Math.sin(t * s * 1.7 + k * 2) * .03;
       DINH.forEach(([x, y], i) => D(ox + x, oy + y - 30, 290 * lung(11, i), '#ffa050', .95));
       for (const [x, y] of DEN) D(ox + x + Math.sign(x) * 14, oy + y - 50, 170, '#ff9a4a', .85);
@@ -195,7 +195,7 @@ const Map_ = (() => {
       for (const [x, y, r, mau, a] of dsDen) if (x > -r && y > -r && x < VW + r && y < VH + r) quang(l, x / 4, y / 4, r / 4, mau, a);
       dsDen.length = 0;
       if (set > 0) { l.globalCompositeOperation = 'lighter'; l.globalAlpha = set * .7; l.fillStyle = '#c9b8ff'; l.fillRect(0, 0, w, h); l.globalAlpha = 1; }
-      g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true; g.drawImage(lop, 0, 0, w * 4, h * 4); g.imageSmoothingEnabled = false; g.globalCompositeOperation = 'source-over';
+      g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true; g.drawImage(lop, 0, 0, w, h, 0, 0, w * 4, h * 4); g.imageSmoothingEnabled = false; g.globalCompositeOperation = 'source-over';
       // quầng và tàn lửa tự sáng
       DINH.forEach(([x, y], i) => quang(g, ox + x, oy + y - 50, 96, '#ff9a40', .42 * lung(13, i)));
       for (const [x, y] of DEN) quang(g, ox + x + Math.sign(x) * 14, oy + y - 54, 48, '#ff8a3c', .5);

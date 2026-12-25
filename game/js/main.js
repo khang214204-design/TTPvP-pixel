@@ -2,7 +2,7 @@
 {
   const $ = i => document.getElementById(i), san = $('san'), man = $('man'), g = man.getContext('2d', { alpha: false });
   const [tg, q] = vai(8, 8), [hud, hg] = vai(8, 8);       // thế giới vẽ ở tg, thanh máu và chữ ở hud với pixel to gấp đôi
-  let VW = 960, VH = 540, HW = 480, HH = 270, tl = 1, xoay = false, rong = 0, cao = 0;
+  let VW = 960, VH = 540, HW = 480, HH = 270, tl = 2, ongNho = .8, xoay = false, rong = 0, cao = 0;
   const camUng = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   const luu = (() => { try { return JSON.parse(localStorage.getItem('sinhtudai') || '{}'); } catch { return {}; } })();
   const cd = Object.assign({ a: 'thieu-nien', b: 'kiem-khach', bac: 'truc-co', tieng: true, rung: true, xoay: true }, luu);
@@ -25,15 +25,16 @@
     if (VW < 720) { const k = 720 / VW; VW = 720; VH = Math.min(640, Math.round(VH * k)); }
     if (VW > 1280) VW = 1280;
     HW = Math.ceil(VW / 2); HH = Math.ceil(VH / 2);
-    tl = Number.isInteger(s) ? 1 : 2;                      // lẻ tỉ lệ thì vẽ gấp đôi rồi để trình duyệt thu mượt lại
-    tg.width = VW; tg.height = VH; hud.width = HW; hud.height = HH; man.width = VW * tl; man.height = VH * tl;
+    tl = kep(Math.round(s), 2, 3);                         // vẽ to hơn thế giới để máy quay kéo gần, lùi xa mà nét vẫn gọn
+    ongNho = Math.max(.8, VW / 1540, VH / 860);            // lùi hết cỡ vẫn nằm trong hình nền
+    tg.width = VW / ongNho + 8; tg.height = VH / ongNho + 8; hud.width = HW; hud.height = HH; man.width = VW * tl; man.height = VH * tl;
     g.imageSmoothingEnabled = q.imageSmoothingEnabled = hg.imageSmoothingEnabled = false;
-    man.style.objectFit = 'contain'; man.style.imageRendering = tl === 1 ? 'pixelated' : 'auto';
+    man.style.objectFit = 'contain'; man.style.imageRendering = 'auto';
   }
   addEventListener('resize', co); addEventListener('orientationchange', () => setTimeout(co, 200)); co();
 
   // ---- trạng thái
-  let che = 'tai', truocCach = 'tua', dangTam = false, canh = null, cam = 0, camY = 0, hienKet = 0, hetGio = 0;
+  let che = 'tai', truocCach = 'tua', dangTam = false, canh = null, cam = 0, camY = 0, ong = 1, sat = 0, hienKet = 0, hetGio = 0;
   const vao = { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false, giu: false };
   const DS_LOP = ['tai', 'tua', 'chon', 'cach', 'nghi', 'ket'];
   function mo(ten) {
@@ -46,7 +47,7 @@
 
   function vaoTran(tap) {
     Dau.batDau({ a: cd.a, b: cd.b, bac: cd.bac, tap });
-    che = 'dau'; dangTam = false; hienKet = 0; tap ? canh = null : canh = { t: 0 }; cam = 0; camY = tap ? 0 : -290;
+    che = 'dau'; dangTam = false; hienKet = 0; tap ? canh = null : canh = { t: 0 }; cam = 0; camY = tap ? 0 : -290; ong = 1; sat = 0;
     if (tap) { Dau.tha(); $('bunhin').textContent = KIEU_TAP[0]; }
     dungNut(); mo(null);
     if (canh) { $('cham').hidden = true; $('dung').hidden = true; Am.phat('chuong'); for (const [f, d] of [[Dau.a, -1], [Dau.b, 1]]) { f.x = d * 560; f.z = -330; } }
@@ -151,7 +152,7 @@
   const PHIM = { KeyJ: 'danh', KeyK: 'do', KeyL: 'ne', KeyU: 'c1', KeyI: 'c2', KeyO: 'bi', KeyP: 'tuyet', Space: 'ne', KeyQ: 'c1', KeyE: 'c2', KeyR: 'bi', KeyF: 'tuyet' };
   const DI = { KeyA: 'trai', ArrowLeft: 'trai', KeyD: 'phai', ArrowRight: 'phai', KeyW: 'len', ArrowUp: 'len', KeyS: 'xuong', ArrowDown: 'xuong' };
   // chuột trên máy tính: trỏ để nhắm chiêu, trái đánh, phải đỡ
-  const viTri = e => { const [x, y] = diem(e), k = Math.min(rong / VW, cao / VH); return [(x - rong / 2) / k + cam, ((y - cao / 2) / k + camY) / K]; };
+  const viTri = e => { const [x, y] = diem(e), k = Math.min(rong / VW, cao / VH) * ong; return [(x - rong / 2) / k + cam, ((y - cao / 2) / k + camY) / K]; };
   san.addEventListener('mousemove', e => { if (document.body.classList.contains('may-tinh') && (e.movementX || e.movementY)) chuot = viTri(e); });
   san.addEventListener('mousedown', e => { if (che !== 'dau' || canh || !document.body.classList.contains('may-tinh') || e.target.closest('button')) return; e.preventDefault(); chuot = viTri(e); bam(e.button === 2 ? 'do' : 'danh'); });
   addEventListener('mouseup', e => { if (document.body.classList.contains('may-tinh')) tha(e.button === 2 ? 'do' : 'danh'); });
@@ -274,7 +275,7 @@
   const NHIP_DAI = .6, nhip = { q: Infinity, ne: false, t: 0, chot: 0 };
   function veNhip() {                                      // nằm trên đầu người chơi
     const q = nhip.t > 0 ? nhip.chot : nhip.q; if (q > NHIP_DAI) return;
-    const w = 64, X = Math.round(kep((Dau.a.x - cam) / 2 + HW / 2, 40, HW - 40)), x = X - w / 2, y = Math.round(kep((Dau.a.z * K - camY - 128) / 2 + HH / 2, 44, HH - 20)), v = Math.round(w * KHUNG_DO / NHIP_DAI), dung = q <= KHUNG_DO;
+    const w = 64, X = Math.round(kep((Dau.a.x - cam) * ong / 2 + HW / 2, 40, HW - 40)), x = X - w / 2, y = Math.round(kep(((Dau.a.z * K - camY - 128) * ong) / 2 + HH / 2, 44, HH - 20)), v = Math.round(w * KHUNG_DO / NHIP_DAI), dung = q <= KHUNG_DO;
     hg.fillStyle = '#1a0c12'; hg.fillRect(x - 2, y - 2, w + 4, 9); hg.fillStyle = '#4a3a4a'; hg.fillRect(x - 1, y - 1, w + 2, 7); hg.fillStyle = '#160d1a'; hg.fillRect(x, y, w, 5);
     hg.fillStyle = dung ? '#ffe27a' : '#d99a34'; hg.fillRect(x + w - v, y, v, 5);
     hg.fillStyle = '#ffffff'; hg.fillRect(x + Math.round((1 - q / NHIP_DAI) * (w - 2)), y - 2, 2, 9);
@@ -322,23 +323,36 @@
         capNut();
       }
     }
-    // máy quay ôm cả hai người; màn cảm ứng thì dời sang trái để cụm nút không che
+    // máy quay ôm cả hai người: áp sát thì lại gần, tách xa thì lùi ra; màn cảm ứng thì dời sang trái để cụm nút không che
+    { const A = Dau.a, B = Dau.b; let m = 1;
+      if (che === 'dau' && !canh) {
+        const dx = Math.abs(A.x - B.x), dy = Math.abs(A.z - B.z) * K;
+        m = kep(Math.min(1.34 - (Math.hypot(dx, dy * 1.5) - 90) / 900, VW * .64 / (dx + 130), VH * .66 / (dy + 150)), ongNho, 1.34);
+      }
+      ong += (m - ong) * (1 - Math.exp(-dt * (m < ong ? 4.5 : 2.2)));   // lùi nhanh để không ai lọt khung, lại gần thì từ tốn
+      sat += ((che === 'dau' && !canh && Dau.satOng ? 1 : 0) - sat) * (1 - Math.exp(-dt * (Dau.satOng ? 16 : 5)));
+    }
     const e = document.body.classList.contains('may-tinh'), dau = che === 'dau'; let x = 0, y = -40;
-    if (dau) { x = (Dau.a.x + Dau.b.x) / 2 + (e ? 0 : VW * .06); y = (Dau.a.z + Dau.b.z) / 2 * K - 46 + (e ? 12 : 0); }
+    if (dau) { x = (Dau.a.x + Dau.b.x) / 2 + (e ? 0 : VW * .06 / ong); y = (Dau.a.z + Dau.b.z) / 2 * K - 46 + (e ? 12 : 0) / ong; }
     else { x = Math.sin(gioChay * .22) * 60; y = -150 + Math.sin(gioChay * .17) * 26; }
     if (canh) { const u = kep((canh.t - .5) / 1.5, 0, 1); x = 0; y = -290 + 262 * u * u * (3 - 2 * u); }
-    const hx = Math.max(60, 800 - VW / 2 - 20), k = 1 - Math.exp(-dt * (canh ? 30 : 6)); cam += (kep(x, -hx, hx) - cam) * k; camY += (kep(y, -640 + VH / 2 + 10, 150) - camY) * k;
+    const vw = VW / ong, vh = VH / ong, hx = Math.max(20, 780 - vw / 2), k = 1 - Math.exp(-dt * (canh ? 30 : 6)); cam += (kep(x, -hx, hx) - cam) * k; camY += (kep(y, -630 + vh / 2, Math.max(-630 + vh / 2, Math.min(150, 580 - vh / 2))) - camY) * k;
   }
   function ve() {
     const r = Dau.layRung(), rx = Math.round(rand(-r, r)), ry = Math.round(rand(-r, r) * .7);
     if (che === 'chon') veTheDong(gioChay);
-    Dau.ve(q, Math.round(cam), Math.round(camY), VW, VH, gioChay);
-    // ống kính áp sát khi tung tuyệt kỹ và lúc phân sinh tử
+    // ống kính áp sát khi trúng đòn nặng, khi tung tuyệt kỹ và lúc phân sinh tử
     const kt = Dau.ketThuc, ct = Dau.canhTuyet, W = man.width, HM = man.height; let z = 1, f = null;
     if (che === 'dau' && ct) { z = 1 + .4 * Math.sin(kep(ct.t / ct.dai, 0, 1) * Math.PI); f = ct.f; }
     else if (che === 'dau' && kt && kt.t < .9) { z = 1 + .35 * kep(1 - kt.t / .9, 0, 1); f = kt.thua; }
+    else if (sat > .01) { z = 1 + .16 * sat; f = { x: (Dau.a.x + Dau.b.x) / 2, z: (Dau.a.z + Dau.b.z) / 2 }; }
+    const w0 = VW / ong, h0 = VH / ong, w = w0 / z, h = h0 / z;
+    const cx = f ? cam + kep(f.x - cam, -(w0 - w) / 2, (w0 - w) / 2) : cam, cy = f ? camY + kep(f.z * K - 50 - camY, -(h0 - h) / 2, (h0 - h) / 2) : camY;
+    // vẽ đúng phần ống kính thấy, dư mép hai pixel để trượt mượt theo phần lẻ
+    const vw = Math.ceil(w / 2) * 2 + 4, vh = Math.ceil(h / 2) * 2 + 4, ix = Math.round(cx), iy = Math.round(cy);
+    q.fillStyle = '#07030a'; q.fillRect(0, 0, vw, vh); Dau.ve(q, ix, iy, vw, vh, gioChay);
     g.fillStyle = '#07030a'; g.fillRect(0, 0, W, HM);
-    if (z > 1.01) { const w = VW / z, h = VH / z; g.drawImage(tg, kep(VW / 2 + f.x - cam - w / 2, 0, VW - w), kep(VH / 2 + f.z * K - 50 - camY - h / 2, 0, VH - h), w, h, rx * tl, ry * tl, W, HM); } else g.drawImage(tg, 0, 0, VW, VH, rx * tl, ry * tl, W, HM);
+    g.drawImage(tg, vw / 2 - w / 2 + cx - ix, vh / 2 - h / 2 + cy - iy, w, h, rx * tl, ry * tl, W, HM);
     hg.clearRect(0, 0, HW, HH);
     if (che === 'dau') { veGiaoDien(); g.drawImage(hud, 0, 0, HW, HH, 0, 0, HW * 2 * tl, HH * 2 * tl); }
   }
@@ -350,5 +364,5 @@
   }).catch(e => { document.querySelector('#tai p').textContent = e.message + '. Hãy tải lại trang.'; });
 
   // Cửa sổ để thử nghiệm: bước thời gian bằng tay
-  window.SinhTuDai = { mot, ve, vaoTran, ketCanh, bam, tha, vao, cd, co, di, get canh() { return canh; }, get che() { return che; }, get VW() { return VW; }, get cam() { return [cam, camY, VW, VH]; } };
+  window.SinhTuDai = { mot, ve, vaoTran, ketCanh, bam, tha, vao, cd, co, di, get canh() { return canh; }, get che() { return che; }, get VW() { return VW; }, get cam() { return [cam, camY, VW / ong, VH / ong, ong]; } };
 }
