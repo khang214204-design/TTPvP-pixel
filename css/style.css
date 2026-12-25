@@ -154,3 +154,4 @@ kbd{font:inherit}.keys kbd{background:#1d0f22;padding:0 6px;color:var(--gold)}
 .info{display:grid;gap:4px}.info b{font-weight:400;font-size:32px;line-height:1;color:var(--gold)}.info p{margin:2px 0}.info button{min-height:44px;background:var(--plum);padding:4px 12px 6px;text-align:left;margin-top:4px}.info .main{background:var(--red)}
 .short .sheet .box{padding:10px 14px}.short .box h2{font-size:32px;margin-bottom:6px}.short .atlas{grid-template-columns:minmax(0,1.45fr) minmax(200px,1fr)}.short .pins span{font-size:14px}.short .info{font-size:19px}.short .info .note{font-size:17px}.short .info b{font-size:27px}.short .sheet.map .note:last-of-type{display:none}.port .atlas{grid-template-columns:1fr}
 .sheet.map .acts .main{background:var(--plum)}.sheet.wide .opts{display:none}
+.short #create .cards{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}

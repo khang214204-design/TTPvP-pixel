@@ -1,32 +1,42 @@
 # TTPvP-pixel
 
-Game đối kháng pixel tu tiên, đấu kiếm 1v1, chạy trên trình duyệt máy tính và điện thoại.
+Game đối kháng pixel tu tiên 1v1, chạy trên trình duyệt máy tính và điện thoại. Trên điện thoại game luôn nằm ngang, tắt được trong Tạm dừng.
 
-## Bản chơi thử
+## Có gì để chơi
 
-Có ba chế độ: đấu 1v1 với máy (ba mức khó), Chương 1 có Boss hai giai đoạn, và tập chiêu.
+- **Tạo nhân vật**: 6 tộc, 7 kiểu tu, 5 linh căn, mặt, tóc, dáng, y phục, phụ kiện. Lưu 12 nhân vật trên máy, chép mã để mang sang máy khác.
+- **Vũ khí và chiêu**: 6 vũ khí, mang hai cái và đổi ngay trong trận. Mỗi vũ khí có hai chiêu, mỗi kiểu tu có ba chiêu và một tuyệt kỹ, thêm bốn chiêu nhập môn ai cũng dùng được. Đổi bất cứ lúc nào trong Tạm dừng.
+- **Cốt truyện**: phần khởi đầu khác nhau theo tộc, phần thí luyện khác nhau theo kiểu tu, rồi tới Chương 1.
+- **Bản đồ thế giới**: Linh Khư Giới có 6 vực, 14 map nhỏ nối nhau bằng đường đi. Dạo quanh, nói chuyện, xin tỉ thí.
+- **Đấu 1v1 với máy** (ba mức khó, chọn đối thủ và map) và **tập chiêu**.
 
 ```sh
 npm start   # mở http://localhost:8080
-npm test    # kiểm thử luật trận đấu
+npm test    # kiểm thử luật, chiêu, nhân vật, bản đồ
 ```
 
 Không cần cài thư viện nào. `npm start` dùng Python 3 để mở máy chủ tệp tĩnh.
 
 | Tệp | Nội dung |
 | --- | --- |
-| `src/moves.js` | Số liệu mọi đòn đánh, máu, thể lực. Chỉnh cân bằng ở đây |
-| `src/sim.js` | Luật trận đấu. Tách khỏi hình và trình duyệt, để sau này chạy trên máy chủ đấu mạng |
-| `src/ai.js` | Đối thủ máy và Boss |
-| `src/story.js` | Kịch bản các chế độ, cắt cảnh, lời thoại |
-| `src/rig.js` | Nhân vật: khung xương, tư thế, tô điểm ảnh |
-| `src/stage.js`, `src/fx.js`, `src/audio.js` | Sân đấu, hiệu ứng, âm thanh, đều tạo bằng mã |
-| `src/input.js`, `src/game.js` | Nút bấm, vòng lặp chính, giao diện |
+| `src/moves.js` | Số liệu mọi đòn, chiêu, vũ khí. Chỉnh cân bằng ở đây |
+| `src/chars.js` | Tộc, kiểu tu, linh căn, lựa chọn ngoại hình, mã nhân vật |
+| `src/sim.js`, `src/ai.js` | Luật trận đấu và đối thủ máy. Tách khỏi hình và trình duyệt, để sau này chạy trên máy chủ đấu mạng |
+| `src/origins.js`, `src/story.js` | Lời thoại, và kịch bản các chế độ |
+| `src/world.js`, `src/maps.js` | Bản đồ thế giới, và dữ liệu từng map |
+| `src/look.js`, `src/face.js`, `src/rig.js` | Ngoại hình, khuôn mặt, khung xương và cách tô điểm ảnh |
+| `src/stage.js`, `src/props.js`, `src/fx.js`, `src/icons.js`, `src/audio.js` | Cảnh, vật thể, hiệu ứng, biểu tượng, âm thanh, đều tạo bằng mã |
+| `src/create.js`, `src/store.js` | Màn hình tạo nhân vật, bảng chọn chiêu, lưu trên máy |
+| `src/input.js`, `src/view.js`, `src/game.js` | Nút bấm, khung nhìn ngang dọc, vòng lặp chính và giao diện |
+
+### Phím
+
+`WASD` đi, `J` đánh, `K` đỡ, `L` hoặc `Space` né, `U` `I` chiêu vũ khí, `O` `P` `Y` chiêu tự chọn, `Q` đổi vũ khí, `H` tuyệt kỹ.
 
 ### Luật chính
 
 - **Đánh thường** phá thế giữ đỡ, nhưng thua chiêu.
-- **Chiêu xanh** đỡ được; đỡ trong 11 khung hình đầu là parry.
+- **Chiêu xanh** đỡ được; đỡ trong 11 khung hình đầu là parry. Parry trúng đạn thì đánh bật nó về.
 - **Chiêu đỏ** phải né.
 - Né tốn 1 thể lực, thoát khỏi combo tốn 2. Đỡ không tốn.
 
