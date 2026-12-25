@@ -9,5 +9,6 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Thế giới truyện](docs/the-gioi-truyen.md): các giới, tông môn, tu sĩ, yêu thú, trận pháp, kiếp nạn, mô típ truyện
 - [Tộc, phái, kiểu tu](docs/toc-phai-kieu-tu.md): tộc, môn phái, kiểu tu, vũ khí, xuất thân, tương khắc
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
+- [Tư liệu để làm game](docs/tu-lieu-lam-game.md): hình còn cần tìm, pháp bảo, yêu thú, luyện đan, đột phá, trang phục, cỡ vũ khí, khôi lỗi
 
 Các tài liệu là ý tưởng và đề xuất, chưa phải thiết kế đã chốt.
