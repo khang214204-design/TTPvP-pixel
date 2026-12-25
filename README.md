@@ -1,6 +1,20 @@
 # TTPvP-pixel
 
-Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game sẽ được làm lại từ đầu.
+Game pixel tu tiên, đấu tay đôi 1v1 nhìn ngang.
+
+## Bản chơi thử: Sinh Tử Đài
+
+Mã nằm trong [`game/`](game), viết bằng HTML, CSS và JavaScript thuần, không cần bước dựng. Mở bằng một máy chủ tĩnh, ví dụ `python3 -m http.server -d game`.
+
+| Phần | Ở đâu |
+| --- | --- |
+| Luật đấu, chiêu, máy đấu, thiên kiếp | `game/js/dau.js` |
+| Tải hình, chữ pixel, vẽ map | `game/js/ve.js` |
+| Màn hình, điều khiển, cắt cảnh, thanh máu | `game/js/main.js` |
+| Tiếng động tổng hợp bằng Web Audio | `game/js/am-thanh.js` |
+| Mã Python vẽ map và chiêu | `game/ve/` |
+
+Vẽ lại hình: `FONT_HAN=MaShanZheng-Regular.ttf python3 loidai.py ../hinh/map` và `FONT_TUA=ProtestRevolution-Regular.ttf python3 chieu.py ../hinh/chieu` (chạy trong `game/ve`, cần numpy và Pillow). Hai font này và VT323 đều theo giấy phép OFL, lấy từ [google/fonts](https://github.com/google/fonts).
 
 ## Tài liệu thiết kế
 
