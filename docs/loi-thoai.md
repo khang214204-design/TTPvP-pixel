@@ -4,7 +4,43 @@
 
 Mỗi cảnh có hai đến tám câu ngắn, viết để hiện vừa khung thoại trên điện thoại. **Bạn** là nhân vật người chơi, nam hay nữ, tộc nào, kiểu tu nào nói cũng hợp. `{tên}` là tên nhân vật.
 
+Câu nào nhắc tới kiểu tu, vũ khí hay sư phụ thì lấy theo lựa chọn **đang có lúc cảnh diễn ra**. Người chơi chưa chọn thì bỏ câu đó.
+
 Chương 1 đã có trong game nên không chép lại ở đây.
+
+## Cảnh nối: Ngã bảy
+
+*Sau phần mở đầu theo tộc, trước thí luyện. Tại đây người chơi tự chọn kiểu tu, linh căn, vũ khí và chiêu.*
+
+*Một ngã bảy giữa đồng. Bảy tấm biển gỗ, bảy lối mòn. Một người bán hàng rong ngồi dưới gốc cây, trước mặt là sạp vũ khí cũ.*
+
+**Người bán hàng rong:** Đi học nghề hả? Bảy đường, bảy ông thầy. Đường nào cũng nói đường mình đúng.
+
+**Bạn:** Vậy đường nào đúng?
+
+**Người bán hàng rong:** Đường ngươi đi tới cuối.
+
+*Mở bảng chọn kiểu tu. Chạm vào tấm biển nào thì hiện câu của biển đó:*
+
+- **Kiếm tu:** Lên núi tuyết. Mang theo một câu hỏi, đừng mang theo câu trả lời.
+- **Pháp tu:** Qua năm cây trụ. Tóc cháy thì tự chịu.
+- **Thể tu:** Xuống cốc đá. Có cơm.
+- **Trận tu:** Đi ba bước, rẽ trái, lùi một. Đúng rồi đó.
+- **Âm tu:** Ra hồ. Đi nhẹ thôi.
+- **Khôi lỗi tu:** Theo tiếng bánh răng. Người chào ngươi chưa chắc là người.
+- **Ma tu:** Đường này ngắn nhất. Hỏi giá trước khi đi.
+
+*Người bán hàng rong đưa ra một viên đá xám. Chạm vào, đá đổi màu. Mở bảng chọn linh căn.*
+
+**Người bán hàng rong:** Màu đẹp. Người ta cứ bảo đá chọn người, ta bán đá ba mươi năm, toàn thấy người chọn đá.
+
+*Mở bảng chọn vũ khí và chiêu.*
+
+**Người bán hàng rong:** Lấy hai món đi. Dùng không quen thì đổi, đời còn dài.
+
+**Bạn:** Bao nhiêu tiền?
+
+**Người bán hàng rong:** Khi nào nổi tiếng thì nhớ nói mua ở sạp ta.
 
 ## Cảnh nối: Quán trà
 
@@ -87,7 +123,7 @@ Chương 1 đã có trong game nên không chép lại ở đây.
 
 **Thạch Đại Sư:** Có lão già bán rối. Đi đi, ăn cơm trước đã.
 
-*Nếu bạn là thể tu:* **Thạch Đại Sư:** Ồ, đứa đánh ta đau! Thêm cho nó một bát!
+*Nếu bạn đang là thể tu:* **Thạch Đại Sư:** Ồ, đứa đánh ta đau! Thêm cho nó một bát!
 
 ### Cảnh 2. Kỳ Bàn Trận Đồ
 
@@ -416,7 +452,7 @@ Chương 1 đã có trong game nên không chép lại ở đây.
 
 ### Cảnh 3. Đánh tới đài
 
-*Ba trận liền với ba chưởng môn, chọn trong bảy người, trừ sư phụ của bạn. Kiếm vừa chạm nhau thì họ nhớ ra bạn.*
+*Ba trận liền với ba chưởng môn, chọn trong bảy người, trừ người đang dạy bạn. Kiếm vừa chạm nhau thì họ nhớ ra bạn.*
 
 **Thạch Đại Sư:** Ai đây... Á đau! À, là ngươi!
 

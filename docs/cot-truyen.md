@@ -63,13 +63,15 @@ Cả sáu nơi đều có cùng một **dấu ấn**: vòng tròn khuyết một
 | Quỷ | Tên bị cạo khỏi bia | Số năm còn lại của bạn đang nằm trong người Tạ Vô Ước | 7 |
 | Long | Tỉnh dậy sớm ba trăm năm | Rồng ngủ để canh Bắc Ấn. Ấn lung lay nên bạn tỉnh | 5 |
 
+Lúc tạo nhân vật, người chơi chỉ chọn tộc, ngoại hình và tên. Hết phần mở đầu, ở **cảnh Ngã bảy**, họ mới tự chọn kiểu tu, linh căn, vũ khí và chiêu, rồi tới nơi thí luyện. Từ đó về sau, truyện dùng lựa chọn đang có lúc cảnh diễn ra, nên người chơi đổi giữa chừng cũng không lệch.
+
 Sau thí luyện, trên đường tới Vấn Kiếm Đài, ai cũng gặp một người lạ ở quán trà. Người đó không nhớ tên mình, nhờ mang một vò rượu tới cho “người đang đợi trên đài”, rồi mất trước khi trời sáng. Đó là Hàn Châu. Cảnh này nối thẳng vào Chương 1, nơi bạn nói “Người đó sẽ không tới đâu”.
 
 Tới **chương về nhà** của tộc mình, người chơi có thêm một cảnh riêng. Các tộc khác vẫn chơi chương đó, chỉ không có cảnh này.
 
 ```mermaid
 flowchart TB
-  A["Sáu khởi đầu theo tộc"] --> B["Bảy thí luyện theo kiểu tu"]
+  A["Sáu khởi đầu theo tộc"] --> B["Ngã bảy: tự chọn kiểu tu, rồi thí luyện"]
   B --> C["Quán trà: người lạ và vò rượu"]
   C --> D["Chương 1 và 2: Vấn Kiếm Đài, cánh cửa bên dưới"]
   D --> E["Chương 3, 4, 5: đi lấy Trấn Ấn cho Đài Chủ"]
@@ -103,7 +105,7 @@ Mỗi Boss có một trò riêng để trận nào cũng khác. Phần lớn gh�
 
 | Boss | Trò riêng | Dùng lại được gì |
 | --- | --- | --- |
-| Ảnh Kiếm (chương 2) | Bản sao của chính bạn: cùng vũ khí, cùng chiêu | Dữ liệu nhân vật người chơi |
+| Ảnh Kiếm (chương 2) | Bản sao của chính bạn: cùng vũ khí, cùng chiêu đang mang lúc vào trận | Dữ liệu nhân vật người chơi |
 | Bách Thủ Khôi (chương 3) | Treo trên dây. Đỡ chuẩn thì đứt một dây, đứt đủ dây thì nó sập | Cơ Quan Nỏ, Phi Phủ |
 | Khoan Mạch Thú (chương 4) | Chui xuống đất rồi trồi lên dưới chân. Nhử nó khoan trúng đá thì choáng | Địa Liệt, Xung Trận |
 | Hàn Châu (chương 5) | To bằng người. Chỉ dùng kiếm, đỡ rất giỏi, mỗi lần bạn đỡ chuẩn thì hắn chậm lại như sắp nhớ ra | Bộ chiêu kiếm |
