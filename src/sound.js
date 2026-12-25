@@ -3,7 +3,7 @@
 // Tệp nhạc chỉ tải khi cần, nên vào game không phải chờ. Nguồn và giấy phép: assets/audio/LICENSES.md
 const url = p => new URL('../assets/audio/' + p, import.meta.url);
 
-export const LOOPS = { trung: 45.71429, bac: 48, dong: 50, tay: 50, nam: 50.52633, minh: 53.33333, dau: 51.42857, boss: 51.2, nang: 53.33333 };
+export const LOOPS = { trung: 45.71429, bac: 48, dong: 50, tay: 50, nam: 50.52633, minh: 53.33333, dau: 50, boss: 51.2, nang: 53.33333 };
 // Mỗi map: nhạc của vực, rồi các cặp tiếng môi trường và độ to
 export const PLACE = {
   thon: ['trung', 'chim', .5], vanKiem: ['trung', 'gio', .55], dan: ['trung', 'gio', .4],

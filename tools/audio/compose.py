@@ -136,16 +136,16 @@ def minh(b):
 
 # ---------- Giao đấu ----------
 def dau(b):
-    """Đấu tay đôi: thanh thoát, sáo và đàn tranh chảy đều. Hướng này do Khang chọn trong ba bản."""
-    t = Track('dau2', 112, 24, key=65, reverb=(2.2, 1., .02))   # giữ tên dau2 vì tên quyết định độ lệch nhịp ngẫu nhiên, đổi là bài nghe khác đi
-    P = "6-- 1' 2'- 1'_ 6_ 5 | 6-- 5 6- 1'- | /3'-- 2' 1'- 6- | 2'------ 0 | 3'-- 2'_ 3'_ 2' 1' 6- | 1'-- 6 5- 3- | 5- 6- 1'- 2'_ 1'_ 6 | /6------ 0"
-    Q = "3--- 5- 6- | 1'--- 6--- | 2'-- 1' 6- 5- | 3------ 0 | 3--- 5- 6- | /2'--- 1'- 6- | 5- 3_ 5_ 6- 1'- 5 | 6------ 0"
-    ch = '6 4 1 5 6 4 5 6 ' * 3
-    line(t, b.sao, P, vel=.56, vib=.14, wet=.3); line(t, b.nhi, Q, at=8, vel=.54, vib=.24, wet=.35); line(t, b.sao, P, at=16, vel=.56, vib=.14, wet=.3); line(t, b.nhi, Q, at=16, vel=.34, vib=.2, wet=.35)
-    arp(t, b.tranh, ch, "0 2 3 4 3 2 1 2", vel=.44, ring=3, wet=.3); arp(t, b.harp, ch, "4 . . 5 . . 3 .", vel=.26, ring=5, wet=.4)
-    pad(t, b.str, ch, idx=(0, 1, 3), vel=.36); pad(t, b.cello, ch, idx=(0,), vel=.4)
-    grid(t, range(24), {'soft': ('x.....-.x.......', .34), 'fs2': ('....x.......x.-.', .14, dict(p=.3)), 'wood': ('..-...-...-...-.', .04, dict(p=-.4))})
-    return t.mix(dict(lead=1., arp=.95, pad=.7, drum=.95), lufs=-20.5)
+    """Đấu tay đôi: căng, ít nốt, chừa chỗ cho tiếng kiếm. Hướng này do Khang chọn trong ba bản."""
+    t = Track('dau', 96, 20, key=65, reverb=(2.4, .9, .025))
+    line(t, b.tranh, ' | '.join(["6, 0 0 6,_ 6,_ 0 3 0 5,", "6, 0 0 6,_ 6,_ 0 2 1 0"] * 10), vel=.5, legato=1.6, bus='riff', wet=.25)
+    line(t, b.xich, "/6----- 5- | 3------- | 0- 5- 6- 1'- | /2'---- 1'_ 6_ 0- | /6------- | 0--- 3- 5- | 6- 5_ 3_ 2--- 3 | 6,-------", at=4, vel=.58, vib=.2, wet=.45)
+    line(t, b.nhi, "0- 3- 5- 6- | /1'----- 6- | 5- 3- 2--- | 3------- | 0- 6- 1'- 2'- | /3'---- 2'_ 1'_ 6- | 5- 6- 1'_ 6_ 5 3- | /6-------", at=12, vel=.52, vib=.24, wet=.4)
+    ch = '6 6 6 6 6 6 4 5 6 6 4 6 6 4 5 6 6 4 5 6'
+    pad(t, b.str, ch, idx=(0, 1), vel=.34); pad(t, b.bass, ch, idx=(0,), vel=.42, oct=-24)
+    grid(t, range(20), {'soft': ('x..-......x.....', .34), 'fm': ('......-.....-...', .2, dict(p=.2)), 'wood': ('....-.......-..-', .05, dict(p=-.4))}); grid(t, range(12, 20), {'fs2': ('..-...-...-...-.', .1, dict(p=.35))}); grid(t, (3, 11, 19), {'tom2': ('..........x.-.x.', .16, dict(p=-.2))})
+    t.hit(D['gongs'], 0, .14, wet=.4, to=62)
+    return t.mix(dict(lead=1., riff=.95, pad=.7, drum=.9), lufs=-21.)
 def boss(b):
     """Boss chung: tà khí, dồn dập, có hợp xướng."""
     t = Track('boss', 150, 32, key=60, reverb=(1.8, .8, .015))
