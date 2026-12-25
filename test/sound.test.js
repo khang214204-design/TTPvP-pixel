@@ -1,14 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import * as old from '../src/audio.js';
 import * as snd from '../src/sound.js';
 const dir = new URL('../assets/audio/', import.meta.url), { s } = JSON.parse(readFileSync(new URL('sfx.json', dir)));
 
-test('sound.js có đủ hàm của audio.js', () => { for (const k of Object.keys(old)) assert.equal(typeof snd[k], 'function', k); });
-test('mọi tiếng động của audio.js đều có bản mới', () => {
-  const src = readFileSync(new URL('../src/audio.js', import.meta.url), 'utf8'), names = [...src.slice(src.indexOf('const S = {'), src.indexOf('export function play')).matchAll(/^ {2}(\w+): /gm)].map(m => m[1]);
-  assert.ok(names.length > 20); for (const n of names) assert.ok(s[n], n);
+test('sound.js có đủ hàm cho game gọi', () => { for (const k of ['unlock', 'setSound', 'setVolume', 'setMood', 'setPlace', 'setBoss', 'pause', 'play']) assert.equal(typeof snd[k], 'function', k); });
+test('mọi tiếng mà trang nghe thử gọi đều có trong sfx.json', () => {
+  const page = readFileSync(new URL('../nghe-thu.html', import.meta.url), 'utf8'), block = page.slice(page.indexOf('const SFX = {'), page.indexOf('let song = null')), names = [...block.matchAll(/\['(\w+)', '/g)].map(m => m[1]);
+  assert.ok(names.length > 40); for (const n of names) assert.ok(s[n], n);
 });
 test('mọi map và Boss trỏ tới tệp có thật', () => {
   const loops = JSON.parse(readFileSync(new URL('music/loops.json', dir))); assert.deepEqual({ ...snd.LOOPS }, loops);

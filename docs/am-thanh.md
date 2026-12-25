@@ -1,6 +1,6 @@
 # Nhạc và âm thanh
 
-Nghe thử: mở `nghe-thu.html` (chạy `npm start` rồi vào `http://localhost:8080/nghe-thu.html`).
+Nghe thử: mở `nghe-thu.html` (chạy `python3 -m http.server 8080` ở thư mục gốc rồi vào `http://localhost:8080/nghe-thu.html`).
 
 ## Có gì
 
@@ -12,7 +12,10 @@ Tổng khoảng 4,4 MB, nhưng game chỉ tải tiếng động (0,5 MB) và bà
 
 ## Gắn vào game
 
-`src/sound.js` có đủ các hàm của `src/audio.js`, nên chỉ cần đổi dòng import. Có thêm:
+`src/sound.js` chạy độc lập, không cần thư viện. Tên vùng, map, Boss và vũ khí trong tệp này lấy theo bản chơi thử cũ, khi có bản game mới thì sửa hai bảng `PLACE` và `BOSS` cho khớp.
+
+- `unlock()`: gọi khi người chơi bấm lần đầu, vì trình duyệt chặn tiếng trước đó.
+- `setMood(0 | 1 | 2)`: đi dạo, giao đấu, Boss.
 
 - `setPlace(mã map)`: đổi nhạc và tiếng môi trường theo map.
 - `setBoss(mã Boss)`: gọi lúc nạp trận để tải sẵn nhạc Boss, rồi `setMood(2)` khi Boss xuất hiện.

@@ -1,5 +1,5 @@
 // Âm thanh của game: nhạc nền theo vùng, nhạc giao đấu, nhạc Boss, tiếng môi trường và tiếng động.
-// Dùng thay cho audio.js, giữ nguyên các hàm cũ: unlock, setSound, setMood, pause, play. Thêm: setPlace, setBoss, setVolume.
+// Hàm chính: unlock (gọi khi người chơi bấm lần đầu), setPlace, setBoss, setMood, play, pause, setSound, setVolume.
 // Tệp nhạc chỉ tải khi cần, nên vào game không phải chờ. Nguồn và giấy phép: assets/audio/LICENSES.md
 const url = p => new URL('../assets/audio/' + p, import.meta.url);
 
@@ -51,7 +51,7 @@ export function unlock() {
 export const setSound = v => { on = v; if (A) { out.gain.setTargetAtTime(v ? 1 : 0, A.currentTime, .03); update(); } };
 export const setVolume = (music = 1, fx = 1, am = fx) => { vol = { music, sfx: fx, amb: am }; if (A) { ramp(musBus.gain, MUS * music, .1); ramp(sfxBus.gain, SFX * fx, .1); ramp(ambBus.gain, AMB * am, .1); } };
 export const setMood = m => { mood = m; update(); };                          // 0 êm, 1 giao đấu, 2 Boss
-export const setPlace = id => { if (PLACE[id]) { place = id; update(); } };     // mã map trong maps.js
+export const setPlace = id => { if (PLACE[id]) { place = id; update(); } };     // mã nơi trong bảng PLACE
 export const setBoss = id => { bossId = BOSS[id] ? id : 'boss'; if (A && on) load(song(BOSS[bossId])).catch(() => {}); update(); };   // gọi sớm thì nhạc Boss tải sẵn
 export const pause = p => { if (A) (p ? A.suspend() : A.resume()).catch(() => {}); };
 export const playing = () => ({ state: A?.state || 'off', music: cur?.name || '', wait: want !== (cur?.name || ''), ambience: amb.map(a => a.name), sfx: !!sfx });

@@ -1,6 +1,6 @@
 # TTPvP-pixel
 
-Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game sẽ được làm lại từ đầu.
+Game pixel tu tiên. Hiện kho có tài liệu thiết kế và âm thanh, phần game sẽ được làm lại từ đầu.
 
 ## Tài liệu thiết kế
 
@@ -11,3 +11,7 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
 
 Các tài liệu là ý tưởng và đề xuất, chưa phải thiết kế đã chốt.
+
+## Âm thanh
+
+Nhạc nền, tiếng động và trang nghe thử `nghe-thu.html`: xem [Nhạc và âm thanh](docs/am-thanh.md).
