@@ -1,6 +1,6 @@
 # TTPvP-pixel
 
-Game pixel tu tiên, đấu tay đôi 1v1 nhìn ngang.
+Game pixel tu tiên, đấu tay đôi 1v1 nhìn từ trên xuống hơi chếch.
 
 ## Bản chơi thử: Sinh Tử Đài
 

@@ -1,5 +1,5 @@
-"""Vẽ map Lôi đài sinh tử: trời trăng máu, núi, cổng đài, khán đài, mặt đài, đồ vật.
-Mọi lớp cao 300 px, canh đáy. Mép sau mặt đài y=212, chân nhân vật y=248, mép trước y=276.
+"""Vẽ map Lôi đài sinh tử nhìn từ trên chếch xuống: vực dung nham, đài đá nổi, khán đài vòng cung, cổng và đồ vật.
+Mặt đất dẹt theo tỉ lệ K: điểm (x, z) trên sàn vẽ ở (x, z*K). Tâm đài nằm ở (CX, CY) của hai lớp nền.
 Chạy: python3 loidai.py <thư mục hình>  (cần font Ma Shan Zheng ở biến FONT_HAN)"""
 import math, os, sys
 from pathlib import Path
@@ -8,9 +8,9 @@ from PIL import Image, ImageDraw, ImageFont
 from pix import Sprite, ramp, noise, erode, dilate, shift, rgb, sheet, blur
 
 OUT = Path(sys.argv[1])
-H = 300
-W = 860            # bề rộng mặt đài
-SAU, CHAN, TRUOC = 212, 248, 276
+W, H, CX, CY = 1600, 1240, 800, 650
+K = .62            # độ dẹt của mặt đất
+R = 410            # bán kính mặt đài, người chơi đi được tới 380
 FONT_HAN = os.environ.get('FONT_HAN', 'MaShanZheng-Regular.ttf')
 
 LINE = '#1c1218'
@@ -58,115 +58,6 @@ def chu(txt, size, col, vien=None):
         o[dilate(a)] = (*rgb(vien), 255)
     o[a] = (*rgb(col), 255)
     return Image.fromarray(o, 'RGBA')
-
-
-# ---------------------------------------------------------------- trời
-def troi(w=700):
-    x, y = grid(w, H)
-    n = noise(w, H, 120, 14, 3, 4) - .5
-    v = np.clip((y - 10) / 205, 0, 1) ** 1.15 + n * .16
-    a = dai_mau(v, ['#140f22', '#1c1430', '#2a1a3c', '#3f2142', '#5b2a42', '#7c353c', '#a14a38', '#c56a3c', '#e08f4c'])
-    r = np.random.default_rng(4)
-    for _ in range(90):
-        i, j = int(r.integers(0, w)), int(r.integers(0, 110))
-        a[j, i] = rgb('#d9b7a0' if r.random() < .3 else '#8b6a86')
-    # mây ngang bị trăng hắt đỏ
-    m = noise(w, H, 150, 7, 8, 4) + noise(w, H, 40, 4, 9, 3) * .35 - .12 * np.abs(y - 105) / 60
-    for th, c in ((.70, '#4a2340'), (.75, '#6b2f42'), (.80, '#93443f')):
-        a[(m > th) & (y < 190)] = rgb(c)
-    return img(a)
-
-
-def trang(r=88):
-    s = 2 * r + 60
-    x, y = grid(s, s)
-    c = s / 2
-    d = np.hypot(x - c, y - c)
-    o = np.zeros((s, s, 4), np.uint8)
-    n = noise(s, s, 44, 36, 5, 5)
-    v = .86 - (n - .5) * 1.1 - np.clip(d / r, 0, 1) ** 4 * .3 - (x - c + y - c) / r * .10
-    col = dai_mau(np.clip(v, 0, 1), ['#8f2f2a', '#b9452f', '#dc6a3c', '#f29a57', '#fbc884', '#ffe9bd'], .8)
-    m = d <= r
-    o[m, :3], o[m, 3] = col[m], 255
-    for k, al in ((r + 5, 70), (r + 13, 40), (r + 25, 20)):
-        q = (d <= k) & (o[..., 3] == 0)
-        o[q] = (232, 110, 62, al)
-    return Image.fromarray(o, 'RGBA')
-
-
-# ---------------------------------------------------------------- núi
-def cung_dien(s, x, y, k=1., den='#ffb95e', c=('#1d1426', '#2a1c33')):
-    """Điện nhỏ trên núi xa."""
-    for i in range(2):
-        w = (15 - i * 4) * k
-        yy = y - i * 9 * k
-        s.fill(s.poly([(x - w * .7, yy - 6 * k), (x + w * .7, yy - 6 * k), (x + w * .7, yy), (x - w * .7, yy)], False), c[1])
-        s.fill(s.poly([(x - w - 3, yy - 4.4 * k), (x - w * .5, yy - 9.6 * k), (x + w * .5, yy - 9.6 * k), (x + w + 3, yy - 4.4 * k), (x, yy - 6 * k)], False), c[0])
-        s.dots([(x + j * 4 * k, yy - 3 * k) for j in (-1, 0, 1)], den)
-
-
-def nui(w, seed, cao, day, mau, den=True):
-    """Núi cột kiểu tiên hiệp: vách dựng đứng, chân chìm trong mây."""
-    r = np.random.default_rng(seed)
-    s = Sprite(w, H)
-    rp = ramp(*mau)
-    x = -20.
-    peaks = []
-    while x < w + 20:
-        pw = r.uniform(34, 74)
-        ph = r.uniform(*cao)
-        peaks.append((x + pw / 2, pw, ph))
-        x += pw * r.uniform(.62, 1.15)
-    order = r.permutation(len(peaks))
-    tx = noise(w, H, 6, 26, seed, 3) - .5
-    for i in order:
-        cx, pw, ph = peaks[i]
-        top = day - ph
-        L = [(cx - pw * .5, H, 1)]
-        for t in (.25, .5, .72, .88):
-            L.append((cx - pw * (.5 - .34 * t ** 2.2) + r.uniform(-3, 3), H - (H - top) * t, 1))
-        R = []
-        for t in (.9, .74, .5, .22):
-            R.append((cx + pw * (.5 - .32 * t ** 2.2) + r.uniform(-3, 3), H - (H - top) * t, 1))
-        m = s.poly(L + [(cx - pw * .1, top), (cx + pw * .07, top + 2)] + R + [(cx + pw * .5, H, 1)])
-        s.part(m, rp, None, base=.42, vol=1.3, round_=5, light=(.2, -.8), tex=tx * .8)
-        if den and ph > (cao[0] + cao[1]) / 2 and r.random() < .75:
-            cung_dien(s, cx, top + 3, r.uniform(.8, 1.1))
-    return s
-
-
-def suong(im, y0, y1, col, amt=1.):
-    """Chân núi tan vào sương, hoà theo lưới chấm."""
-    a = np.array(im)
-    h, w = a.shape[:2]
-    x, y = grid(w, h)
-    n = noise(w, h, 60, 9, 6, 3) - .5
-    t = np.clip((y - y0) / (y1 - y0) + n * .5, 0, 1) * amt
-    b = np.tile(BAY, (h // 4 + 1, w // 4 + 1))[:h, :w] * .25
-    t = np.clip(np.round((t + b) * 6) / 6, 0, 1)[..., None]
-    a[..., :3] = (a[..., :3] * (1 - t) + np.array(rgb(col)) * t).astype(np.uint8)
-    return Image.fromarray(a, 'RGBA')
-
-
-def may(w=640, h=74, seed=12, cols=('#5a2c44', '#7d3c48', '#a9574a', '#d98458')):
-    """Biển mây ghép nối ngang được."""
-    s = Sprite(w, h)
-    r = np.random.default_rng(seed)
-    x, y = grid(w, h)
-    for layer, base in enumerate((20, 34, 50)):
-        m = np.zeros((h, w), bool)
-        hi = np.zeros((h, w), bool)
-        for _ in range(30):
-            cx, rr = r.uniform(0, w), r.uniform(10, 24)
-            cy = base + r.uniform(0, 8) + rr * .35
-            for q in (-w, 0, w):
-                e = ((x - cx - q) / (rr * 1.9)) ** 2 + ((y - cy) / rr) ** 2
-                m |= e <= 1
-        m |= y > base + 18
-        s.fill(m, cols[layer])
-        top = m & ~shift(m, 0, 1)
-        s.fill(top | (shift(top, 0, 1) & m), cols[layer + 1])
-    return s
 
 
 # ---------------------------------------------------------------- cổng đài
@@ -243,21 +134,6 @@ def den_long(i, n=6):
 
 
 # ---------------------------------------------------------------- khán đài
-def khan_dai(w=1000):
-    """Khán đài đá ba bậc hai bên cổng, y bậc: 150, 170, 190."""
-    s = Sprite(w, H)
-    x, y = grid(w, H)
-    t = (noise(w, H, 16, 5, 13, 3) - .5) * .5
-    for k, (yy, b) in enumerate(((138, .30), (160, .42), (182, .54))):
-        m = (y >= yy) & (y < SAU + 14)
-        joint = ((x + k * 23) % 46 < 1) & (y > yy + 4) & (y < yy + 14)
-        s.part(m, DATOI, None, base=b, vol=0, tex=t - (y - yy) / 60)
-        s.fill(joint & m, DATOI[0])
-        s.fill((y == yy) | (y == yy + 1), DATOI[4] if k else DATOI[3])
-        s.fill(y == yy + 3, DATOI[0])
-    return s
-
-
 def nguoi_xem(k, gio):
     """Đệ tử xem đấu, 24x34, chân ở y=33. k: kiểu áo; gio: giơ tay reo."""
     r = np.random.default_rng(100 + k)
@@ -325,102 +201,278 @@ def trong():
     return s
 
 
-# ---------------------------------------------------------------- mặt đài
-def mat_dai():
+# ---------------------------------------------------------------- nền
+DEM = ramp('#191a2b', '#262a41', '#363d59', '#495372', '#626d8b', '#8b95ab')      # đá xanh đêm của mặt đài
+VACH = ramp('#120d1a', '#1d1526', '#2c2036', '#3f2d47', '#573f57')                # vách đá
+
+
+def o_voronoi(w, h, co, seed, dep=1.):
+    """Ô nứt: trả về (khoảng tới mép ô, số ngẫu nhiên của ô)."""
+    r = np.random.default_rng(seed)
+    nx, ny = int(w / co) + 3, int(h / (co * dep)) + 3
+    px = (np.arange(nx)[None] + r.random((ny, nx)) - 1) * co
+    py = (np.arange(ny)[:, None] + r.random((ny, nx)) - 1) * co * dep
+    val = r.random((ny, nx)).astype(np.float32)
+    x, y = grid(w, h)
+    gx, gy = (x / co).astype(int) + 1, (y / co / dep).astype(int) + 1
+    d1 = np.full((h, w), 1e9, np.float32); d2 = d1.copy(); v = np.zeros((h, w), np.float32)
+    for j in range(-2, 3):
+        for i in range(-2, 3):
+            a, b = np.clip(gy + j, 0, ny - 1), np.clip(gx + i, 0, nx - 1)
+            d = np.hypot(px[a, b] - x, (py[a, b] - y) / dep)
+            gan = d < d1
+            d2 = np.where(gan, d1, np.minimum(d2, d)); v = np.where(gan, val[a, b], v); d1 = np.where(gan, d, d1)
+    return d2 - d1, v
+
+
+def vuc():
+    """Đáy vực: đá tím nứt dung nham, nhìn từ rất cao."""
+    x, y = grid(W, H)
+    e, v = o_voronoi(W, H, 34, 5, .7)
+    n = noise(W, H, 230, 140, 11, 4)
+    n2 = noise(W, H, 14, 9, 9, 3) - .5
+    a = dai_mau(np.clip(.28 + v * .34 + n2 * .5 + (n - .5) * .5, 0, 1), ['#0d0915', '#150e1f', '#1f152c', '#2b1d39', '#3a2845'])
+    nong = n + n2 * .12
+    for th, rong_, c in ((.50, 4.4, '#4a1a20'), (.52, 3.4, '#8c2f1c'), (.55, 2.4, '#d9601f'), (.59, 1.4, '#ffae3c')):
+        a[(e < rong_) & (nong > th)] = rgb(c)
+    ho = nong > .69                                             # hồ dung nham
+    a[ho] = dai_mau(np.clip((nong - .69) * 5 + n2 * .8, 0, 1), ['#8c2f1c', '#d9601f', '#f58f2c', '#ffc454'])[ho]
+    return img(a)
+
+
+def mep_khan(x):
+    """Mép khán đài phía trên, vòng cung ôm lấy đài (toạ độ màn hình, tâm đài là 0)."""
+    q = np.clip((np.abs(x) - 350) / 420, 0, 2)
+    return -306 + q ** 1.7 * 330
+
+
+def vach(s, tren, cao, seed, tan=1.):
+    """Vách đá đổ xuống từ mép `tren` (mảng y theo cột), tan dần vào vực."""
+    x, y = grid(W, H)
+    t = (y - tren) / cao
+    m = (t >= 0) & (t < 1)
+    cot, val = o_voronoi(W, H, 24, seed, 3.2)
+    n = noise(W, H, 7, 30, seed + 1, 3) - .5
+    v = .78 - t * .75 + n * .5 + (val - .5) * .32
+    mau = VACH[np.clip((v * len(VACH)).astype(int), 0, len(VACH) - 1)]
+    b = np.tile(BAY, (H // 4 + 1, W // 4 + 1))[:H, :W] + .5
+    m &= b < (1 - t) * 2.4 * tan
+    s.px[m, :3], s.px[m, 3] = mau[m], 255
+    s.fill(m & (cot < 1.3) & (t < .8), '#0d0915')
+
+
+def dai():
+    """Khán đài vòng cung, cầu đá và mặt đài nổi. Nền trong suốt để mây và vực hiện ở dưới."""
     s = Sprite(W, H)
     x, y = grid(W, H)
-    cx = W / 2
-    vis = (y >= SAU) & (y < TRUOC)
-    p = (y - SAU) / (TRUOC - SAU)                      # 0 mép sau, 1 mép trước
-    q = 1 / (1.75 - p * .75)                           # phối cảnh
-    u = (x - cx) / (.72 + .42 * p)                     # toạ độ ngang trên sàn
-    row_e = np.array([0, .12, .27, .46, .70, 1.01])
-    row = np.digitize(p, row_e) - 1
-    col = np.floor((u + (row % 2) * 31) / 62)
-    rnd = np.random.default_rng(3).random((8, 60))
-    tone = rnd[np.clip(row, 0, 7), np.clip(col.astype(int) + 30, 0, 59)]
-    n = noise(W, H, 34, 7, 21, 4) - .5
-    fine = noise(W, H, 5, 3, 22, 2) - .5
-    v = .40 + (tone - .5) * .20 + n * .5 + fine * .22 + p * .12
-    # sáng ấm giữa đài, tối dần hai đầu
-    v += .10 * np.exp(-((x - cx) / 250) ** 2) - .10 * np.clip(np.abs(x - cx) / 430, 0, 1) ** 3
-    i = np.clip((v * len(DA)).astype(int), 0, len(DA) - 1)
-    s.px[vis, :3], s.px[vis, 3] = DA[i][vis], 255
-    joint = np.zeros((H, W), bool)
-    for e in row_e[1:-1]:
-        yy = int(round(SAU + e * (TRUOC - SAU)))
-        joint[yy] = True
-    f = np.mod(u + (row % 2) * 31, 62)
-    joint |= f < 1.1 / (.72 + .42 * p)
-    joint &= vis
-    s.fill(shift(joint, 0, 1) & vis & ~joint & (n > -.1), DA[4])
-    s.fill(joint, DA[0])
-    # vòng trận khắc chìm: hai vòng, thái cực, tám quẻ
-    ex, ey = (x - cx), (y - (SAU + 32))
-    d = np.hypot(ex / 1., ey / .152)
-    ring = np.zeros((H, W), bool)
-    for r0, th in ((186, 5), (172, 3), (96, 4)):
-        ring |= (np.abs(d - r0) < th) & vis
-    a = np.arctan2(ey / .152, ex)
-    que = (d > 112) & (d < 160)
-    k = np.floor((a + math.pi) / (math.pi / 4)).astype(int) % 8
-    fa = np.mod(a + math.pi, math.pi / 4) / (math.pi / 4)
-    bar = np.floor((d - 112) / 16).astype(int)
-    solid = ((np.array([7, 3, 5, 1, 6, 2, 4, 0])[k] >> np.clip(bar, 0, 2)) & 1) == 1
-    ring |= que & (np.mod(d - 112, 16) < 9) & (np.abs(fa - .5) < .27) & (solid | (np.abs(fa - .5) > .045)) & vis
-    # đường chữ S của thái cực
-    yy2 = ey / .152
-    s1 = np.abs(np.hypot(ex + 46, yy2) - 46) < 4
-    s2 = np.abs(np.hypot(ex - 46, yy2) - 46) < 4
-    ring |= ((s1 & (yy2 < 0)) | (s2 & (yy2 >= 0))) & (d < 96) & vis
-    ring |= ((np.hypot(ex + 46, yy2) < 13) | (np.hypot(ex - 46, yy2) < 13)) & vis
-    s.fill(ring, '#4a1c22')
-    s.fill(ring & ~shift(ring, 0, 1), '#2a1016')
-    tran = ring.copy()
-    # nứt
-    r = np.random.default_rng(15)
-    for _ in range(34):
-        px, py = r.uniform(10, W - 10), r.uniform(SAU + 6, TRUOC - 4)
-        pts, dd = [(px, py, 1)], r.choice([-1, 1])
+    X, Y = x - CX, y - CY
+    n, fine = noise(W, H, 40, 24, 21, 4) - .5, noise(W, H, 5, 4, 22, 2) - .5
+    # --- khán đài: ba bậc đá theo vòng cung
+    mep = mep_khan(X)
+    vach(s, mep + CY, 150, 31)
+    kd = Y < mep
+    sau = mep - Y
+    v = .46 + n * .5 + fine * .28 - np.clip(sau / 700, 0, .3)
+    bac = np.zeros((H, W), int)
+    for k, b in enumerate((44, 74, 104)):                        # mỗi bậc: mặt đứng tối 6 px rồi tới mặt bậc
+        bac += sau > b
+    ngoi = (np.abs(X) > 170) & kd
+    v += np.where(ngoi, bac * -.03, 0)
+    o, tone = o_voronoi(W, H, 32, 77, .62)
+    v += (tone - .5) * .26
+    c = DEM[np.clip((v * len(DEM)).astype(int), 0, len(DEM) - 1)]
+    s.px[kd, :3], s.px[kd, 3] = c[kd], 255
+    s.fill(kd & (o < 1.2), DEM[0])
+    for b in (44, 74, 104):
+        dung_ = ngoi & (sau > b) & (sau <= b + 8)
+        s.px[dung_, :3] = VACH[np.clip(((.5 + fine) * 3).astype(int), 0, 3)][dung_]
+        s.fill(ngoi & (sau > b + 8) & (sau <= b + 9.4), DEM[4])
+    s.fill(kd & (sau <= 2), DEM[5]); s.fill(kd & (sau > 2) & (sau <= 3), DEM[1])
+    # thảm đường từ cổng xuống cầu
+    duong = (np.abs(X) < 54) & kd
+    sl = np.floor(sau / 15)
+    vd = .56 + n * .4 + fine * .25 + (np.random.default_rng(4).random(80)[np.clip(sl.astype(int), 0, 79)] - .5) * .2
+    s.px[duong, :3] = DEM[np.clip((vd * len(DEM)).astype(int), 0, 5)][duong]
+    s.fill(duong & ((np.mod(sau, 15) < 1) | (np.abs(np.abs(X) - 52) < 1) | ((np.abs(X - np.where(sl % 2, 18, -18)) < .6))), DEM[0])
+    # --- thân đài nổi: vách ngoài rồi khối đá thuôn xuống dưới
+    r = np.random.default_rng(8)
+    nut = [(math.cos(a) * 428, math.sin(a) * 428) for a in np.radians((36, 144, 216, 324))]
+    def trong_dai(X, Y, them=0.):
+        m = np.hypot(X, Y / K) < R + them
+        for a, b in nut:
+            m |= np.hypot(X - a, Y / K - b) < 48 + them
+        return m
+    mat = trong_dai(X, Y)
+    than = np.zeros((H, W), bool)
+    for d in range(1, 37):
+        than |= trong_dai(X, Y - d)
+    than &= ~mat
+    # khối đá treo dưới đài
+    day_ = np.sqrt(np.clip(1 - (X / R) ** 2, 0, 1)) * R * K      # mép trước của đài theo cột
+    dai_da = 215 * np.sqrt(np.clip(1 - (X / R) ** 2, 0, 1)) + (noise(W, H, 26, 900, 41, 3) - .5) * 150
+    da = (Y > 0) & (np.abs(X) < R - 6) & (Y - day_ < dai_da) & ~mat & ~than
+    cot, val = o_voronoi(W, H, 27, 43, 2.6)
+    t = np.clip((Y - day_ - 34) / np.maximum(dai_da - 30, 20), 0, 1)
+    vv = .74 - t * .8 + (val - .5) * .36 + (noise(W, H, 8, 30, 44, 3) - .5) * .5 - X / R * .12
+    b = np.tile(BAY, (H // 4 + 1, W // 4 + 1))[:H, :W] + .5
+    da &= b < (1 - t) * 2.6
+    s.px[da, :3], s.px[da, 3] = VACH[np.clip((vv * 5).astype(int), 0, 4)][da], 255
+    s.fill(da & (cot < 1.4) & (t < .8), '#0d0915')
+    # cầu nối
+    cau = (np.abs(X) < 46) & (Y >= -308) & (Y < -R * K + 6) & ~mat
+    s.px[cau, :3], s.px[cau, 3] = DEM[np.clip(((.5 + n * .4 + fine * .3) * 6).astype(int), 0, 5)][cau], 255
+    s.fill(cau & (np.mod(Y, 12) < 1), DEM[0]); s.fill(cau & (np.abs(X) > 41), DEM[4]); s.fill(cau & (np.abs(X) > 45), LINE)
+    # vách xây quanh đài
+    vt = np.where(than, .56 + fine * .4 + n * .3 - X / R * .15, 0)
+    s.px[than, :3], s.px[than, 3] = VACH[np.clip((vt * 5).astype(int), 0, 4)][than], 255
+    gan = than & ~shift(than, 0, 1)
+    s.fill(than & shift(mat, 0, 1), LINE)
+    for d, c in ((4, DEM[2]), (5, DEM[1]), (27, DEM[1]), (28, LINE)):
+        s.fill(than & shift(mat, 0, d) & ~shift(mat, 0, d - 1), c)
+    goc = np.degrees(np.arctan2(Y, X))
+    for k in range(3, 180, 6):                                   # ô phù văn trên vách
+        a = math.radians(k); px, py = math.cos(a) * R + CX, math.sin(a) * R * K + CY + 16
+        w = max(1.5, abs(math.sin(a)) * 9)
+        s.fill(s.poly([(px - w, py - 5), (px + w, py - 5), (px + w, py + 5), (px - w, py + 5)], False) & than, '#120d1a')
+        s.fill(s.poly([(px - w * .5, py - 2), (px + w * .5, py - 2), (px + w * .5, py + 2), (px - w * .5, py + 2)], False) & than, '#7c2a28')
+    # --- mặt đài: lát đá theo vòng, trận đồ khắc chìm
+    d = np.hypot(X, Y / K)
+    a = np.arctan2(Y / K, X)
+    vong = [0, 100, 186, 200, 246, 294, 342, 390, 700]
+    k = np.digitize(d, vong) - 1
+    so = np.array([1, 16, 1, 26, 32, 36, 42, 60])[np.clip(k, 0, 7)]
+    fa = (a / math.tau + .5 + (k % 2) * .5 / so) * so
+    vien = np.floor(fa).astype(int) % 60
+    tone = np.random.default_rng(3).random((9, 61))[np.clip(k, 0, 8), vien]
+    v = .50 + (tone - .5) * .26 + n * .42 + fine * .24 - np.clip(d / R, 0, 1) ** 3 * .05 - Y / 1500
+    v += np.where((k == 2) | (k == 7), .10, 0)
+    s.px[mat, :3], s.px[mat, 3] = DEM[np.clip((v * 6).astype(int), 0, 5)][mat], 255
+    f = fa - np.floor(fa)
+    be = np.maximum(d, 1) / so * math.tau                         # bề rộng viên tính bằng px
+    dy = np.abs(np.sin(a)) * (1 / K - 1) + 1                      # bù độ dẹt để mạch đá đều 1 px
+    mach = ((f * be < 1.15) | ((1 - f) * be < .25)) & (so > 1) & (k > 0)
+    for q in vong[1:-1]:
+        mach |= np.abs(d - q) < .62 * dy
+    mach &= mat & (d < R)
+    s.fill(shift(mach, 1, 1) & mat & ~mach & (n > -.08), DEM[4]); s.fill(mach, DEM[0])
+    # bốn bệ tròn đặt đỉnh lửa
+    for bx, by in nut:
+        q = np.hypot(X - bx, Y / K - by)
+        m = q < 48
+        s.px[m, :3] = DEM[np.clip(((.56 + n * .4 + fine * .3) * 6).astype(int), 0, 5)][m]
+        s.fill(m & (np.abs(q - 39) < 1), DEM[0]); s.fill(m & (np.abs(q - 37.4) < .9), DEM[4])
+    # trận đồ
+    tr = np.zeros((H, W), bool)
+    YY = Y / K
+    for q, th in ((96, 1.5), (176, 1.4), (304, 1.8), (316, .9)):
+        tr |= np.abs(d - q) < th * dy
+    kq = np.floor((a + math.pi / 8 + math.pi) / (math.pi / 4)).astype(int) % 8
+    fq = np.mod(a + math.pi / 8 + math.pi, math.pi / 4) / (math.pi / 4) - .5
+    ngang_ = fq * d * math.pi / 4                                # lệch ngang so với trục quẻ
+    hao = np.floor((d - 114) / 18).astype(int)
+    lien = ((np.array([7, 3, 5, 1, 0, 4, 2, 6])[kq] >> np.clip(hao, 0, 2)) & 1) == 1
+    tr |= (d >= 114) & (d < 164) & (np.mod(d - 114, 18) < 10) & (np.abs(ngang_) < 25) & (lien | (np.abs(ngang_) > 4))
+    for i in range(8):                                           # tia nối vòng trong với vòng ngoài
+        g = (i + .5) * math.pi / 4
+        tr |= (np.abs(np.sin(a - g) * d) < 1.5 * dy) & (np.cos(a - g) > 0) & (d > 316) & (d < 388)
+    tr &= mat
+    # thái cực giữa đài
+    c1, c2 = np.hypot(X, YY + 46), np.hypot(X, YY - 46)
+    am = ((X < 0) | (c1 < 46)) & ~(c2 < 46)
+    tc = d < 92
+    s.px[tc & am, :3] = ramp('#14101c', '#1f1826', '#2c2233')[np.clip(((.5 + n + fine) * 3).astype(int), 0, 2)][tc & am]
+    s.px[tc & ~am, :3] = ramp('#6d7690', '#8b95ab', '#a9b0bf')[np.clip(((.45 + n + fine) * 3).astype(int), 0, 2)][tc & ~am]
+    s.fill(tc & (c1 < 13), '#1f1826'); s.fill(tc & (c2 < 13), '#8b95ab')
+    s.fill(np.abs(d - 92) < 1.1 * dy, LINE)
+    s.fill(tr, '#7a2028'); s.fill(tr & ~shift(tr, 0, 1), '#3a1018')
+    # nứt nẻ, máu khô
+    for _ in range(90):
+        g, q = r.uniform(0, math.tau), r.uniform(30, 385)
+        px, py, h = CX + math.cos(g) * q, CY + math.sin(g) * q * K, r.uniform(0, math.tau)
+        pts = [(px, py, 1)]
         for _ in range(int(r.integers(3, 7))):
-            px += dd * r.uniform(4, 11)
-            py = min(TRUOC - 2, max(SAU + 2, py + r.uniform(-2.4, 2.8)))
-            pts.append((px, py, 1))
-        m = s.stroke(pts, 1.3, .7) & vis
-        s.fill(shift(m, 0, 1) & vis, DA[4])
-        s.fill(m, '#1f171d')
-    # máu khô: vệt loang và vệt kéo
-    for bx, by, bw, bh, sd in ((250, 236, 46, 8, 1), (590, 258, 60, 9, 2), (470, 228, 30, 5, 3), (120, 262, 40, 7, 4), (742, 232, 34, 6, 5), (360, 265, 26, 5, 6)):
-        nn = noise(W, H, 12, 4, 60 + sd, 3) - .5
-        e = np.hypot((x - bx) / bw, (y - by) / bh) + nn * 1.5
-        for th, c in ((1., '#4b2027'), (.72, '#5f1f26'), (.4, '#3e141c')):
-            mm = (e < th) & vis & ~joint
-            s.fill(mm, c)
-        for _ in range(8):
-            s.dots([(bx + r.uniform(-bw, bw) * 1.6, by + r.uniform(-bh, bh) * 1.5)], '#5f1f26')
-    # mép trước: gờ sáng, mặt đứng chạm đầu thú và chữ
-    front = y >= TRUOC
-    s.part(front, DATOI, None, base=.46, vol=0, tex=(noise(W, H, 12, 8, 33, 3) - .5) * .5 - (y - TRUOC) / 40)
-    s.fill((y == TRUOC - 1) | (y == TRUOC), DA[5])
-    s.fill((y == TRUOC) & (np.mod(x * 7 + noise(W, H, 9, 9, 2) * 90, 31) < 4), DA[3])
-    s.fill(y == TRUOC + 1, DA[3])
-    s.fill((y == TRUOC + 5), DATOI[0])
-    s.fill((np.mod(x, 70) < 1) & (y > TRUOC + 5), DATOI[0])
-    s.fill((np.mod(x, 70) >= 1) & (np.mod(x, 70) < 2) & (y > TRUOC + 5), DATOI[4])
-    for xx in range(35, W, 70):  # hồi văn
-        c = xx
-        for q0, q1 in (((c - 22, 285), (c + 22, 285)), ((c - 22, 297), (c + 22, 297)), ((c - 22, 285), (c - 22, 297)), ((c + 22, 285), (c + 22, 297)),
-                       ((c - 14, 291), (c - 4, 291)), ((c + 4, 291), (c + 14, 291)), ((c - 14, 288), (c - 14, 294)), ((c + 14, 288), (c + 14, 294))):
-            s.fill(s.stroke([(*q0, 1), (*q1, 1)], 1), DATOI[0])
-            s.fill(s.stroke([(q0[0], q0[1] + 1, 1), (q1[0], q1[1] + 1, 1)], .8), DATOI[4])
-        s.fill(s.ell(c, 291, 2.4, 2.4), '#7c2a28')
+            h += r.uniform(-.7, .7); px += math.cos(h) * r.uniform(4, 11); py += math.sin(h) * r.uniform(3, 7); pts.append((px, py, 1))
+        m = s.stroke(pts, 1.3, .6) & mat
+        s.fill(shift(m, 0, 1) & mat, DEM[4]); s.fill(m, '#12101c')
+    for bx, by, bw, bh, sd in ((-196, 66, 62, 24, 1), (160, -92, 72, 22, 2), (50, 158, 50, 19, 3), (-100, -160, 40, 14, 4), (282, 58, 40, 17, 5), (-316, -30, 30, 14, 6)):
+        nn = noise(W, H, 19, 12, 60 + sd, 3) - .5
+        e = np.hypot((X - bx) / bw, (Y - by) / bh) + nn * 1.7
+        for th, c in ((1., '#40202e'), (.72, '#561d28'), (.4, '#35131d')):
+            s.fill((e < th) & mat & ~mach, c)
+        for _ in range(9):
+            s.dots([(CX + bx + r.uniform(-bw, bw) * 1.7, CY + by + r.uniform(-bh, bh) * 1.7)], '#561d28')
+    vien_ = mat & ~erode(erode(mat))
+    s.fill(vien_, DEM[5]); s.fill(erode(erode(mat)) & ~erode(erode(erode(mat))), DEM[1])
     # phần trận để phát sáng lúc chạy
     g = np.zeros((H, W, 4), np.uint8)
-    g[tran] = (255, 84, 54, 255)
-    return s.image(), Image.fromarray(g, 'RGBA').crop((cx - 200, SAU, cx + 200, TRUOC))
+    g[tr] = (255, 84, 54, 255)
+    y0, y1 = int(CY - R * K) - 2, int(CY + R * K) + 2
+    return s.image(), Image.fromarray(g, 'RGBA').crop((CX - R, y0, CX + R, y1))
+
+
+def may(k):
+    """Cụm mây vực nhìn từ trên, 300x140, viền sáng phía trên."""
+    s = Sprite(300, 140)
+    r = np.random.default_rng(50 + k)
+    x, y = grid(300, 140)
+    f = np.zeros((140, 300), np.float32)
+    for _ in range(18):
+        cx, cy, q = r.uniform(56, 244), r.uniform(48, 96), r.uniform(18, 40)
+        f = np.maximum(f, 1 - np.hypot((x - cx) / (q * 1.35), (y - cy) / (q * .8)))
+    n = noise(300, 140, 26, 14, 51 + k, 3) - .5
+    v = f + n * .3
+    b = np.tile(BAY, (35, 75)) + .5
+    m = v > .06 + b * .16
+    mau = dai_mau(np.clip(.25 + v * .55 + (70 - y) / 190 + n * .5, 0, 1), ['#2b1a36', '#43284a', '#63384f', '#8a4d52'], .7)
+    s.px[m, :3], s.px[m, 3] = mau[m], 255
+    return s
 
 
 # ---------------------------------------------------------------- đồ vật
+def cot_den():
+    """Cột gỗ treo đèn lồng, 40x96, chân (14, 93), đèn treo ở (28, 22)."""
+    s = Sprite(40, 96)
+    s.part(s.poly([(6, 86), (22, 86), (24, 95), (4, 95)], False), DATOI, LINE, base=.7, vol=.8)
+    s.part(s.poly([(11, 8), (17, 8), (17, 87), (11, 87)], False), GO, LINE, base=.55, vol=1)
+    s.part(s.poly([(6, 11), (32, 11), (32, 15), (6, 15)], False), GO, LINE, base=.7)
+    s.fill(s.stroke([(16, 27), (24, 15)], 2), GO[1])
+    s.part(s.poly([(2, 9), (14, 2, 1), (36, 9), (33, 12), (5, 12)]), NGOI, LINE, base=.6)
+    s.fill(s.stroke([(28, 14), (28, 22)], 1), LINE)
+    return s
+
+
+def tru_xich():
+    """Trụ đá nổi giữa vực giữ đầu xích, 60x120, chân tan vào mây; móc xích ở (30, 26)."""
+    s = Sprite(60, 120)
+    t = (noise(60, 120, 7, 16, 5, 3) - .5) * .6
+    y = grid(60, 120)[1]
+    m = s.poly([(14, 20), (46, 20), (50, 60), (42, 96), (30, 119, 1), (18, 96), (10, 60)])
+    s.part(m, VACH, LINE, base=.62, vol=1.3, tex=t - y / 260)
+    s.part(s.ell(30, 20, 19, 10), DEM, LINE, base=.6, vol=.7, tex=t)
+    s.part(s.poly([(22, 20), (38, 20), (36, 3), (30, 0, 1), (24, 3)]), DATOI, LINE, base=.6, vol=1.2, tex=t)
+    s.dots([(29, 9), (30, 9), (31, 9), (30, 10), (30, 11), (30, 12)], '#d8433a')
+    return s
+
+
+def xich():
+    """Một mắt xích, 9x6, xếp nối nhau lúc chạy."""
+    s = Sprite(9, 6)
+    s.fill(s.ell(4.5, 3, 4.5, 3), LINE)
+    s.fill(s.ell(4.5, 3, 3.5, 2), '#77707c')
+    s.fill(s.ell(4.5, 3.2, 2, .9), LINE)
+    s.dots([(3, 1), (4, 1), (5, 1)], '#b5adb4')
+    return s
+
+
+def coc():
+    """Cọc đá thấp quanh mép đài, 14x26, đáy y=24."""
+    s = Sprite(14, 26)
+    s.part(s.poly([(3, 8), (11, 8), (12, 24), (2, 24)], False), DEM, LINE, base=.5, vol=1)
+    s.part(s.ell(7, 6.4, 4.6, 5), DEM, LINE, base=.72, vol=1.2)
+    s.dots([(6, 14), (7, 14), (6, 15), (7, 15), (6, 18), (7, 18)], '#8c2733')
+    return s
+
+
 def bia(chu_han, sang):
     """Bia đá khắc chữ Sinh / Tử, 48x92, đáy y=90."""
     w, h = 48, 92
@@ -499,42 +551,30 @@ def kiem_gay(k):
     return s
 
 
-def tru_xich():
-    """Trụ đá buộc xích ở tiền cảnh, tối màu, 54x150, đáy y=149."""
-    s = Sprite(54, 150)
-    rp = ramp('#0e0a11', '#150f18', '#1d1520', '#281c29')
-    s.part(s.poly([(13, 22), (41, 22), (44, 150), (10, 150)], False), rp, '#08060a', base=.5, vol=1.2, tex=(noise(54, 150, 8, 14, 5, 3) - .5) * .5)
-    s.part(s.poly([(8, 14), (46, 14), (43, 27), (11, 27)], False), rp, '#08060a', base=.7, vol=1)
-    s.part(s.poly([(17, 14, 1), (16, 4), (22, 0, 1), (27, 3), (33, 0, 1), (38, 5), (37, 14, 1)]), rp, '#08060a', base=.6)
-    s.dots([(22, 7), (23, 7), (31, 7), (32, 7)], '#a5342a')
-    return s
-
-
 def luu(im, ten):
     (im.image() if isinstance(im, Sprite) else im).save(OUT / f'{ten}.png')
 
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    luu(troi(), 'troi')
-    luu(trang(), 'trang')
-    luu(suong(nui(760, 5, (70, 130), 205, ('#33203f', '#432747', '#57304c', '#6f3c4e')).image(), 150, 225, '#a8564a', .8), 'nui-xa')
-    luu(suong(nui(860, 11, (44, 104), 210, ('#1c1328', '#281a34', '#382340', '#4d2f48')).image(), 160, 235, '#7a3b48', .8), 'nui-gan')
-    luu(may(), 'may')
+    luu(vuc().convert('RGB').quantize(64), 'vuc')
+    m, t = dai()
+    luu(m, 'dai')
+    luu(t, 'tran')
+    luu(sheet([may(k).image() for k in range(4)]), 'may')
     luu(cong(), 'cong')
-    luu(khan_dai(), 'khan-dai')
     luu(sheet([nguoi_xem(k, g).image() for g in (0, 1) for k in range(12)]), 'nguoi-xem')
     luu(sheet([co(i, ('#3e1119', '#5e1a24', '#86272f', '#ab3c3a'), '死') for i in range(8)]), 'co-tu')
     luu(sheet([co(i, ('#16302f', '#1f4743', '#2d625a', '#458274'), '生') for i in range(8)]), 'co-sinh')
     luu(trong(), 'trong')
     luu(sheet([den_long(i).image() for i in range(6)]), 'den-long')
-    m, t = mat_dai()
-    luu(m, 'mat-dai')
-    luu(t, 'tran')
     for ten, c, col in (('bia-sinh', '生', '#7ff0c0'), ('bia-tu', '死', '#ff5a44')):
         a, b = bia(c, col)
         luu(sheet([a, b]), ten)
     luu(dinh(), 'dinh')
     luu(sheet([lua_lon(i).image() for i in range(8)]), 'lua-lon')
     luu(sheet([kiem_gay(k).image() for k in range(4)]), 'binh-khi')
+    luu(cot_den(), 'cot-den')
     luu(tru_xich(), 'tru-xich')
+    luu(xich(), 'xich')
+    luu(coc(), 'coc')

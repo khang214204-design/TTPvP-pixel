@@ -56,10 +56,12 @@ h2 { margin: 0; font-weight: 400; font-size: 1.8em; color: var(--vang); }
 
 .nho { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); min-height: 40px; min-width: 44px; padding: 0 10px 2px; font-size: 20px; box-shadow: 0 0 0 2px var(--muc); background: #3a1c24aa; }
 #dung { top: calc(var(--u) * 15); }
-#bunhin { top: calc(var(--u) * 28); white-space: nowrap; }
+#bunhin { top: calc(var(--u) * 30); left: 12px; transform: none; white-space: nowrap; }
 
 #cham { position: absolute; inset: 0; pointer-events: none; }
 #can { position: absolute; width: calc(var(--u) * 32); height: calc(var(--u) * 32); margin: calc(var(--u) * -16); left: calc(var(--u) * 25); bottom: calc(var(--u) * 22); border-radius: 50%; background: #fff2d014; border: 3px solid #fff2d044; }
+#huy { position: absolute; right: calc(var(--u) * 8); top: calc(var(--u) * 24); width: calc(var(--u) * 13); height: calc(var(--u) * 13); display: grid; place-items: center; font-size: calc(var(--u) * 9); line-height: 1; border-radius: 50%; background: #3a1016d9; color: #ff8a7a; box-shadow: 0 0 0 2px var(--muc), 0 0 0 calc(2px + var(--u) * .7) #e0555a; }
+#huy.bam { background: #c23a3a; color: #fff; }
 #can i { position: absolute; inset: 29%; border-radius: 50%; background: #fff2d066; border: 3px solid #1a0c1288; }
 .n { position: absolute; pointer-events: auto; padding: 0; min-height: 0; border-radius: 50%; width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); right: calc(var(--x) * var(--u)); bottom: calc(var(--y) * var(--u)); transform: translate(50%, 50%); touch-action: none;
   background: #14101ed9; box-shadow: 0 0 0 2px var(--muc), 0 0 0 calc(2px + var(--u) * .75) var(--c, #8a5a2a), 0 0 0 calc(4px + var(--u) * .75) var(--muc); display: grid; place-items: center; }
