@@ -8,7 +8,7 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Hệ thống tu luyện](docs/he-thong-tu-luyen.md): cảnh giới, công pháp, tâm pháp, độ thuần thục, ngũ hành, trang bị, cách đặt tên
 - [Thế giới truyện](docs/the-gioi-truyen.md): các giới, tông môn, tu sĩ, yêu thú, trận pháp, kiếp nạn, mô típ truyện
 - [Tộc, phái, kiểu tu](docs/toc-phai-kieu-tu.md): tộc, môn phái, kiểu tu, vũ khí, xuất thân, tương khắc
-- [Bộ chiêu các phái](docs/bo-chieu-cac-phai.md): khung đấu 1v1, bộ chiêu của 16 phái, thứ tự nên làm
+- [Bộ chiêu các phái](docs/bo-chieu-cac-phai.md): khung đấu 1v1 nhìn từ trên xuống, bộ chiêu của 16 phái, thứ tự nên làm
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
 
 Các tài liệu là ý tưởng và đề xuất, chưa phải thiết kế đã chốt.
