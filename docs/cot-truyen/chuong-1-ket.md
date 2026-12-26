@@ -243,6 +243,14 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Các
 
 *Lối sang Đào Nguyên ở Phường thị biên mở ra. **Hết chương 1.***
 
+## Sau chương 1: đánh lại trùm
+
+*Chỗ từng đánh trùm còn đọng khí của trận cũ. Bạn ngồi thiền ở đó, trận đấu hiện lại thành huyễn ảnh hơi trong suốt.*
+
+- **Đệ tử chân truyền:** Đó không phải người thật, cũng không phải thú thật. Chỉ là trận đánh ngươi chưa quên.
+
+Đương Khang ở bãi đất trên cùng của Ruộng bậc thang, Khương Bách Niên ở hang rộng. Huyễn ảnh không nói lời của truyện, nên bạn đã chọn thế nào ở trên cũng không bị trái.
+
 ## Chỗ người chơi có thể nhận ra khi chơi lại
 
 - Câu hỏi về vết thương trên vai có ở lần gặp đầu tiên và lần cuối cùng.
