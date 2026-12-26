@@ -80,9 +80,21 @@ Hỏi ai trước cũng được. Mỗi người cho một manh mối.
 
 - **Trưởng lão:** Đặt tay lên bia.
 
-*Bia sáng lên. Đám đông im lặng nhìn.*
+*Bia sáng lên năm màu cùng lúc. Đám đông im lặng nhìn.*
 
-- **Trưởng lão:** Linh căn là trời cho, ta không hỏi. Ta chỉ hỏi ngươi một câu. Vì sao muốn tu tiên?
+- **Trưởng lão:** Năm hành đều đang gọi. Ngươi nghe tiếng của hành nào?
+
+| Bạn chọn hành | Trưởng lão đáp |
+| --- | --- |
+| Kim | Sắc bén. Nhớ giữ cho mình một cái vỏ. |
+| Mộc | Bền bỉ. Gãy một cành thì mọc cành khác. |
+| Thủy | Mềm mại. Đá cứng mấy cũng có ngày mòn. |
+| Hỏa | Rực rỡ. Đốt đường mà đi, đừng đốt chính mình. |
+| Thổ | Vững vàng. Ngã ở đâu, đứng dậy ở đó. |
+
+*Bạn tự chọn, năm hành ngang nhau. Từ đây chiêu của bạn mang màu và hiệu ứng của hành đó.*
+
+- **Trưởng lão:** Linh căn đã có. Giờ ta hỏi ngươi một câu. Vì sao muốn tu tiên?
 
 | Bạn chọn nói | Trưởng lão đáp |
 | --- | --- |
