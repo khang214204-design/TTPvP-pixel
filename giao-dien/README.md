@@ -35,6 +35,17 @@ Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang`
 - Cảnh giếng làng dùng chung mã và hình của khu Làng (`map/trung-chau/lang/choi`): `buoi.js`, `chung.js`, `canh-lang.js`, `ve/` là bản chép, sửa ở bên map rồi chép lại.
 - Chân dung thôn trưởng Chu Thủ Điền lấy từ bộ nhân vật cốt truyện đã duyệt (`nhan-vat/npc`). Ảnh mẫu `mau/anh-mau.webp` chỉ còn dùng cho bố cục. Hai người pixel vẽ bằng `ma-ve/nguoi.py`. Chân dung người chơi trong game thật vẽ theo lựa chọn ở màn Tạo nhân vật.
 
+## Màn Nhiệm vụ và nút lúc đi map
+
+Trang ở `nhiem-vu/trang/`, bản thử 1, chờ duyệt.
+
+- Đổi việc, bước, manh mối, phần thưởng thì chỉ sửa `nhiem-vu.js`. Chữ lấy từ truyện đã duyệt (`docs/cot-truyen`). Phần thưởng của "Người mua không lộ mặt" là tạm, truyện chưa ghi.
+- Phím: 1 2 3 đổi loại việc, mũi tên lên xuống đổi việc, Esc đóng bảng. Trên map: WASD đi, J đánh, Cách né, K đỡ, Q E R chiêu, F tuyệt chiêu, 1 uống thuốc, T nói chuyện, L mở Nhiệm vụ.
+- `mini-map.js` dùng được cho mọi khu: đưa ảnh thu nhỏ cả khu, cỡ khu, chỗ người chơi, người trong khu, cổng, đích và đường đi. Cách gọi ghi ở đầu tệp.
+- `di-map.css` và phần nút trong `di-map.js` để ghép vào trang đi thử của phần map. Cảnh trong `di-map.js` là một tấm phẳng của Thanh Hà thành, chỉ để thử; nút đánh và chiêu mới hiện tên.
+- Vẽ lại hình, chạy trong `nhiem-vu/ma-ve/`: `python3 cat_mau.py` (cắt từ ảnh mẫu, ghép tranh nhân vật), `node chup_khu.js <map/trung-chau/choi> <mã khu>` (ảnh thu nhỏ và dữ liệu một khu), `python3 lay_hinh_di.py <map/trung-chau/choi>` (người đi, ảnh đại diện, icon). Tranh nhân vật lấy từ thư mục chung của dự án, bản trong repo ở `nhan-vat/`.
+- Kiểm tra: `node thu/thu.js` (sáu cỡ màn, bấm đủ đường), `node thu/do.js` (máy chậm).
+
 ## Khung màn ngang dùng chung
 
 `ngang.js` giữ cho khung luôn nằm ngang; cầm máy dọc thì cả khung xoay 90 độ. Màn mới chép file này vào trang và làm theo:
