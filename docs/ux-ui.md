@@ -134,20 +134,21 @@ Nhân vật đang chơi đứng bên trái, nút Vào game màu đỏ bên phả
 
 ### Tạo nhân vật
 
-![Màn tạo nhân vật: nhân vật đứng trên đài đá bên trái, năm mục chọn bên phải](anh/ux-ui/12-tao-nhan-vat.png)
+![Ba thẻ của màn tạo nhân vật trên điện thoại cầm dọc: Tổng, Tóc, Đặc điểm](anh/ux-ui/12-tao-nhan-vat.png)
 
-Người chơi đi qua năm mục: Tộc, Dáng (giới tính và tuổi), Mặt, Tóc, Tên. Bấm thử được ở [Tạo nhân vật, bản thử](https://claude.ai/artifact/HGTUKCPT4KeTZeyzu5z8qw). Kiểu tu, môn phái và vũ khí không nằm ở đây vì đã chốt là chọn trong lúc chơi.
+Cách bày này đã được duyệt ngày 26/12/2026, theo ảnh mẫu của game Sword of Staff. Bấm thử được ở [Tạo nhân vật](https://claude.ai/artifact/HGTUKCPT4KeTZeyzu5z8qw). Kiểu tu, môn phái và vũ khí không nằm ở đây vì đã chốt là chọn trong lúc chơi.
 
-| Mẫu | Thấy ở đâu | Đưa vào game mình |
-| --- | --- | --- |
-| Nhân vật đứng lớn, xoay và phóng gần được. Chỉ một nút đỏ, tên dài 2 đến 14 chữ. | [Tàn Đăng Vấn Tiên](https://play.tandangvantien.com) (mở xem trực tiếp) | Giữ cách bày này, thêm nút Xem gần. Xoay thì chờ hình mặt lưng của mọi kiểu tóc. |
-| Mỗi lựa chọn có một câu giải thích, nút ngẫu nhiên nằm ngay đầu. | [Vô Định Tiên Đồ](https://play.voidpathgrown.workers.dev) (mở xem trực tiếp) | Mỗi tộc ghi điểm mạnh, điểm yếu, quê nhà. |
-| Chọn giới tính, chọn một mặt mẫu rồi mới chỉnh. | Where Winds Meet ([mẫu mặt và chỉnh mặt](https://allthings.how/where-winds-meet-character-presets-and-smart-creation-tools-explained)) | Năm mặt mẫu cho mỗi giới, sau đó chỉnh từng phần. |
-| Nút ngẫu nhiên nằm dưới chân nhân vật, đặt tên sau cùng. | Tiếu Ngạo Giang Hồ ([giới thiệu tạo nhân vật](https://news.17173.com/z/xajh/content/2013-03-04/20130304161111930.shtml)) | Giống vậy, thêm nút Hoàn tác để không mất mặt vừa ý. |
-| Ô chọn hiện chính nhân vật đang mặc món đó. Màu là các ô có sẵn, không dùng thanh kéo. | [Bài về màn tạo nhân vật pixel trên điện thoại](https://blakecrosley.com/blog/pixel-art-characters-on-iphone) | Mọi ô mặt và tóc đều vẽ đúng người đang tạo. |
-| Khí vận lúc tạo nhân vật là ngẫu nhiên, có người bấm lại hàng trăm lần để được loại hiếm. | Quỷ Cốc Bát Hoang ([hướng dẫn](https://www.3dmgame.com/gl/3824864_3.html)) | Không làm: ngoại hình không cộng sức mạnh, để đấu 1v1 công bằng. |
+| Phần | Cách làm |
+| --- | --- |
+| Cảnh trên | Nhân vật đứng lớn giữa cảnh sáng. Thẻ Tóc, Mặt và Tai sừng tự phóng gần, chạm vào nhân vật để đổi. |
+| Hàng Mặc thử | Mười bộ áo để xem thử trên người mình. Lúc vào game vẫn mặc áo vải thô. |
+| Nút tròn | Xem gần, Hoàn tác, Ngẫu nhiên, Làm lại từ đầu. |
+| Bốn thẻ | Tổng (tộc, giới tính, tuổi, màu da), Tóc, Mặt, Đặc điểm (tai và sừng, đuôi và cánh). |
+| Ô chọn | Năm ô một hàng, chỉ có hình của đúng món đó. Tên món hiện ở dải dưới tiêu đề. |
+| Màu | Chấm tròn có sẵn, ô đầu tiên là màu tự chọn với ba thanh kéo. |
+| Tiếp theo | Sang bước đặt đạo hiệu, 2 đến 14 chữ, có nút Gợi ý. |
 
-Có hình sẵn cho 5 trong 12 tộc: Nhân, Hồ, Ma, Giao nhân, Linh. Áo vải thô trong hình là áo tạm cho người chưa vào phái.
+Tai, sừng, đuôi, cánh là dấu hiệu của tộc. Chọn dấu hiệu của tộc khác thì tộc của nhân vật đổi theo. Ngoại hình không cộng sức mạnh, để đấu 1v1 công bằng. Đủ hình nhìn thẳng cho 12 tộc, chưa xoay được vì thiếu mặt lưng và mặt ngang.
 
 ### Sảnh
 
