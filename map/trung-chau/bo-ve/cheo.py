@@ -49,11 +49,12 @@ class Khoi:
     def __init__(s, w, h, ox=None, oy=None):
         s.w, s.h = w, h; s.ox = w // 2 if ox is None else ox; s.oy = h - 60 if oy is None else oy
         s.D = np.full((h, w), -1e9, np.float32); s.S = np.zeros((h, w), np.float32); s.T = np.zeros((h, w), np.float32); s.G = np.full((h, w), -1, np.int32); s.L = np.zeros((h, w), np.float32)
-        s.mat = []; s.vat = 0; s.tam_ = []; s.doi = False; s.dn = []; s.dan_ = []; s.cong = (0, 0, 0); s.chan = []; s.khoi = []; s.sat = []
+        s.mat = []; s.vat = 0; s.tam_ = []; s.doi = False; s.dn = []; s.dan_ = []; s.cong = (0, 0, 0); s.chan = []; s.khoi = []; s.sat = []; s.guong = False; s.xep = None      # guong: soi gương, đổi chỗ u và v
 
     # ---- cơ bản
+    def G_(s, p): return (p[1], p[0], p[2]) if s.guong else p
     def P(s, p):
-        u, v, z = p[0] + s.cong[0], p[1] + s.cong[1], p[2] + s.cong[2]
+        p = s.G_(p); u, v, z = p[0] + s.cong[0], p[1] + s.cong[1], p[2] + s.cong[2]
         return u - v + s.ox, (u + v) / 2 - z + s.oy, (u + v) / 2 + z
     def moi(s): s.vat += 1; return s.vat
     def _g(s, m, vat=None, bong=True): s.mat.append((m, s.vat if vat is None else vat)); s.bg = bong; return len(s.mat) - 1
@@ -68,10 +69,10 @@ class Khoi:
         return g
 
     def _tg(s, a, b, c, A, B, C, g, sang=0):
-        e1 = np.subtract(b, a); e2 = np.subtract(c, a); n = np.cross(e1, e2).astype(float); q = np.linalg.norm(n)
+        ga, gb, gc = s.G_(a), s.G_(b), s.G_(c); e1 = np.subtract(gb, ga); e2 = np.subtract(gc, ga); n = np.cross(e1, e2).astype(float); q = np.linalg.norm(n)
         if q < 1e-6: return
         n /= q; n = -n if n.sum() < 0 else n; sh = .13 * n[0] - .11 * n[1] + .13 * n[2] + sang
-        if s.bg: s.tam_.append([np.add(p, s.cong) for p in (a, b, c)])
+        if s.bg: s.tam_.append([np.add(p, s.cong) for p in (ga, gb, gc)])
         (x0, y0, d0), (x1, y1, d1), (x2, y2, d2) = s.P(a), s.P(b), s.P(c); den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
         if abs(den) < 1e-6: return
         X0, X1, Y0, Y1 = max(0, int(min(x0, x1, x2))), min(s.w, int(max(x0, x1, x2)) + 2), max(0, int(min(y0, y1, y2))), min(s.h, int(max(y0, y1, y2)) + 2)
@@ -145,7 +146,7 @@ class Khoi:
             if getattr(im, 'sang', None): e = np.array(im.sang)[k]; f = m & (e[..., 3] > 0); sg[q][f] = e[f]
             if m.mean() > .15: s.dn += [(x + a, y + b, *r) for a, b, *r in getattr(im, 'den', [])]
         co = px[..., 3] > 0; r = dilate(co) & ~co; px[r] = (*rgb(VIEN), 255)
-        im = Image.fromarray(px, 'RGBA'); im.sang = Image.fromarray(sg, 'RGBA') if sg[..., 3].any() else None; im.den = [(a - s.ox, b - s.oy, *q) for a, b, *q in s.dn]; im.khoi = [(s.P(p)[0] - s.ox, s.P(p)[1] - s.oy) for p in s.khoi]
+        im = Image.fromarray(px, 'RGBA'); im.sang = Image.fromarray(sg, 'RGBA') if sg[..., 3].any() else None; im.den = [(a - s.ox, b - s.oy, *q) for a, b, *q in s.dn]; im.khoi = [(s.P(p)[0] - s.ox, s.P(p)[1] - s.oy) for p in s.khoi]; im.lua = [(s.P(p)[0] - s.ox, s.P(p)[1] - s.oy) for p in getattr(s, 'lua', [])]
         return im
 
     def bong(s, ku=-.20, kv=.34):

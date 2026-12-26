@@ -21,30 +21,36 @@ def dbui(X, Y, w, h, mau, sd, hoa=None): dat('bui', goc_giua(bui, w, h, mau, sd,
 def dtruc(X, Y, w, h, sd): dat('truc', goc_giua(truc, w, h, sd), X, Y, ('tan', w * .36, w * .12), (0, -8, w * .30, 14))
 def dnha(ten, g, X, Y, w): dat(ten, g, X, Y, ('nha', w / 2 + 22, 46), (0, -48, w / 2 + 16, 50))
 nho = lambda a, b=8: ('tan', a, b)
-def dat_khoi(ten, k, X, Y, dy=0, soc=48, kho={}):
+def manh(k, im, a, b, mep, XY, nhieu):
+    """Một dải dọc của khối, từ cột a tới b: (hình, dòng trên cùng, mép chân)."""
+    bb = im.crop((a, 0, b, im.height)).getbbox()
+    if not bb: return None
+    g = im.crop((a, bb[1], b, bb[3])); e = im.sang.crop((a, bb[1], b, bb[3])) if im.sang else None; g.sang = e if e and e.getbbox() else None
+    trong = lambda ds: [(p + k.ox - a, q + k.oy - bb[1], *r) for p, q, *r in ds if a <= p + k.ox < b]; g.den = trong(im.den); g.khoi = trong(im.khoi); l = trong(getattr(im, 'lua', None) or []); g.lua = l[0] if l else None
+    return g, bb[1], min(mep(x - k.ox) for x in np.linspace(a, b, 5)) if nhieu else (max(p[1] for q in XY for p in q) if XY else 0)
+def dat_khoi(ten, k, X, Y, dy=0, soc=48, kho={}, dai={}):
     """Đặt một khối dựng chéo (cheo.Khoi). Khối to cắt thành dải dọc, mỗi dải xếp trước sau theo mép chân của chính nó,
     nên người đứng trước mặt nào của nhà cũng không bị nhà đè lên. k.sat: các đa giác chân (u, v)."""
     if id(k) not in kho: kho[id(k)] = (k, k.ve(), k.bong())
-    _, im, (bm, bg) = kho[id(k)]; x0, y0, x1, y1 = im.getbbox(); XY = [[(u - v, (u + v) / 2) for u, v in q] for q in k.sat]; dem = len(O)
+    _, im, (bm, bg) = kho[id(k)]; x0, y0, x1, y1 = im.getbbox(); doi = (lambda u, v: (v, u)) if k.guong else (lambda u, v: (u, v)); man = lambda ds: [[(p[0] - p[1], (p[0] + p[1]) / 2) for p in (doi(u, v) for u, v in q)] for q in ds]; SAT = man(k.sat); XY = man(k.xep or k.sat); dem = len(O)
     def mep(x):               # mép chân gần người xem nhất ở cột x
         r = []
         for q in XY:
             xs = [p[0] for p in q]; c = min(max(x, min(xs)), max(xs)); lech = abs(c - x); y = max(a[1] + (b[1] - a[1]) * (c - a[0]) / (b[0] - a[0]) for a, b in zip(q, q[1:] + q[:1]) if min(a[0], b[0]) <= c <= max(a[0], b[0]) and a[0] != b[0]); r.append((lech, -y))
         return -min(r)[1] if r else 0
-    cat = [x0, x1] if not k.sat or x1 - x0 < 130 else list(range(x0, x1, soc)) + [x1]
+    cat = [x0, x1] if not XY or x1 - x0 < 130 else list(range(x0, x1, soc)) + [x1]
     if len(cat) > 2 and cat[-1] - cat[-2] < 8: cat.pop(-2)
     for i, (a, b) in enumerate(zip(cat, cat[1:])):
-        g = im.crop((a, 0, b, im.height)); bb = g.getbbox()
-        if not bb: continue
-        g = im.crop((a, bb[1], b, bb[3])); e = im.sang.crop((a, bb[1], b, bb[3])) if im.sang else None; g.sang = e if e and e.getbbox() else None
-        g.den = [(p + k.ox - a, q + k.oy - bb[1], *r) for p, q, *r in im.den if a <= p + k.ox < b]; g.khoi = []; yb = min(mep(x - k.ox) for x in np.linspace(a, b, 5)) if len(cat) > 2 else (max(p[1] for q in XY for p in q) if XY else 0)
-        O.append(dict(ten=ten, g=g, goc=(k.ox - a, k.oy - bb[1]), x=int(X - k.ox + a), y=int(Y - k.oy + bb[1]), X=int(X - k.ox + a), Y=int(Y - k.oy + bb[1]), yb=int(Y + yb - 5 + dy), bong=None, chan=None, dong=None, nhom=(ten, X, Y) if len(cat) > 2 else None, goc_den=True))
-    O[dem]['bong'] = ('hinh', bm, (int(X - bg[0]), int(Y - bg[1]))); return [[(X + a, Y + b) for a, b in q] for q in XY]
+        q = (id(k), a, b)
+        if q not in dai: dai[q] = manh(k, im, a, b, mep, XY, len(cat) > 2)
+        if not dai[q]: continue
+        g, bb1, yb = dai[q]; O.append(dict(ten=ten, g=g, goc=(k.ox - a, k.oy - bb1), x=int(X - k.ox + a), y=int(Y - k.oy + bb1), X=int(X - k.ox + a), Y=int(Y - k.oy + bb1), yb=int(Y + yb - 5 + dy), bong=None, chan=None, dong=None, nhom=(ten, X, Y) if len(cat) > 2 else None, lua=getattr(g, 'lua', None)))
+    O[dem]['bong'] = ('hinh', bm, (int(X - bg[0]), int(Y - bg[1]))); return [[(X + a, Y + b) for a, b in q] for q in SAT]
 def do(ten, f, X, Y, rx, ry, *a, bong=None, **k): dat(ten, mot(f, *a), X, Y, nho(rx * 1.08, max(6, ry)) if bong is None else bong, (0, -ry * .6, rx, ry) if rx else None, **k)
 
 
-def dong_goi(W, H, them=None, RW=2048):
-    """them: dữ liệu riêng của khu, ghi thêm vào khu.json."""
+def dong_goi(W, H, them=None, RW=2048, nua=1):
+    """them: dữ liệu riêng của khu, ghi thêm vào khu.json. nua=2: lớp bóng nhỏ bằng nửa, đỡ tốn bộ nhớ điện thoại."""
     os.makedirs('ra/web', exist_ok=True); x, y = grid(W, H); z = np.load('ra/nhieu.npz'); n3, n4 = z['n3'].astype(np.float32), z['n4'].astype(np.float32)
     # bóng: nguồn sáng trên phải, bóng ngả xuống trái
     bg = np.zeros((H, W), bool)
@@ -88,7 +94,7 @@ def dong_goi(W, H, them=None, RW=2048):
         if getattr(g, 'lua', None): v['lua'] = [round(o['X'] + g.lua[0]), round(o['Y'] + g.lua[1])]
         vat.append(v)
     json.dump(dict(w=W, h=H, hinh=hinh, vat=vat, **(them or {})), open('ra/web/khu.json', 'w'), separators=(',', ':'))
-    bo = np.zeros((H, W, 4), np.uint8); bo[bg] = (153, 158, 194, 255)
+    b2 = bg[::nua, ::nua]; bo = np.zeros((*b2.shape, 4), np.uint8); bo[b2] = (153, 158, 194, 255)
     nen0.save('ra/web/nen.webp', lossless=True, quality=60, method=3); Image.fromarray(bo).save('ra/web/bong.webp', lossless=True); t1.save('ra/web/do.webp', lossless=True, quality=60, method=3); t2.save('ra/web/sang.webp', lossless=True)
     # ảnh xem trước
     A = np.array(nen0); A[bg] = (A[bg] * np.array([.60, .62, .76])).astype(np.uint8); full = Image.fromarray(A).convert('RGBA'); E_ = Image.new('RGBA', (W, H))

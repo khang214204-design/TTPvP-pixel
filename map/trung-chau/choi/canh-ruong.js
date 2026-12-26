@@ -5,8 +5,8 @@ CANH.ruong = (() => {
   function giua(L, y) { let i = 0; while (i < L.song.length - 2 && L.song[i + 1][1] < y) i++; const [a, b] = [L.song[i], L.song[i + 1]], t = (y - a[1]) / (b[1] - a[1]); return [a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t]; }
   return taoCanh({
     ten: 'Ruộng bậc thang', duong: 've/ruong/', gioi: [20, 60, 3180, 1794], batDau: [1606, 1640], sang: 'thanh', anhThem: ['guong'],
-    cua: [{ o: [1480, 1770, 1740, 1800], canh: 'lang', den: [1384, 176], huong: 'xuong' }, { o: [3150, 1400, 3200, 1570], canh: 'thanh', den: [90, 390], huong: 'ngang' }],
-    loiRa: [[1606, 1740, 130, 'Lối về Làng'], [60, 1342, 130, 'Lối sang Tây Mạc (chưa vẽ)'], [3140, 1486, 130, 'Lối sang Thành lớn (bản thử góc chéo)'], [1455, 60, 150, 'Lối lên Nho môn (chưa vẽ)']],
+    cua: [{ o: [1480, 1770, 1740, 1800], canh: 'lang', den: [1384, 176], huong: 'xuong' }, { o: [3150, 1400, 3200, 1570], canh: 'thanh', den: [960, 700], huong: 'ngang' }],
+    loiRa: [[1606, 1740, 130, 'Lối về Làng'], [60, 1342, 130, 'Lối sang Tây Mạc (chưa vẽ)'], [3140, 1486, 130, 'Lối sang Thành lớn'], [1455, 60, 150, 'Lối lên Nho môn (chưa vẽ)']],
     noi: [['Chòi nghỉ', 500, 1680, 290], ['Bãi luyện dưới', 2190, 1470, 330], ['Bãi luyện giữa', 800, 990, 370], ['Bãi trống lớn', 2420, 300, 380], ['Vườn thuốc', 2360, 1020, 280], ['Guồng nước', 2790, 960, 190], ['Cầu gỗ', 2910, 1486, 170]],
     moThem(L) { for (let i = 0, n = 0; n < 70 && i < 9000; i++) { const a = Math.floor(bam(i) * L.o[0].length), b = Math.floor(bam(i + .5) * L.o.length); if (L.o[b][a] === 'n') { LAP.push([a * 8, b * 8, bam(i + .7) * 6.3]); n++; } } },
     matNuoc({ g, tg, trong }, L) {

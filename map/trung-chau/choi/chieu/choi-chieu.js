@@ -1,0 +1,119 @@
+// Gắn bộ chiêu vào trang đi thử trên map: người có động tác đánh, hình nộm, nút bấm. Nạp sau chung.js và bo-chieu.js, trước canh.js.
+// Trang gọi: Chieu.mo(goc) một lần; Chieu.vaoCanh({ hinhNom, chan }) khi đổi khu; Chieu.buoc(dt) mỗi khung hình; các hàm ve* đúng lớp (xem DOC-TRUOC.md).
+window.Chieu = (() => {
+  const { ng } = Chung, O = 52, K = .5, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, $ = (the, lop, cha) => { const n = document.createElement(the); n.className = lop; cha?.append(n); return n; };
+  const HANG = { dung: [0, 6], chay: [1, 8], danh1: [2, 6], danh2: [3, 7], danh3: [4, 8], dam: [5, 6], phep: [6, 8], tuyet: [7, 10] }, HINH = {}, veCu = Chung.veNguoi;
+  let BC, NOM = [], chanMap = () => false, phai = 'kiem-tong', san = false, goc = '', cam = null; // cam: nút đang giữ để nhắm
+  const n = { get x() { return ng.x; }, set x(v) { ng.x = v; }, get y() { return ng.y; }, set y(v) { ng.y = v; }, goc: PI / 2, dt: null, i: 0, khoa: false, nhanh: 1, tang: 0, chay: false };
+
+  // ---------------------------------------------------------------- người
+  const [toC, tq] = Chung.vai(208, 176);
+  const huong = a => { const c = Math.cos(a), s = Math.sin(a) * K; return Math.abs(c) > Math.abs(s) * .9 ? ['ngang', c < 0] : [s > 0 ? 'xuong' : 'len', false]; };
+  function veHinh(q, x, y, h, lat, dt, i, mau, a = 1) { // mau: tô đặc một màu, dùng cho viền và bóng lướt
+    const im = HINH[phai]?.[h]; if (!im) return; const [hang, so] = HANG[dt], sx = kep(Math.floor(i), 0, so - 1) * 208; let nguon = im, ox = sx, oy = hang * 176;
+    if (mau) { tq.globalCompositeOperation = 'copy'; tq.drawImage(im, sx, oy, 208, 176, 0, 0, 208, 176); tq.globalCompositeOperation = 'source-in'; tq.fillStyle = mau; tq.fillRect(0, 0, 208, 176); nguon = toC; ox = oy = 0; }
+    q.save(); q.globalAlpha *= a; q.translate(x, y); if (lat) q.scale(-1, 1); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, 208, 176, dx - 104, dy - 144, 208, 176); q.restore();
+  }
+  Chung.veNguoi = (q, x = Math.round(ng.x), y = Math.round(ng.y)) => {
+    if (!san || n.tat || !HINH[phai]) return veCu(q, x, y); const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
+    if (n.vien) veHinh(q, x, y, h, lat, dt, i, n.vien); veHinh(q, x, y, h, lat, dt, i);
+  };
+  const moPhai = async p => { if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len'].map(h => Chung.anh(`${goc}nguoi/${p}-${h}.webp`))); HINH[p] = { xuong: ds[0], ngang: ds[1], len: ds[2] }; } };
+
+  // ---------------------------------------------------------------- hình nộm rơm
+  const NOMC = {};
+  function hinhNom(mau) {
+    if (NOMC[mau]) return NOMC[mau]; const W = 50, H = 56, [c, q] = Chung.vai(W, H), R = ['#6e4d20', '#a57c34', '#d2aa50', '#f0d88a'], cham = (x, y, m) => { q.fillStyle = m; q.fillRect(x, y, 1, 1); }, bam = (a, b) => Math.abs(Math.sin(a * 12.99 + b * 78.2) * 43758.5) % 1;
+    const rom = (x, u, y) => R[kep((u < -.6 ? 1 : u < -.05 ? 3 : u < .5 ? 2 : u < .8 ? 1 : 0) - (bam(x, Math.floor(y / 5)) > .72 ? 1 : 0), 0, 3)];
+    for (let y = 44; y < 55; y++) for (let x = 23; x < 27; x++) cham(x, y, ['#8a5c30', '#7a4e28', '#5e3a1e', '#472a16'][x - 23]);                      // cọc
+    for (let k = 0; k < 9; k++) for (const s of [-1, 1]) { cham(25 + s * (2 + k), 46 + k, '#7a4e28'); cham(25 + s * (2 + k), 47 + k, '#472a16'); }     // chân chống
+    for (let x = 3; x < 47; x++) { const w = 3 + (x < 6 || x > 43 ? 1 : 0); for (let y = -w; y < w; y++) if (!((x < 5 || x > 44) && bam(x, y) > .55)) cham(x, 23 + y, rom(y + 9, y / w, x)); } // tay ngang
+    for (let y = 18; y < 45; y++) { const w = y < 30 ? 9 - (30 - y) * .12 : y < 34 ? 8 : 8 + (y - 34) * .42; for (let x = -Math.round(w); x < w; x++) if (!(y > 42 && bam(x, y) > .5)) cham(25 + x, y, rom(x, x / w, y)); }
+    for (let y = 3; y < 18; y++) { const w = 7.6 * Math.sqrt(Math.max(.12, 1 - ((y - 10.5) / 8) ** 2)); for (let x = -Math.round(w); x < w; x++) cham(25 + x, y, rom(x, x / w, y)); }
+    for (let x = -4; x < 4; x++) cham(25 + x, 2 - (bam(x, 3) > .5 ? 1 : 0), R[1]);
+    const day = (y, w, m0, m1) => { for (let x = -w; x < w; x++) { cham(25 + x, y, m1); cham(25 + x, y + 1, m0); } }; day(17, 6, '#5a2018', '#8c2f2a'); day(32, 8, '#5a2018', '#8c2f2a'); day(8, 7, '#8c2f2a', '#c9443a');
+    for (const x of [7, 42]) for (let y = 20; y < 26; y++) cham(x, y, '#8c2f2a');
+    for (let k = 0; k < 40; k++) { const a = k / 40 * 6.283; cham(25 + Math.round(Math.cos(a) * 4.4 - .5), 25 + Math.round(Math.sin(a) * 4.4 - .5), '#a8261a'); } for (const [x, y] of [[24, 24], [25, 24], [24, 25], [25, 25]]) cham(x, y, '#a8261a'); // hồng tâm
+    const d = q.getImageData(0, 0, W, H), a = (x, y) => x >= 0 && y >= 0 && x < W && y < H && d.data[(y * W + x) * 4 + 3] > 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!a(x, y) && (a(x - 1, y) || a(x + 1, y) || a(x, y - 1) || a(x, y + 1))) cham(x, y, '#22150e');
+    if (mau) { q.globalCompositeOperation = 'source-in'; q.fillStyle = mau; q.fillRect(0, 0, W, H); } return NOMC[mau] = c;
+  }
+  const DICH = d => ({ x: d[0], y: d[1], x0: d[0], y0: d[1], vx: 0, vz: 0, ng: 0, vng: 0, nhay: 0, yen: 9, hien: 1, chay: 0, khoa: 0, cam: 0,
+    trung(t) { if (t.chay) { this.chay = Math.max(this.chay, t.chay); return; } if (t.khoa) { this.khoa = t.khoa; return; } this.nhay = .1; this.yen = 0; this.vx = Math.cos(t.goc) * t.day * 9; this.vz = Math.sin(t.goc) * t.day * 9; this.vng += (Math.cos(t.goc) >= 0 ? 1 : -1) * (t.nga ? 15 : 5 + Math.min(5, t.st / 30)); } });
+  function buocNom(d, dt) {
+    d.nhay -= dt; d.yen += dt; d.chay = Math.max(0, d.chay - dt); d.khoa = Math.max(0, d.khoa - dt); d.cam = Math.max(0, d.cam - dt);
+    const x = d.x + d.vx * dt, y = d.y + d.vz * dt * K, f = Math.exp(-9 * dt); if (!chanMap(x, d.y)) d.x = x; else d.vx *= -.3; if (!chanMap(d.x, y)) d.y = y; else d.vz *= -.3; d.vx *= f; d.vz *= f;
+    d.vng += (-90 * d.ng - 5 * d.vng) * dt; d.ng = kep(d.ng + d.vng * dt, -1.25, 1.25);                                                              // lật đật: ngả rồi bật lại
+    const xa = Math.hypot(d.x - d.x0, d.y - d.y0) > 4; if (d.yen > 2.2 && xa && !d.khoa) { d.hien -= dt * 5; if (d.hien <= 0) { d.x = d.x0; d.y = d.y0; d.vx = d.vz = d.ng = d.vng = 0; } } else d.hien = Math.min(1, d.hien + dt * 5); // đứng yên lâu thì về chỗ cũ
+  }
+  function veNom(q, d, tg) {
+    const ve = (im, a) => { q.save(); q.globalAlpha = a * d.hien; q.translate(Math.round(d.x), Math.round(d.y)); if (Math.abs(d.ng) > .01) q.rotate(d.ng); q.drawImage(im, -50, -108, 100, 112); q.restore(); }; ve(hinhNom(''), 1); if (d.nhay > 0) ve(hinhNom('#ffffff'), .85); else if (d.chay > 0) ve(hinhNom('#ff6a1c'), .22 + .14 * Math.sin(tg * 20));
+  }
+  const vuong = (x, y, a, b, rx, ry) => { const d = (u, v) => ((u - a) / rx) ** 2 + ((v - b) / ry) ** 2, t = d(x, y); return t < 1 && t < d(ng.x, ng.y); }; // đang đứng lọt bên trong thì vẫn bước ra được
+
+  // ---------------------------------------------------------------- nhắm và ra chiêu
+  const cuaPhai = () => BC.PHAI[phai].chieu, ngam = k => k === 4 ? { h: 'quat', r: 78, nua: 1 } : cuaPhai()[k].ngam;
+  const xaD = d => Math.hypot(d.x - ng.x, (d.y - ng.y) / K), gan = () => NOM.filter(d => d.hien > .5 && xaD(d) < 8 * O).sort((a, b) => xaD(a) - xaD(b))[0];
+  function tung(k, a, diem) { // không có góc thì tự nhắm mục tiêu gần nhất, không có ai thì đánh theo hướng đang nhìn
+    if (!san || n.tat) return; if (a === undefined) { const d = gan(), m = ngam(k), tam = (m.xa || m.dai || m.r || 0) + (k === 4 ? 60 : 2 * O); if (d && xaD(d) < tam) { a = Math.atan2((d.y - ng.y) / K, d.x - ng.x); diem = { x: d.x, y: d.y }; } else a = n.goc; }
+    return BC.tung(phai, k, n, a, diem);
+  }
+  const theoKeo = (k, dx, dy, tam = 52) => { const a = Math.atan2(dy / K, dx), m = ngam(k), xa = (m.xa || 0) * Math.min(1, Math.hypot(dx, dy) / tam); return [a, { x: ng.x + Math.cos(a) * xa, y: ng.y + Math.sin(a) * xa * K }]; };
+
+  // ---------------------------------------------------------------- nút
+  const NUT = [['c1', 184, 58, 52, 'Q'], ['c2', 170, 124, 52, 'E'], ['c3', 122, 172, 52, 'R'], ['tk', 52, 184, 56, 'F'], ['dt', 80, 72, 88, 'J']], nut = []; let bang, huy, loi, nPhai, kiemY, ghiLoi = 0;
+  function bieuTuong(k) {
+    const [c, q] = Chung.vai(48, 48), kiem = (x, y, a, s) => { q.save(); q.translate(x, y); q.rotate(a); q.scale(s, s); q.drawImage(HINH.kiem, -35, -7); q.restore(); }, net = (x0, y0, x1, y1, w, m) => { q.strokeStyle = m; q.lineWidth = w; q.beginPath(); q.moveTo(x0, y0); q.lineTo(x1, y1); q.stroke(); }, cungTron = (r, a0, a1, w, m, x = 24, y = 24) => { q.strokeStyle = m; q.lineWidth = w; q.beginPath(); q.arc(x, y, r, a0, a1); q.stroke(); }; q.imageSmoothingEnabled = false;
+    if (k === 4) { if (phai === 'kiem-tong') kiem(23, 25, -.8, .78); else if (phai === 'dan-tong') { net(8, 42, 33, 15, 5, '#5a3a20'); net(9, 40, 33, 14, 2, '#a5703c'); q.fillStyle = '#ff7a22'; q.fillRect(28, 6, 14, 14); q.fillStyle = '#ffd45a'; q.fillRect(31, 9, 8, 8); q.fillStyle = '#ffffff'; q.fillRect(33, 11, 4, 4); } else { net(18, 32, 40, 8, 5, '#8a5a2c'); net(18, 31, 39, 8, 2, '#d79a50'); net(14, 36, 20, 30, 10, '#f4ead2'); net(8, 42, 15, 35, 8, '#0e1228'); } }
+    else if (phai === 'kiem-tong') [() => { for (const [y, l] of [[14, 14], [24, 6], [34, 14]]) net(l, y, 26, y, 3, '#8fc4fa'); kiem(28, 24, 0, .6); }, () => { cungTron(16, -1.6, 1.6, 9, '#2b4fa8', 18); cungTron(17, -1.3, 1.3, 5, '#8fc4fa', 18); cungTron(18, -1, 1, 2, '#ffffff', 18); }, () => { cungTron(17, .4, 5.2, 3, '#8fc4fa'); q.fillStyle = '#8fc4fa'; q.beginPath(); q.moveTo(26, 4); q.lineTo(38, 10); q.lineTo(27, 17); q.fill(); kiem(24, 25, -.7, .46); }, () => { for (const [x, y, s] of [[11, 20, .42], [37, 20, .42], [24, 25, .62]]) kiem(x, y, PI / 2, s); }][k]();
+    else if (phai === 'dan-tong') [() => { for (const [m, r, y] of [['#a8261a', 13, 28], ['#ff7a22', 10, 30], ['#ffd45a', 6, 33]]) { q.fillStyle = m; q.beginPath(); q.moveTo(24, y - r * 2); q.quadraticCurveTo(24 + r * 1.5, y - 2, 24 + r * .8, y + r * .6); q.quadraticCurveTo(24, y + r * 1.1, 24 - r * .8, y + r * .6); q.quadraticCurveTo(24 - r * 1.4, y - 4, 24, y - r * 2); q.fill(); } }, () => { const m = n.dan2 ? ['#8a5010', '#d98a1c', '#ffd45a'] : ['#0f5a34', '#1f9a5a', '#6af0a0']; m.forEach((v, i) => { q.fillStyle = v; q.beginPath(); q.arc(24 - i * 2, 24 - i * 2, 15 - i * 4, 0, 7); q.fill(); }); q.fillStyle = '#fff'; q.fillRect(16, 15, 5, 4); }, () => q.drawImage(BC.hinh.lo, 3, 1, 42, 47), () => q.drawImage(BC.hinh.sen(1), 0, 4, 48, 40)][k]();
+    else [() => q.drawImage(BC.hinh.chu('tram'), 18, 18, 144, 144, 3, 3, 42, 42), () => { for (let i = 0; i < 7; i++) { const a = -PI / 2 - 1 + i * .286, b = a + .286; q.fillStyle = i % 2 ? '#d8c8a4' : '#f8efd8'; q.beginPath(); q.moveTo(24, 40); q.lineTo(24 + Math.cos(a) * 31, 40 + Math.sin(a) * 31); q.lineTo(24 + Math.cos(b) * 31, 40 + Math.sin(b) * 31); q.fill(); } cungTron(30, -PI / 2 - 1, -PI / 2 + 1, 3, '#2f9f7c', 24, 40); q.fillStyle = '#5a3a20'; q.fillRect(21, 36, 6, 8); }, () => q.drawImage(BC.hinh.chu('cam'), 18, 18, 144, 144, 3, 3, 42, 42), () => { q.fillStyle = '#b8281c'; q.fillRect(4, 4, 40, 40); q.drawImage(BC.hinh.chu('ngon'), 18, 18, 144, 144, 6, 6, 36, 36); }][k]();
+    return c;
+  }
+  function doiNut() { nut.forEach((b, i) => { const m = i === 4 ? null : cuaPhai()[i]; b.hinh.replaceChildren(bieuTuong(i)); b.chu.textContent = m ? m.ten : 'Đánh'; b.setAttribute('aria-label', m ? `${m.ten}: ${m.ta}` : 'Đánh thường'); }); nPhai.textContent = `Phái: ${BC.PHAI[phai].ten} ⇄`; kiemY.hidden = phai !== 'kiem-tong'; bang.style.setProperty('--mau', BC.PHAI[phai].mau); }
+  function noi(s, lau = 2.6) { loi.textContent = s; loi.classList.add('hien'); ghiLoi = lau; }
+  async function doi(p, im) { // im: áo đã đổi trước rồi, khỏi báo lại
+    if (BC.dangTung()) return; await moPhai(p); phai = p; BC.xoa(); n.tang = 0; n.dt = n.vien = null; n.khoa = false; n.nhanh = 1; n.dan2 = false; doiNut(); if (!im) dispatchEvent(new CustomEvent('doiphai', { detail: p })); }
+  function thaCam(ra) { if (!cam) return; const c = cam; cam = null; nut[c.k].classList.remove('giu'); huy.hidden = true; loi.classList.remove('hien'); if (!ra || c.huy) return; if (c.keo) tung(c.k, ...theoKeo(c.k, c.dx, c.dy)); else tung(c.k); }
+  function dungNut(cha) {
+    bang = $('div', 'chieu', cha); bang.id = 'chieu'; loi = $('p', 'loi', bang); nPhai = $('button', 'phai', bang); nPhai.onclick = () => { const ds = Object.keys(BC.PHAI); doi(ds[(ds.indexOf(phai) + 1) % ds.length]); }; huy = $('div', 'huy', bang); huy.textContent = '✕'; huy.hidden = true;
+    NUT.forEach(([ma, x, y, d, phim], k) => {
+      const b = $('button', 'nutchieu ' + ma, bang); b.style.cssText = `right:${x - d / 2}px;bottom:${y - d / 2}px;width:${d}px;height:${d}px`; b.hinh = $('span', 'hinh', b); b.cho = $('i', 'cho', b); b.so = $('b', '', b); b.chu = $('small', '', b); $('kbd', '', b).textContent = phim; nut.push(b); let lap = 0;
+      b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (cam) return; try { b.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } b.classList.add('giu');
+        if (k === 4) { tung(4); lap = setInterval(() => tung(4), 60); return; } const [px, py] = ngang.diem(e); cam = { k, id: e.pointerId, px, py, dx: 0, dy: 0, keo: false, huy: false }; const m = cuaPhai()[k]; noi(`${m.ten}: ${m.ta}`, 99); });
+      b.addEventListener('pointermove', e => { if (cam?.id !== e.pointerId) return; const [x1, y1] = ngang.diem(e); cam.dx = x1 - cam.px; cam.dy = y1 - cam.py; if (!cam.keo && Math.hypot(cam.dx, cam.dy) > 12) { cam.keo = true; huy.hidden = false; } const hx = ngang.w - 46, hy = ngang.h - 266; cam.huy = cam.keo && Math.hypot(x1 - hx, y1 - hy) < 34; huy.classList.toggle('vao', cam.huy); });
+      const tha = ra => e => { clearInterval(lap); b.classList.remove('giu'); if (cam?.id === e.pointerId) thaCam(ra); }; b.addEventListener('pointerup', tha(true)); b.addEventListener('pointercancel', tha(false)); b.addEventListener('contextmenu', e => e.preventDefault());
+    });
+    kiemY = $('div', 'kiemy', bang); for (let i = 0; i < 3; i++) $('i', '', kiemY); kiemY.setAttribute('aria-label', 'Kiếm ý');
+    if (matchMedia('(pointer: coarse)').matches) bang.classList.add('cham');
+    const PHIM = { KeyQ: 0, KeyE: 1, KeyR: 2, KeyF: 3, KeyJ: 4, Space: 4 }, giu = new Set(); addEventListener('keydown', e => { const k = PHIM[e.code]; if (k === undefined) { if (e.code === 'KeyC' && !e.repeat) nPhai.click(); return; } e.preventDefault(); if (k === 4) giu.add(e.code); if (k !== 4 && e.repeat) return; tung(k); }); addEventListener('keyup', e => giu.delete(e.code)); addEventListener('blur', () => { giu.clear(); thaCam(false); });
+  }
+  let nhip = 0; const cuGhi = [];
+  function ghiNut(dt) { // nút chỉ đổi khi con số đổi
+    if (ghiLoi > 0 && !cam && (ghiLoi -= dt) <= 0) loi.classList.remove('hien'); nhip -= dt; if (nhip > 0) return; nhip = .08; const t = BC.dangTung();
+    for (let k = 0; k < 4; k++) { const h = BC.conHoi(phai, k), p = Math.round(h / cuaPhai()[k].hoi * 40), lai = BC.lai(phai, k), s = p + '|' + Math.ceil(h) + lai; if (cuGhi[k] === s) continue; cuGhi[k] = s; const b = nut[k]; b.cho.style.setProperty('--p', p * 9 + 'deg'); b.classList.toggle('dangho', h > 0 && !lai); b.classList.toggle('lai', lai); b.so.textContent = h > 0 && !lai ? Math.ceil(h) : ''; }
+    const y = (n.tang || 0) + '' + !!n.dan2; if (cuGhi[4] !== y) { cuGhi[4] = y; [...kiemY.children].forEach((e, i) => e.classList.toggle('day', i < n.tang)); if (phai === 'dan-tong') nut[1].hinh.replaceChildren(bieuTuong(1)); }
+  }
+
+  // ---------------------------------------------------------------- các chỗ trang gọi vào
+  let tg = 0, px = 0, py = 0;
+  return {
+    n, tung, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa; }, get nhanh() { return n.nhanh; },
+    async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
+    vaoCanh({ hinhNom: ds = [], chan }) { chanMap = chan; NOM = ds.map(DICH); BC?.xoa(); n.dt = n.vien = null; n.khoa = false; },
+    tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
+    chan: (x, y) => san && (NOM.some(d => d.hien > .5 && vuong(x, y, d.x, d.y, 30, 13)) || BC.rao().some(([a, b, c, d]) => vuong(x, y, a, b, c + 13, d + 6))),
+    buoc(dt) {
+      if (!san) return; tg += dt; if (n.khoa) { ng.chay = false; [ng.h, ng.lat] = huong(n.goc); } else { const dx = ng.x - px, dy = ng.y - py; if (ng.chay && Math.hypot(dx, dy) > .2 && Math.hypot(dx, dy) < 40) n.goc = Math.atan2(dy / K, dx); }
+      px = ng.x; py = ng.y; n.chay = ng.chay; for (const d of NOM) buocNom(d, dt); BC.buocNguoi(n, dt); BC.buoc(dt); ghiNut(dt);
+    },
+    veDat(g) { if (!san) return; g.fillStyle = '#241c34'; for (const d of NOM) { g.globalAlpha = .34 * d.hien; g.beginPath(); g.ellipse(d.x - 3, d.y, 30, 11, 0, 0, 7); g.fill(); } g.globalAlpha = 1; BC.veDat(g); if (cam?.keo && !cam.huy) { const [a, p] = theoKeo(cam.k, cam.dx, cam.dy); BC.veNgam(g, cuaPhai()[cam.k], n, a, p); } g.globalAlpha = 1; },
+    vatDung() { // vật đứng, trả về đúng dạng canh.js đang xếp hàng: c là hàng chân
+      if (!san) return []; const ds = BC.vatDung().map(v => ({ c: v.y, x: v.che?.[0], y: v.che?.[1], rong: v.che?.[2] || 0, cao: v.che?.[3] || 0, tuVe: v.ve }));
+      for (const a of BC.anhMo) ds.push({ c: a.y - 1, rong: 0, tuVe(q) { const [h, lat] = huong(a.n.goc); veHinh(q, Math.round(a.x), Math.round(a.y), h, lat, a.n.dt || 'chay', a.n.dt ? a.n.i : ng.t % 8, a.mau, .5 * (1 - a.t / a.doi)); } });
+      for (const d of NOM) ds.push({ c: d.y, x: d.x - 50, y: d.y - 108, rong: 100, cao: 112, tuVe: q => veNom(q, d, tg) }); return ds;
+    },
+    veDen(q, z, cx, cy) { if (!san) return; const t = BC.toi(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; if (t > 0) { q.globalAlpha = t; q.fillStyle = '#1a1838'; q.fillRect(0, 0, q.canvas.width, q.canvas.height); q.globalAlpha = 1; } for (const [x, y, r, m, a] of BC.den()) BC.quang(q, (x - cx) * z / 4, (y - cy) * z / 4, r * z / 4, m, a * .8); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; },
+    veSang(g) { if (san) { BC.veSang(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; } },
+    rung: () => san ? BC.rung() : [0, 0],
+  };
+})();
