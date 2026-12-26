@@ -11,4 +11,8 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Bộ chiêu các phái](docs/bo-chieu-cac-phai.md): khung đấu 1v1 nhìn từ trên xuống, bộ chiêu của 16 phái, thứ tự nên làm
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
 
+## Map
+
+- [Map](map/README.md): sơ đồ 9 vùng, bố cục Trung Châu, khu Làng đi thử được
+
 Các tài liệu là ý tưởng và đề xuất, chưa phải thiết kế đã chốt.

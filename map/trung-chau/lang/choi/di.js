@@ -1,0 +1,64 @@
+// Đi thử trong khu: đi lại, máy quay, đồng hồ, nút bấm. Chỉ nạp khu đang đứng.
+{
+const $ = id => document.getElementById(id), man = $('man'), g = man.getContext('2d', { alpha: false }), { ng } = Chung;
+let S, VW = 0, VH = 0, toan = false, tg = 0, cu = 0, noi = '', ghi = '', dangMo = false;
+const may = { x: 0, y: 0, z: 1 }, can = { x: 0, y: 0, id: null, goc: null }, phim = new Set(), daMo = new Set();
+
+function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm màn hình để nét đều
+  const d = Math.min(devicePixelRatio || 1, 3), w = ngang.w * d, h = ngang.h * d, k = Math.max(1, Math.round(h / 590 * 2) / 2);
+  VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; if (S) theo(1);
+}
+function buocNguoi(dt) {
+  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); const d = Math.hypot(x, y); ng.chay = d > .15; if (!ng.chay) { ng.t += dt * 6; return; }
+  const v = 215 * Math.min(1, d) * dt, chan = S.chan; x /= d; y /= d;
+  if (Math.abs(x) > Math.abs(y) * .9) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; }
+  const a = ng.x + x * v, b = ng.y + y * v * .82; let di = false; if (!chan(a, ng.y)) { ng.x = a; di = true; } if (!chan(ng.x, b)) { ng.y = b; di = true; }
+  if (!di) for (const s of [1, -1]) if (!chan(ng.x + y * s * v, ng.y + x * s * v)) { ng.x += y * s * v * .6; ng.y += x * s * v * .6; break; } // vướng thì trượt sang bên
+  ng.t += dt * 12 * Math.min(1, d);
+}
+function theo(k) {
+  const L = S.L, z = toan ? Math.max(VW / L.w, VH / L.h) : 1, kep = (v, m) => m < 0 ? m / 2 : Math.max(0, Math.min(m, v)); may.z += (z - may.z) * k; if (Math.abs(may.z - z) < .004) may.z = z;
+  const W = VW / may.z, H = VH / may.z, x = kep(ng.x - W / 2, L.w - W), y = kep(ng.y - 50 - H / 2, L.h - H); may.x = kep(may.x + (x - may.x) * k, L.w - W); may.y = kep(may.y + (y - may.y) * k, L.h - H);
+}
+
+// ---- đồng hồ nhỏ: mặt trời, mặt trăng chạy theo vòng cung
+const mg = $('mat').getContext('2d');
+function dongHo() {
+  const h = Buoi.h, ngay = h >= 5 && h < 19, t = ngay ? (h - 5) / 14 : ((h + 5) % 24) / 10, x = 8 + t * 56, y = 34 - Math.sin(t * Math.PI) * 24, T = Buoi.troi(h), tron = (x, y, r, m) => { mg.fillStyle = m; mg.beginPath(); mg.arc(x, y, r, 0, 7); mg.fill(); }, troi = `rgb(${[92, 160, 220].map((v, i) => Math.round(v * T.mau[i] ** 1.6 + T.nang[i] * 2))})`;
+  mg.fillStyle = troi; mg.fillRect(0, 0, 72, 40); if (T.den > .5) { mg.fillStyle = '#fff4c8'; for (const [a, b] of [[9, 8], [23, 5], [40, 12], [55, 6], [64, 17], [31, 19]]) mg.fillRect(a, b, 1, 1); }
+  tron(x, y, 6, ngay ? '#ffdf7a' : '#f4f0dc'); if (!ngay) tron(x + 3, y - 2, 5, troi);
+  mg.fillStyle = '#1c3a35'; mg.beginPath(); for (const [a, b] of [[0, 40], [0, 34], [16, 27], [30, 35], [48, 25], [72, 36], [72, 40]]) mg.lineTo(a, b); mg.fill();
+  const b = Buoi.buoi(), s = b.ten + Buoi.canh(); if (s !== ghi) { ghi = s; $('tenbuoi').textContent = b.ten; $('tencanh').textContent = Buoi.canh(); for (const n of $('buoi').children) n.setAttribute('aria-pressed', n.dataset.ma === b.ma); }
+}
+function xemNoi() {
+  const gan = ([x, y, r]) => Math.hypot(ng.x - x, (ng.y - y) * 1.4) < r, s = toan ? '' : S.loiRa.find(gan)?.[3] || S.noi.find(([, ...q]) => gan(q))?.[0] || '';
+  if (s !== noi) { noi = s; if (s) $('noi').textContent = s; $('noi').classList.toggle('hien', !!s); }
+}
+function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); theo(Math.min(1, dt * 7)); S.buoc(dt); dongHo(); xemNoi(); }
+function ve(dt = 0) { const z = may.z, tr = z === 1 ? Math.round : v => v; S.ve({ g, VW, VH, z, cx: tr(may.x), cy: tr(may.y), W: VW / z, H: VH / z, tg, toan, dt }); }
+function vong(t) { const dt = Math.min(.05, (t - cu) / 1000 || 0); cu = t; if (!dangMo && !document.hidden) { buoc(dt); ve(dt); } requestAnimationFrame(vong); }
+
+// ---- điều khiển: chạm ở đâu cần hiện ở đó; máy tính dùng mũi tên hoặc WASD
+const khung = $('khung'), PHIM = { ArrowUp: 'l', KeyW: 'l', ArrowDown: 'x', KeyS: 'x', ArrowLeft: 't', KeyA: 't', ArrowRight: 'p', KeyD: 'p' };
+addEventListener('keydown', e => { if (PHIM[e.code]) { phim.add(PHIM[e.code]); e.preventDefault(); } }); addEventListener('keyup', e => phim.delete(PHIM[e.code])); addEventListener('blur', () => { phim.clear(); thaCan(); });
+khung.addEventListener('pointerdown', e => { if (e.target.closest('button') || can.id !== null || toan) return; const [x, y] = ngang.diem(e), c = $('can'); can.id = e.pointerId; can.goc = [x, y]; c.hidden = false; c.style.left = x + 'px'; c.style.top = y + 'px'; try { khung.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } });
+khung.addEventListener('pointermove', e => { if (e.pointerId !== can.id) return; const [x, y] = ngang.diem(e); let dx = (x - can.goc[0]) / 46, dy = (y - can.goc[1]) / 46; const d = Math.max(1, Math.hypot(dx, dy)); dx /= d; dy /= d; can.x = dx; can.y = dy; $('can').firstElementChild.style.transform = `translate(${dx * 40}px,${dy * 40}px)`; });
+function thaCan(e) { if (e && e.pointerId !== can.id) return; can.id = null; can.x = can.y = 0; $('can').hidden = true; $('can').firstElementChild.style.transform = ''; }
+khung.addEventListener('pointerup', thaCan); khung.addEventListener('pointercancel', thaCan); document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+$('buoi').append(...Buoi.TEN.map(b => { const n = document.createElement('button'); n.textContent = b.ten; n.dataset.ma = b.ma; n.onclick = () => Buoi.sang(b.ma); return n; }));
+$('tua').onclick = () => { Buoi.nhanh = !Buoi.nhanh; $('tua').setAttribute('aria-pressed', Buoi.nhanh); };
+$('toan').onclick = () => { toan = !toan; thaCan(); $('toan').setAttribute('aria-pressed', toan); };
+
+async function sangCanh(ma, luu) {
+  if (dangMo) return; dangMo = true; const m = CANH[ma]; if (!daMo.has(ma)) { $('tai').hidden = false; try { await m.mo(); daMo.add(ma); } finally { dangMo = false; } }
+  S = m; dangMo = false; Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = 'xuong'; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
+  $('tai').hidden = true; noi = null; theo(1);
+}
+const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được làng, tải lại trang giúp mình.'; console.error(e); };
+async function mo(luu) {
+  if (luu.h >= 0) Buoi.h = luu.h; await Chung.moNguoi(); doCo(); await sangCanh('lang', luu); ngang.khi = doCo; doCo();
+  window.claude?.hot?.snapshot?.(() => ({ x: ng.x, y: ng.y, h: Buoi.h }));
+  window.Lang = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
+}
+const bat = d => mo(d || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);
+}
