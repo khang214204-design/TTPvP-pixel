@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import nhanvat as nv
 import nhanvat2 as n2
+import ao_huong
 import ao_phai
 from nhanvat import W, H, OX, OY, OUT, LEATHER, CREAM, WHITE, SILVER, SLATE, INK, MOON, BLUE, CRIM, sleeve, lerp
 from nhanvat2 import GOLD, AZURE, FUR, HIDE, IRON
@@ -571,7 +572,7 @@ def sau_nguoi(s, ten, rp, lung=False):
         s.part(m, rp, None, base=.56, round_=1.6, folds=[(s.stroke([(x - 3, y), (x + 3, y - 1)], 1.6), -.26, .3) for x, y in ((62, 98), (73, 94), (76, 84), (75, 76))])
         s.part(s.stroke([(76, 69), (80, 64)], 4.6), TRANG, None, base=.6, round_=1.2)
     elif ten == 'duoi-rong':
-        q = [(48, 94), (30, 104), (17, 97), (16, 82), (22, 74)]
+        q = [(50, 84)] * lung + [(48, 94), (30, 104), (17, 97), (16, 82), (22, 74)]
         XANH = ramp('#234a5e', '#38708a', '#5e9cb4', '#94c8d4')
         gai = np.zeros((s.h, s.w), bool)
         for x, y, a in ((36, 105, 100), (27, 105, 115), (18, 100, 140), (12.6, 91, 180), (13, 82, 195)):
@@ -594,8 +595,18 @@ def sau_nguoi(s, ten, rp, lung=False):
         canh_vu(s, lung)
 
 
-def dac_diem(s, ten, rp, da, vien_da=None):
-    """Tai, sừng, vây, lá trên đầu. rp: màu tóc, da: dải màu da."""
+def duoi(s, d, lung=False, goc=0., dx=0., dy=0.):
+    """Đuôi vẫy theo góc (độ); lung: thấy từ sau hoặc ngang thì lật sang bên kia."""
+    giu, s.guong = (s.xf, s.ox, s.oy), lung and (d['sau_nguoi'] != 'duoi-rong' or not dx)  # đuôi rồng vốn đã cong về bên trái
+    if goc:
+        s.xf = (goc, 0, 0, 98 - 52 if s.guong else 52, s._than(49, 90)[1])
+    s.ox, s.oy = s.ox + dx, s.oy + dy
+    sau_nguoi(s, d['sau_nguoi'], TOC[d['toc_mau']], lung)
+    (s.xf, s.ox, s.oy), s.guong = giu, False
+
+
+def dac_diem(s, ten, rp, da, vien_da=None, lung=False):
+    """Tai, sừng, vây, lá trên đầu. rp: màu tóc, da: dải màu da; lung: nhìn từ sau nên không thấy lòng tai."""
     G = (-1, 1)
     vien_da = vien_da or VIEN_DA
     P = lambda g, *p: [(49 + g * a, *b) for a, *b in p]
@@ -616,21 +627,27 @@ def dac_diem(s, ten, rp, da, vien_da=None):
         q = lambda *p: P(g, *p)
         if ten == 'tai-cao':
             s.part(s.poly(q((4.4, 23, 1), (12.6, 7.4, 1), (16, 28, 1))), rp, OUT, base=.6)
-            s.part(s.poly(q((7.4, 22.6, 1), (12, 12.6, 1), (13.8, 25, 1))), HONG, None, base=.6)
+            if not lung:
+                s.part(s.poly(q((7.4, 22.6, 1), (12, 12.6, 1), (13.8, 25, 1))), HONG, None, base=.6)
         elif ten == 'tai-meo':
             s.part(s.poly(q((5, 22.6, 1), (13.6, 13, 1), (16.4, 27.6, 1))), rp, OUT, base=.62)
-            s.part(s.poly(q((8, 22.4, 1), (12.8, 16.8, 1), (14.2, 25, 1))), HONG, None, base=.6)
+            if not lung:
+                s.part(s.poly(q((8, 22.4, 1), (12.8, 16.8, 1), (14.2, 25, 1))), HONG, None, base=.6)
         elif ten == 'tai-soi':  # tai sói cao, lông xám trong tai
             m = s.poly(q((4, 23, 1), (8.6, 14), (15.4, 7.4, 1), (18.4, 17), (17.6, 29, 1), (15, 27, 1)))
             s.part(m, rp, OUT, base=.6)
+            if lung:
+                continue
             s.part(s.poly(q((8, 22.6, 1), (11.4, 15.6), (14.4, 11.6, 1), (15.8, 18), (15, 25.6, 1))), ramp('#6a605c', '#9c918a', '#cdc4ba'), None, base=.58)
             s.fill(s.stroke(q((9.4, 23), (12.6, 17.6)), 1.4, .7), '#e9e2d8')
         elif ten == 'tai-tho':
             s.part(s.poly(q((3.6, 22), (3, 10), (7, -1), (11.4, 4), (11.6, 14), (10, 23))), ramp('#b9aeb0', '#ddd4d2', '#f5f0ec', '#ffffff'), OUT, base=.66)
-            s.part(s.stroke(q((7, 18), (7.6, 5)), 3.2, 2), HONG, None, base=.66, round_=1)
+            if not lung:
+                s.part(s.stroke(q((7, 18), (7.6, 5)), 3.2, 2), HONG, None, base=.66, round_=1)
         elif ten == 'tai-gau':
             s.part(s.ell(49 + g * 12, 20.6, 5.4, 5.4), rp, OUT, base=.62)
-            s.part(s.ell(49 + g * 12, 21.2, 2.8, 2.8), NAU, None, base=.72, round_=1)
+            if not lung:
+                s.part(s.ell(49 + g * 12, 21.2, 2.8, 2.8), NAU, None, base=.72, round_=1)
         elif ten == 'tai-ho':  # tai hổ: tròn, có đốm trắng
             s.part(s.poly(q((5, 23, 1), (7, 14), (13, 12.6), (17, 20), (16, 28, 1))), ramp('#8a4e14', '#c0732a', '#e89a45', '#f8c883'), OUT, base=.62)
             s.part(s.ell(49 + g * 12, 20, 2.8, 3.2), ramp('#cfc3b4', '#f3ece2'), None, base=.7, round_=1)
@@ -776,6 +793,9 @@ KY = .7  # một px ra trước mặt đổi thành 0,7 px dọc màn hình
 
 def ve(d, sau=False, q=None):
     """Mặt trước hoặc lưng. q: tư thế như trong dongtac_huong (tay, phu, vk theo hệ của người); None là dáng đứng làm mẫu."""
+    if d['ao'] in ('long', 'vu', 'cu'):  # áo Long tộc, Vu tộc, Cự nhân vẽ riêng
+        import ba_toc
+        return ba_toc.ve_dong(d, sau, q)
     s = Hinh(W, H, OX, OY)
     s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]  # dang: tỉ lệ người riêng của NPC
     p = q or {}
@@ -849,7 +869,7 @@ def ve(d, sau=False, q=None):
             canh(*h[:3])
 
     if d.get('sau_nguoi') and not sau:
-        sau_nguoi(s, d['sau_nguoi'], TOC[d['toc_mau']])
+        duoi(s, d, False, p.get('canh', 0) if d['sau_nguoi'] != 'canh-vu' else 0)
     if d['toc_nguoi'] == 'ho':  # hai đuôi cáo cùng màu tóc
         for a, ln in ((200, 46), (238, 44), (302, 44), (340, 46)):
             r = math.radians(a)
@@ -910,6 +930,8 @@ def ve(d, sau=False, q=None):
         s.part(o, d.get('mau_ta', U), None, base=.66)
         for a, bx, e in (((47, 78), 43.4, 40.8), ((51, 78), 54.6, 57.2)) if not nu else (((48, 78), 47, 47), ((51, 78), 58, 62)):
             s.part(s.stroke([a, (bx, 96), (e, 114)], 2.2) & ins, T, None, base=.55)
+    if kieu == 'vay' and sau:  # nhìn từ lưng thì áo lụa ngoài phủ kín
+        s.part(ins, C, None, base=.6, folds=fd)
     if kieu == 'vay' and not sau:  # vạt lụa phủ ngoài váy
         for g in (-1, 1):
             q = s.poly([(49 + g * 3, 66, 1), (49 + g * 8, 66, 1), (49 + g * 12, 84), (49 + g * 18, 108, 1), (49 + g * 10, 111, 1), (49 + g * 6, 86)]) & ins
@@ -920,7 +942,7 @@ def ve(d, sau=False, q=None):
             s.part(s.stroke(v, 3) & ins, T, None, base=.6)
     s.fill(m & ~ins, OUT)
     if mau and sau:
-        ao_phai.lung_vay(s, d, ins, T)
+        (ao_huong if d['phai'] in ao_huong.LUNG else ao_phai).lung_vay(s, d, ins, T)
     else:
         hoa_van(s, d, ins, T)
     s.vay = False
@@ -971,56 +993,68 @@ def ve(d, sau=False, q=None):
             s.part(s.ell(49, 76, 3.4, 2.8), D, OUT, base=.75, round_=1.4)
     s.guong = sau
     if mau and sau:
-        ao_phai.lung_phu_kien(s, d)
+        (ao_huong if d['phai'] in ao_huong.LUNG else ao_phai).lung_phu_kien(s, d)
+    elif sau and set(d.get('phu_kien', ())) & {'trang-hat', 'tap-de'}:
+        ao_huong.lung_do_deo(s, d)
     else:
         phu_kien(s, d)
     s.guong = False
 
-    def dau():
-        s.dau = True
-        if sau:
-            dau_sau(s, d)
-            if d.get('dac_diem') == 'cai-vu':
-                s.guong = True
-                dac_diem(s, 'cai-vu', None, None)
-                s.guong = False
-        else:
-            mat(s, d)
-            s.toc = True
-            rau(s, d)
-            s.toc = False
-            toc_truoc(s, d)
-            net_toc(s, d)
-            ao_phai.tren_dau(s, d)
-            if d['may'] == 'bac-dai':
-                for g in (-1, 1):
-                    s.fill(s.stroke([(49 + g * 3, 39), (49 + g * 7.4, 38.2), (49 + g * 10.4, 41), (49 + g * 11, 47)], 2, 1), '#fbf8f2')
-        s.dau = False
     if mau and (q or not sau):  # áo có món phủ vai: tay, rồi món phủ, rồi mới tới đầu
         for h in hai:
             if not khuat(h):
                 canh(*h[:3])
-        ao_phai.vai_ngoai(s, d)
+        ao_phai.vai_ngoai(s, d, sau)
         if sau and d.get('sau_nguoi'):  # nhìn từ lưng thì cánh nằm ngoài cùng, chỉ tóc đè lên
-            sau_nguoi(s, d['sau_nguoi'], TOC[d['toc_mau']], True)
-        dau()
+            if d['sau_nguoi'] == 'canh-vu':
+                sau_nguoi(s, 'canh-vu', None, True)
+            else:
+                duoi(s, d, True, -p.get('canh', 0))
+        dau_day_du(s, d, sau)
     elif q:
         if not sau:
-            dau()
+            dau_day_du(s, d, sau)
         for h in hai:
             if not khuat(h):
                 canh(*h[:3])
         if sau:
-            dau()
+            dau_day_du(s, d, sau)
     else:
         for h, trai, v in ((phu, False, vk2), (tay, True, vk)):
             canh(h, trai, v)
-        dau()
+        dau_day_du(s, d, sau)
         for h, trai, v in ((phu, False, vk2), (tay, True, vk)):
             if d.get('tay_truoc') == ('trai' if trai else 'phai'):  # tay giơ trước mặt thì vẽ lại sau cùng
                 canh(h, trai, v)
     s.outline(OUT)
     return s
+
+
+def dau_day_du(s, d, sau):
+    """Cả đầu: mặt, tóc, tai, sừng, đồ cài."""
+    s.dau = True
+    if sau:
+        dd = d.get('dac_diem') or ''
+        goc = dd.startswith(('sung-', 'tai-', 'mot-'))  # tai, sừng mọc phía trước nên tóc sau đầu che chân
+        for truoc in (True, False):
+            if dd and truoc == goc:
+                s.guong = True
+                dac_diem(s, dd, TOC[d['toc_mau']], DA[d.get('da', 'trang')], None, True)
+                s.guong = False
+            if truoc:
+                dau_sau(s, d)
+    else:
+        mat(s, d)
+        s.toc = True
+        rau(s, d)
+        s.toc = False
+        toc_truoc(s, d)
+        net_toc(s, d)
+        ao_phai.tren_dau(s, d)
+        if d['may'] == 'bac-dai':
+            for g in (-1, 1):
+                s.fill(s.stroke([(49 + g * 3, 39), (49 + g * 7.4, 38.2), (49 + g * 10.4, 41), (49 + g * 11, 47)], 2, 1), '#fbf8f2')
+    s.dau = False
 
 
 def dau_sau(s, d):
@@ -1030,6 +1064,9 @@ def dau_sau(s, d):
     s.part(s.poly([(44.6, 46), (53.4, 46), (53.6, 56), (44.4, 56)]), da[:3], None, base=.36)
     for x in (34.6, 63.4):
         s.part(s.ell(x, 44.6, 2, 3.2), da, VIEN_DA, base=.5, round_=1.2)
+    if k == 'troc':
+        s.part(s.poly([(49, 22.4), (57, 24), (62.6, 30), (64, 38), (62.4, 45), (57, 50.4), (49, 52), (41, 50.4), (35.6, 45), (34, 38), (35.4, 30), (41, 24)]), da, '#8a5846' if d.get('da') not in ('nau', 'ngam', 'sam') else '#5a3020', base=.72, vol=1.2, folds=[(s.stroke([(43, 49), (49, 50.4), (55, 49)], 1.1), -.2, .5)])
+        return
     gay = 47 if k in ('bui-cao', 'quan', 'bui-thap', 'duoi-ngua') else 55
     m = s.poly([(49, 20.6), (57.4, 22.6), (63.6, 28.6), (65.6, 37), (64.4, 44), (60, gay), (55, gay + 3.4), (49, gay + 4.4), (43, gay + 3.4), (38, gay), (33.6, 44), (32.4, 37), (34.4, 28.6), (40.6, 22.6)])
     if gay == 47:  # tóc vuốt ngược lên búi
@@ -1044,6 +1081,20 @@ def dau_sau(s, d):
         m = s.poly([(49, 20.6), (57.4, 22.6), (63.6, 28.6), (65.6, 37), (64.6, 46), (49 + 12.6 * g, 56), (49 + 10.6 * g, 66), (49 + 9 * g, day - 5), (49 + 6 * g, day, 1), (51, day - 3), (47.6, day + 2, 1), (45, day - 3), (49 - 6.6 * g, day - .6, 1), (49 - 9.4 * g, day - 6), (49 - 10.8 * g, 66), (49 - 12.8 * g, 56), (33.4, 46), (32.4, 37), (34.4, 28.6), (40.6, 22.6)])
         s.part(m, rp, ln, base=ba, folds=[(s.stroke([(49 + x * .3, 24), (49 + x * 1.15, 40), (49 + x * .9 * g, 58), (49 + x * .66 * g, day - 4)], 1, 1.4), a, .55) for x, a in ((-13, -.26), (-8, .16), (-3.4, -.26), (1.6, .14), (6, -.26), (12.4, -.22))])
         s.toc = False
+    elif k == 'roi':  # tóc rối dài tới vai, đuôi tua tủa
+        s.toc = True
+        m = s.poly([(49, 20.6), (57.4, 22.6), (63.6, 28.6), (66, 37), (68, 48), (71, 60, 1), (65, 57), (63.6, 68, 1), (58.4, 61.6), (55, 71, 1), (50.6, 63), (46.6, 72, 1), (42.4, 62), (36.4, 69, 1), (34.6, 57.6), (27.6, 62, 1), (30.4, 48), (32, 37), (34.4, 28.6), (40.6, 22.6)])
+        s.part(m, rp, ln, base=ba, folds=[(s.stroke([(49 + x * .3, 24), (49 + x * 1.05, 42), (49 + x * 1.2, 62)], 1.1, 1.5), a, .55) for x, a in ((-13, -.26), (-8.4, .16), (-4, -.26), (2, .16), (6.4, -.26), (12.4, -.22))])
+        s.toc = False
+    elif k == 'bim-nho':  # nhiều bím nhỏ thả sau lưng
+        s.toc = True
+        for i, x in enumerate((-13.6, 13.6, -8.4, 8.4, -2.9, 2.9)):
+            y1 = 66 + i * 1.6
+            for j in range(7):
+                s.part(s.ell(49 + x * (1 - j * .03), 48 + (y1 - 48) * j / 6, 2.6 - j * .1, 2.4), rp, ln, base=.5, round_=1)
+            s.fill(s.stroke([(49 + x * .82 - 1.2, y1 + 1.6), (49 + x * .82 + 1.2, y1 + 1.6)], 1.6), d.get('day', '#c49a3c'))
+        s.toc = False
+        s.part(m, rp, ln, base=ba, folds=fd)
     else:
         s.part(m, rp, ln, base=ba, folds=fd)
     s.guong = True
@@ -1161,6 +1212,13 @@ def mat_ngang(s, d, nhay):
         s.dots([(61, ym), (62, ym - (1 if d['mieng'] == 'xe' else 0))] + ([(60, ym - 1)] if d['mieng'] in ('cuoi', 'nhech') else []), mau)
     if 'tan-nhang' in d.get('dau', ()):
         s.dots([(56, 48), (58, 48.8), (60, 47.8)], '#c98a66')
+    if 'vay-ma' in d.get('dau', ()):
+        s.dots([(52, 46), (53, 47.4), (54, 48.8), (52, 48.4)], '#6fa9c6')
+        s.dots([(53, 46.2), (54, 47.6)], '#9cc9dc')
+    if 'xam-vu' in d.get('dau', ()):
+        s.fill(s.stroke([(52, 45.6), (56.6, 47.6)], 1) | s.stroke([(52.4, 48.6), (56.4, 50)], 1) | s.stroke([(58, 34), (59, 37)], 1), '#a5382c')
+    if 'van-da' in d.get('dau', ()):
+        s.fill(s.stroke([(57, 32), (58.6, 34.6), (58, 37)], .8) | s.stroke([(52, 45), (54, 47.4), (54.4, 50.6)], .8), '#9a6a50')
 
 
 def rau_ngang(s, d):
@@ -1185,9 +1243,23 @@ def toc_ngang(s, d, sau_lung):
             s.part(s.poly([(41, 18), (34, 15), (27, 22), (25, 36), (27, 50), (24, 64, 1), (31, 58), (34, 44), (37, 30)]), rp, ln, base=.46, folds=[(s.stroke([(34, 20), (30, 34), (29, 54)], 1.3), -.26, .6), (s.stroke([(37, 22), (32, 38), (31, 52)], 1.2), .18, .6)])
         elif k in ('xoa', 'nua-bui', 'mai'):
             s.part(s.poly([(36, 34), (47, 44), (44.5, 58), (43, 74), (40, 90, 1), (36, 84), (32, 86, 1), (31, 64), (31, 50)]), rp, ln, base=.42)
+        elif k == 'roi':
+            s.part(s.poly([(36, 34), (48, 44), (47, 56), (44, 60), (43, 68, 1), (38.6, 62), (35, 72, 1), (32.6, 61), (26, 65, 1), (29, 52), (24.6, 52, 1), (30, 42)]), rp, ln, base=.42, folds=[(s.stroke([(36, 44), (34, 56), (34, 68)], 1.2), -.24, .6), (s.stroke([(41, 48), (40, 62)], 1.2), .16, .6)])
+        elif k == 'bim-nho':
+            for x, y1 in ((33, 70), (38, 73), (43, 70)):
+                for j in range(7):
+                    s.part(s.ell(x - j * .1, 48 + (y1 - 48) * j / 6, 2.7 - j * .1, 2.5), rp, ln, base=.48, round_=1)
+                s.fill(s.stroke([(x - 2, y1 + 1.6), (x + 1, y1 + 1.6)], 1.6), d.get('day', '#c49a3c'))
         s.toc = False
         return
     s.toc = False
+    if k == 'troc':
+        da, toi = DA[d.get('da', 'trang')], '#8a5846' if d.get('da') not in ('nau', 'ngam', 'sam') else '#5a3020'
+        s.part(s.poly([(49, 22.6), (56.6, 24), (61.6, 28.6), (63, 34, 1), (58, 35), (53.4, 38), (51.4, 44, 1), (49, 42), (45.4, 41.8), (43.6, 45), (44, 49.6, 1), (38.4, 48.4), (34.6, 43), (33.4, 36), (35.6, 28.8), (41.4, 24)]), da, toi, base=.74, vol=1.2)
+        s.fill(s.stroke([(53, 38), (51.4, 43)], 1.4), '#%02x%02x%02x' % tuple(int(v) for v in da[2]))
+        return
+    if d.get('dac_diem') in ao_huong.DAU_NGANG:  # tai, sừng: phần xa vẽ trước tóc
+        ao_huong.DAU_NGANG[d['dac_diem']](s, rp, True)
     mai = {'roi': [(63.4, 27), (65.6, 33), (64.6, 40, 1), (62.4, 34.6), (61, 38.6, 1), (58.6, 34), (56, 38, 1), (54, 35)], 'ngang': [(63.4, 27), (65.4, 33), (64.4, 38, 1), (55, 37.6, 1), (54, 35)], 'lech': [(63.4, 27), (65.6, 34), (64.4, 44, 1), (60, 38), (55, 35)]}.get(d.get('mai'), [(63, 26.4), (65, 31.6, 1), (59.6, 30.6), (55.4, 33.4)])
     if d['tuoi'] == 'lao':
         mai = [(61.6, 25.4), (63.6, 29.6, 1), (58.4, 29.4), (54.4, 33)]
@@ -1211,6 +1283,12 @@ def toc_ngang(s, d, sau_lung):
         s.fill(s.stroke([(34.6, 17.8), (57.4, 19.3)], 1.1), d.get('tram', '#c98a4a'))
         s.part(s.poly([(41.4, 21.4), (40.8, 16), (44.4, 12.6), (50, 12.4), (54, 15.8), (53.4, 21.4), (47, 23.2)]), rp, ln, base=ba, folds=[(s.stroke([(43, 18.6), (47, 15.4), (52, 17)], 1), -.3, .5)])
         s.fill(s.stroke([(41.8, 21.6), (47, 23.2), (53, 21.6)], 1.8), day)
+    if d.get('dac_diem') in ao_huong.DAU_NGANG:
+        ao_huong.DAU_NGANG[d['dac_diem']](s, rp, False)
+    if k == 'bim-nho':  # một bím trước tai
+        for j in range(7):
+            s.part(s.ell(46 - j * .2, 47 + j * 3.2, 2.6 - j * .1, 2.3), rp, ln, base=.52, round_=1)
+        s.fill(s.stroke([(43.6, 68.6), (46.4, 68.6)], 1.6), day)
     if d.get('dac_diem') == 'cai-vu':
         for x, y, a, ln in ((40, 32, 200, 9), (41, 30, 226, 12), (43.4, 28.6, 254, 9)):
             c, e = math.cos(math.radians(a)), math.sin(math.radians(a))
@@ -1229,13 +1307,16 @@ def toc_ngang(s, d, sau_lung):
 
 def ve_ngang(d, q):
     """Hướng ngang; q: tư thế như trong nhanvat (near, far, nel, fel, feet, ang...)."""
+    if d['ao'] in ('long', 'vu', 'cu'):
+        import ba_toc
+        d = ba_toc.do_ngang(d)
     s = Hinh(W, H, OX, OY)
-    s.co = THAN[d['gioi'], d['tuoi']]
+    s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]
     p = dict(bob=0, lean=0, sway=0, hem=0, nel=None, fel=None, feet=(0, 0, 0, 0), ang=0, xf=nv.NO) | q
     s.xf, s.sway = p['xf'], p['sway']
     b, L, near, far, feet, hem = p['bob'], p['lean'], p['near'], p['far'], p['feet'], p['hem']
     C, T, U, G = P5[d['phai']]
-    da, vo = DA[d.get('da', 'trang')], d['ao'] == 'vo'
+    da, vo, nu = DA[d.get('da', 'trang')], d['ao'] == 'vo', d['gioi'] == 'nu'
 
     def dau(sau_lung):
         s.dau, s.bob, s.lean = True, b, L * 1.1
@@ -1258,35 +1339,61 @@ def ve_ngang(d, q):
         dau(True)
     if mau:
         ao_phai.ngang_sau_chan(s, d, b, L, hem)
+    if d.get('sau_nguoi') and not canh:  # đuôi
+        s.bob, s.lean = b, L * .5
+        duoi(s, d, True, -p.get('canh', 0), -3)
+        s.bob = s.lean = 0
+    s.chan_ngang = feet
+    bao, to = None if d.get('khong_bao') else d.get('bao_tran', G), d.get('to', ao_huong.TO[d['gioi']])
+    D = d.get('dai', G)
+    tran = d.get('tay_tran')  # tay trần
     if not vo:
-        n2.ao(s, b, L, hem, p['sway'], feet, near, far, p['nel'], p['fel'], C, T, U, G, T, '#%02x%02x%02x' % tuple(int(v) for v in G[0]), G)
+        tay = (4.8, 4.2, Ct[:4], None, 0) if d.get('tay_gon') else (5.2, 5.6, Ct[:4], d.get('mep_tay', T), 5)
+        if tran:
+            tay = lambda sh, el, h: ao_huong.canh_tran(s, sh, el, h, to * .92, da[:3], bao)
+        n2.ao(s, b, L, hem, p['sway'], feet, near, far, p['nel'], p['fel'], C, T if d['ao'] != 'ca-sa' else C[:3], U, D if len(D) > 3 else np.vstack([D, D[-1:]]), None if d.get('khong_that') else T, '#%02x%02x%02x' % tuple(int(v) for v in G[0]), G,
+              ke='#%02x%02x%02x' % tuple(int(v) for v in (G[-1] if d['ao'] != 'ca-sa' else C[1])), da=da, lot=C[:3] if d.get('ta_lien') or d['ao'] == 'ca-sa' else d.get('mau_ta'), co=d.get('mau_co'), rach=d.get('rach', False), tay=tay, cao=8 if d['ao'] == 'vay' else 0)
         nam(far)
     else:
         sh = (57 + L, 60 + b)
-        sleeve(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4, 4.2, 3.6, Ct[:4], OUT, G, 0)
+        if tran:
+            ao_huong.canh_tran(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), far, to * .92, da[:3], bao)
+        else:
+            sleeve(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4, 4.2, 3.6, Ct[:4], OUT, G, 0)
         nam(far)
         for i, (x, y, tt) in enumerate(((54 + feet[2], feet[3], .42), (47 + feet[0], feet[1], .56))):
             hx = 51.4 if i == 0 else 48
-            s.part(s.poly([(hx - 5.4, 82 + b, 1), (hx + 5.6, 82 + b, 1), (x + 5, 107 + y), (x - 5, 107 + y)]), d.get('quan', U), OUT, base=tt)
+            s.part(s.poly([(hx - 5.4, 82 + b, 1), (hx + 5.6, 82 + b, 1), (x + 5, 107 + y), (x - 5, 107 + y)]), d.get('quan', U if d['phai'] != 'khi-tong' else SLATE), OUT, base=tt)
             s.part(s.poly([(x - 4.8, 103 + y, 1), (x + 4.6, 103 + y, 1), (x + 4.4, 113 + y), (x + 8, 116 + y), (x + 7.8, 119.4 + y, 1), (x - 5, 119.4 + y, 1), (x - 4.6, 112 + y)]), G, OUT, base=tt)
             s.fill(s.stroke([(x - 4, 118.4 + y), (x + 7, 118.4 + y)], 1.1), '#1e1a20')
         m = s.poly([(41 + L * .5, 74 + b, 1), (58 + L * .5, 74 + b, 1), (60.4 + hem * .3, 86 + b), (62.6 + hem * .6, 97, 1), (54, 98.6), (45, 98.4), (35.4 - hem * .9, 96, 1), (38.6 - hem * .4, 85 + b)])
+        gau = [(34 - hem, 94.6), (45, 97), (64 + hem, 95.4)]
+        if d.get('vat_dai'):  # vạt liền tới gối
+            m = s.poly([(41 + L * .5, 74 + b, 1), (58 + L * .5, 74 + b, 1), (60.4 + hem * .3, 88 + b), (62.4 + hem * .7, 101, 1), (54, 102.6), (45, 102.4), (34.6 - hem, 100, 1), (38.4 - hem * .4, 86 + b)])
+            gau = [(33 - hem, 98.6), (45, 101), (64 + hem, 99.4)]
+        if d.get('rach'):
+            for i, x in enumerate((37, 41.4, 46.4, 51.4, 56, 60)):
+                x += hem * (.5 if x > 50 else -.7)
+                m = m & ~s.poly([(x - 1.8, 103), (x + 1.8, 103), (x + .4, 90.6 + i * 7 % 3)], False)
         s.part(m, C, OUT, base=.6, folds=[(s.stroke([(46, 80 + b), (42 - hem * .3, 96)], 1, 2), -.24, .7), (s.stroke([(54, 80 + b), (56, 96)], 1, 2), -.2, .7)])
         ins = erode(m)
-        s.part(s.stroke([(34 - hem, 94.6), (45, 97), (64 + hem, 95.4)], 3) & ins, T, None, base=.6)
+        if not d.get('rach'):
+            s.part(s.stroke(gau, 3) & ins, T, None, base=.6)
         s.fill(m & ~ins, OUT)
         th = s.poly([(43 + L, 53 + b), (53 + L, 52 + b), (59.6 + L, 57 + b), (60 + L * .8, 66 + b), (58.4 + L * .5, 76 + b, 1), (41 + L * .5, 76 + b, 1), (38.4 + L, 64 + b), (38.8 + L, 57 + b)])
         s.part(th, d.get('mau_than', C), OUT)
         s.part(s.poly([(46 + L, 47 + b), (55 + L, 47 + b), (55 + L, 55 + b), (51 + L, 57 + b), (46 + L, 53 + b)]), da[:3], None, base=.35)
         s.part(s.stroke([(46.4 + L, 52.4 + b), (51 + L, 56.4 + b), (56.6 + L, 67 + b)], 3) & th, U, None, base=.8)
-        s.part(s.stroke([(43.6 + L, 53.6 + b), (49.5 + L, 58.6 + b), (54.8 + L, 72 + b)], 3.6) & th, T, None, base=.6)
+        s.part(s.stroke([(43.6 + L, 53.6 + b), (49.5 + L, 58.6 + b), (54.8 + L, 72 + b)], 3.6) & th, d.get('mau_co', T), None, base=.6)
         s.fill(th & ~erode(th), OUT)
-        s.part(s.poly([(41 + L * .5, 72 + b), (58.8 + L * .5, 72 + b), (58.8 + L * .5, 78.4 + b), (40.6 + L * .5, 78.4 + b)], False), G, OUT, base=.55)
+        s.part(s.poly([(41 + L * .5, 72 + b), (58.8 + L * .5, 72 + b), (58.8 + L * .5, 78.4 + b), (40.6 + L * .5, 78.4 + b)], False), D, OUT, base=.55)
         if not d.get('khong_that'):
             s.part(s.poly([(52.4 + L * .5, 78 + b), (55.6 + L * .5, 78 + b), (56.4 + hem * .5, 91 + b), (53 + hem * .4, 92 + b)], False), T, OUT, base=.55)
     if mau:
         m = s.poly([(28, 78 + b), (70, 78 + b), (70, 113), (24, 113)], False) & (ins if vo else True)
         ao_phai.ngang_than(s, d, b, L, hem, m)
+    if d['phai'] in ao_huong.NGANG:
+        ao_huong.NGANG[d['phai']](s, d, b, L, hem, ins if vo else s.poly([(20, 78 + b), (80, 78 + b), (80, 114), (20, 114)], False) & (s.px[..., 3] > 0))
     pk = d.get('phu_kien', ())
     if 'ho-lo' in pk:
         s.part(s.ell(45 + L * .5, 82 + b, 2.4, 2.4) | s.ell(45 + L * .4 - hem * .2, 87 + b, 3.8, 3.8), ramp('#8a4e14', '#c07a26', '#e8a945', '#fbd880'), OUT, base=.62, round_=1.6)
@@ -1311,14 +1418,25 @@ def ve_ngang(d, q):
         ghi_mui(s, d, *near, p['ang'], 1)
         s.neo = None
     sh = (44 + L, 59.5 + b)
-    r1, r2, tua, ro = (5, 4, G, 0) if vo else (6.4, 6.6, T, 5)
+    r1, r2, tua, ro = (5, 4, G, 0) if vo else (6.4, 6.6, d.get('mep_tay', T), 5)
     el = p['nel'] or (40 + L * .5, 71 + b)
-    sleeve(s, sh, el, (near[0] - (2.3 if near[0] > 44 else -1), near[1] + .5), 5, r1, r2, Ct, OUT, tua, ro)
-    if vo and mau:  # giáp cổ tay
+    ha = (near[0] - (2.3 if near[0] > 44 else -1), near[1] + .5)
+    if tran or d['ao'] == 'ca-sa' and not nu:
+        ao_huong.canh_tran(s, sh, el, near, to, da, bao)
+    elif d['ao'] == 'ca-sa':
+        sleeve(s, sh, el, ha, 5, r1, r2, U, OUT, T, 4)
+    elif d.get('tay_gon'):
+        sleeve(s, sh, el, ha, 5, 5.6, 4.4, Ct, OUT, None, 0)
+        s.part(s.stroke([lerp(el, near, .4), lerp(el, near, .9)], 8.8, 7.2), d.get('bao_tay', G), OUT, base=.62, round_=1.6)
+    else:
+        sleeve(s, sh, el, ha, 5, r1, r2, Ct, OUT, tua, ro)
+    if vo and mau and not tran:  # giáp cổ tay
         s.part(s.stroke([lerp(el, near, .5), lerp(el, near, .86)], 8, 7), G, OUT, base=.62, round_=1.6)
     nam(near)
     if mau:
         ao_phai.ngang_vai(s, d, b, L, el)
+    if d['phai'] in ao_huong.VAI:
+        ao_huong.VAI[d['phai']](s, d, b, L, el, near)
     s.outline(OUT)
     return s
 

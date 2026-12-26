@@ -85,27 +85,39 @@ def mat(s, X, eye, blink, brow, lash=False, skin=SKIN):
     s.dots(X((61, 49.2), (62, 49)), '#b85a55' if lash else '#a5624e')
 
 
-def ao(s, b, L, hem, sway, feet, near, far, nel, fel, C, T, U, belt, sash, sole, ung=None):
-    """Tay xa, giày, váy, thân, đai. C: vải chính, T: viền, U: lớp lót."""
+def ao(s, b, L, hem, sway, feet, near, far, nel, fel, C, T, U, belt, sash, sole, ung=None, lot=None, co=None, rach=False, tay=None, cao=0., ke=None, da=SKIN):
+    """Tay xa, giày, váy, thân, đai. C: vải chính, T: viền, U: lớp lót.
+    Riêng từng áo: lot là vải trong vạt trước, co là cổ áo, rach là gấu rách, tay là (r1, r2, vải, viền, rủ) hoặc hàm tự vẽ tay xa, cao là nâng đai lên ngực, ke là màu đường chỉ trên gấu, sash None thì không có dây thắt."""
+    lot, co = U if lot is None else lot, T if co is None else co
     sh = (57 + L, 60 + b)
-    sleeve(s, sh, fel or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4.1, 5.2, 5.6, C[:4], OUT, T, 5)
+    r1, r2, vai, mep, ru = tay if isinstance(tay, tuple) else (5.2, 5.6, C[:4], T, 5)
+    if callable(tay):
+        tay(sh, fel or lerp(sh, (far[0] - 4, far[1] + 4), .5), far)
+    else:
+        sleeve(s, sh, fel or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4.1, r1, r2, vai, OUT, mep, ru)
     fist(s, *far, 3.3)
     shoes(s, 47 + feet[0], 110 + feet[1], 54 + feet[2], 110 + feet[3], T if ung is None else ung, sole)
-    s.part(s.poly([(54, 77 + b, 1), (58.6, 77 + b, 1), (62, 95), (66.4 + hem * .8, 111, 1), (55, 111.6, 1)]), U, OUT, base=.65)
-    skirt = s.poly([(41 + L * .5, 73 + b, 1), (57.6 + L * .5, 73 + b, 1), (58.4, 90), (60.4 + hem * .5, 112, 1), (46 + hem * .3, 113), (32 - hem * .9, 111.4, 1), (36.4 - hem * .4, 96), (40.4, 83 + b)])
+    s.part(s.poly([(54, 77 - cao + b, 1), (58.6, 77 - cao + b, 1), (62, 95), (66.4 + hem * .8, 111, 1), (55, 111.6, 1)]), lot, OUT, base=.65)
+    skirt = s.poly([(41 + L * .5, 73 - cao + b, 1), (57.6 + L * .5, 73 - cao + b, 1), (58.4, 90), (60.4 + hem * .5, 112, 1), (46 + hem * .3, 113), (32 - hem * .9, 111.4, 1), (36.4 - hem * .4, 96), (40.4, 83 + b)])
+    if rach:
+        for i, x in enumerate((34, 38.6, 43.6, 48.4, 53, 57.6)):
+            x += hem * (.4 if x > 50 else -.6)
+            skirt = skirt & ~s.poly([(x - 1.9, 116), (x + 1.9, 116), (x + .4, 106.4 + i * 7 % 3)], False)
     s.part(skirt, C, OUT, folds=[(s.stroke([(46, 81 + b), (44, 96), (40.4 - hem * .5, 110)], 1, 2.4), -.25, .7), (s.stroke([(53, 85 + b), (53, 98), (52 + hem * .3, 111)], .8, 1.8), -.2, .7),
                                  (s.stroke([(49.5, 83 + b), (48.5, 98), (47, 108)], 1.4, 2.5), .14, 1)])
     ins = erode(skirt)
-    s.part(s.stroke([(30 - hem, 109.6), (45, 111), (62 + hem * .5, 110)], 3.4) & ins, T, None, base=.6)
-    s.fill(s.stroke([(30 - hem, 107), (45, 108.4), (62 + hem * .5, 107.4)], .9) & ins, belt[3])
-    torso = s.poly([(43 + L, 53 + b), (53 + L, 52 + b), (59.6 + L, 57 + b), (60 + L * .8, 66 + b), (58.4 + L * .5, 76 + b, 1), (41 + L * .5, 76 + b, 1), (38.4 + L, 64 + b), (38.8 + L, 57 + b)])
+    if not rach:
+        s.part(s.stroke([(30 - hem, 109.6), (45, 111), (62 + hem * .5, 110)], 3.4) & ins, T, None, base=.6)
+        s.fill(s.stroke([(30 - hem, 107), (45, 108.4), (62 + hem * .5, 107.4)], .9) & ins, belt[3] if ke is None else ke)
+    torso = s.poly([(43 + L, 53 + b), (53 + L, 52 + b), (59.6 + L, 57 + b), (60 + L * .8, 66 + b), (58.4 + L * .5, 76 - cao + b, 1), (41 + L * .5, 76 - cao + b, 1), (38.4 + L, 64 + b), (38.8 + L, 57 + b)])
     s.part(torso, C, OUT)
-    s.part(s.poly([(46 + L, 47 + b), (55 + L, 47 + b), (55 + L, 55 + b), (51 + L, 57 + b), (46 + L, 53 + b)]), SKIN[:3], None, base=.35)
+    s.part(s.poly([(46 + L, 47 + b), (55 + L, 47 + b), (55 + L, 55 + b), (51 + L, 57 + b), (46 + L, 53 + b)]), da[:3], None, base=.35)
     s.part(s.stroke([(46.4 + L, 52.4 + b), (51 + L, 56.4 + b), (56.6 + L, 67 + b)], 3) & torso, U, None, base=.8)
-    s.part(s.stroke([(43.6 + L, 53.6 + b), (49.5 + L, 58.6 + b), (54.8 + L, 72 + b)], 3.6) & torso, T, None, base=.6)
+    s.part(s.stroke([(43.6 + L, 53.6 + b), (49.5 + L, 58.6 + b), (54.8 + L, 72 + b)], 3.6) & torso, co, None, base=.6)
     s.fill(torso & ~erode(torso), OUT)
-    s.part(s.poly([(41 + L * .5, 72 + b), (58.8 + L * .5, 72 + b), (58.8 + L * .5, 78.4 + b), (40.6 + L * .5, 78.4 + b)], False), belt, OUT, base=.55)
-    s.part(s.poly([(52.4 + L * .5, 78 + b), (56 + L * .5, 78 + b), (57 + hem * .5, 97 + b), (53 + hem * .4, 98 + b)], False), sash, OUT, base=.55)
+    s.part(s.poly([(41 + L * .5, 72 - cao + b), (58.8 + L * .5, 72 - cao + b), (58.8 + L * .5, 78.4 - cao + b), (40.6 + L * .5, 78.4 - cao + b)], False), belt, OUT, base=.55)
+    if sash is not None:
+        s.part(s.poly([(52.4 + L * .5, 78 - cao + b), (56 + L * .5, 78 - cao + b), (57 + hem * .5, 97 + b), (53 + hem * .4, 98 + b)], False), sash, OUT, base=.55)
 
 
 def ho(bob=0., sway=0., hem=0., near=(49, 78), far=(61, 76), nel=None, fel=None, feet=(0, 0, 0, 0), blink=False, lean=0., ang=-40., yell=False, xf=NO):

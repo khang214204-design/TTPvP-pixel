@@ -310,8 +310,8 @@ def long_xep(s, g, P, ln, C, ngon=None):
             net(s, [(49 + g * x + c * ln * .6, y + e * ln * .6), (49 + g * x + c * ln, y + e * ln)], ngon, 2.4, None, 1.4)
 
 
-def vai_ngoai(s, d):
-    """Món phủ lên vai, đè cả ống tay."""
+def vai_ngoai(s, d, sau=False):
+    """Món phủ lên vai, đè cả ống tay; sau: nhìn từ lưng thì bỏ đồ đeo trước ngực."""
     if rieng('vai_ngoai', s, d):
         return
     p = d['phai']
@@ -338,6 +338,10 @@ def vai_ngoai(s, d):
             s.part(m, NAU, OUT, base=.64)
             net(s, q((8.6, 58), (13.6, 59), (17.8, 56.6)), '#c08c5e', 1, erode(m))
     elif p == 'quy-tong':  # cổ lông đen xù, tay ngắn cháy lửa xanh
+        if sau:  # cổ lông liền qua gáy
+            s.part(s.poly([(37, 52), (61, 52), (61, 60, 1), (57.4, 59, 1), (55.4, 64, 1), (52, 60.4, 1), (49, 66, 1), (46, 60.4, 1), (42.6, 64, 1), (40.6, 59, 1), (37, 60, 1)], False), LONG, OUT, base=.6, round_=2)
+            for x in (43, 48, 53, 57):
+                net(s, [(x, 54), (x + .6, 59)], '#716b7c', 1, None, .6)
         for g, m in zip(G2, tay_ngan(s, C, None, 1.6, 2, True)):
             lua(s, 49 + g * 15, 75, .95, erode(m), g)
             lua(s, 49 + g * 20, 74, .8, erode(m), g)
@@ -349,6 +353,10 @@ def vai_ngoai(s, d):
                 net(s, q(*a), '#716b7c', 1, erode(m), .6)
     elif p == 'ngu-doc':  # tay ngắn viền xanh, kiềng bạc đính ngọc, bọ cạp bạc
         tay_ngan(s, C, '#4f9450')
+        if sau:  # chỉ thấy vòng kiềng ôm gáy
+            for w, c in ((5, OUT), (3, '#b9bfca'), (1, '#dfe3ea')):
+                net(s, [(39.4, 53.4), (44, 56.4), (49, 57.4), (54, 56.4), (58.6, 53.4)], c, w)
+            return
         P = [(49 - math.cos(a) * 9, 53.6 + math.sin(a) * 8.6) for a in [math.pi * (.02 + .96 * i / 8) for i in range(9)]]
         for x, y in (P[2], P[3], P[5], P[6]):
             net(s, [(x, y + 1), (x, y + 5)], OUT, 2.4)
@@ -374,6 +382,10 @@ def vai_ngoai(s, d):
             net(s, q((9.4, 60), (16.4, 58.6)), '#5a3521', 1, erode(m))
             for x, y in ((10, 55), (14.4, 54.2), (11, 59), (15.4, 57.8)):
                 s.dots([(49 + g * x - (g < 0), y)], '#f0cf6e')
+        if sau:  # chuỗi hạt vòng qua gáy
+            for x, y in ((40.6, 53.4), (43, 55), (45.8, 56), (49, 56.4), (52.2, 56), (55, 55), (57.4, 53.4)):
+                s.part(s.ell(x, y, 1.5, 1.5), GO, OUT, base=.68, round_=.8)
+            return
         P = [(49 - 7.6 * math.cos(a), 52.4 + 15.4 * math.sin(a)) for a in [math.pi * i / 12 for i in range(13)]]
         for i, (x, y) in enumerate(P):
             if i != 6:
@@ -411,7 +423,7 @@ def vai_ngoai(s, d):
         tay_ngan(s, C, '#f0b692')
 
 
-# ---------- lưng và ngang: mới có Ngự thú tông và Vũ tộc (bản thử). Ảnh mẫu chỉ vẽ mặt trước, phần khuất suy ra từ đó ----------
+# ---------- lưng và ngang của Ngự thú tông, Vũ tộc; các áo khác ở ao_huong.py. Ảnh mẫu chỉ vẽ mặt trước, phần khuất suy ra từ đó ----------
 def lung_vay(s, d, ins, T):
     """Thêu, may trên vạt áo nhìn từ lưng."""
     p = d['phai']

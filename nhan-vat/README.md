@@ -9,10 +9,10 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | Thư mục | Là gì |
 | --- | --- |
 | `du-lieu/` | Hai file game dùng: `ghep-day-du.js` (pixel) và `chan-dung-day-du.js` (chân dung) |
-| `ma-ve/` | Mã Python vẽ hình pixel. Danh sách lựa chọn chung nằm ở `bang_chon.py` |
+| `ma-ve/` | Mã Python vẽ hình pixel. Danh sách lựa chọn chung nằm ở `bang_chon.py`, lưng và mặt ngang của áo ở `ao_huong.py` |
 | `chan-dung/` | Mã Python vẽ chân dung (SVG) và `chan-dung.js` để ghép lớp |
 | `dong-tac/` | Động tác của Kiếm tông, Đan tông, Nho môn: ba hướng, khung 208 x 176, chân ở (104, 144) |
-| `di-map/` | Bản thử: đứng, đi, chạy tay không trên map của Ngự thú tông và Vũ tộc, cùng khung với `dong-tac/`, số khung và tốc độ ghi ở `di-map.json` |
+| `di-map/` | Đứng, đi, chạy tay không trên map của cả 25 bộ áo, mỗi áo một người mặc thử, cùng khung với `dong-tac/`. Số khung và tốc độ ghi ở `di-map.json`; hướng trái là lật của hướng ngang |
 | `npc/` | 10 NPC tông môn và phường thị: dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
 | `mau/` | Ảnh mẫu của 6 phái, 4 tộc và 10 NPC, bản thu nhỏ |
 | `anh/` | Bảng xem nhanh |
@@ -59,7 +59,8 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 ## Tình trạng
 
 - Đã duyệt: nét vẽ, các phần chọn, cả 25 bộ áo và 12 tộc nhìn từ mặt trước.
-- Chờ xem: lưng, mặt ngang và dáng đi trên map của Ngự thú tông và Vũ tộc (`di-map/`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
+- Đã duyệt: lưng, mặt ngang và dáng đi trên map của Ngự thú tông và Vũ tộc.
+- Chờ xem: lưng, mặt ngang và dáng đi của 23 áo còn lại (`di-map/`, `anh/di-map-25-ao.png`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
+- Lưng và mặt ngang mới có 9 kiểu tóc (đuôi ngựa, xoã, búi nửa đầu, búi cao, búi thấp, ngắn, rối, nhiều bím nhỏ, cạo trọc) và các tai, sừng, đuôi trong `di-map/`; các kiểu khác chưa vẽ.
 - Chờ xem: 10 NPC trong `npc/`. Chưa có lưng, ngang và dáng đi.
-- Các áo còn lại trong nhóm vẽ theo ảnh chưa có lưng, ngang và dáng đi.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.

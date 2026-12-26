@@ -5,17 +5,64 @@ import math
 import sys
 from multiprocessing import Pool
 from pathlib import Path
-import ao_phai
+import ba_toc
 import tuy_bien as tb
+import xuat_ghep
 from pix import sheet
 
 FPS = dict(dung=6, di=12, chay=12)
 HUONG = ('xuong', 'len', 'ngang')
-_N = dict(mat_kieu='thuong', may='ngang', mieng='cuoi', mai='hai-ben', toc_nguoi='nhan')
-NGUOI = {
-    'ngu-thu': _N | dict(phai='ngu-thu', gioi='nam', tuoi='thanh', da='trang', mat='trai-xoan', trong='#6a4a2c', may='kiem', toc='nua-bui', toc_mau='nau', day='#357a76', tram='#c98a4a') | ao_phai.MAC['ngu-thu'],
-    'vu-toc': _N | dict(phai='vu-toc', gioi='nu', tuoi='thanh', da='hong', mat='trai-xoan', trong='#3f6fb0', may='lieu', mieng='son', toc='xoa', toc_mau='huyen', dac_diem='cai-vu', sau_nguoi='canh-vu') | ao_phai.MAC['vu-toc'],
-}
+
+
+def _ao(ma, gioi):
+    """Tuỳ chọn áo lấy từ bảng áo của màn Tạo nhân vật; áo Long, Vu, Cự nhân vẽ riêng."""
+    if ma in ('long', 'vu', 'cu'):
+        return dict(phai=ma, ao=ma) | (dict(dang=ba_toc.THAN['cu-' + gioi]) if ma == 'cu' else {})
+    return xuat_ghep.AO_VE[ma] | (xuat_ghep.AO_NU.get(ma, {}) if gioi == 'nu' else {})
+
+
+# áo -> người mặc thử: giới, tuổi, da, mặt, kiểu mắt, màu mắt, mày, miệng, tóc, màu tóc, mái, dây buộc, trâm, món riêng
+_BANG = """
+tho-ngan  nam thieu hong  tron      tron    #6b4128 ngang cuoi duoi-ngua nau   roi     #8c2733 #c98a4a
+tho-dai   nu  trung trang trai-xoan thuong  #6b4128 lieu  cuoi bui-thap  nau   hai-ben #7a5a3c #c98a4a
+kiem-tong nam thieu trang tron      tron    #6b4128 kiem  cuoi duoi-ngua den   lech    #6b95bd #dfe5ee
+dao-mon   nam trung trang dai       phuong  #2e2a3a kiem  mim  bui-cao   den   -       #2b5489 #e6eaee rau=de
+phat-mon  nam trung ngam  vuong     hep     #3a2418 ram   mim  troc      den   -       #8f3d26 #c98a4a
+nho-mon   nam thanh trang trai-xoan thuong  #2e2a3a ngang cuoi bui-cao   huyen hai-ben #2b2b35 #e8e2d4
+dan-tong  nu  thanh hong  tron      tron    #3f8a5c lieu  cuoi bui-thap  nau   ngang   #498757 #c9a751
+khi-tong  nam trung ngam  vuong     hep     #6b4128 ram   mim  ngan      do    -       #d2621e #c98a4a rau=quai-non
+am-luat   nu  thanh trang trai-xoan dao-hoa #7a52a8 lieu  son  xoa       tim   hai-ben #d0c4e7 #e8e0f5
+hop-hoan  nu  thanh hong  nhon      dao-hoa #b4771e lieu  son  nua-bui   huyen hai-ben #d9ae4a #f4d983
+huyet-sat nam thanh tai   nhon      phuong  #c23a2e cau   ranh duoi-ngua huyen lech    #8f3a3a #c98a4a
+sat-thu   nu  thanh trang nhon      phuong  #8a94a2 kiem  mim  ngan      huyen lech    #6e2230 #c98a4a
+tran-tong nam trung trang dai       phuong  #2e2a3a kiem  mim  nua-bui   den   hai-ben #858b9b #dfe3ea
+ngu-thu   nam thanh trang trai-xoan thuong  #6a4a2c kiem  cuoi nua-bui   nau   hai-ben #357a76 #c98a4a
+quy-tong  nam thanh tai   nhon      hep     #7a52a8 cau   nhech nua-bui  huyen lech    #2fa35c #4b9c6c
+ngu-doc   nu  thanh trang trai-xoan phuong  #7a52a8 lieu  son  nua-bui   huyen hai-ben #7450a0 #b9bfca
+khoi-loi  nam trung hong  vuong     thuong  #6b4128 ngang mim  bui-cao   nau   -       #7a5032 #c98a4a
+thuong-hoi nu trung hong  trai-xoan thuong  #6b4128 lieu  son  bui-thap  huyen hai-ben #bf9234 #f0cf6e
+long      nam lao   trang dai       sup     #3f6fb0 xuoi  mim  nua-bui   bac   -       #5a8cae #dccdb0 rau=ba-chom dac_diem=sung-rong dau=vay-ma
+yeu       nam thanh ngam  vuong     phuong  #b4771e ram   nhech roi      huyen roi     #6f6238 #c98a4a dac_diem=tai-soi sau_nguoi=duoi-soi
+vu-toc    nu  thanh hong  trai-xoan thuong  #3f6fb0 lieu  son  xoa       huyen hai-ben #8c2733 #c98a4a dac_diem=cai-vu sau_nguoi=canh-vu
+quy       nam thanh am    trai-xoan hep     #8a94a2 ngang mim  xoa       den   hai-ben #5e5b80 #b4b3cf
+vu        nu  thieu ngam  trai-xoan thuong  #6b4128 ngang mim  bim-nho   huyen -       #c49a3c #efe5c8 dac_diem=long-chim dau=xam-vu
+cu        nam trung ngam  vuong     hep     #6b4128 ram   mim  nua-bui   huyen -       #8f6420 #b2c8b8 dac_diem=tram-da dau=van-da
+ban-yeu   nu  thieu trang tron      tron    #b4771e lieu  cuoi xoa       nau   ngang   #e07f71 #c98a4a dac_diem=tai-meo sau_nguoi=duoi-meo
+"""
+
+
+def _nguoi(dong):
+    ma, *o = dong.split()
+    d = dict(zip(('gioi', 'tuoi', 'da', 'mat', 'mat_kieu', 'trong', 'may', 'mieng', 'toc', 'toc_mau', 'mai', 'day', 'tram'), o)) | dict(toc_nguoi='nhan')
+    d['mai'] = None if d['mai'] == '-' else d['mai']
+    d['may_mau'] = '#a49a98' if d['toc_mau'] == 'bac' else '#2b2428'
+    rieng = dict(x.split('=') for x in o[13:])
+    if 'dau' in rieng:
+        rieng['dau'] = (rieng['dau'],)
+    return ma, d | rieng | _ao(ma, d['gioi'])
+
+
+NGUOI = dict(_nguoi(x) for x in _BANG.strip().splitlines())
 BIEN = dict(di=(9, 9, 3.4, 1.2), chay=(13, 15, 4.6, 2.4))  # sải chân, tay vung, chân lên xuống màn hình, nhún
 
 
