@@ -39,6 +39,15 @@ Blade & Soul cũng [chuẩn hoá chỉ số, bỏ ảnh hưởng của trang b�
 - Where Winds Meet cho [học trộm võ công](https://allthings.how/where-winds-meet-skill-theft-how-to-steal-skills-and-unlock-martial-arts/) mà không cần vào phái, và [rời phái vẫn giữ võ công đã học](https://allthings.how/where-winds-meet-sects-and-switching-explained/).
 - Quỷ Cốc Bát Hoang cho [mua, đấu giá hoặc trộm sách của tông môn khác](https://steamcommunity.com/app/1468810/discussions/0/2954914054173618974), theo lời người chơi.
 
+## Bí pháp và thiên kiếp: có ở cả hai phần
+
+*Đã duyệt ngày 26/12/2026: hai thứ này có cả trong Lịch Luyện, không chỉ trong trận 1v1. Cách dùng trong Lịch Luyện dưới đây là gợi ý.*
+
+| | Lịch Luyện (gợi ý) | Luận Kiếm (bản thử 1v1) |
+| --- | --- | --- |
+| Bí pháp | Dùng khi đánh quái và trùm, vẫn phải trả giá bằng máu. Bí pháp mới tìm trong bí cảnh | Đốt Mạch: đổi máu lấy sức mạnh ngắn |
+| Thiên kiếp | Tới khi đột phá lên cảnh giới lớn: né sét theo vòng báo trên đất. Hỏng thì bị thương, dưỡng xong được thử lại | Trận kéo dài thì trời đánh sét, khu an toàn thu nhỏ dần |
+
 ## Trang bị: chung và trấn phái
 
 | Loại | Ai dùng được | Tác dụng |
