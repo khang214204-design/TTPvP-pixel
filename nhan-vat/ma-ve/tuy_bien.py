@@ -1044,6 +1044,7 @@ def dau_day_du(s, d, sau):
                 s.guong = False
             if truoc:
                 dau_sau(s, d)
+                buoc_sau(s, d.get('dau') or ())
     else:
         mat(s, d)
         s.toc = True
@@ -1056,6 +1057,14 @@ def dau_day_du(s, d, sau):
             for g in (-1, 1):
                 s.fill(s.stroke([(49 + g * 3, 39), (49 + g * 7.4, 38.2), (49 + g * 10.4, 41), (49 + g * 11, 47)], 2, 1), '#fbf8f2')
     s.dau = False
+
+
+def buoc_sau(s, dau):
+    """Dây băng trán, dây khăn che mặt vòng ra sau đầu, buộc ở giữa."""
+    for ten, y, mau in (('bang-tran', 35, '#d2621e'), ('khan-che', 45, '#923444')):
+        if ten in dau:
+            for w, c in ((3.8, OUT), (2, mau)):
+                s.fill(s.stroke([(33.4, y), (42, y + 2), (49, y + 2.6), (56, y + 2), (64.6, y)], w) | s.stroke([(49, y + 3), (46, y + 11)], w) | s.stroke([(49, y + 3), (52.4, y + 9)], w), c)
 
 
 def dau_sau(s, d):
@@ -1125,7 +1134,7 @@ VU = {  # vũ khí theo tư thế: (s, x, y, góc, độ co, góc ngẩng)
 
 def ghi_mui(s, d, x, y, a, k):
     """Nhớ điểm đầu vũ khí trong khung, game dùng làm chỗ phóng đạn."""
-    s.mui = s.tp(*_P(x, y, a, k)({'but': 36, 'phi-tieu': 17, 'kiem-linh-gay': 32}.get(d['vu_khi'], 46)))
+    s.mui = s.tp(*_P(x, y, a, k)({'but': 36, 'phi-tieu': 17, 'kim': 16, 'kiem-linh-gay': 32}.get(d['vu_khi'], 46)))
 
 
 def hoa_van(s, d, ins, T):
@@ -1184,6 +1193,51 @@ def phu_kien(s, d):
 
 
 # ---------- hướng ngang (quay phải) ----------
+def dau_rieng_ngang(s, dau):
+    """Trang điểm, dấu riêng nhìn ngang; món ở một bên má thì vẽ luôn vì hướng trái chỉ là hình lật."""
+    net = lambda P, w, mau: s.fill(s.stroke(P, w), mau)
+    for ten, mau in (('phan-do', '#d2524e'), ('phan-tim', '#8f62b8')):
+        if ten in dau:
+            net([(54, 41.6), (52.6, 40.4)], 1.6, mau)
+            s.dots([(53.4, 43), (56, 47.8), (59, 47.6)], mau)
+    if 'chu-sa' in dau:
+        s.fill(s.ell(61, 35, .9, 1.2), '#c8302c')
+    if 'hoa-dien' in dau:
+        s.fill(s.ell(61, 32.8, .9, 1.3) | s.ell(59.4, 34.8, 1.2, 1) | s.ell(61, 37, .9, 1.1), '#d8344a')
+        s.dots([(61, 34.8)], '#f4d983')
+    if 'van-tran' in dau:
+        s.fill(s.poly([(61.2, 31.6, 1), (62.4, 34, 1), (61.6, 37, 1), (59.6, 34, 1)]), '#5a8fc0')
+    if 'son-mat' in dau:
+        net([(57.4, 47.4), (57.4, 52)], 1, '#2b2428')
+    if 'xam-ma' in dau:
+        s.dots([(54, 47), (54, 48), (55, 49), (55, 50)], '#c8302c')
+        s.dots([(61, 33), (61, 34), (61, 35), (61, 36)], '#c8302c')
+    if 'vet-lua' in dau:
+        s.fill(s.poly([(50.6, 52, 1), (50.4, 45.6, 1), (52, 47.8), (52.6, 43.4, 1), (54.4, 47), (56, 46.2, 1), (55.4, 51), (53.4, 53, 1)]), '#c9502c')
+        s.dots([(53, 49), (54, 50), (53, 51)], '#f0a04a')
+    if 'ma-hong' in dau:
+        s.dots([(54, 48.4), (55, 48.8), (56, 48.8)], '#ee9a90')
+    if 'seo-mat' in dau:
+        net([(57, 36), (55.6, 41), (55, 49.6)], 1, '#a8483c')
+    if 'seo-ma' in dau:
+        net([(52, 46), (56.4, 49.4)], 1, '#a8483c')
+    if 'not-ruoi' in dau:
+        s.dots([(58, 52)], '#4a2a24')
+    if 'le-ruoi' in dau:
+        s.dots([(54, 48.6)], '#4a2a24')
+
+
+def ngoai_mat_ngang(s, dau):
+    """Băng trán, khăn che mặt nhìn ngang, đè lên tóc."""
+    if 'bang-tran' in dau:
+        P = [(34.6, 36.6), (42, 34), (52, 32.4), (62.6, 32.6)]
+        s.fill(s.stroke(P, 4), OUT)
+        s.fill(s.stroke(P, 2.2), '#d2621e')
+    if 'khan-che' in dau:
+        m = s.poly([(47.6, 45.8, 1), (56, 47.8), (65, 45.6, 1), (65, 50), (61.6, 54.6), (56.6, 58.4), (50.6, 56), (47.4, 51)])
+        s.part(m, ramp('#4c1620', '#6e2230', '#923444', '#b04c58'), OUT, base=.6, folds=[(s.stroke([(50, 49.6), (57, 52.6), (63, 50)], 1.1), -.24, .6), (s.stroke([(51.6, 53.4), (57, 55.6), (61, 53)], 1), -.2, .5)])
+
+
 def mat_ngang(s, d, nhay):
     da, tuoi, nu, hinh = DA[d.get('da', 'trang')], d['tuoi'], d['gioi'] == 'nu', d['mat']
     toi = '#5a3020' if d.get('da') in ('nau', 'ngam', 'sam') else {'do': '#6a2428', 'lam': '#3f6a7c', 'luc': '#4c6a4a'}[d['da']] if d.get('da') in ('do', 'lam', 'luc') else '#6a5a6e' if d.get('da') == 'tai' else VIEN_DA
@@ -1227,6 +1281,7 @@ def mat_ngang(s, d, nhay):
         s.fill(s.stroke([(52, 45.6), (56.6, 47.6)], 1) | s.stroke([(52.4, 48.6), (56.4, 50)], 1) | s.stroke([(58, 34), (59, 37)], 1), '#a5382c')
     if 'van-da' in d.get('dau', ()):
         s.fill(s.stroke([(57, 32), (58.6, 34.6), (58, 37)], .8) | s.stroke([(52, 45), (54, 47.4), (54.4, 50.6)], .8), '#9a6a50')
+    dau_rieng_ngang(s, d.get('dau') or ())
 
 
 def rau_ngang(s, d):
@@ -1239,6 +1294,21 @@ def rau_ngang(s, d):
         s.fill(s.stroke([(63, 48.6), (59.4, 49.6), (57, 54), (56.4, 61)], 1.3, .7), '#%02x%02x%02x' % tuple(int(v) for v in rp[3]))
     elif k == 'quai-non':
         s.part(s.poly([(49.6, 44, 1), (53, 49), (58, 50), (63.4, 48.6), (62.6, 55), (57, 58.6), (51, 55)]), rp, ln, base=.5)
+    elif k == 'ria':
+        s.fill(s.stroke([(63.4, 48.4), (60, 49), (57, 51.4)], 2, .9), ln)
+        s.fill(s.stroke([(63, 48.2), (60, 48.8), (57.6, 50.6)], .8, .5), '#%02x%02x%02x' % tuple(int(v) for v in rp[2]))
+    elif k == 'de':
+        s.part(s.poly([(57.4, 52.4), (61.4, 52), (61, 57), (59, 60, 1), (57.6, 56.6)]), rp, ln, base=.55)
+        s.fill(s.stroke([(63, 48.6), (59.4, 49.2)], 1), '#%02x%02x%02x' % tuple(int(v) for v in rp[1]))
+
+
+def cai_vu_ngang(s):
+    for x, y, a, ln in ((40, 32, 200, 9), (41, 30, 226, 12), (43.4, 28.6, 254, 9)):
+        c, e = math.cos(math.radians(a)), math.sin(math.radians(a))
+        m = s.stroke([(x, y), (x + c * ln, y + e * ln)], 3.8, 1.4)
+        s.fill(dilate(m), OUT)
+        s.part(m, ramp('#9db4c8', '#cfdde8', '#f3f7fa', '#ffffff'), None, base=.68, round_=1)
+        s.fill(s.stroke([(x + c * ln * .6, y + e * ln * .6), (x + c * ln, y + e * ln)], 2.2, 1), '#5b83b8')
 
 
 def toc_ngang(s, d, sau_lung):
@@ -1297,17 +1367,13 @@ def toc_ngang(s, d, sau_lung):
         s.fill(s.stroke([(41.8, 21.6), (47, 23.2), (53, 21.6)], 1.8), day)
     if d.get('dac_diem') in ao_huong.DAU_NGANG:
         ao_huong.DAU_NGANG[d['dac_diem']](s, rp, False)
+    ngoai_mat_ngang(s, d.get('dau') or ())
     if k == 'bim-nho':  # một bím trước tai
         for j in range(7):
             s.part(s.ell(46 - j * .2, 47 + j * 3.2, 2.6 - j * .1, 2.3), rp, ln, base=.52, round_=1)
         s.fill(s.stroke([(43.6, 68.6), (46.4, 68.6)], 1.6), day)
     if d.get('dac_diem') == 'cai-vu':
-        for x, y, a, ln in ((40, 32, 200, 9), (41, 30, 226, 12), (43.4, 28.6, 254, 9)):
-            c, e = math.cos(math.radians(a)), math.sin(math.radians(a))
-            m = s.stroke([(x, y), (x + c * ln, y + e * ln)], 3.8, 1.4)
-            s.fill(dilate(m), OUT)
-            s.part(m, ramp('#9db4c8', '#cfdde8', '#f3f7fa', '#ffffff'), None, base=.68, round_=1)
-            s.fill(s.stroke([(x + c * ln * .6, y + e * ln * .6), (x + c * ln, y + e * ln)], 2.2, 1), '#5b83b8')
+        cai_vu_ngang(s)
     if d.get('dac_diem') in ('tai-nhon', 'tai-vay'):
         toc_huong.tai_ngang(s, d['dac_diem'], DA[d.get('da', 'trang')], '#5a3020' if d.get('da') in ('nau', 'ngam', 'sam') else VIEN_DA)
     if d['toc_nguoi'] == 'linh':

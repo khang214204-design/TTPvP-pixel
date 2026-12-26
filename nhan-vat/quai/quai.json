@@ -1,0 +1,114 @@
+{
+ "khung": [
+  160,
+  144
+ ],
+ "chan": [
+  80,
+  120
+ ],
+ "huong_ngang": "quay phải, quay trái thì lật gương",
+ "quai": {
+  "dao-da": {
+   "ten": "Quái đào đá",
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "dao-da/dung-xuong.png",
+      "len": "dao-da/dung-len.png",
+      "ngang": "dao-da/dung-ngang.png"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 10,
+     "lap": true,
+     "huong": {
+      "xuong": "dao-da/di-xuong.png",
+      "len": "dao-da/di-len.png",
+      "ngang": "dao-da/di-ngang.png"
+     }
+    }
+   },
+   "tranh": "dao-da/tranh.webp"
+  },
+  "nhen-hang": {
+   "ten": "Nhện hang",
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "nhen-hang/dung-xuong.png",
+      "len": "nhen-hang/dung-len.png",
+      "ngang": "nhen-hang/dung-ngang.png"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 10,
+     "lap": true,
+     "huong": {
+      "xuong": "nhen-hang/di-xuong.png",
+      "len": "nhen-hang/di-len.png",
+      "ngang": "nhen-hang/di-ngang.png"
+     }
+    }
+   }
+  },
+  "heo-rung": {
+   "ten": "Heo rừng",
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "heo-rung/dung-xuong.png",
+      "len": "heo-rung/dung-len.png",
+      "ngang": "heo-rung/dung-ngang.png"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 10,
+     "lap": true,
+     "huong": {
+      "xuong": "heo-rung/di-xuong.png",
+      "len": "heo-rung/di-len.png",
+      "ngang": "heo-rung/di-ngang.png"
+     }
+    }
+   }
+  },
+  "heo-lon": {
+   "ten": "Heo lớn",
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "heo-lon/dung-xuong.png",
+      "len": "heo-lon/dung-len.png",
+      "ngang": "heo-lon/dung-ngang.png"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 10,
+     "lap": true,
+     "huong": {
+      "xuong": "heo-lon/di-xuong.png",
+      "len": "heo-lon/di-len.png",
+      "ngang": "heo-lon/di-ngang.png"
+     }
+    }
+   }
+  }
+ }
+}

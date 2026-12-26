@@ -197,6 +197,41 @@
    "so_khung": 6,
    "hinh": "kiem-linh-gi.png",
    "tranh": "tranh/kiem-linh-gi.webp"
+  },
+  "khuong-bach-nien-tre": {
+   "ten": "Khương Bách Niên trẻ lại",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-tre.png",
+   "tranh": "tranh/khuong-bach-nien-tre.webp"
+  },
+  "canh-kho": {
+   "ten": "Người canh kho",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "canh-kho.png",
+   "tranh": "tranh/canh-kho.webp"
+  },
+  "canh-kho-gia": {
+   "ten": "Người canh kho, già đi sau một đêm",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "canh-kho-gia.png",
+   "tranh": "tranh/canh-kho-gia.webp"
+  },
+  "vo-gac-cong": {
+   "ten": "Vợ người gác cổng",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "vo-gac-cong.png",
+   "tranh": "tranh/vo-gac-cong.webp"
+  },
+  "vo-gac-cong-gia": {
+   "ten": "Vợ người gác cổng, già đi sau khi trúng thuốc",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "vo-gac-cong-gia.png",
+   "tranh": "tranh/vo-gac-cong-gia.webp"
   }
  }
 }
