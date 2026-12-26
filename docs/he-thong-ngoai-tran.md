@@ -41,9 +41,9 @@ Blade & Soul cũng [chuẩn hoá chỉ số, bỏ ảnh hưởng của trang b�
 
 ## Bí pháp và thiên kiếp: có ở cả hai phần
 
-*Đã duyệt ngày 26/12/2026: hai thứ này có cả trong Lịch Luyện, không chỉ trong trận 1v1. Cách dùng trong Lịch Luyện dưới đây là gợi ý.*
+*Đã duyệt ngày 26/12/2026: hai thứ này có cả trong Lịch Luyện, không chỉ trong trận 1v1.*
 
-| | Lịch Luyện (gợi ý) | Luận Kiếm (bản thử 1v1) |
+| | Lịch Luyện | Luận Kiếm (bản thử 1v1) |
 | --- | --- | --- |
 | Bí pháp | Dùng khi đánh quái và trùm, vẫn phải trả giá bằng máu. Bí pháp mới tìm trong bí cảnh | Đốt Mạch: đổi máu lấy sức mạnh ngắn |
 | Thiên kiếp | Tới khi đột phá lên cảnh giới lớn: né sét theo vòng báo trên đất. Hỏng thì bị thương, dưỡng xong được thử lại | Trận kéo dài thì trời đánh sét, khu an toàn thu nhỏ dần |
