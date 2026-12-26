@@ -12,7 +12,7 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Tộc, phái, kiểu tu](docs/toc-phai-kieu-tu.md): tộc, môn phái, kiểu tu, vũ khí, xuất thân, tương khắc
 - [Bộ chiêu các phái](docs/bo-chieu-cac-phai.md): khung đấu 1v1 nhìn từ trên xuống, bộ chiêu của 16 phái, thứ tự nên làm
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
-- Cốt truyện chương 1: [dàn ý](docs/cot-truyen/chuong-1-dan-y.md) đã duyệt, [lời thoại mở đầu ở Làng](docs/cot-truyen/chuong-1-mo-dau.md) là bản thử
+- Cốt truyện chương 1: [dàn ý](docs/cot-truyen/chuong-1-dan-y.md) đã duyệt, [lời thoại mở đầu ở Làng](docs/cot-truyen/chuong-1-mo-dau.md) và [lời thoại ở Ruộng bậc thang](docs/cot-truyen/chuong-1-ruong-bac-thang.md) đang chờ xem
 
 ## Map
 
