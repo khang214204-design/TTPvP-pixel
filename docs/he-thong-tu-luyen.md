@@ -96,6 +96,25 @@ Năm mức đầu là bản rút gọn trong ảnh Khang gửi, vừa đủ đ�
 
 Nếu có đấu người với người, các mức chỉ nên đổi hình và mở nhánh, không cộng sát thương. Bậc ẩn trông đơn giản nhưng vẫn phải giữ dấu báo trước để đối thủ kịp né.
 
+### Học chiêu và luyện thuần thục trong Lịch Luyện
+
+*Đã duyệt ngày 26/12/2026.*
+
+Trong chương 1, chiêu tới dần theo truyện:
+
+| Lúc | Học được |
+| --- | --- |
+| Ở Làng | Đánh thường, đỡ, né |
+| Đài thu đồ ở Thành lớn | Chiêu đầu tiên của phái |
+| Sơn môn | Hai chiêu còn lại, học từ sư phụ |
+| Lên Trúc Cơ | Tuyệt kỹ của phái |
+
+- **Cách tăng thuần thục:** dùng chiêu khi đánh, hoặc bế quan, tốn linh thạch và thời gian. [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_26.html) cũng có hai cách này.
+- **Quái yếu hơn nhiều thì không tính,** để người chơi khỏi phải cày quái nhỏ.
+- **Chiêu hợp linh căn** thì tăng nhanh hơn.
+- **Tới Lô hỏa thuần thanh:** qua một bài thử với sư phụ rồi chọn một trong hai nhánh. Đổi nhánh sau này được, tốn linh thạch.
+- **Trong PvP:** chỉ khác hình và nhánh, không cộng sát thương.
+
 ## Linh căn và ngũ hành
 
 Linh căn là tư chất bẩm sinh, quyết định hợp hành nào và tu nhanh hay chậm. Càng ít hành thì càng thuần và càng quý.
@@ -146,7 +165,6 @@ Gợi ý thêm:
 
 | Phần | Gợi ý |
 | --- | --- |
-| Luyện chiêu | Chiêu hợp hành thì thuần thục nhanh hơn |
 | Đánh quái | Có khắc hệ. Vào PvP thì tắt |
 | Phái và hành | Phái giữ hình chiêu, hành theo người chơi. Hai đệ tử Kiếm tông có thể khác màu kiếm |
 | Vu tộc | Dùng [tổ linh thay cho linh căn](toc-phai-kieu-tu.md), nên bia hiện hình tổ linh |
