@@ -73,7 +73,7 @@ Võ Lâm Truyền Kỳ chia đúng như vậy: bộ Định Quốc, An Bang [kh�
 | Hang linh thạch | Quái đào đá, nhện hang | Khương Bách Niên, giữ vật phẩm lên Trúc Cơ |
 | Hẻm Phong Ấn | Quái Trúc Cơ, lên cảnh giới rồi mới nên quay lại | Chưa chọn |
 
-- Quái thường trở lại sau mỗi ngày trong game. Trùm cốt truyện chỉ đánh một lần.
+- Quái thường trở lại sau mỗi ngày trong game. Trùm cốt truyện, sau khi qua truyện, sẽ hồi sinh thành trùm bình thường để đánh lại. Gợi ý: vật phẩm riêng chỉ rơi lần đầu, các lần sau rơi yêu đan và nguyên liệu.
 - Yêu đan để dành cho luyện đan và đột phá.
 
 Mịch Trường Sinh cho yêu thú rơi [yêu đan theo phẩm và hành, kèm da, nanh, xương](https://wiki.biligame.com/mcs/%E5%A6%96%E5%85%BD). Quỷ Cốc Bát Hoang có [trùm chắc chắn rơi một món](https://www.3dmgame.com/gl/3824864_84.html).
