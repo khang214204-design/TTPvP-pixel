@@ -63,7 +63,7 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 
 - Đã duyệt: nét vẽ, các phần chọn, cả 25 bộ áo và 12 tộc nhìn từ mặt trước.
 - Đã duyệt: lưng, mặt ngang và dáng đi trên map của cả 25 bộ áo (`di-map/`, `anh/di-map-25-ao.png`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
-- Chờ duyệt: lưng và mặt ngang của 12 kiểu tóc cùng các tai, sừng còn lại (`ma-ve/toc_huong.py`, `anh/toc-tai-sung-ba-huong.jpg`). Giờ đủ 21 kiểu tóc và mọi tai, sừng. Trâm xương hợp với tóc có búi, cài lên tóc xoã thì nằm lơ lửng trên đầu ở cả ba hướng.
+- Đã duyệt: lưng và mặt ngang của 12 kiểu tóc cùng các tai, sừng còn lại (`ma-ve/toc_huong.py`, `anh/toc-tai-sung-ba-huong.jpg`). Giờ đủ 21 kiểu tóc và mọi tai, sừng. Trâm xương hợp với tóc có búi, cài lên tóc xoã thì nằm lơ lửng trên đầu ở cả ba hướng.
 - Chờ ảnh mẫu: hộ vệ áo đen, quản kho ở Thành lớn, sư huynh nội môn và kiếm linh ở Sơn môn (`mau/prompt-thanh-lon.md`).
 - Đã duyệt: 10 NPC trong `npc/`. Mới có đứng thở mặt trước, chưa có lưng, ngang và dáng đi.
 - Đã duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
