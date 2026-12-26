@@ -6,7 +6,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | --- | --- | --- |
 | Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
-| Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | bản thử 2, nét mặt đổi theo lời, chờ duyệt |
+| Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | ĐÃ DUYỆT 26/12 (bản thử 2, nét mặt đổi theo lời) |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
 

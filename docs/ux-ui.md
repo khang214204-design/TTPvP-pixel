@@ -166,6 +166,23 @@ Màn này đã được duyệt ngày 26/12/2026 và thay sảnh làm nơi vào 
 
 Các con số, tiên ngọc và Luyện đan mới giữ chỗ. Vùng nào mở và chiêu nào học ở cảnh giới nào cũng chưa chốt.
 
+### Hội thoại
+
+![Bốn hình màn hội thoại: thôn trưởng nghiêm mặt, người chơi giận, lúc chọn câu trả lời, thôn trưởng dịu lại](anh/ux-ui/14-hoi-thoai.png)
+
+Màn này đã được duyệt ngày 26/12/2026. Bấm thử được ở [Hội thoại](https://claude.ai/artifact/AhXCbebbDdaQB3N8vh8ZM4). Mã nằm ở [giao-dien/hoi-thoai](../giao-dien/hoi-thoai).
+
+| Phần | Cách làm |
+| --- | --- |
+| Chân dung | Người đang nói sáng và nhích lớn hơn, người nghe tối đi. NPC đứng bên trái, người chơi hiện bên phải khi nói. |
+| Nét mặt | Đổi theo từng câu, người nghe cũng đổi nét. Có chớp mắt, miệng cử động khi nói, đầu và vai động nhẹ. |
+| Khung lời | Chữ hiện dần, ngắt ở dấu phẩy và dấu chấm. Chạm một lần để hiện hết câu, lần nữa để sang câu kế. |
+| Câu trả lời | Hai đến ba câu, xếp dọc bên phải, mỗi câu dẫn tới một lời đáp và một nét mặt khác. |
+| Ba nút tròn | Xem lại lời cũ, tự chạy, bỏ qua tới chỗ phải chọn. |
+| Nhận việc | Nói xong thì tên nhiệm vụ và bước đầu tiên hiện ở góc trên trái. |
+
+NPC dùng tranh có sẵn, người chơi dùng chân dung ghép theo lựa chọn ở màn Tạo nhân vật. Hiện mới có thôn trưởng cử động được, NPC khác làm thêm khi có lời thoại.
+
 ### Sảnh
 
 ![Màn sảnh: sân tông môn nhìn từ trên xuống](anh/ux-ui/2-sanh.png)
