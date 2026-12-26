@@ -1,10 +1,10 @@
 """Nền khu Làng (Trung Châu, khu số 1): cỏ, đường, quảng trường, sân tập, luống rau. 2800x1500, cùng góc nhìn với lôi đài.
 Chạy: python3 nen_lang.py  -> ra/nen0.png, ra/nhieu.npz (dùng cho lang.py)"""
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
 from dodac import *
-import json, os
 W, H, KK = 2800, 1500, .48
 os.makedirs('ra', exist_ok=True)
-CO = ramp('#24473a', '#31603f', '#437a43', '#5d944a', '#7eae52', '#a3c65f'); DAT = ramp('#5a3c35', '#7b533f', '#9a6e4b', '#b88c5b', '#d2aa70', '#e6c78c'); LAT = ramp('#5b5664', '#777280', '#94909a', '#b0abad', '#ccc5bd', '#e2dac8'); CAT = ramp('#8a6a50', '#a98560', '#c5a172', '#dcbc88', '#ecd3a2'); LUONG = ramp('#3c2a2c', '#553a34', '#70503e', '#8c694c')
+LAT = ramp('#5b5664', '#777280', '#94909a', '#b0abad', '#ccc5bd', '#e2dac8'); CAT = ramp('#8a6a50', '#a98560', '#c5a172', '#dcbc88', '#ecd3a2'); LUONG = ramp('#3c2a2c', '#553a34', '#70503e', '#8c694c')
 x, y = grid(W, H)
 N = lambda a, s, o=3: noise(W, H, a, a * KK * 1.15, s, o) - .5
 n1, n2, n3, n4 = N(420, 1), N(90, 2), N(20, 3), N(5, 4, 2)
@@ -72,19 +72,6 @@ def rau(k, sd):
 RAU = {(k, i): rau(k, i) for k in ('cai', 'cu', 'hanh', 'linh', 'nam') for i in range(3)}
 
 # ---- cỏ, hoa, sỏi rải trên nền
-def co_bui(sd, tong=0):
-    rr = np.random.default_rng(sd); c = Image.new('RGBA', (30, 24)); d = ImageDraw.Draw(c)
-    for _ in range(int(rr.integers(5, 10))):
-        a = rr.uniform(8, 22); g = rr.uniform(-7, 7); L = rr.uniform(8, 17); k = int(np.clip(2 + tong + rr.uniform(0, 3), 0, 5)); P = [(a, 23), (a + g * .35, 23 - L * .6), (a + g, 23 - L)]
-        d.line(P, fill=tuple(CO[max(0, k - 2)]) + (255,), width=3); d.line(P, fill=tuple(CO[k]) + (255,), width=1 + (L > 12))
-    return c
-def hoa(sd, c):
-    rr = np.random.default_rng(sd); q = co_bui(sd + 90, 0); a = np.array(q)
-    for _ in range(int(rr.integers(2, 5))):
-        X, Y = int(rr.integers(5, 25)), int(rr.integers(4, 15))
-        for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)): a[Y + j, X + i] = (*rgb(c), 255)
-        a[Y, X] = (*rgb('#ffe27a'), 255); a[Y + 2, X] = (*CO[1], 255)
-    return Image.fromarray(a)
 COS = [co_bui(i, t) for t in (-1, 0, 1) for i in range(8)]; HOA = [hoa(i, c) for i, c in enumerate(('#fbf4ea', '#f7c4cf', '#b9a6ec', '#fbf4ea', '#f6d35c', '#8fc4ee'))]
 nen_co = (dd > 6) & (st > 8); D = np.asarray(im)[..., :3]
 mvuon = np.zeros((H, W), bool)

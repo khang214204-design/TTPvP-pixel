@@ -598,3 +598,21 @@ def gieng2():
     go_(s, (38, 76), (152, 76), 12, 3); s.fill(s.stroke([(90, 76), (90, 108)], 3), VIEN); s.fill(s.stroke([(90, 76), (90, 108)], 1.4), '#d9bd84')
     for k in range(-10, 13, 4): s.fill(s.stroke([(90 + k, 70), (90 + k, 83)], 2.2), '#d9bd84')
     s.part(s.poly([(76, 106), (104, 106), (100, 127), (80, 127)], False), GO, VIEN, base=.6, vol=1.2); s.fill(h(77, 111, 103, 113), DA[3]); mai_ngoi(s, 95, 54, 168, 30, NGOI['go'], .66); den(s, 24, 56, 'vang', 210, 1., 1.1); den(s, 166, 56, 'vang', 210, 1., 1.1); return xong(s, (95, 190))
+
+
+# ---------------------------------------------------------------- cỏ, hoa rải trên nền
+CO = ramp('#24473a', '#31603f', '#437a43', '#5d944a', '#7eae52', '#a3c65f')
+DAT = ramp('#5a3c35', '#7b533f', '#9a6e4b', '#b88c5b', '#d2aa70', '#e6c78c')
+def co_bui(sd, tong=0):
+    rr = np.random.default_rng(sd); c = Image.new('RGBA', (30, 24)); d = ImageDraw.Draw(c)
+    for _ in range(int(rr.integers(5, 10))):
+        a = rr.uniform(8, 22); g = rr.uniform(-7, 7); L = rr.uniform(8, 17); k = int(np.clip(2 + tong + rr.uniform(0, 3), 0, 5)); P = [(a, 23), (a + g * .35, 23 - L * .6), (a + g, 23 - L)]
+        d.line(P, fill=tuple(CO[max(0, k - 2)]) + (255,), width=3); d.line(P, fill=tuple(CO[k]) + (255,), width=1 + (L > 12))
+    return c
+def hoa(sd, c):
+    rr = np.random.default_rng(sd); q = co_bui(sd + 90, 0); a = np.array(q)
+    for _ in range(int(rr.integers(2, 5))):
+        X, Y = int(rr.integers(5, 25)), int(rr.integers(4, 15))
+        for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)): a[Y + j, X + i] = (*rgb(c), 255)
+        a[Y, X] = (*rgb('#ffe27a'), 255); a[Y + 2, X] = (*CO[1], 255)
+    return Image.fromarray(a)
