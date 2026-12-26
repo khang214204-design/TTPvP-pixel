@@ -22,6 +22,7 @@ Hung thủ là **thầy thuốc của làng**, người hiền nhất và từng
 | Người nuôi bạn | Tô Vân Nương | Bạn gọi là nương |
 | Thôn trưởng | Chu Thủ Điền | Thủ Điền là giữ ruộng |
 | Tên làng | Vãn Hòa thôn | Vãn Hòa là lúa muộn |
+| Tên Thành lớn | Thanh Hà thành | Thanh Hà là sông xanh |
 
 Tra nhanh trên mạng thì chưa thấy nhân vật nổi tiếng nào trùng tên. Trước khi phát hành vẫn nên tra kỹ lại.
 

@@ -1,16 +1,16 @@
 # Lời thoại ở Thành lớn
 
-*Cập nhật 26/12/2026. Đã duyệt, tên thành đang chờ chọn. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
+*Cập nhật 26/12/2026. Đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
 Khu thứ ba của chương 1, chơi khoảng hai mươi phút. Bạn vào tông môn để được phép tra án, rồi phát hiện người mua thuốc cấm ở ngay làng mình.
 
-Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Mọi chỗ đều có trong ảnh mẫu Thành lớn. Tên thành đang chờ chọn.
+Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Mọi chỗ đều có trong ảnh mẫu Thành lớn. Thành tên là Thanh Hà thành.
 
 ## Cảnh 1. Cổng thành, buổi sáng
 
 *Người xếp hàng dài qua cầu đá. Cờ đỏ, cờ xanh treo khắp phố. Hôm nay là ngày các phái mở đài thu đồ.*
 
-- **Đệ tử gác cổng:** Dừng bước. Vào thành có việc gì?
+- **Đệ tử gác cổng:** Dừng bước. Vào Thanh Hà thành có việc gì?
 
 | Bạn chọn nói | Đệ tử gác cổng đáp |
 | --- | --- |
