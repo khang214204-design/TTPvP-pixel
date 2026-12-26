@@ -1,0 +1,79 @@
+# Hệ thống ngoài trận
+
+*Cập nhật 26/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf#b697cf87-5ddd).*
+
+*Hướng chính đã duyệt ngày 26/12/2026, có thể thêm hoặc đổi sau. Chỗ nào ghi “gợi ý” thì chưa duyệt.*
+
+Game có hai phần, chọn phần nào thì vào giao diện riêng của phần đó.
+
+- **Cốt truyện:** bản đồ mở. Người chơi đột phá để mạnh lên, mở khu vực mới, học chiêu mới, làm nhiệm vụ, luyện quái và gia nhập tông môn.
+- **PvP:** đấu với người chơi khác bằng những thứ đã học được trong phần cốt truyện.
+
+## Vào PvP thì tính sức mạnh thế nào
+
+Hai bên **bằng nhau về máu và sát thương**. Người luyện lâu hơn nhau ở số chiêu và trang bị để chọn. Trong phần cốt truyện, nhân vật vẫn mạnh lên bình thường.
+
+| Thứ có được khi luyện | Trong cốt truyện | Trong PvP |
+| --- | --- | --- |
+| Cảnh giới | Tăng máu, sát thương, mở khu vực mới | Không cộng chỉ số |
+| Chiêu đã học | Dùng được | Dùng được, chọn trước trận |
+| Trang bị | Tăng chỉ số, đổi kiểu chiêu | Chỉ giữ phần đổi kiểu chiêu |
+| Độ thuần thục | Chiêu đổi hình, mở nhánh | Đổi hình, mở nhánh, không cộng sát thương |
+
+Blade & Soul cũng [chuẩn hoá chỉ số, bỏ ảnh hưởng của trang bị](https://bladeandsoul.fandom.com/wiki/PvP) trong đấu trường.
+
+## Kỹ năng: ba loại
+
+| Loại | Ai dùng được | Học ở đâu | Gồm những gì |
+| --- | --- | --- | --- |
+| Chung | Mọi người | Học đường trong thành, nhiệm vụ, đánh quái | Đánh thường theo vũ khí, đỡ, né, vài chiêu giang hồ |
+| Chiêu phái | Đệ tử phái đó. Phái khác học được nhưng khó hơn | Tông môn. Người ngoài phải học trộm, đấu giá hoặc làm nhiệm vụ | Ba chiêu của mỗi phái |
+| Bí truyền | Chỉ đệ tử phái đó | Tông môn, khi đủ cống hiến (gợi ý) | Tuyệt kỹ và cơ chế riêng của phái |
+
+- **Mỗi trận chỉ mang một chiêu ngoài phái.** Nhờ vậy ai cũng có thể pha trộn mà mỗi phái vẫn giữ được chất riêng.
+- Đánh, đỡ và né là nút chung, còn kiểu né thì mỗi phái một khác.
+
+**Các game khác làm thế nào:**
+
+- Phong Vân Truyền Kỳ cho [học kỹ năng của phái khác](https://gamek.vn/game-online/world-online-ve-viet-nam-voi-ten-goi-phong-van-truyen-ky-20130910033623506.chn), đồng thời có [kỹ năng chuyên thuộc từng nghề](https://m.ali213.net/gonglue/140912/131912.html).
+- Where Winds Meet cho [học trộm võ công](https://allthings.how/where-winds-meet-skill-theft-how-to-steal-skills-and-unlock-martial-arts/) mà không cần vào phái, và [rời phái vẫn giữ võ công đã học](https://allthings.how/where-winds-meet-sects-and-switching-explained/).
+- Quỷ Cốc Bát Hoang cho [mua, đấu giá hoặc trộm sách của tông môn khác](https://steamcommunity.com/app/1468810/discussions/0/2954914054173618974), theo lời người chơi.
+
+## Trang bị: chung và trấn phái
+
+| Loại | Ai dùng được | Tác dụng |
+| --- | --- | --- |
+| Chung | Mọi người | Hầu hết món đồ trong game. 14 loại vũ khí vẫn đổi tự do |
+| Trấn phái | Chỉ đệ tử phái đó | Mỗi phái vài món, làm chiêu của phái đổi kiểu, không tăng sát thương |
+
+Võ Lâm Truyền Kỳ chia đúng như vậy: bộ Định Quốc, An Bang [không giới hạn môn phái](https://news.17173.com/z/jx/news/news19.htm), còn [đồ hoàng kim môn phái](https://news.17173.com/z/jx/zhuangbei/huangjin.htm) thì chỉ phái đó mặc được.
+
+## Thành trì
+
+### Làm trước: thành là nơi an toàn
+
+Trong thành không đánh nhau. Mỗi nơi có một việc rõ ràng:
+
+| Nơi | Dùng để làm gì |
+| --- | --- |
+| Tửu quán | Nghe tin, nhận nhiệm vụ |
+| Phường thị | Mua bán đồ thường |
+| Khách điếm | Nghỉ, hồi máu và linh lực |
+| Kho đồ | Cất đồ |
+| Học đường | Học kỹ năng chung |
+| Đấu giá hội | Bán đồ hiếm, chỉ thành lớn mới có |
+
+Tửu quán, phường thị, khách điếm, kho và đấu giá ở thành lớn học theo [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_52.html). Học đường học theo [Phong Vân Truyền Kỳ](https://m.ali213.net/gonglue/111123/16720.html).
+
+### Để sau, khi có chơi mạng: tông môn chiếm thành
+
+- **Phong Vân Truyền Kỳ:** cấp 15 được lập quốc gia, xây hoàng cung, học đường, cửa hàng, nhà ở, binh doanh. [Vua đặt thuế](https://m.ali213.net/gonglue/111123/16720.html), chức càng cao thì đóng càng ít, người ngoài đóng đủ.
+- **Võ Lâm Truyền Kỳ:** bang thắng công thành được [đặt mức tăng giá cửa hàng và thuế bày bán](https://news.17173.com/z/jx/news/news15.htm), tiền vào quỹ bang. Mỗi thành có một ngày đánh trong tuần.
+- **Gợi ý cho game mình:** tông môn thắng giữ thành một tuần, được đặt thuế trong một mức trần, rồi phải bảo vệ lại.
+
+## Còn chưa rõ
+
+- [ ] Luật quốc chiến của Phong Vân Truyền Kỳ, chưa tìm được nguồn.
+- [ ] Rời phái thì bí truyền và đồ trấn phái bị khoá hay mất hẳn.
+
+Nguồn về Phong Vân Truyền Kỳ chủ yếu là hướng dẫn cho bản Trung (世界OL) từ 2011 đến 2014, nên bản Việt có thể khác.

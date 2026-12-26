@@ -183,7 +183,7 @@ Các tên gợi ý được nghĩ mới theo công thức và chưa được tra
 
 ## Đề xuất cho game pixel
 
-Nếu game là PvP, cảnh giới nên mở **thêm lựa chọn**, không cộng thêm sát thương trong trận. Người mới khi đó vẫn có cơ hội thắng người cũ.
+Đã duyệt ngày 26/12/2026: trong PvP, cảnh giới chỉ mở **thêm lựa chọn**, máu và sát thương hai bên bằng nhau. Trong phần cốt truyện thì đột phá vẫn làm nhân vật mạnh lên. Chi tiết ở [Hệ thống ngoài trận](he-thong-ngoai-tran.md).
 
 | Hệ thống | Bản đầu nên có | Để sau |
 | --- | --- | --- |
@@ -204,8 +204,6 @@ Ba ý tưởng hợp với hình ảnh pixel:
 
 **Cần Khang quyết định:**
 
-- [ ] Game là PvP, chơi một mình, hay cả hai?
-- [ ] Cảnh giới có làm nhân vật mạnh hơn khi đấu người khác không?
 - [ ] Tên gọi theo Hán Việt cổ điển hay thuần Việt dễ hiểu?
 
 ## Nguồn
