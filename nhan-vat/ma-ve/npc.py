@@ -404,7 +404,7 @@ def khung(n):
     o = []
     for i in range(6):
         t = i / 6 * math.tau
-        s = tb.ve(d, False, dict(bob=round(.5 - .5 * math.cos(t)), sway=math.sin(t - .8), blink=i == 4 and d['mat_kieu'] != 'nham', tay=r, phu=r))
+        s = tb.ve(d, False, dict(bob=round(.5 - .5 * math.cos(t)), sway=math.sin(t - .8), blink=i == 4 and d['mat_kieu'] != 'nham', tay=r, phu=d.get('phu_dat') or r, vk=d.get('cam')))
         bit_tran(s, tb.DA[d['da']])
         o.append(s.image())
     return o

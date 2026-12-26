@@ -410,7 +410,7 @@ def bui(s, d):
     ba = .64 if d['toc_mau'] in ('bac', 'muoi') else .52
     day = d.get('day', '#8c2733')
     if k in ('bui-cao', 'quan', 'nua-bui'):
-        if k != 'quan':
+        if k != 'quan' and not d.get('khong_tram'):
             s.fill(s.stroke([(37, 17.6), (61, 17.6)], 2.8), OUT)
             s.fill(s.stroke([(37.6, 17.6), (60.4, 17.6)], 1.1), d.get('tram', '#c98a4a'))
         s.part(s.poly([(43, 21.6), (42.4, 16), (45.4, 12.4), (52.6, 12.4), (55.6, 16), (55, 21.6), (49, 23.4)]), rp, ln, base=ba, folds=[(s.stroke([(44, 18.8), (49, 15.4), (54, 18.8)], 1), -.3, .5)])
@@ -1125,7 +1125,7 @@ VU = {  # vũ khí theo tư thế: (s, x, y, góc, độ co, góc ngẩng)
 
 def ghi_mui(s, d, x, y, a, k):
     """Nhớ điểm đầu vũ khí trong khung, game dùng làm chỗ phóng đạn."""
-    s.mui = s.tp(*_P(x, y, a, k)(dict(kiem=46, but=36, truong=46)[d['vu_khi']]))
+    s.mui = s.tp(*_P(x, y, a, k)({'but': 36, 'phi-tieu': 17, 'kiem-linh-gay': 32}.get(d['vu_khi'], 46)))
 
 
 def hoa_van(s, d, ins, T):
@@ -1194,7 +1194,7 @@ def mat_ngang(s, d, nhay):
     vien, k = d.get('mi', '#221c24'), d['mat_kieu']
     if nhay or k == 'nham':
         s.fill(s.stroke([(55, 44.4), (57.6, 45.6 if nhay else 43), (60.4, 44.4)], 1.2), vien)
-    else:
+    elif k != 'bo-trong':  # bo-trong: khuôn mặt chưa vẽ mắt, để tách lớp
         ym, yt, yd = {'tron': (41.2, 42, 47.4), 'phuong': (42, 41, 46), 'dao-hoa': (41.6, 42, 46.6), 'hep': (42.6, 42.6, 45.2), 'thuong': (41.6, 42, 46.6), 'sup': (42.4, 44, 46)}[k]  # mí giữa, đuôi mắt, đáy
         s.fill(s.poly([(55.4, yt), (57.6, ym), (60.6, ym), (60.2, yd), (56, yd)], False), '#f7efe6')
         s.fill(s.poly([(57.2, ym), (60.2, ym), (60.2, yd), (57.2, yd)], False), d.get('trong', '#5a4030'))
@@ -1290,8 +1290,9 @@ def toc_ngang(s, d, sau_lung):
         s.fill(s.stroke([(24.6, 25.4), (41.4, 33.6)], 1.1), '#c9a751')
         s.dots([(24, 25), (23, 24), (24, 24)], '#7fd0a0')
     elif k in ('bui-cao', 'quan', 'nua-bui'):
-        s.fill(s.stroke([(34, 17.8), (58, 19.4)], 2.8), OUT)
-        s.fill(s.stroke([(34.6, 17.8), (57.4, 19.3)], 1.1), d.get('tram', '#c98a4a'))
+        if not d.get('khong_tram'):
+            s.fill(s.stroke([(34, 17.8), (58, 19.4)], 2.8), OUT)
+            s.fill(s.stroke([(34.6, 17.8), (57.4, 19.3)], 1.1), d.get('tram', '#c98a4a'))
         s.part(s.poly([(41.4, 21.4), (40.8, 16), (44.4, 12.6), (50, 12.4), (54, 15.8), (53.4, 21.4), (47, 23.2)]), rp, ln, base=ba, folds=[(s.stroke([(43, 18.6), (47, 15.4), (52, 17)], 1), -.3, .5)])
         s.fill(s.stroke([(41.8, 21.6), (47, 23.2), (53, 21.6)], 1.8), day)
     if d.get('dac_diem') in ao_huong.DAU_NGANG:

@@ -141,6 +141,62 @@
    "so_khung": 6,
    "hinh": "ong-giu-ruong.png",
    "tranh": "tranh/ong-giu-ruong.webp"
+  },
+  "ho-ve-dao": {
+   "ten": "Hộ vệ áo đen cầm đao",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "ho-ve-dao.png",
+   "tranh": "tranh/ho-ve-dao.webp"
+  },
+  "ho-ve-phi-tieu": {
+   "ten": "Hộ vệ áo đen ném phi tiêu",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "ho-ve-phi-tieu.png",
+   "tranh": "tranh/ho-ve-phi-tieu.webp"
+  },
+  "quan-kho": {
+   "ten": "Quản kho",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "quan-kho.png",
+   "tranh": "tranh/quan-kho.webp"
+  },
+  "su-huynh": {
+   "ten": "Sư huynh nội môn",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "su-huynh.png",
+   "tranh": "tranh/su-huynh.webp"
+  },
+  "su-huynh-bac": {
+   "ten": "Sư huynh nội môn, một bên tóc mai đã bạc",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "su-huynh-bac.png",
+   "tranh": "tranh/su-huynh-bac.webp"
+  },
+  "kiem-linh-sang": {
+   "ten": "Kiếm linh, kiếm sáng nhất",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "kiem-linh-sang.png",
+   "tranh": "tranh/kiem-linh-sang.webp"
+  },
+  "kiem-linh-gay": {
+   "ten": "Kiếm linh, kiếm gãy mũi",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "kiem-linh-gay.png",
+   "tranh": "tranh/kiem-linh-gay.webp"
+  },
+  "kiem-linh-gi": {
+   "ten": "Kiếm linh, kiếm gỉ sét",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "kiem-linh-gi.png",
+   "tranh": "tranh/kiem-linh-gi.webp"
   }
  }
 }
