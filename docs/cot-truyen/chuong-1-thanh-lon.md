@@ -1,10 +1,10 @@
-# Lời thoại ở Thành lớn (bản thử)
+# Lời thoại ở Thành lớn
 
-*Cập nhật 26/12/2026. Bản thử, chờ duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
+*Cập nhật 26/12/2026. Đã duyệt, tên thành đang chờ chọn. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
 Khu thứ ba của chương 1, chơi khoảng hai mươi phút. Bạn vào tông môn để được phép tra án, rồi phát hiện người mua thuốc cấm ở ngay làng mình.
 
-Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Mọi chỗ đều có trong ảnh mẫu Thành lớn. Tên thành chưa đặt, mình gợi ý **Bạch Lộ thành** (Bạch Lộ là tiết sương trắng, cùng kiểu với tên Tiểu Mãn).
+Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Mọi chỗ đều có trong ảnh mẫu Thành lớn. Tên thành đang chờ chọn.
 
 ## Cảnh 1. Cổng thành, buổi sáng
 
@@ -164,10 +164,6 @@ Hỏi ai trước cũng được. Mỗi người cho một manh mối.
 - Tiếng ho sau rèm và tiếng ho của Khương Bách Niên.
 - Người mua trả bằng linh thảo đẫm sương. Trong làng, ông là người phơi linh thảo mỗi ngày.
 - Nửa con dấu đỏ sẽ khớp với tờ công thức ở Hang linh thạch.
-
-## Cần bạn chốt khi tới khu Sơn môn
-
-Chương 1 chỉ có sơn môn của Kiếm tông, Đạo môn và Nho môn. Người chọn phái khác thì tỉ thí ở đâu? Mình đề xuất họ mượn sân của một trong ba phái này, còn chiêu vẫn học của phái mình.
 
 ## Mượn mô típ từ đâu
 
