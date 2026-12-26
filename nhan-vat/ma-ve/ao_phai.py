@@ -39,6 +39,22 @@ MAC = {  # tuỳ chọn riêng cho tuy_bien.ve
     'ban-yeu': dict(ao='dai', ta_lien=True, mau_tay=KEM, dai=ramp('#b5694a', '#d98f6a', '#f0b692', '#fbd3b6'), khong_that=True),
 }
 G2 = (-1, 1)
+RIENG = {}  # mã áo -> dict(sau_chan, hoa_van, phu_kien, vai_ngoai, tren_dau): áo NPC đăng ký hàm vẽ riêng ở npc.py
+
+
+def rieng(viec, s, d, *a):
+    """Gọi hàm vẽ riêng của áo NPC; trả về True nếu áo này là của NPC."""
+    R = RIENG.get(d['phai'])
+    if R is None:
+        return False
+    if viec in R:
+        R[viec](s, d, *a)
+    return True
+
+
+def tren_dau(s, d):
+    """Đồ đội, trâm vẽ sau cùng trên đầu."""
+    rieng('tren_dau', s, d)
 
 
 def _q(g):
@@ -93,6 +109,8 @@ def long_ria(s, P, ln, C, g):
 
 def sau_chan(s, d, sau=False):
     """Tà áo sau lưng: nhìn từ trước thì vẽ trước chân, nhìn từ lưng (sau) thì vẽ sau chân và liền hơn."""
+    if rieng('sau_chan', s, d):
+        return
     if d['phai'] == 'ngu-thu' and sau:
         for g in G2:
             q = _q(g)
@@ -107,7 +125,7 @@ def sau_chan(s, d, sau=False):
 
 def hoa_van(s, d, ins, T):
     p = d['phai']
-    if p not in MAU:
+    if p not in MAU or rieng('hoa_van', s, d, ins, T):
         return
     C, T4, U, G = MAU[p]
     if p == 'tran-tong':  # tà giữa có bát quái, bùa vàng hai bên
@@ -172,7 +190,7 @@ def bo_canh(s, x, y):
 
 def phu_kien(s, d):
     p = d['phai']
-    if p not in MAU:
+    if p not in MAU or rieng('phu_kien', s, d):
         return
     C, T, U, G = MAU[p]
     if p == 'tran-tong':
@@ -294,6 +312,8 @@ def long_xep(s, g, P, ln, C, ngon=None):
 
 def vai_ngoai(s, d):
     """Món phủ lên vai, đè cả ống tay."""
+    if rieng('vai_ngoai', s, d):
+        return
     p = d['phai']
     C, T, U, G = MAU[p]
     if p == 'tran-tong':  # giáp vai bạc hai tầng, khuy thoi có tua

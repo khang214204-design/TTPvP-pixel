@@ -777,7 +777,7 @@ KY = .7  # một px ra trước mặt đổi thành 0,7 px dọc màn hình
 def ve(d, sau=False, q=None):
     """Mặt trước hoặc lưng. q: tư thế như trong dongtac_huong (tay, phu, vk theo hệ của người); None là dáng đứng làm mẫu."""
     s = Hinh(W, H, OX, OY)
-    s.co = THAN[d['gioi'], d['tuoi']]
+    s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]  # dang: tỉ lệ người riêng của NPC
     p = q or {}
     s.xf, s.bob, s.lean, s.sway, s.hem = p.get('xf', nv.NO), p.get('bob', 0), p.get('lean', 0), p.get('sway', 0), p.get('hem', 0)
     s.vay_canh = p.get('canh', 0)
@@ -825,13 +825,19 @@ def ve(d, sau=False, q=None):
             s.part(s.stroke([lerp(el, w, .55), w], to * 1.7, to * 1.5), G, OUT, base=.6, round_=1.6)
         elif kieu == 'ca-sa' and trai != sau:  # nữ mặc áo lót kem dưới cà sa
             sleeve(s, sh, el, w, 4.8, 5.4, 5.6, U, OUT, T, 3)
-        elif kieu == 'vo':
+        elif kieu == 'vo' and not d.get('tay_xan') and not d.get('tay_gon'):
             sleeve(s, sh, el, w, 4.8, 4.6, 3.8, Ct, OUT, G, 0)
+        elif d.get('tay_xan'):  # tay áo xắn tới khuỷu, để lộ cẳng tay
+            g = lerp(el, w, .06)
+            m = s.stroke([el, (x if trai else 98 - x, y)], 8, 6)
+            s.part(m, da, OUT, base=.6, round_=2)
+            sleeve(s, sh, lerp(sh, g, .55), g, 4.8, 5.4, 5.6, Ct, OUT, None, 0)
+            s.part(s.stroke([lerp(sh, el, .88), lerp(el, w, .02)], 10.4, 9.6), d.get('mep_tay', T), OUT, base=.66, round_=1.6)
         elif d.get('tay_gon'):  # áo dài tay gọn, có giáp cổ tay
             sleeve(s, sh, el, w, 4.8, 5.4, 4.2, Ct, OUT, None, 0)
-            s.part(s.stroke([lerp(el, w, .4), w], 8.4, 7), G, OUT, base=.62, round_=1.6)
+            s.part(s.stroke([lerp(el, w, .4), w], 8.4, 7), d.get('bao_tay', G), OUT, base=.62, round_=1.6)
         else:
-            sleeve(s, sh, el, w, 4.8, 5.8, 6.8 if kieu != 'vay' else 7.4, Ct, OUT, d.get('mep_tay', T), 3 if kieu != 'vay' else 5)
+            sleeve(s, sh, el, w, 4.8, 5.8, d.get('tay_rong') or (6.8 if kieu != 'vay' else 7.4), Ct, OUT, d.get('mep_tay', T), 3 if kieu != 'vay' else 5)
         s.guong = False
         s.part(s.ell(x, y, 3.3, 3.3), da, OUT, base=.7, round_=1.4)
 
@@ -985,6 +991,7 @@ def ve(d, sau=False, q=None):
             s.toc = False
             toc_truoc(s, d)
             net_toc(s, d)
+            ao_phai.tren_dau(s, d)
             if d['may'] == 'bac-dai':
                 for g in (-1, 1):
                     s.fill(s.stroke([(49 + g * 3, 39), (49 + g * 7.4, 38.2), (49 + g * 10.4, 41), (49 + g * 11, 47)], 2, 1), '#fbf8f2')

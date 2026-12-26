@@ -13,7 +13,8 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | `chan-dung/` | Mã Python vẽ chân dung (SVG) và `chan-dung.js` để ghép lớp |
 | `dong-tac/` | Động tác của Kiếm tông, Đan tông, Nho môn: ba hướng, khung 208 x 176, chân ở (104, 144) |
 | `di-map/` | Bản thử: đứng, đi, chạy tay không trên map của Ngự thú tông và Vũ tộc, cùng khung với `dong-tac/`, số khung và tốc độ ghi ở `di-map.json` |
-| `mau/` | Ảnh mẫu của 6 phái và 4 tộc, bản thu nhỏ |
+| `npc/` | 10 NPC tông môn và phường thị: dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
+| `mau/` | Ảnh mẫu của 6 phái, 4 tộc và 10 NPC, bản thu nhỏ |
 | `anh/` | Bảng xem nhanh |
 | `kiem-tra/` | Kịch bản kiểm tra bằng Playwright |
 
@@ -44,6 +45,7 @@ python3 xuat_ghep.py <thư mục>                  # kho.json, ghep-day-du.js
 python3 ../chan-dung/xuat_cd.py <thư mục>       # kho-chan-dung.json, chan-dung-day-du.js
 python3 xuat_tuy_bien.py <thư mục>              # dong-tac/ và video xem thử
 python3 di_map.py <thư mục>                     # di-map/
+python3 npc.py <thư mục>                        # npc/, phần tranh/ cắt từ ảnh mẫu nên không xuất lại ở đây
 node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp trong du-lieu/
 ```
 
@@ -58,5 +60,6 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 
 - Đã duyệt: nét vẽ, các phần chọn, cả 25 bộ áo và 12 tộc nhìn từ mặt trước.
 - Chờ xem: lưng, mặt ngang và dáng đi trên map của Ngự thú tông và Vũ tộc (`di-map/`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
+- Chờ xem: 10 NPC trong `npc/`. Chưa có lưng, ngang và dáng đi.
 - Các áo còn lại trong nhóm vẽ theo ảnh chưa có lưng, ngang và dáng đi.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.

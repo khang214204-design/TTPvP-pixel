@@ -1,0 +1,83 @@
+{
+ "khung": [
+  208,
+  176
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "fps": 5,
+ "npc": {
+  "tap-dich": {
+   "ten": "Tạp dịch",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "tap-dich.png",
+   "tranh": "tranh/tap-dich.webp"
+  },
+  "ngoai-mon": {
+   "ten": "Đệ tử ngoại môn",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "ngoai-mon.png",
+   "tranh": "tranh/ngoai-mon.webp"
+  },
+  "chan-truyen": {
+   "ten": "Đệ tử chân truyền",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "chan-truyen.png",
+   "tranh": "tranh/chan-truyen.webp"
+  },
+  "truong-lao": {
+   "ten": "Trưởng lão",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "truong-lao.png",
+   "tranh": "tranh/truong-lao.webp"
+  },
+  "tong-chu": {
+   "ten": "Tông chủ",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "tong-chu.png",
+   "tranh": "tranh/tong-chu.webp"
+  },
+  "ban-rong": {
+   "ten": "Người bán hàng rong",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "ban-rong.png",
+   "tranh": "tranh/ban-rong.webp"
+  },
+  "chu-tuu-quan": {
+   "ten": "Chủ tửu quán",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "chu-tuu-quan.png",
+   "tranh": "tranh/chu-tuu-quan.webp"
+  },
+  "tho-ren": {
+   "ten": "Thợ rèn",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "tho-ren.png",
+   "tranh": "tranh/tho-ren.webp"
+  },
+  "dau-gia": {
+   "ten": "Người chủ trì đấu giá",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "dau-gia.png",
+   "tranh": "tranh/dau-gia.webp"
+  },
+  "tan-tu": {
+   "ten": "Tán tu",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "tan-tu.png",
+   "tranh": "tranh/tan-tu.webp"
+  }
+ }
+}
