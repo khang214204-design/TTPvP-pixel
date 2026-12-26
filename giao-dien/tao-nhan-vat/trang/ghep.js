@@ -11,7 +11,8 @@ async function taoGhep(KHO) {
   const [RONG, CAO] = KHO.cua, B = KHO.chon;
   const nhi = Uint8Array.from(atob(KHO.diem), c => c.charCodeAt(0));
   const tho = new Uint8Array(await new Response(new Blob([nhi]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-  const diem = Uint16Array.from(tho.subarray(0, tho.length / 2), (c, i) => c | tho[tho.length / 2 + i] << 8); // nửa đầu là byte thấp, nửa sau là byte cao của số màu
+  const nua = tho.length / 2, diem = new Uint16Array(nua); // nửa đầu là byte thấp, nửa sau là byte cao của số màu
+  for (let i = 0; i < nua; i++) diem[i] = tho[i] | tho[nua + i] << 8;
   const ds = (cac) => cac.map(([v, ten, toc]) => ({ v, ten, ...(Array.isArray(toc) ? { toc } : {}) }));
   const muc = (khoa, ten, kieu, cac) => ({ khoa, ten, kieu, chon: ds(cac) });
   const NHOM = [
@@ -88,13 +89,31 @@ async function taoGhep(KHO) {
         if (!co[i] && (x && co[i - 1] || x < RONG - 1 && co[i + 1] || y && co[i - RONG] || y < CAO - 1 && co[i + RONG])) ra[i] = vien;
       }
     }
-    if (n.toc_nguoi === 'quy' && !chi) { // Quỷ tộc: nửa trong suốt, chân mờ dần
-      for (let y = 0; y < CAO; y++) {
-        const a = Math.round(255 * Math.max(0, Math.min(.86, (KHO.chan[1] - y) / 34)));
-        for (let i = y * RONG; i < (y + 1) * RONG; i++) if (ra[i]) ra[i] = (ra[i] & 0xffffff | a << 24) >>> 0;
-      }
-    }
+    if (n.toc_nguoi === 'quy' && !chi) hoaQuy(ra);
     return ra;
+  }
+  // Quỷ tộc: người hơi trong, quầng sáng lam quanh mình, chân tan thành khói
+  const KHOI = [[-15, -3, 9, 3.4], [14, -4, 10, 3.6], [-3, -1, 12, 3], [-20, -9, 4, 2.4], [21, -11, 4, 2.6], [5, -8, 9, 3], [-9, -9, 7, 2.6]];
+  function hoaQuy(ra) {
+    const [cx, cy] = KHO.chan, dat = (i, a) => { ra[i] = (0xffe9b4 | Math.round(a) << 24) >>> 0; };
+    for (let y = 0; y < CAO; y++) {
+      const a = Math.round(255 * Math.max(0, Math.min(.9, (cy + 2 - y) / 34)));
+      for (let i = y * RONG; i < (y + 1) * RONG; i++) if (ra[i]) ra[i] = (ra[i] & 0xffffff | a << 24) >>> 0;
+    }
+    let vong = [];
+    for (let i = 0; i < ra.length; i++) if (ra[i]) vong.push(i);
+    for (const a of [150, 95, 60, 30]) {
+      const moi = [];
+      for (const i of vong) {
+        const x = i % RONG, y = (i - x) / RONG;
+        for (const [j, co] of [[i - 1, x > 0], [i + 1, x < RONG - 1], [i - RONG, y > 0], [i + RONG, y < CAO - 1]]) if (co && !ra[j]) { dat(j, a * Math.max(.12, Math.min(1, (cy + 6 - y) / 30))); moi.push(j); }
+      }
+      vong = moi;
+    }
+    for (const [dx, dy, rx, ry] of KHOI) for (let y = Math.floor(cy + dy - ry); y <= cy + dy + ry; y++) for (let x = Math.floor(cx + dx - rx); x <= cx + dx + rx; x++) {
+      const k = 1 - ((x - cx - dx) / rx) ** 2 - ((y - cy - dy) / ry) ** 2, i = y * RONG + x;
+      if (k > 0 && x >= 0 && x < RONG && y >= 0 && y < CAO && (ra[i] >>> 24) < 150) dat(i, k > .5 ? 150 : 90);
+    }
   }
   function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function ghep(n, tuy) {

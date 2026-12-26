@@ -5,7 +5,7 @@ Hai màn thử, chạy bằng trình duyệt trên PC và Android, màn hình ng
 | Màn | Thư mục | Tình trạng |
 | --- | --- | --- |
 | Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | bản thử 5, chờ duyệt |
-| Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc là bản tạm |
+| Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
 

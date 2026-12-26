@@ -26,9 +26,9 @@ function con(m) {
 }
 let bang;
 const cat = (h, x, y, w, k) => { const c = document.createElement('canvas'); c.width = w; c.height = k; c.getContext('2d').drawImage(h, -Math.round(x), -Math.round(y)); return c; };
-function khung(h) { // phần có hình trong canvas: [trái, trên, rộng, cao]
+function khung(h) { // phần có hình trong canvas, không tính quầng sáng mờ: [trái, trên, rộng, cao]
   const { width: w, height: k } = h, d = h.getContext('2d').getImageData(0, 0, w, k).data; let a = w, b = -1, t = k, u = -1;
-  for (let y = 0; y < k; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3]) { a = Math.min(a, x); b = Math.max(b, x); t = Math.min(t, y); u = y; }
+  for (let y = 0; y < k; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 160) { a = Math.min(a, x); b = Math.max(b, x); t = Math.min(t, y); u = y; }
   return b < 0 ? [0, 0, w, k] : [a, t, b - a + 1, u - t + 1];
 }
 const nho = new Map(), giu = (k, f) => { if (!nho.has(k)) { if (nho.size > 900) nho.clear(); nho.set(k, f()); } return nho.get(k); };
@@ -56,7 +56,8 @@ window.H = {
     }
     return G.sua(m);
   },
-  o(k, v, n) {
+  o: (k, v, n) => giu(JSON.stringify(['o', k, v, { ...n, [k]: 0 }]), () => H.veO(k, v, n)), // đổi món trong cùng hàng thì các ô giữ nguyên, khỏi vẽ lại
+  veO(k, v, n) {
     const h = G.oNho(k, v, n);
     if (to.includes(k)) return cat(h, 3, 6, 54, 66);
     if (k === 'ao') return cat(h, 17, 14, 38, 38);
