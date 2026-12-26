@@ -1,6 +1,6 @@
 # Hệ thống tu tiên cho game pixel
 
-*Cập nhật 25/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf).*
+*Cập nhật 26/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf).*
 
 Một hệ tu tiên gọn cho game pixel cần năm trục: **cảnh giới** mở khoá, **tâm pháp** định lối chơi, **công pháp** là chiêu, **độ thuần thục** làm chiêu biến đổi, **trang bị** thêm lựa chọn. Bí pháp là đòn liều có cái giá phải trả.
 
@@ -132,6 +132,27 @@ Mức đó hợp với đánh quái. Trong PvP, thua từ lúc chọn hệ rất
 | Thủy | Xanh lam | Làm chậm, đẩy trôi |
 | Hỏa | Đỏ cam | Cháy theo thời gian |
 | Thổ | Nâu vàng | Khiên, choáng ngắn |
+
+### Linh căn trong game
+
+*Khang đã chọn ngày 26/12/2026: người chơi tự chọn một hành. Chỗ ghi “gợi ý” thì chưa duyệt.*
+
+- **Lúc có linh căn:** khi chạm bia ở đài thu đồ trong Thành lớn. Trước đó nhân vật là phàm nhân, chiêu chưa có màu.
+- **Cách chọn:** bia hiện năm màu Kim, Mộc, Thủy, Hỏa, Thổ, người chơi chọn một. Không quay ngẫu nhiên nên không ai phải tạo lại nhân vật.
+- **Tác dụng:** chiêu mang màu và hiệu ứng của hành đó, theo bảng ở trên.
+- **Trong PvP:** máu và sát thương hai bên vẫn bằng nhau.
+
+Gợi ý thêm:
+
+| Phần | Gợi ý |
+| --- | --- |
+| Luyện chiêu | Chiêu hợp hành thì thuần thục nhanh hơn |
+| Đánh quái | Có khắc hệ. Vào PvP thì tắt |
+| Phái và hành | Phái giữ hình chiêu, hành theo người chơi. Hai đệ tử Kiếm tông có thể khác màu kiếm |
+| Vu tộc | Dùng [tổ linh thay cho linh căn](toc-phai-kieu-tu.md), nên bia hiện hình tổ linh |
+| Để sau | Hành thứ hai, lôi, băng, phong, ám |
+
+[Mịch Trường Sinh](https://www.taptap.cn/moment/366562682737789463) cũng cho chọn linh căn, ở bước tạo nhân vật. Quỷ Cốc Bát Hoang cho [mua linh căn bằng điểm cống hiến](https://www.3dmgame.com/gl/3824761.html) để tăng sau này.
 
 ## Trang bị và vật phẩm
 
