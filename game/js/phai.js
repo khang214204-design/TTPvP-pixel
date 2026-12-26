@@ -1,9 +1,9 @@
 // Hình nhân vật và phái tách rời nhau: hình chỉ là dáng vẽ, phái mới quyết định lối đánh và chiêu.
 // cam: vũ khí có sẵn trong tay của hình. Kiếm tông mà hình không cầm kiếm thì phi kiếm bay theo đòn.
 const HINH = {
-  'kiem-khach': { ten: 'Hình 1', cam: 'kiem' },
-  'thieu-nien': { ten: 'Hình 2', cam: null },
-  'lao-gia': { ten: 'Hình 3', cam: 'duoc' },
+  'kiem-tong': { cam: 'kiem' },
+  'dan-tong': { cam: 'truong' },
+  'nho-mon': { cam: 'but' },
 };
 
 // Mỗi phái có 4 chiêu: c1, c2, c3 và tuyet.

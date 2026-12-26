@@ -5,8 +5,8 @@
   let VW = 960, VH = 540, HW = 480, HH = 270, tl = 2, ongNho = .8, xoay = false, rong = 0, cao = 0;
   const camUng = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   const luu = (() => { try { return JSON.parse(localStorage.getItem('sinhtudai') || '{}'); } catch { return {}; } })();
-  const cd = Object.assign({ a: 'kiem-khach', b: 'thieu-nien', pa: 'kiem-tong', pb: 'kiem-tong', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true }, luu);
-  for (const [k, m] of [['a', 'kiem-khach'], ['b', 'thieu-nien']]) { if (!HINH[cd[k]]) cd[k] = m; if (!PHAI[cd['p' + k]]) cd['p' + k] = 'kiem-tong'; } if (!Dau.BAC[cd.bac]) cd.bac = 'vua';
+  const cd = Object.assign({ a: 'kiem-tong', b: 'nho-mon', pa: 'kiem-tong', pb: 'kiem-tong', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true }, luu);
+  for (const [k, m] of [['a', 'kiem-tong'], ['b', 'nho-mon']]) { if (!HINH[cd[k]]) cd[k] = m; if (!PHAI[cd['p' + k]]) cd['p' + k] = 'kiem-tong'; } if (!Dau.BAC[cd.bac]) cd.bac = 'vua';
   const ghi = () => { try { localStorage.setItem('sinhtudai', JSON.stringify(cd)); } catch { /* trình duyệt chặn lưu thì thôi */ } };
   Dau.it.rung = cd.rung; Dau.it.chop = cd.chop; Am.dat(cd.tieng);
 
@@ -224,7 +224,7 @@
 
   // ---- thanh máu
   const matCache = {};
-  function chanDung(k) { if (!matCache[k]) { const [c, x] = vai(30, 30); x.drawImage(H[BO_HINH.nhan_vat[k].dong_tac.dung.huong.xuong.file], 89, 46, 30, 30, 0, 0, 30, 30); matCache[k] = c; } return matCache[k]; }
+  function chanDung(k) { if (!matCache[k]) { const [c, x] = vai(30, 30), n = BO_HINH.nhan_vat[k]; x.drawImage(H[n.dong_tac.dung.huong.xuong.file], n.mat[0] - 15, n.mat[1] - 17, 30, 30, 0, 0, 30, 30); matCache[k] = c; } return matCache[k]; }
   function thanhMau(f, phai) {
     const w = Math.min(200, Math.floor(HW / 2 - 84)), M = (x, ww) => phai ? HW - x - ww : x, y = 10, x0 = 42;
     const o = (x, yy, ww, h, m) => { hg.fillStyle = m; hg.fillRect(Math.round(M(x, ww)), yy, Math.round(ww), h); };

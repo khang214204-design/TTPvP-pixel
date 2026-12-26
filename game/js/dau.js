@@ -592,12 +592,9 @@ const Dau = (() => {
     veKiemY(g, f, x, y);
     const truoc = f.st === 'don' && Math.sin(f.goc) > -.2;     // chém xuống thì vệt nằm trên người, chém lên thì nằm sau lưng
     if (!truoc) veChem(g, f, x, y);
-    // ngọn lửa đầu gậy của lão giả
-    const dd = h.q.dau_duoc && h.q.dau_duoc[h.i], lua = () => { if (!dd || f.chetHan) return; const e = BO_HINH.hieu_ung['lua-duoc'], X = x + (dd[0] - TAM[0]) * (h.lat ? -1 : 1), Y = y + dd[1] - TAM[1]; khung(g, H['hu:lua-duoc'], Math.floor(gio * 12) % e.so_khung, e.khung[0], e.khung[1], X - e.tam[0], Y - e.tam[1]); quang(g, X, Y - 10, 48, '#ff9a40', .4); };
-    if (h.q.lua_khuat && h.q.lua_khuat[h.i]) lua();
     g.globalAlpha = nhay ? .55 : 1; anh(g, h, im, x, y);
     if (f.chop > 0 && it.chop) anh(g, h, toMau(im, '#ffffff'), x, y);
-    g.globalAlpha = 1; if (!(h.q.lua_khuat && h.q.lua_khuat[h.i])) lua();
+    g.globalAlpha = 1;
     if (truoc) veChem(g, f, x, y);
     if (f.st === 'choang') for (let q = 0; q < 3; q++) { const a = gio * 6 + q * 2.1; g.fillStyle = '#ffe27a'; g.fillRect(Math.round(x + Math.cos(a) * 18), Math.round(y - 112 + Math.sin(a) * 6), 3, 3); }
     if (f.st === 'do') {                                   // lá chắn khí trước mặt
