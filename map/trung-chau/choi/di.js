@@ -9,8 +9,8 @@ function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm 
   VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; NutMap.co(); if (S) theo(1);
 }
 function buocNguoi(dt) {
-  if (window.Chieu?.khoa) return; // đang ra chiêu thì bộ chiêu giữ người
-  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); if (Math.hypot(x, y) > .15) NutMap.dung(); else { const h = NutMap.huong(); if (h) [x, y] = h; } const d = Math.hypot(x, y); ng.chay = d > .15; ng.cham = d < .6; if (!ng.chay) { ng.t += dt * 6; return; }
+  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); ng.can = [x, y]; if (window.Chieu?.khoa) return; // đang ra chiêu thì bộ chiêu giữ người, ng.can để biết né về đâu
+  if (Math.hypot(x, y) > .15) NutMap.dung(); else { const h = NutMap.huong(); if (h) [x, y] = h; } const d = Math.hypot(x, y); ng.chay = d > .15; ng.cham = d < .6; if (!ng.chay) { ng.t += dt * 6; return; }
   const v = 215 * Math.min(1, d) * dt * S.cham(ng.x, ng.y), chan = S.chan; x /= d; y /= d;
   if (Math.abs(x) > Math.abs(y) * .9) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; }
   const a = ng.x + x * v, b = ng.y + y * v * .82; let di = false; if (!chan(a, ng.y)) { ng.x = a; di = true; } if (!chan(ng.x, b)) { ng.y = b; di = true; }

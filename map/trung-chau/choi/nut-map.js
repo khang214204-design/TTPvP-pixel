@@ -5,12 +5,12 @@ window.NutMap = (() => {
   const goc = document.createElement('div'), $ = s => goc.querySelector(s), { ng } = Chung, S16 = 16; goc.id = 'di-map';
   goc.innerHTML = `<div id="goc-trai"><img src="icon/anh-dai-dien.webp" alt="Người chơi"><div class="than"><b>Phàm nhân</b><div class="thanh mau" role="img" aria-label="Máu"><i></i></div><div class="thanh linh" role="img" aria-label="Linh lực"><i></i></div></div><button id="theo"><b></b><span></span><small></small></button></div>
     <div id="goc-phai"><div id="bang-nut"><div><button id="m-viec" aria-label="Nhiệm vụ" title="Nhiệm vụ (L)"><img src="icon/sach.webp" alt=""></button><button id="m-tui" aria-label="Túi đồ" title="Túi đồ"><img src="icon/tui.webp" alt=""></button><button id="m-nguoi" aria-label="Nhân vật" title="Nhân vật"><img src="icon/nguoi.webp" alt=""></button></div><p><b></b><br><span></span></p></div><button id="mini" aria-label="Mini map, chạm để xem cả khu" title="Xem cả khu"><canvas></canvas></button></div>
-    <button class="nn" id="n-thuoc" aria-label="Uống thuốc trị thương" style="--x:354;--y:52;--d:53;--m:#e88a7a"><img src="icon/dan.webp" alt="" draggable="false"><i class="cho"></i><kbd>1</kbd><em></em></button>
+    <button class="nn" id="n-thuoc" aria-label="Uống thuốc trị thương" style="--x:304;--y:68;--d:53;--m:#e88a7a"><img src="icon/dan.webp" alt="" draggable="false"><i class="cho"></i><kbd>1</kbd><em></em></button>
     <button id="mo-thu" aria-expanded="false" aria-controls="nut">Thử</button><button id="noi-chuyen" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span></span></button><p id="bao" role="status"></p>`;
   document.getElementById('noi').before(goc);
   // việc đang theo dõi (truyện đã duyệt, docs/cot-truyen); KE: muốn tới khu kia thì qua khu nào trước
   const VIEC = { ten: 'Người mua không lộ mặt', buoc: 'Đem gói bã thuốc đi hỏi trong thành (2/3)', khu: 'thanh', nguoi: 'Chủ tửu quán' }, KE = { lang: { ruong: 'ruong', thanh: 'ruong' }, ruong: { lang: 'lang', thanh: 'thanh' }, thanh: { lang: 'ruong', ruong: 'ruong' } };
-  let S, mini, bang = {}, duong = [], tuDi = false, gan = null, hen = 0, mauRieng = 78, thuoc = 3, hoi = 0, tgCu = 0, cuGhi = '', luoi;
+  let S, mini, bang = {}, duong = [], tuDi = false, gan = null, hen = 0, mauRieng = 100, thuoc = 3, hoi = 0, tgCu = 0, cuGhi = '', luoi;
   const mau = { get v() { return window.Chieu?.n?.mau ?? mauRieng; }, set v(x) { if (window.Chieu?.n && 'mau' in Chieu.n) Chieu.n.mau = x; else mauRieng = x; } };
   function bao(s, lau = 1700) { const b = $('#bao'); b.textContent = s; b.classList.add('hien'); clearTimeout(hen); hen = setTimeout(() => b.classList.remove('hien'), lau); }
   function dich() { // đích trong khu đang đứng: người cần gặp, hoặc lối ra dẫn về phía đó
@@ -44,7 +44,7 @@ window.NutMap = (() => {
 
   function ve(may, VW, VH, tg, toan) {
     const dt = Math.min(.1, Math.max(0, tg - tgCu)); tgCu = tg; if (!S) return; if (hoi > 0) { hoi = Math.max(0, hoi - dt); $('#n-thuoc .cho').style.setProperty('--p', hoi / 6 * 360 + 'deg'); }
-    $('#n-thuoc em').textContent !== '' + thuoc && ($('#n-thuoc em').textContent = thuoc); $('.thanh.mau i').style.setProperty('--p', Math.round(mau.v) + '%'); const b = Buoi.buoi().ten + ', ' + Buoi.canh(), p = $('#bang-nut span'); if (p.textContent !== b) p.textContent = b; theoDoi();
+    $('#n-thuoc em').textContent !== '' + thuoc && ($('#n-thuoc em').textContent = thuoc); $('.thanh.mau i').style.setProperty('--p', Math.round(mau.v) + '%'); $('.thanh.linh i').style.setProperty('--p', Math.round(window.Chieu?.n?.linh ?? 100) + '%'); const b = Buoi.buoi().ten + ', ' + Buoi.canh(), p = $('#bang-nut span'); if (p.textContent !== b) p.textContent = b; theoDoi();
     const q = toan || tuDi ? null : (S.nguoiDung || []).filter(q => !q[4]).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.4), q]).sort((a, b) => a[0] - b[0])[0], g = q?.[0] < 120 ? q[1] : null, n = $('#noi-chuyen'); if (g !== gan) { gan = g; n.hidden = !g; if (g) n.lastElementChild.textContent = g[1]; }
     if (gan) { const px = (gan[2] - may.x) * may.z / VW * ngang.w, Y = y => (y - may.y) * may.z / VH * ngang.h, r = n.offsetWidth / 2, dau = Y(gan[3] - 116), duoi = dau < 100; n.style.left = (duoi ? px : Math.max($('#goc-trai').offsetWidth + 22 + r, px)) + 'px'; n.style.top = (duoi ? Y(Math.max(gan[3], ng.y) + 16) + n.offsetHeight : dau) + 'px'; }
     const d = dich(); mini?.ve({ x: ng.x, y: ng.y, goc: { ngang: ng.lat ? Math.PI : 0, len: -Math.PI / 2, xuong: Math.PI / 2 }[ng.h], nguoi: (S.nguoiDung || []).map(q => [q[1], q[2], q[3]]), cong: S.loiRa.map(q => [q[3], q[0], q[1]]), dich: d && [d.x, d.y], duong, t: tg });
@@ -53,6 +53,7 @@ window.NutMap = (() => {
     ve, bao, dung, mau, get tuDi() { return tuDi; }, get duong() { return duong; },
     co() { document.getElementById('khung').style.setProperty('--s', Math.max(.85, Math.min(1.45, ngang.h / 400, ngang.w / 700)).toFixed(3)); },
     async vaoCanh(s) {
+      const phai = document.querySelector('#chieu .phai'); if (phai) thu.lastElementChild.append(phai); // nút đổi phái chỉ để thử
       S = s; luoi = { w: Math.ceil(s.L.w / S16), h: Math.ceil(s.L.h / S16) }; luoi.o = new Uint8Array(luoi.w * luoi.h); gan = null; $('#noi-chuyen').hidden = true; cuGhi = ''; $('#bang-nut b').textContent = s.ten; duong = tuDi ? tim() : []; mini = null; const ma = s.ma, hinh = bang[ma] ||= await Chung.anh(`${s.duong}mini.webp`); if (S.ma === ma) mini = miniMap($('#mini canvas'), { hinh, w: s.L.w, h: s.L.h });
     },
     huong() { // hướng đi tới điểm kế tiếp trên đường
