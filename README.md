@@ -12,3 +12,7 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
 
 Các tài liệu là ý tưởng và đề xuất, chưa phải thiết kế đã chốt.
+
+## Nhân vật
+
+Bộ nhân vật tùy biến (pixel và chân dung), mã vẽ và dữ liệu cho game: [nhan-vat](nhan-vat/README.md)
