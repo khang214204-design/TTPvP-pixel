@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sinh Tử Đài: đấu 1v1 tu tiên</title>
-<meta name="claude:search" content="Game đối kháng pixel 1v1 chủ đề tu tiên, nhìn từ trên chếch xuống, đấu với máy trên lôi đài sinh tử dưới trăng máu. Người chơi chọn một trong ba tu sĩ, dùng liên kích, đỡ, né, hư chiêu, chiêu thức và tuyệt kỹ. Chơi được bằng nút cảm ứng màn ngang hoặc bàn phím. Pixel xianxia fighting game.">
+<meta name="claude:search" content="Game đối kháng pixel 1v1 chủ đề tu tiên, nhìn từ trên chếch xuống, đấu với máy trên lôi đài sinh tử dưới trăng máu. Người chơi chọn phái, dùng liên kích, đỡ, né, hư chiêu, chiêu thức và tuyệt kỹ. Chơi được bằng nút cảm ứng màn ngang hoặc bàn phím. Pixel xianxia fighting game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="stylesheet" href="kieu.css">
 </head>
@@ -32,7 +32,15 @@
   </section>
 
   <section id="chon" class="lop" hidden>
-    <div class="cot3" id="the"></div>
+    <div class="hai">
+      <button class="nguoi ban" data-ai="a"><i>Bạn</i><canvas width="60" height="124"></canvas><b></b></button>
+      <div class="phai">
+        <div class="nhom" id="dsphai" role="group" aria-label="Phái"></div>
+        <p id="phaita"></p>
+        <div id="dschieu"></div>
+      </div>
+      <button class="nguoi dich" data-ai="b"><i>Địch</i><canvas width="60" height="124"></canvas><b></b></button>
+    </div>
     <div class="duoi">
       <div class="nhom" id="bac" role="group" aria-label="Độ khó"></div>
       <div class="hang"><button data-di="tua">Quay lại</button><button id="vao" class="chinh">Vào trận</button></div>
@@ -60,6 +68,7 @@
 <script src="js/nhan-vat.js"></script>
 <script src="js/am-thanh.js"></script>
 <script src="js/ve.js"></script>
+<script src="js/phai.js"></script>
 <script src="js/dau.js"></script>
 <script src="js/main.js"></script>
 </body>

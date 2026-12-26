@@ -7,11 +7,11 @@ from PIL import Image, ImageDraw, ImageFont
 from pix import Sprite, ramp, noise, erode, dilate, shift, rgb, sheet
 
 OUT = Path(sys.argv[1])
-NGOC = ['#0d3a34', '#1c7560', '#3fc79a', '#9cf5cf', '#f4fff8']
-LUA = ['#7d1f16', '#c23f1a', '#f2832a', '#ffc94f', '#fff6c8']
 KIEM = ['#26346e', '#4a78d0', '#8fc4fa', '#d6eeff', '#ffffff']
+LUC = ['#4a6a1c', '#8fc43c', '#d8f07a', '#fff6b8', '#ffffff']
 LINE = '#1c1218'
 TAU = math.tau
+DO_TRANG = ['#8c1420', '#ff3b38', '#ffb0a0', '#ffffff']
 
 
 def vien_sang(s, m, cs, th=(1, 1, 1)):
@@ -23,141 +23,22 @@ def vien_sang(s, m, cs, th=(1, 1, 1)):
             k = erode(k)
 
 
-def ban_tay(s, cx, cy, k, cs, th=(1, 2, 3), xoay=0.):
-    """Bàn tay xoè nhìn thẳng, ngón hướng lên."""
-    F = [(-15, -8, -17, -33, 7.4), (-5.4, -13, -6, -43, 7.8), (4.6, -13, 5.6, -41, 7.8), (13.6, -8, 16, -31, 7)]
-    m = s.poly([(cx - 20 * k, cy - 9 * k), (cx - 8 * k, cy - 14 * k), (cx + 10 * k, cy - 14 * k), (cx + 18 * k, cy - 8 * k), (cx + 18 * k, cy + 12 * k), (cx + 9 * k, cy + 25 * k), (cx - 9 * k, cy + 25 * k), (cx - 18 * k, cy + 12 * k)])
-    for a, b, c, d, w in F:
-        m |= s.stroke([(cx + a * k, cy + b * k), (cx + c * k, cy + d * k)], w * k, (w - 1.6) * k)
-    m |= s.stroke([(cx + 13 * k, cy + 12 * k), (cx + 24 * k, cy + 1 * k), (cx + 28 * k, cy - 9 * k)], 9 * k, 6 * k)
-    vien_sang(s, m, cs, th)
-    # khe ngón, chỉ tay và xoáy linh lực giữa lòng bàn tay
-    for a in (-10, 0, 9.4):
-        s.fill(s.stroke([(cx + a * k, cy - 15 * k), (cx + a * k * 1.05, cy - 9 * k)], 1.3) & m, cs[0])
-    for a in range(3):
-        p = [(cx + math.cos(xoay + a * TAU / 3 + u) * u * 4.2 * k, cy + 4 * k + math.sin(xoay + a * TAU / 3 + u) * u * 4.2 * k) for u in np.linspace(.3, 2.8, 7)]
-        s.fill(s.stroke(p, 1.7) & erode(m), cs[0])
-    return m
-
-
-def chuong(i):
-    """Thanh mộc chưởng, 56x64."""
-    s = Sprite(56, 64)
-    for j in range(4):
-        y = 18 + j * 10
-        L = 6 + 5 * math.sin(i / 4 * TAU + j * 2)
-        s.fill(s.stroke([(3, y), (6 + L, y)], 1.6, 1), NGOC[2 if j % 2 else 1])
-    ban_tay(s, 28, 40, .82, NGOC, (1, 1, 2), i / 4 * TAU / 3)
-    return s
-
-
-def dai_thu_an(i):
-    """Đại thủ ấn từ trời giáng xuống, 190x200."""
-    s = Sprite(190, 200)
-    ban_tay(s, 92, 122, 2.6, NGOC, (2, 3, 5), i / 4 * TAU / 3)
-    a = s.px[..., 3] > 0
-    n = noise(190, 200, 20, 26, 3 + i, 3)
-    s.fill(erode(erode(erode(a))) & (n > .6), NGOC[4])
-    s.fill(erode(erode(erode(a))) & (n < .36), NGOC[2])
-    return s
-
-
-def day_leo(i, n=8):
-    """Linh đằng đâm lên từ đất, 84x108, đáy y=106. Khung 0-3 mọc, 4-5 giữ, 6-7 rút."""
-    s = Sprite(84, 108)
-    g = [.18, .55, .9, 1.04, 1, .96, .6, .22][i]
-    rp = ramp('#1a2f22', '#28503a', '#3f7a52', '#66a868', '#a5d989')
-    for x0, L, b, w, sg in ((30, 62, -9, 8, 1), (54, 68, 10, 8, -1), (42, 98, 2, 12, 1), (18, 38, -9, 6, -1), (66, 42, 9, 6, 1)):
-        L *= g
-        q = [(x0 + b * (u ** 1.4) * 1.3 + math.sin(u * 5 + i * .5) * 4.4 * sg, 107 - L * u) for u in np.linspace(0, 1, 7)]
-        m = s.stroke(q, w, 1)
-        s.part(m, rp, LINE, base=.5, vol=1.3, round_=1.8)
-        for u in (.3, .5, .72):
-            k = int(u * 6)
-            x, y = q[k]
-            if L > 26:
-                for d in (-1, 1):
-                    s.part(s.poly([(x, y, 1), (x + d * 6, y - 6), (x + d * 9, y - 5, 1), (x + d * 6, y - 1)]), rp, LINE, base=.8)
-        s.dots([(q[-1][0], q[-1][1] + 1), (q[-1][0], q[-1][1] + 2)], NGOC[4])
-    for d in (-1, 1):  # đất vỡ
-        for r in (12, 24, 34):
-            s.part(s.poly([(42 + d * r - 5, 107), (42 + d * r, 97 - (3 if r == 24 else 0)), (42 + d * r + 6, 107)], False), ramp('#352833', '#61494a', '#927266'), LINE)
-    return s
-
-
-def cau_lua(i):
-    """Hoả cầu bay sang phải, 52x34."""
-    s = Sprite(52, 34)
-    x, y = np.meshgrid(np.arange(52) + .5, np.arange(34) + .5)
-    t = i / 4 * TAU
-    u = (36 - x) / 34
-    wob = np.sin(u * 8 - t) * 2.6 * np.clip(u, 0, 1)
-    head = 1 - np.hypot(x - 37, y - 17) / 13
-    wd = 11 * np.sqrt(np.clip(1 - u, 0, 1))
-    tail = np.where(u > 0, (1 - np.abs(y - 17 - wob) / np.maximum(wd, .1)) * np.maximum(1 - u * .95, .02), -9)
-    v = np.maximum(head * 1.5, tail)
-    for k, c in zip((.02, .22, .46, .7, .95), LUA):
-        s.fill(v > k, c)
-    return s
-
-
-def tru_lua(i, n=8):
-    """Cột lửa phun từ đất, 60x130, đáy y=128."""
-    s = Sprite(60, 130)
-    x, y = np.meshgrid(np.arange(60) + .5, np.arange(130) + .5)
-    g = [.25, .7, 1, 1, 1, .85, .55, .25][i]
-    t = i / n * TAU
-    u = (128 - y) / (120 * g)
-    sw = np.sin(u * 7 - t * 2) * 3.4 * u + np.sin(u * 15 - t * 3) * 1.6
-    wd = (19 * (1 - u) ** .45 * (.75 + .25 * np.cos(u * 9 - t * 2))) * (1 if i < 6 else .7) if False else 19 * np.clip(1 - u, 0, 1) ** .45 * (.78 + .22 * np.cos(u * 9 - t * 2)) * (1 if i < 5 else .75)
-    v = np.where(u < 1, 1 - np.abs(x - 30 - sw) / np.maximum(wd, .1), -9) * np.maximum(1.2 - u * .55, .05)
-    for k, c in zip((.02, .2, .42, .64, .86), LUA):
-        s.fill(v > k, c)
-    for j in range(7):
-        p = (i / n + j / 7) % 1
-        s.dots([(30 + math.sin(j * 2.4 + p * 4) * 24, 120 - p * 116 * g), (31 + math.sin(j * 2.4 + p * 4) * 24, 120 - p * 116 * g)], LUA[3 if p < .5 else 2])
-    return s
-
-
-def rong_dau(i):
-    """Đầu hoả long quay phải, 92x70, cổ nối ở (14, 40)."""
-    s = Sprite(92, 70)
-    rp = ramp('#7d1f16', '#b53a1a', '#e8752a', '#ffb547', '#ffe89a')
-    o = 5 * (i % 2)
-    # bờm lửa
-    for a, b, c in (((30, 26), (14, 12), (2, 14)), ((26, 32), (10, 26), (-1, 30)), ((30, 46), (14, 52), (3, 60)), ((36, 22), (24, 6), (12, 2))):
-        s.part(s.stroke([a, b, (c[0], c[1] + (i % 2) * 3)], 9, 1), rp, None, base=.4, vol=1)
-    s.part(s.poly([(4, 32), (30, 24), (44, 30), (42, 50), (26, 54), (4, 50)]), rp, LINE, base=.5, vol=1.4)
-    # hàm dưới, hàm trên
-    s.fill(s.poly([(44, 36), (76, 38), (70, 50 + o), (44, 50)], False), '#3e0f10')
-    s.part(s.poly([(36, 46), (52, 49 + o * .6), (68, 50 + o), (74, 48 + o, 1), (70, 57 + o), (50, 60 + o * .7), (34, 56)]), rp, LINE, base=.5, vol=1.4)
-    s.part(s.poly([(30, 32), (40, 20), (54, 20), (64, 25), (76, 23), (85, 28), (86, 36), (78, 39), (60, 39), (46, 43), (34, 46)]), rp, LINE, base=.62, vol=1.5)
-    for x in (54, 61, 68, 76):
-        s.fill(s.poly([(x, 38, 1), (x + 5, 38, 1), (x + 2.4, 45, 1)], False), '#fff6c8')
-    for x in (56, 63):
-        s.fill(s.poly([(x, 50 + o, 1), (x + 5, 50 + o, 1), (x + 2.4, 44 + o, 1)], False), '#fff6c8')
-    # sừng, râu, mắt
-    for a, b, c in (((42, 21), (32, 10), (20, 8)), ((49, 20), (44, 8), (34, 2))):
-        s.fill(s.stroke([a, b, c], 6, 2), LINE)
-        s.fill(s.stroke([a, b, c], 3.6, 1), '#ffe89a')
-    s.fill(s.stroke([(82, 30), (90, 20 + i % 2 * 3), (80, 11), (68, 13)], 1.8, 1), '#ffd257')
-    s.fill(s.poly([(48, 25, 1), (62, 30, 1), (58, 33, 1), (51, 31, 1)], False), LINE)
-    s.fill(s.poly([(51, 27, 1), (60, 30.4, 1), (57, 32, 1), (52, 30.4, 1)], False), '#ffffff')
-    s.dots([(56, 29), (56, 30)], '#c23f1a')
-    s.fill(s.stroke([(46, 23), (54, 24), (63, 28)], 2.2, 1), '#7d1f16')
-    s.dots([(80, 28), (81, 28)], LINE)
-    return s
-
-
-def rong_dot():
-    """Đốt thân hoả long, 44x44, xoay lúc chạy (hướng phải)."""
-    s = Sprite(44, 44)
-    rp = ramp('#7d1f16', '#b53a1a', '#e8752a', '#ffb547', '#ffe89a')
-    s.part(s.poly([(4, 13, 1), (16, 2), (12, 12), (26, 3), (23, 13), (36, 6), (32, 16)], False), rp, None, base=.8, vol=0)
-    s.part(s.ell(22, 24, 18, 13), rp, LINE, base=.5, vol=1.5)
-    for x in (10, 17, 24, 31):
-        s.fill(s.stroke([(x, 16), (x + 4, 21), (x, 27)], 1), '#8f2a16')
-    s.fill(s.stroke([(7, 31), (22, 34), (37, 31)], 2.4), '#ffe89a')
+def kiem_quang(i, n=8):
+    """Cột sáng vàng lục của Kiếm Quang, 84x230, đáy y=222. Khung 0 loé mảnh, 1-3 bung to, sau đó tan thành sợi."""
+    s = Sprite(84, 230)
+    x, y = np.meshgrid(np.arange(84) + .5, np.arange(230) + .5)
+    w = [10, 30, 26, 22, 16, 11, 6, 3][i]
+    dx = np.abs(x - 42)
+    day = np.hypot((x - 42) / 38, (y - 212) / 13)              # vệt sáng loang trên sàn
+    for k, c in zip((1, .74, .5), LUC[1:4]):
+        s.fill(day < k * min(1, .5 + i * .3) * (1 if i < 6 else .6), c)
+    soc = noise(84, 230, 5, 60, 11 + i, 2) if i > 2 else np.ones((230, 84))
+    than = (y < 214) & (soc > (.18 + i * .055 if i > 2 else 0))
+    for k, c in zip((1, .78, .52, .28), LUC[1:]):
+        s.fill((dx < w * k * (.94 + .06 * np.sin(y * .16 + i * 2))) & than, c)
+    for j in range(16):                                        # tàn sáng bốc lên
+        p = (j * .37 + i * .09) % 1
+        s.dots([(42 + math.sin(j * 2.4) * (14 + i * 3), 214 - p * 190), (42 + math.sin(j * 2.4) * (14 + i * 3), 215 - p * 190)], LUC[3 if j % 2 else 2])
     return s
 
 
@@ -213,46 +94,32 @@ def bt(ten):
     S = lambda pts, w, c, w2=None: s.fill(s.stroke(pts, w, w2), c)
     if ten == 'kiem':
         S([(6, 22), (22, 6)], 5, KIEM[1], 2); S([(7, 21), (22, 6)], 2.6, KIEM[4], 1); S([(5, 15), (13, 23)], 2.6, '#e2b95a'); S([(3, 25), (7, 21)], 3, '#c08a2c')
-    elif ten == 'chuong':
-        ban_tay(s, 13, 16, .42, NGOC, (1, 1, 1))
-    elif ten == 'cau-ngoc':
-        for r, c in ((9, NGOC[1]), (7.4, NGOC[2]), (5, NGOC[3]), (2.6, NGOC[4])):
-            s.fill(s.ell(17, 14, r, r), c)
-        for y, a in ((8, 5), (14, 1), (20, 4)):
-            S([(a, y), (a + 7, y)], 2, NGOC[2], 1)
-    elif ten == 'gay':
-        S([(5, 24), (18, 10)], 3.6, '#6e4329'); S([(6, 23), (18, 10)], 1.4, '#c98a4a')
-        for r, c in ((7, LUA[1]), (5, LUA[2]), (3, LUA[3]), (1.4, LUA[4])):
-            s.fill(s.poly([(20, 1 + 7 - r, 1), (20 + r, 9), (20, 9 + r), (20 - r, 9)]), c)
+    elif ten == 'hu-chieu':
+        S([(6, 22), (22, 6)], 7, '#5a2a9c', 4); S([(6, 22), (22, 6)], 4.4, '#b06cff', 2); S([(8, 20), (21, 7)], 1.6, '#f0dcff'); S([(5, 15), (13, 23)], 2.6, '#e2b95a'); S([(3, 25), (7, 21)], 3, '#c08a2c')
     elif ten == 'tram-nguyet':
         a = s.ell(8, 14, 15, 13) & ~s.ell(2, 14, 15, 16)
-        vien_sang(s, a, ['#8c1420', '#ff3b38', '#ffb0a0', '#ffffff'], (1, 1, 1))
-    elif ten == 'thuan-tram':
-        S([(2, 24), (26, 4)], 5, KIEM[1], 1); S([(4, 22.6), (25, 5)], 2.4, KIEM[4], 1)
-        for d in (0, 5):
-            S([(2 + d, 12), (11 + d, 5)], 1.4, KIEM[2]); S([(14 + d, 24), (22 + d, 17)], 1.4, KIEM[2])
+        vien_sang(s, a, DO_TRANG, (1, 1, 1))
+    elif ten == 'hoi-phong':                               # hai cánh gió đỏ cuộn quanh tâm
+        for q in (0, math.pi):
+            for w, c in ((6.5, DO_TRANG[0]), (4.4, DO_TRANG[1]), (1.8, DO_TRANG[3])):
+                S([(14 + math.cos(q + u) * (12 - u * 2.1), 14 + math.sin(q + u) * (12 - u * 2.1)) for u in np.linspace(0, 3.4, 12)], w, c, 1)
+    elif ten == 'kiem-quang':                              # kiếm cắm xuống giữa vòng sáng
+        for a, c in ((12, LUC[1]), (9, LUC[2])):
+            s.fill(s.ell(14, 22, a, a * .38) & ~s.ell(14, 22, a - 1.6, a * .38 - 1.2), c)
+        S([(14, 0), (14, 20)], 8, LUC[1]); S([(14, 0), (14, 20)], 5, LUC[2])
+        S([(14, 6), (14, 23)], 3.6, KIEM[1], 1.4); S([(14, 6), (14, 22)], 1.6, KIEM[4], 1); S([(9.6, 7), (18.4, 7)], 2.2, '#c08a2c'); S([(14, 2), (14, 6)], 2.4, '#26346e')
     elif ten == 'van-kiem':
         for x, y in ((7, 3), (14, 8), (21, 3), (10, 14), (18, 14)):
             S([(x, y - 2), (x, y + 10)], 3.6, KIEM[1], 1.4); S([(x, y - 1), (x, y + 9)], 1.4, KIEM[4]); S([(x - 2.6, y), (x + 2.6, y)], 1.6, '#e2b95a')
-    elif ten == 'linh-dang':
-        rp = ramp('#28503a', '#3f7a52', '#66a868', '#a5d989')
-        for q, w in (([(8, 27), (5, 18), (10, 11), (6, 4)], 5), ([(20, 27), (24, 19), (18, 12), (22, 5)], 5), ([(14, 27), (11, 18), (16, 10), (14, 1)], 6)):
-            s.part(s.stroke(q, w, 1), rp, '#12241a', base=.7)
-    elif ten == 'dai-thu-an':
-        ban_tay(s, 13, 17, .5, NGOC, (1, 1, 2)); S([(1, 26.4), (27, 26.4)], 2, NGOC[3])
-    elif ten == 'hoa-cau':
-        im = cau_lua(1).px[4:30, 8:52]
-        s.px[2:28][:, :28] = np.asarray(Image.fromarray(im).resize((28, 26), 0))
-    elif ten == 'hoa-tru':
-        im = Image.fromarray(tru_lua(3).px[20:130, 4:56]).resize((28, 28), 0)
-        s.px[:] = np.asarray(im)
-    elif ten == 'hoa-long':
-        s.px[3:25] = np.asarray(Image.fromarray(rong_dau(1).px[0:66, 8:92]).resize((28, 22), Image.BOX))
-        s.px[..., 3] = np.where(s.px[..., 3] > 120, 255, 0)
     elif ten in ('do', 'ne'):                              # hai biểu tượng 24x24 lấy từ bộ giao diện chung
         s.px[2:26, 2:26] = np.asarray(Image.open(Path(__file__).parent / 'bieu-tuong' / f'{ten}.png').convert('RGBA'))
-    elif ten == 'nhay':
-        S([(6, 14), (14, 5), (22, 14)], 4, '#d6b083'); S([(6, 14), (14, 5), (22, 14)], 1.8, '#fff6e0'); S([(8, 22), (14, 15), (20, 22)], 3, '#927266')
+    elif ten == 'vong-dat':
+        for a, c in ((13, '#5fffc0'), (8, '#5fffc0')):
+            s.fill(s.ell(14, 14, a, a * .66) & ~s.ell(14, 14, a - 1.8, a * .66 - 1.6), c)
+        s.fill(s.ell(14, 14, 3.4, 2.4), '#d8fff0')
+    elif ten == 'thien-kiep':
+        for w, c in ((7, '#6a4fd0'), (4.4, '#c9b8ff'), (2, '#ffffff')):
+            S([(17, 1), (9, 13), (17, 14), (10, 27)], w, c, 1)
     elif ten == 'dot-mach':
         m = s.poly([(14, 1, 1), (19, 10), (22, 17), (20, 24), (14, 27), (8, 24), (6, 17), (9, 10)])
         vien_sang(s, m, ['#5e1a24', '#b3262c', '#e8433a'], (1, 2))
@@ -260,7 +127,8 @@ def bt(ten):
     return s
 
 
-BT = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'tram-nguyet', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach']
+# thứ tự này phải khớp với BTS trong js/main.js
+BT = ['kiem', 'hu-chieu', 'do', 'ne', 'tram-nguyet', 'hoi-phong', 'kiem-quang', 'van-kiem', 'dot-mach', 'vong-dat', 'thien-kiep']
 
 
 def tua(txt, size, ten):
@@ -288,14 +156,9 @@ def luu(fr, ten):
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    luu([dai_thu_an(i) for i in range(4)], 'dai-thu-an')
-    luu([day_leo(i) for i in range(8)], 'linh-dang')
-    luu([tru_lua(i) for i in range(8)], 'hoa-tru')
-    luu([rong_dau(i) for i in range(2)], 'rong-dau')
-    luu([rong_dot()], 'rong-dot')
+    luu([kiem_quang(i) for i in range(8)], 'kiem-quang')
     luu([phi_kiem()], 'phi-kiem')
-    for t, c in (('ngoc', NGOC), ('lua', LUA), ('kiem', KIEM)):
-        luu([no(i, c) for i in range(7)], f'no-{t}')
+    luu([no(i, KIEM) for i in range(7)], 'no-kiem')
     luu([cham(i) for i in range(5)], 'cham')
     luu([bt(t) for t in BT], 'bieu-tuong')
     tua('Sinh Tử  Đài', 62, 'tua')

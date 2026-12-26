@@ -8,7 +8,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const kep = (v, a, b) => v < a ? a : v > b ? b : v;
 
 const DS_MAP = ['vuc', 'dai', 'tran', 'may', 'cong', 'nguoi-xem', 'co-sinh', 'co-tu', 'trong', 'den-long', 'bia-sinh', 'bia-tu', 'dinh', 'lua-lon', 'binh-khi', 'cot-den', 'tru-xich', 'xich', 'coc'];
-const DS_CHIEU = ['dai-thu-an', 'linh-dang', 'hoa-tru', 'rong-dau', 'rong-dot', 'phi-kiem', 'no-ngoc', 'no-lua', 'no-kiem', 'cham', 'bieu-tuong', 'chu-chien', 'chu-thang', 'chu-bai', 'tua'];
+const DS_CHIEU = ['phi-kiem', 'kiem-quang', 'no-kiem', 'cham', 'bieu-tuong', 'chu-chien', 'chu-thang', 'chu-bai', 'tua'];
 
 function taiHinh(tienDo) {
   const ds = [];

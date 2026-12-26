@@ -5,8 +5,8 @@
   let VW = 960, VH = 540, HW = 480, HH = 270, tl = 2, ongNho = .8, xoay = false, rong = 0, cao = 0;
   const camUng = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   const luu = (() => { try { return JSON.parse(localStorage.getItem('sinhtudai') || '{}'); } catch { return {}; } })();
-  const cd = Object.assign({ a: 'thieu-nien', b: 'kiem-khach', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true }, luu);
-  if (!NV[cd.a]) cd.a = 'thieu-nien'; if (!NV[cd.b]) cd.b = 'kiem-khach'; if (!Dau.BAC[cd.bac]) cd.bac = 'vua';
+  const cd = Object.assign({ a: 'kiem-khach', b: 'thieu-nien', pa: 'kiem-tong', pb: 'kiem-tong', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true }, luu);
+  for (const [k, m] of [['a', 'kiem-khach'], ['b', 'thieu-nien']]) { if (!HINH[cd[k]]) cd[k] = m; if (!PHAI[cd['p' + k]]) cd['p' + k] = 'kiem-tong'; } if (!Dau.BAC[cd.bac]) cd.bac = 'vua';
   const ghi = () => { try { localStorage.setItem('sinhtudai', JSON.stringify(cd)); } catch { /* trình duyệt chặn lưu thì thôi */ } };
   Dau.it.rung = cd.rung; Dau.it.chop = cd.chop; Am.dat(cd.tieng);
 
@@ -46,7 +46,7 @@
   function thaHet() { Object.assign(vao, { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false, giu: false }); ngam = null; Dau.nhamXem = null; $('huy').hidden = true; document.querySelectorAll('.n.bam').forEach(e => e.classList.remove('bam')); datCan(0, 0); }
 
   function vaoTran(tap) {
-    Dau.batDau({ a: cd.a, b: cd.b, bac: cd.bac, tap });
+    Dau.batDau({ a: cd.a, b: cd.b, pa: cd.pa, pb: cd.pb, bac: cd.bac, tap });
     che = 'dau'; dangTam = false; hienKet = 0; tap ? canh = null : canh = { t: 0 }; cam = 0; camY = tap ? 0 : -290; ong = 1; sat = 0;
     if (tap) { Dau.tha(); $('bunhin').textContent = KIEU_TAP[0]; }
     dungNut(); mo(null);
@@ -55,7 +55,7 @@
   const KIEU_TAP = ['Bù nhìn: đứng yên', 'Bù nhìn: đỡ đòn', 'Bù nhìn: đánh lại'];
   $('bunhin').onclick = () => { Dau.tap.kieu = (Dau.tap.kieu + 1) % 3; $('bunhin').textContent = KIEU_TAP[Dau.tap.kieu]; Am.phat('bam'); };
 
-  function vongXem() { Dau.batDau({ a: cd.a, b: cd.b, bac: 'vua', xem: true }); Dau.a.x = -96; Dau.b.x = 96; }
+  function vongXem() { Dau.batDau({ a: cd.a, b: cd.b, pa: cd.pa, pb: cd.pb, bac: 'vua', xem: true }); Dau.a.x = -96; Dau.b.x = 96; }
 
   // ---- cắt cảnh mở trận, liền mạch sang điều khiển
   function buocCanh(dt) {
@@ -79,14 +79,15 @@
   }
 
   // ---- nút bấm
-  const BTS = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'tram-nguyet', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach'], NHAM = ['c1', 'c2', 'tuyet'];
+  const BTS = ['kiem', 'hu-chieu', 'do', 'ne', 'tram-nguyet', 'hoi-phong', 'kiem-quang', 'van-kiem', 'dot-mach', 'vong-dat', 'thien-kiep'], NHAM = ['c1', 'c2', 'c3', 'tuyet'];
+  document.documentElement.style.setProperty('--sobt', BTS.length);
   let nutEl = {};
   function dungNut() {
-    const d = NV[cd.a], pc = document.body.classList.contains('may-tinh');
+    const d = PHAI[cd.pa], pc = document.body.classList.contains('may-tinh');
     // [phím, x từ phải, y từ dưới, cỡ, biểu tượng, chữ trên bàn phím]; đơn vị là 1% chiều cao sân
-    // Màn cảm ứng: Đánh ở góc, Né và Đỡ ôm sát, chiêu vòng ngoài, tuyệt kỹ trên cùng (theo The Hidden Ones, Where Winds Meet)
-    const ds = pc ? [['danh', 88, 9, 13, d.danh, 'J'], ['do', 73, 9, 13, 'do', 'K'], ['ne', 58, 9, 13, 'ne', 'L'], ['c1', 43, 9, 12, d.c1.bt, 'U'], ['c2', 30, 9, 12, d.c2.bt, 'I'], ['bi', 17, 9, 12, 'dot-mach', 'O'], ['tuyet', 0, 9, 14, d.tuyet.bt, 'P']]
-      : [['danh', 20.5, 18.5, 23, d.danh], ['ne', 44, 19, 15.5, 'ne'], ['do', 34.5, 38, 15.5, 'do'], ['c1', 61, 18.5, 13.4, d.c1.bt], ['c2', 57.5, 34.5, 13.4, d.c2.bt], ['bi', 49, 49, 13.4, 'dot-mach'], ['tuyet', 32, 57.5, 15, d.tuyet.bt]];
+    // Màn cảm ứng: Đánh ở góc, Né và Đỡ ôm sát, bốn chiêu thành một cung vòng ngoài; Đốt Mạch nhỏ, nằm riêng sát mép
+    const ds = pc ? [['danh', 97, 9, 13, d.danh, 'J'], ['do', 82.5, 9, 13, 'do', 'K'], ['ne', 68, 9, 13, 'ne', 'L'], ['c1', 53.5, 9, 12, d.c1.bt, 'U'], ['c2', 40.5, 9, 12, d.c2.bt, 'I'], ['c3', 27.5, 9, 12, d.c3.bt, 'O'], ['tuyet', 13, 9, 14, d.tuyet.bt, 'P'], ['bi', -4, 9, 10, 'dot-mach', 'H']]
+      : [['danh', 20.5, 18.5, 23, d.danh], ['ne', 44, 19, 15.5, 'ne'], ['do', 34.5, 38, 15.5, 'do'], ['c1', 61, 18.5, 13.4, d.c1.bt], ['c2', 57.5, 35, 13.4, d.c2.bt], ['c3', 48.5, 49.5, 13.4, d.c3.bt], ['tuyet', 32, 58, 15, d.tuyet.bt], ['bi', 11.5, 47, 11, 'dot-mach']];
     const VIEN = { danh: '#f0c25a', do: '#7fe0bd', ne: '#7db8f5', bi: '#e0555a', tuyet: '#ff9a5c' };
     $('nut').innerHTML = ''; nutEl = {};
     for (const [k, x, y, s, bt, phim] of ds) {
@@ -149,7 +150,7 @@
   addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 
-  const PHIM = { KeyJ: 'danh', KeyK: 'do', KeyL: 'ne', KeyU: 'c1', KeyI: 'c2', KeyO: 'bi', KeyP: 'tuyet', Space: 'ne', KeyQ: 'c1', KeyE: 'c2', KeyR: 'bi', KeyF: 'tuyet' };
+  const PHIM = { KeyJ: 'danh', KeyK: 'do', KeyL: 'ne', KeyU: 'c1', KeyI: 'c2', KeyO: 'c3', KeyP: 'tuyet', KeyH: 'bi', Space: 'ne', KeyQ: 'c1', KeyE: 'c2', KeyR: 'c3', KeyF: 'tuyet', KeyC: 'bi' };
   const DI = { KeyA: 'trai', ArrowLeft: 'trai', KeyD: 'phai', ArrowRight: 'phai', KeyW: 'len', ArrowUp: 'len', KeyS: 'xuong', ArrowDown: 'xuong' };
   // chuột trên máy tính: trỏ để nhắm chiêu, trái đánh, phải đỡ
   const viTri = e => { const [x, y] = diem(e), k = Math.min(rong / VW, cao / VH) * ong; return [(x - rong / 2) / k + cam, ((y - cao / 2) / k + camY) / K]; };
@@ -163,7 +164,7 @@
     if (che !== 'dau' || dangTam) return;
     if (canh) { e.preventDefault(); return ketCanh(); }
     if (DI[e.code]) vao[DI[e.code]] = 1;
-    else if (PHIM[e.code]) { if ('JKLUIOP'.includes(e.code.slice(3))) chuot = null; bam(PHIM[e.code]); nutEl[PHIM[e.code]]?.classList.add('bam'); } else return;
+    else if (PHIM[e.code]) { if ('JKLUIOPH'.includes(e.code.slice(3))) chuot = null; bam(PHIM[e.code]); nutEl[PHIM[e.code]]?.classList.add('bam'); } else return;
     if (!Dau.ketThuc) e.preventDefault();
   });
   addEventListener('keyup', e => {
@@ -195,31 +196,29 @@
   });
   $('vao').onclick = () => vaoTran(false);
 
-  let chonDich = false;                                   // chạm lần đầu chọn mình, lần sau chọn đối thủ
   function veThe() {
-    const o = $('the'); o.innerHTML = '';
-    for (const [k, d] of Object.entries(NV)) {
-      const b = document.createElement('button'); b.className = 'the' + (k === cd.b ? ' ladich' : ''); b.setAttribute('aria-pressed', k === cd.a);
-      b.innerHTML = `<canvas width="60" height="124"></canvas><div><b></b><span></span><span><em></em></span></div>`;
-      b.querySelector('b').textContent = d.ten; b.querySelectorAll('span')[0].textContent = d.ta; b.querySelector('em').textContent = `${d.c1.ten}, ${d.c2.ten}, ${d.tuyet.ten}`;
-      if (k === cd.a) b.insertAdjacentHTML('beforeend', '<i class="ban">Bạn</i>'); if (k === cd.b) b.insertAdjacentHTML('beforeend', '<i class="dich">Địch</i>');
-      b.onclick = () => { if (chonDich) cd.b = k; else cd.a = k; chonDich = !chonDich; ghi(); Am.phat('bam'); vongXem(); veThe(); };
-      b.dataset.nv = k; o.append(b);
+    const d = PHAI[cd.pa], ten = Object.keys(HINH);
+    for (const b of document.querySelectorAll('.nguoi')) {
+      const k = b.dataset.ai; b.querySelector('b').textContent = 'Đổi hình';
+      b.onclick = () => { cd[k] = ten[(ten.indexOf(cd[k]) + 1) % ten.length]; ghi(); Am.phat('bam'); vongXem(); veThe(); };
     }
-    const n = $('bac'); n.innerHTML = '';
-    for (const [k, v] of Object.entries(Dau.BAC)) { const b = document.createElement('button'); b.textContent = v.ten; b.setAttribute('aria-pressed', k === cd.bac); b.onclick = () => { cd.bac = k; ghi(); Am.phat('bam'); veThe(); }; n.append(b); }
-    $('vao').textContent = chonDich ? 'Chọn đối thủ, hoặc vào trận' : 'Vào trận';
+    const nut = (o, ds, dang, bam) => { o.innerHTML = ''; for (const [k, s, khoa] of ds) { const b = document.createElement('button'); b.textContent = s; b.disabled = !!khoa; b.setAttribute('aria-pressed', k === dang); b.onclick = () => { bam(k); ghi(); Am.phat('bam'); veThe(); }; o.append(b); } };
+    nut($('dsphai'), [...Object.entries(PHAI).map(([k, v]) => [k, v.ten]), ...PHAI_SAU.map(s => [s, s + ' (sắp làm)', 1])], cd.pa, k => { cd.pa = k; vongXem(); });
+    nut($('bac'), Object.entries(Dau.BAC).map(([k, v]) => [k, v.ten]), cd.bac, k => { cd.bac = k; });
+    $('phaita').textContent = d.ta;
+    $('dschieu').innerHTML = [...['c1', 'c2', 'c3', 'tuyet'].map(k => d[k]), { bt: 'kiem', ...d.noiTai }].map(c => `<div><span class="bt" style="--i:${BTS.indexOf(c.bt)}"></span><span><b>${c.ten}</b>: ${c.ta}.</span></div>`).join('');
   }
   function veTheDong(t) {
-    document.querySelectorAll('.the canvas').forEach(c => { const x = c.getContext('2d'), k = c.parentElement.dataset.nv, b = BO_HINH.nhan_vat[k].dong_tac.dung; x.clearRect(0, 0, 60, 124); Dau.veDang(x, k, 'dung', Math.floor(t * b.fps) % b.so_khung, Math.PI / 2, 30, 116); });
+    document.querySelectorAll('.nguoi canvas').forEach(c => { const x = c.getContext('2d'), k = cd[c.parentElement.dataset.ai], b = BO_HINH.nhan_vat[k].dong_tac.dung; x.clearRect(0, 0, 60, 124); Dau.veDang(x, k, 'dung', Math.floor(t * b.fps) % b.so_khung, Math.PI / 2, 30, 116); });
   }
   function veCach() {
-    const pc = document.body.classList.contains('may-tinh');
-    const ds = [['kiem', 'Đánh', 'J hoặc chuột trái', 'chạm liên tiếp ra chuỗi 3 đòn, tự quay về phía địch'], ['chuong', 'Hư chiêu', 'giữ', 'giữ nút đánh, viền tím, chậm nhưng phá thế đỡ'],
+    const pc = document.body.classList.contains('may-tinh'), d = PHAI[cd.pa];
+    const ds = [['kiem', 'Đánh', 'J hoặc chuột trái', 'chạm liên tiếp ra chuỗi 3 đòn, tự quay về phía địch'], ['hu-chieu', 'Hư chiêu', 'giữ', 'giữ nút đánh, viền tím, chậm nhưng phá thế đỡ'],
       ['do', 'Đỡ', 'K hoặc chuột phải', 'địch viền màu hệ là đánh thật, đỡ được; bấm lúc vạch vào ô vàng là đỡ hoàn mỹ'], ['ne', 'Né', 'L hoặc Space', 'địch viền tím là hư chiêu, hãy né hoặc đánh ngắt; mỗi lần né tốn một vạch thể lực'],
-      ['tram-nguyet', 'Hai chiêu', 'U I hoặc Q E', pc ? 'trỏ chuột để nhắm, tốn linh lực' : 'chạm là tự nhắm, giữ rồi kéo để tự chọn hướng'], ['van-kiem', 'Tuyệt kỹ', 'P hoặc F', 'dùng khi thanh vàng đầy, đánh và chịu đòn đều tích'],
-      ['dot-mach', BI.ten, 'O hoặc R', `đổi ${BI.mau} máu lấy đầy linh lực và đòn mạnh hơn ${BI.dai} giây`], ['hoa-tru', 'Hình trên sàn', '', 'đỏ viền đứt là của địch, xanh ngọc viền liền là của bạn, đầy màu là đòn nổ'],
-      ['hoa-long', 'Thiên kiếp', '', `sau ${Dau.GIO_KIEP} giây sét đánh ngoài vòng tím, vòng thu nhỏ dần`]];
+      ['tram-nguyet', 'Ba chiêu', 'U I O hoặc Q E R', pc ? 'trỏ chuột để nhắm, tốn linh lực' : 'chạm là tự nhắm, giữ rồi kéo để tự chọn hướng'], ['van-kiem', 'Tuyệt kỹ', 'P hoặc F', 'dùng khi thanh vàng đầy, đánh và chịu đòn đều tích'],
+      ['kiem', d.noiTai.ten, '', d.noiTai.ta + ', hiện thành kiếm nhỏ sau vai'],
+      ['dot-mach', BI.ten, 'H hoặc C', `đổi ${BI.mau} máu lấy đầy linh lực và đòn mạnh hơn ${BI.dai} giây`], ['vong-dat', 'Hình trên sàn', '', 'đỏ viền đứt là của địch, xanh ngọc viền liền là của bạn, đầy màu là đòn nổ'],
+      ['thien-kiep', 'Thiên kiếp', '', `sau ${Dau.GIO_KIEP} giây sét đánh ngoài vòng tím, vòng thu nhỏ dần`]];
     $('bangcach').innerHTML = ds.map(([i, a, p, t]) => `<div><span class="bt" style="--i:${BTS.indexOf(i)}"></span><span><b>${a}</b>${pc && p ? ` <u>${p}</u>` : ''}: ${t}.</span></div>`).join('');
   }
 
@@ -237,7 +236,8 @@
     const thap = f.mau < 250, m = f.mau > 0 ? Math.max(1, p(f.mau)) : 0;
     neo(y, m, 10, thap ? '#d8343a' : f.phe ? '#c8452f' : '#3fae7a'); neo(y, m, 3, thap ? '#ff7a6a' : f.phe ? '#f0805a' : '#8fe8b4'); neo(y + 8, m, 2, thap ? '#8c1f26' : f.phe ? '#8c2a20' : '#22765a');
     o(x0, y + 13, w * .72 + 4, 6, '#1a0c12'); o(x0 + 2, y + 14, f.linh / 100 * w * .72, 4, '#4aa3e8'); o(x0 + 2, y + 14, f.linh / 100 * w * .72, 1, '#b8e4ff');
-    for (const n of [f.d.c1.linh, f.d.c2.linh]) o(x0 + 2 + n / 100 * w * .72, y + 14, 1, 4, '#1a0c12');
+    for (const n of new Set([f.d.c1.linh, f.d.c2.linh, f.d.c3.linh])) o(x0 + 2 + n / 100 * w * .72, y + 14, 1, 4, '#1a0c12');
+    if (f.d.noiTai) for (let i = 0; i < f.d.noiTai.toiDa; i++) { o(x0 + w * .5 + 9 + i * 11, y + 20, 9, 5, '#1a0c12'); o(x0 + w * .5 + 10 + i * 11, y + 21, 7, 3, i < f.y ? '#d6eeff' : '#3a4460'); }   // số tầng nội tại
     const day = f.tuyet >= 100;
     o(x0, y + 20, w * .5 + 4, 5, '#1a0c12'); o(x0 + 2, y + 21, f.tuyet / 100 * w * .5, 3, day && Math.floor(gioChay * 8) % 2 ? '#fff6c8' : '#ffb93c');
     if (f.thu < 99) { o(x0 + w * .72 + 8, y + 13, w * .28 - 6, 5, '#1a0c12'); o(x0 + w * .72 + 9, y + 14, f.thu / 100 * (w * .28 - 8), 3, f.thu < 35 ? '#ff6a5a' : '#d9c79a'); }
@@ -257,7 +257,7 @@
       else viet(hg, 'Tập chiêu', HW / 2, 8, '#ffcf6a', { canh: .5 });
       const k = Dau.canhTuyet;
       if (k) {                                             // dải tên tuyệt kỹ
-        const u = kep(k.t / .14, 0, 1), y = HH - 74, p = k.f.phe; hg.globalAlpha = .82; hg.fillStyle = '#12060c'; hg.fillRect(p ? HW - HW * u : 0, y, Math.round(HW * u), 38); hg.globalAlpha = 1;
+        const u = kep(k.t / .14, 0, 1), y = HH - (document.body.classList.contains('may-tinh') ? 96 : 74), p = k.f.phe; hg.globalAlpha = .82; hg.fillStyle = '#12060c'; hg.fillRect(p ? HW - HW * u : 0, y, Math.round(HW * u), 38); hg.globalAlpha = 1;
         hg.fillStyle = k.f.d.mau; hg.fillRect(p ? HW - HW * u : 0, y, Math.round(HW * u), 1); hg.fillRect(p ? HW - HW * u : 0, y + 37, Math.round(HW * u), 1);
         viet(hg, k.f.d.tuyet.ten, HW * (document.body.classList.contains('may-tinh') ? .5 : .46) + (1 - u) * (p ? 80 : -80), y - 1, k.f.d.sang, { canh: .5, co: 32 });
       }
@@ -284,7 +284,7 @@
   function capNut() {
     const f = Dau.a;
     for (const [k, b] of Object.entries(nutEl)) {
-      const hoi = k === 'bi' ? f.hoi.bi / BI.hoi : k === 'c1' || k === 'c2' ? f.hoi[k] / f.d[k].hoi : k === 'ne' ? Math.max(0, 1 - f.suc) : k === 'tuyet' ? 1 - f.tuyet / 100 : 0;
+      const hoi = k === 'bi' ? f.hoi.bi / BI.hoi : f.d[k] && f.d[k].hoi ? f.hoi[k] / f.d[k].hoi : k === 'ne' ? Math.max(0, 1 - f.suc) : k === 'tuyet' ? 1 - f.tuyet / 100 : 0;
       const h = hoi.toFixed(2); if (b._h !== h) { b._h = h; b.style.setProperty('--h', h); }
       const so = f.hoi[k] > 0 && k !== 'ne' ? Math.ceil(f.hoi[k]) : ''; if (b._so !== so) { b._so = so; const e = b.querySelector('em'); if (e) e.textContent = so; }
       if (k === 'ne') { const n = Math.floor(f.suc); if (b._suc !== n) { b._suc = n; b.querySelectorAll('.suc b').forEach((e, j) => e.classList.toggle('co', j < n)); } b.classList.toggle('goi', nhip.ne); }
@@ -297,7 +297,7 @@
   function ketTran() {
     const thang = Dau.ketThuc.thang === Dau.a, A = Dau.a; hienKet = 1;
     $('ketchu').src = `hinh/chieu/chu-${thang ? 'thang' : 'bai'}.png`; $('ketchu').alt = thang ? 'Thắng' : 'Bại';
-    $('ketloi').textContent = thang ? `${Dau.b.d.ten} đã nằm lại trên Sinh Tử Đài.` : 'Đạo tâm chưa vững, luyện thêm rồi trở lại.';
+    $('ketloi').textContent = thang ? 'Đối thủ đã nằm lại trên Sinh Tử Đài.' : 'Đạo tâm chưa vững, luyện thêm rồi trở lại.';
     const s = Math.round(Dau.t); $('ketso').innerHTML = [['Thời gian', `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`], ['Liên kích dài nhất', A.chuoiMax], ['Đỡ hoàn mỹ', A.tk.do], ['Né đẹp', A.tk.ne]].map(([a, b]) => `<span>${a} <b>${b}</b></span>`).join('');
     Am.phat(thang ? 'thang' : 'khoaMau'); if (thang) { Map_.coVu(1); Am.phat('reo', 1.2); } mo('ket');
   }
