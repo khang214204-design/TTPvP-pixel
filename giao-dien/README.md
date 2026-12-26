@@ -37,14 +37,14 @@ Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang`
 
 ## Màn Nhiệm vụ và nút lúc đi map
 
-Trang ở `nhiem-vu/trang/`, bản thử 1, chờ duyệt.
+Trang ở `nhiem-vu/trang/`, màn Nhiệm vụ, mini map và bộ nút đã duyệt ngày 26/12/2026.
 
 - Đổi việc, bước, manh mối, phần thưởng thì chỉ sửa `nhiem-vu.js`. Chữ lấy từ truyện đã duyệt (`docs/cot-truyen`). Phần thưởng của "Người mua không lộ mặt" là tạm, truyện chưa ghi.
 - Phím: 1 2 3 đổi loại việc, mũi tên lên xuống đổi việc, Esc đóng bảng. Trên map: WASD đi, J đánh, Cách né, K đỡ, Q E R chiêu, F tuyệt chiêu, 1 uống thuốc, T nói chuyện, L mở Nhiệm vụ.
 - `mini-map.js` dùng được cho mọi khu: đưa ảnh thu nhỏ cả khu, cỡ khu, chỗ người chơi, người trong khu, cổng, đích và đường đi. Cách gọi ghi ở đầu tệp.
-- `di-map.css` và phần nút trong `di-map.js` để ghép vào trang đi thử của phần map. Cảnh trong `di-map.js` là một tấm phẳng của Thanh Hà thành, chỉ để thử; nút đánh và chiêu mới hiện tên.
-- Vẽ lại hình, chạy trong `nhiem-vu/ma-ve/`: `python3 cat_mau.py` (cắt từ ảnh mẫu, ghép tranh nhân vật), `node chup_khu.js <map/trung-chau/choi> <mã khu>` (ảnh thu nhỏ và dữ liệu một khu), `python3 lay_hinh_di.py <map/trung-chau/choi>` (người đi, ảnh đại diện, icon). Tranh nhân vật lấy từ thư mục chung của dự án, bản trong repo ở `nhan-vat/`.
-- Kiểm tra: `node thu/thu.js` (sáu cỡ màn, bấm đủ đường), `node thu/do.js` (máy chậm).
+- `di-map.css` và phần nút trong `di-map.js` để ghép vào trang đi thử của phần map. Cảnh trong `di-map.js` là một tấm phẳng của Thanh Hà thành, chỉ để thử; nút đánh và chiêu mới hiện tên. Lưới trong `khu-thanh.js` chỉ ghi chỗ chân bị chặn, còn `hinh/sau-thanh.webp` ghi hàng chân của vật đứng trước ở từng điểm để cột, mái nhà che người đúng chỗ.
+- Vẽ lại hình, chạy trong `nhiem-vu/ma-ve/`: `python3 cat_mau.py` (cắt từ ảnh mẫu, ghép tranh nhân vật), `node chup_khu.js <map/trung-chau/choi> <mã khu>` (ảnh thu nhỏ và dữ liệu một khu; `sau-thanh` ra PNG, đổi sang WebP không mất nét rồi xoá PNG), `python3 lay_hinh_di.py <map/trung-chau/choi>` (người đi, ảnh đại diện, icon). Tranh nhân vật lấy từ thư mục chung của dự án, bản trong repo ở `nhan-vat/`.
+- Kiểm tra: `node thu/thu.js` (sáu cỡ màn, bấm đủ đường), `node thu/di.js` (đi dọc đường lớn, ra sau từng cột), `node thu/do.js` (máy chậm).
 
 ## Khung màn ngang dùng chung
 

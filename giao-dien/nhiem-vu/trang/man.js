@@ -54,8 +54,8 @@ $('dong').onclick = dongLon; $('lon').onclick = e => { if (e.target.id === 'lon'
 
 // ---- Đi tới: đóng bảng, theo dõi việc này, người chơi tự đi tới đó. Nút quay lại chỉ đóng bảng.
 const viecTheo = () => { const v = Object.values(NHIEM_VU).flatMap(n => n.viec).find(x => x.id === theo), d = dangLam(v), q = [...KHU_THANH.nguoi, ...KHU_THANH.cong].find(n => n[0] === v.dich); return { ten: v.ten, buoc: d[0] + (d[2] > 1 ? ` (${d[1]}/${d[2]})` : ''), dich: q, gan: KHU_THANH.nguoi.includes(q) }; };
-window.thuMap = () => [map.ng.x, map.ng.y, ...viecTheo().dich.slice(1)]; // cho thu.js
 const map = DiMap({ khung, khu: KHU_THANH, coDich: viecTheo, moNhiemVu: moBang });
+window.thuMap = () => [map.ng.x, map.ng.y, ...viecTheo().dich.slice(1)]; thuMap.nguoi = map.ng; // cho các bài thử trong thu/
 function di() { theo = viec().id; veDs(); dongBang(true); }
 async function dongBang(tuDi) { $('bang').inert = true; const n = $('di'), t = n?.textContent, h = setTimeout(() => { if (n) n.textContent = 'Đang tải'; }, 150); await map.mo(tuDi === true); clearTimeout(h); if (n) n.textContent = t; khung.classList.add('di'); $('di-map').inert = false; }
 function moBang() { khung.classList.remove('di'); $('di-map').inert = true; $('bang').inert = false; map.dong(); soMo(); }
