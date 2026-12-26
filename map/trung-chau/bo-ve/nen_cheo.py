@@ -1,6 +1,7 @@
 """Vẽ nền góc chéo dùng chung mọi khu: gạch, đá lát, cỏ, đất, nước, bờ. Toạ độ sàn u (xuống phải), v (xuống trái):
 X = u - v + CX, Y = (u + v) / 2 + CY."""
 from cheo import *
+import os
 GACH = ramp('#4a3c3e', '#665455', '#85716e', '#9c8982', '#b09e94', '#c5b4a6', '#d8c9b8'); GACH2 = ramp('#444240', '#5f5c57', '#7c786f', '#949085', '#aba697', '#c2bca9', '#d6d0bc')
 LAT = ramp('#5a5652', '#7a756c', '#9a9486', '#b3ac9a', '#c8c1ac', '#dbd4be', '#ebe5d0'); CO3 = ramp('#1f3d33', '#2b5539', '#3c7040', '#558b48', '#76a655', '#9cc068', '#c2d680'); DATT = ramp('#4a3630', '#6b4f3e', '#8c6a4c', '#a9855c', '#c2a072', '#d6b98a')
 NUOC = ramp('#14304e', '#1b4266', '#25557c', '#336c92', '#4a88a8', '#78aebe', '#b4d8d8'); DABO = ramp('#2c2f38', '#454a52', '#626870', '#838889', '#a4a69f')
@@ -53,7 +54,33 @@ class Nen:
         n = d < 0; h = s.v - v0; b = n & (h < bo); r = np.floor(h / 13); s.to(DABO, .34 + s.n4 * .2 + (bam(np.floor((s.u + r * 23) / 46), r) - .5) * .2, b); s.toi(b & (((h % 13) < 1.6) | (((s.u + r * 23) % 46) < 1.8)), .6); s.px[b & (h > bo - 9 + s.n4 * 14 + s.n3 * 8)] = CO3[1]
         m = n & ~b; sau = np.clip((h - bo) / 260, 0, 1) * np.clip((u1 - s.u) / 200, 0, 1); s.to(NUOC, .62 - sau * .34 + s.n1 * .2 + s.n2 * .10, m); s.px[m & (np.abs((s.v + s.n2 * 90 + s.n3 * 24) % 74 - 2) < 1.5) & (s.n3 > .02) & (np.sin(s.u * .02 + s.n2 * 9) > -.1)] = NUOC[5]
         s.px[m & (h < bo + 4)] = NUOC[5]; s.toi(m & (h >= bo + 4) & (h < bo + 26), .78); s.toi(m & (s.u > u1 - 14), .72); s.ke[n] = False; return m
+    def co_day(s, m=None):
+        """Cỏ xanh dày của làng quê, phủ cả mặt đất."""
+        m = np.ones((s.H, s.W), bool) if m is None else m; s.to(CO, .50 + s.n1 * .5 + s.n2 * .55 + s.n3 * .42 + s.n4 * .32, m); s.ke[m] = False
+    def duong(s, d, rp=None, toi=.60):
+        """Đường đất mòn nơi d < 0 (d đã cộng nhiễu), mép cỏ sậm và gờ đất."""
+        rp = DAT if rp is None else rp; q = (d < 9) & (d >= 0); s.to(CO, .24 + s.n3 * .6 + s.n4 * .4, q); m = d < 0; s.to(rp, toi + s.n2 * .35 + s.n3 * .55 + s.n4 * .5 - np.clip((d + 26) / 26, 0, 1) * .26 + np.where((d < -4) & (d > -9), .12, 0), m); s.px[(d < 2) & (d > -2.5)] = DAT[0]; s.ke[m] = False
+    def dan_(s, g, X, Y):
+        """Dán một hình nhỏ có nền trong lên nền, góc trên trái (X, Y)."""
+        a = np.array(g); h, w = a.shape[:2]; x0, y0, x1, y1 = max(0, X), max(0, Y), min(s.W, X + w), min(s.H, Y + h)
+        if x1 > x0 and y1 > y0: q = a[y0 - Y:y1 - Y, x0 - X:x1 - X]; m = q[..., 3] > 0; s.px[y0:y1, x0:x1][m] = q[m][:, :3]
+    def phien(s, X, Y, a, b, sd):
+        """Một phiến đá lót đường."""
+        q = Sprite(int(a * 2 + 8), int(b * 2 + 12)); rr = np.random.default_rng(sd); P = [(a + 4 + math.cos(t) * a * rr.uniform(.82, 1), b + 3 + math.sin(t) * b * rr.uniform(.82, 1)) for t in np.linspace(0, math.tau, 8)[:-1]]
+        q.fill(q.poly([(p, k + 4) for p, k in P]), '#4a3d44'); q.part(q.poly(P), LAT, '#4f4854', base=.72, vol=.9, tex=(noise(q.w, q.h, 9, 5, sd, 2) - .5) * .5); s.dan_(q.image(), int(X - a), int(Y - b))
+    def rai(s, r, co, dat=None, n=9000, soi=260):
+        """Rải bụi cỏ, hoa nơi co, sỏi nơi dat."""
+        C = [co_bui(i, t) for t in (-1, 0, 1) for i in range(8)]; F = [hoa(i, c) for i, c in enumerate(('#fbf4ea', '#f7c4cf', '#b9a6ec', '#fbf4ea', '#f6d35c', '#8fc4ee'))]; ds = []
+        for a, b in zip(r.uniform(0, s.W - 1, n), r.uniform(0, s.H - 1, n)):
+            i, j = int(b), int(a); q = s.n1[i, j] + s.n2[i, j]
+            if co[i, j] and r.uniform() < .42 + s.n2[i, j] * 1.5 + s.n1[i, j]: t = 2 if q > .12 else 0 if q < -.12 else int(r.integers(0, 3)); ds.append((b, a, C[t * 8 + int(r.integers(8))] if r.uniform() > .13 or s.n3[i, j] < .02 else F[int(np.clip((s.n2[i, j] + .5) * 6, 0, 5))]))
+        for b, a, g in sorted(ds, key=lambda t: t[0]): s.dan_(g, int(a - 15), int(b - 23))
+        if dat is not None:
+            S = [da_tang(int(q), i)[0] for i, q in enumerate((12, 15, 18, 22))]; y, x = np.nonzero(dat)
+            for i in r.permutation(len(y))[:soi]: s.dan_(S[int(r.integers(4) * r.uniform())], int(x[i]), int(y[i]))
+    def khom_hoa(s, r, X, Y, c, n=17):
+        F = [hoa(i, k) for i, k in enumerate(('#fbf4ea', '#f7c4cf', '#b9a6ec', '#fbf4ea', '#f6d35c', '#8fc4ee'))]; C = [co_bui(i, 1) for i in range(8)]
+        for a, b in sorted(zip(r.normal(X, 34, n), r.normal(Y, 15, n)), key=lambda t: t[1]): s.dan_(F[c] if r.uniform() > .2 else C[int(r.integers(8))], int(a), int(b))
     def luu(s, o=None):
         os.makedirs('ra', exist_ok=True); Image.fromarray(s.px).save('ra/nen0.png'); np.savez('ra/nhieu.npz', n3=s.n3, n4=s.n4)
         if o is not None: np.save('ra/o.npy', o[4::8, 4::8])
-import os

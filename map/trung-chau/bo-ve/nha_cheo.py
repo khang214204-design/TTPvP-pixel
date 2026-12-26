@@ -1,5 +1,5 @@
-"""Nhà cửa Thành lớn nhìn chéo, dựng bằng bộ cheo.py. Mỗi hàm trả về Khoi có gốc ở giữa chân nhà."""
-import sys; sys.path.insert(0, '../../bo-ve')
+"""Nhà cửa, đồ vật nhìn chéo dùng chung mọi khu, dựng bằng bộ cheo.py. Mỗi hàm trả về Khoi có gốc ở giữa chân nhà."""
+import sys
 from cheo import *
 TUONG_DA = ramp('#4a4450', '#6a6468', '#8a837f', '#a89f94', '#c4baa8', '#dcd3bf')
 g_go = lambda b=.5, **o: vl('go', GO, b, **o)

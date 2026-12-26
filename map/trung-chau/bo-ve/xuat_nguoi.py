@@ -9,4 +9,4 @@ for ten, v in json.load(open(f'{D}/di-map.json'))['nhan_vat'].items():
     for i, dang in enumerate(('dung', 'di', 'chay')):
         for j, h in enumerate(('xuong', 'ngang', 'len')): im.paste(Image.open(f"{D}/{v[dang]['huong'][h]}").convert('RGBA'), (0, (i * 3 + j) * 176))
     im.save(f'../choi/nguoi/ao/{ten}.webp', lossless=True, method=4)
-for ten in ('ban-rong', 'chu-tuu-quan', 'tan-tu', 'tho-ren', 'dau-gia', 'ngoai-mon', 'truong-lao', 'chan-truyen', 'tap-dich'): Image.open(f'{N}/{ten}.png').convert('RGBA').save(f'../choi/nguoi/npc/{ten}.webp', lossless=True)
+for ten in ('ban-rong', 'chu-tuu-quan', 'tan-tu', 'tho-ren', 'dau-gia', 'ngoai-mon', 'truong-lao', 'chan-truyen', 'tap-dich', 'to-van-nuong', 'khuong-bach-nien', 'chu-thu-dien', 'luc-tieu-man'): Image.open(f'{N}/{ten}.png').convert('RGBA').save(f'../choi/nguoi/npc/{ten}.webp', lossless=True)

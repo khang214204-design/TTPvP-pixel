@@ -65,10 +65,10 @@ async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] ==
 addEventListener('doiphai', e => { if (ng.ao !== e.detail) macAo(e.detail).catch(console.error); }); // áo và bộ chiêu luôn cùng một phái; áo chưa có chiêu thì ẩn nút chiêu
 $('ao').onclick = () => macAo(Chung.AO[(Chung.AO.findIndex(a => a[0] === ng.ao) + 1) % Chung.AO.length][0]).catch(console.error);
 $('khu').onclick = () => qua({ canh: S.sang });
-$('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong').catch(console.error); qua({ canh: 'lang', den: [2208, 1310], huong: 'len' }); }; // tới thẳng chỗ hình nộm, mặc sẵn áo có bộ chiêu
+$('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong').catch(console.error); qua({ canh: 'lang', den: CANH.lang.sanTap, huong: 'len' }); }; // tới thẳng chỗ hình nộm, mặc sẵn áo có bộ chiêu
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
-  if (luu.h >= 0) Buoi.h = luu.h; await window.Chieu?.mo('chieu/'); await macAo(luu.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'thanh', luu); ngang.khi = doCo; doCo();
+  if (luu.h >= 0) Buoi.h = luu.h; await window.Chieu?.mo('chieu/'); await macAo(luu.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'lang', luu); ngang.khi = doCo; doCo();
   window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao }));
   window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
 }

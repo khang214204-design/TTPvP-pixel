@@ -1,7 +1,12 @@
-// Khu 1, Làng.
-CANH.lang = taoCanh({
-  ten: 'Làng', duong: 've/lang/', gioi: [36, 96, 2772, 1456], batDau: [2208, 1310], sang: 'ruong', hinhNom: [[2208, 1190], [2090, 1210], [2326, 1210]],
-  cua: [{ o: [1290, 0, 1480, 112], canh: 'ruong', den: [1606, 1716], huong: 'len' }],
-  loiRa: [[1384, 150, 130, 'Lối lên Ruộng bậc thang'], [2740, 890, 110, 'Lối ra Phường thị biên (chưa vẽ)']],
-  noi: [['Giếng làng', 1386, 880, 250], ['Nhà mình', 555, 690, 260], ['Nhà trưởng làng', 2240, 690, 300], ['Nhà thuốc', 655, 1250, 260], ['Sân tập', 2230, 1200, 330], ['Cổng làng', 1384, 290, 170]],
-});
+// Khu 1, Làng (Vãn Hòa thôn), góc chéo. Toạ độ sàn u (xuống phải), v (xuống trái), gốc ở giếng.
+CANH.lang = (() => {
+  const P = (u, v) => [u - v + 1750, (u + v) / 2 + 1060];
+  return taoCanh({
+    ten: 'Vãn Hòa thôn', duong: 've/lang/', gioi: [36, 96, 3570, 2160], batDau: P(110, 150), sang: 'ruong', tam: 760,
+    sanTap: [1910, 1735], hinhNom: [[1910, 1590], [1785, 1625], [2035, 1625]],
+    cua: [{ o: [3410, 100, 3600, 280], canh: 'ruong', den: [1606, 1716], huong: 'len' }],
+    loiRa: [[...P(0, -1520), 170, 'Lối lên Ruộng bậc thang'], [...P(1560, 50), 170, 'Lối ra Phường thị biên (chưa vẽ)']],
+    nguoi: [['to-van-nuong', 'Tô Vân Nương', ...P(-520, -190)], ['khuong-bach-nien', 'Khương Bách Niên', ...P(-140, 700)], ['chu-thu-dien', 'Chu Thủ Điền', ...P(750, -385)], ['luc-tieu-man', 'Lục Tiểu Mãn', ...P(-70, 215)]],
+    noi: [['Giếng làng', ...P(0, 0), 250], ['Nhà mình', ...P(-560, -190), 260], ['Nhà trưởng làng', ...P(800, -400), 300], ['Nhà thuốc', ...P(-140, 640), 240], ['Sân tập', ...P(680, 520), 330], ['Cổng làng', ...P(0, -720), 190], ['Chuồng gà', ...P(-1040, -340), 130], ['Lều trâu', ...P(-1010, -110), 130], ['Vườn rau', ...P(-900, 160), 190]],
+  });
+})();

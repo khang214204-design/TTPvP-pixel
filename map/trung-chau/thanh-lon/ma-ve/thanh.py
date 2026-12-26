@@ -1,26 +1,9 @@
 """Đặt nhà cửa, đồ vật Thành lớn góc chéo rồi đóng gói. Chạy nen_thanh.py trước."""
 import sys; sys.path.insert(0, '../../bo-ve')
-from khu import *
+from dat_cheo import *
 from nha_cheo import *
 from nen_thanh import W, H, CX, CY, U0, U1, V0, V1, DAY, HO, HAO, SAN_HOC, SAN_KHO
-o = np.load('ra/o.npy').copy(); yy, xx = np.mgrid[:o.shape[0], :o.shape[1]] * 8. + 4; KH = {}
-XY = lambda u, v: (u - v + CX, (u + v) / 2 + CY)
-def khoi(ten, f, u, v, *a, dy=0, chan=True, guong=False, noi=7, **k):
-    """guong: soi gương, vật chạy theo u thành chạy theo v."""
-    q = (f.__name__, repr(a), repr(sorted(k.items())), guong)
-    if q not in KH: KH[q] = dung(f, a, k, guong)
-    for p in dat_khoi(ten, KH[q], *XY(u, v), dy):
-        if not chan: continue
-        m = np.ones(o.shape, bool); c = np.mean(p, 0)
-        for (x0, y0), (x1, y1) in zip(p, p[1:] + p[:1]): n = np.array([y1 - y0, x0 - x1]); n = n / np.hypot(*n); n = n if np.dot(n, np.subtract(c, (x0, y0))) > 0 else -n; m &= (xx - x0) * n[0] + (yy - y0) * n[1] > -noi
-        o[m] = True
-def dung(f, a, k, guong):
-    if not guong: return f(*a, **k)
-    cu = Khoi.__init__
-    def moi(s, w, h, ox=None, oy=None): cu(s, w, h, None if ox is None else w - ox, oy); s.guong = True
-    Khoi.__init__ = moi
-    try: return f(*a, **k)
-    finally: Khoi.__init__ = cu
+o = np.load('ra/o.npy').copy(); yy, xx = np.mgrid[:o.shape[0], :o.shape[1]] * 8. + 4; mo_khu(o, CX, CY)
 TR, NG = 196, 126          # tường sau cao, tường trước thấp để không che phố
 def dai_tuong(a0, a1, dat, L=400):
     n = max(1, round((a1 - a0) / L)); b = round((a1 - a0) / n)
@@ -73,6 +56,5 @@ while n < 74:           # ngoài thành: rừng thưa
     if U0 - 90 < u < U1 + 190 and V0 - 90 < v < HAO[1] + 60 or abs(u) < 230 and abs(v) > V1 or abs(v) < 230 and abs(u) > U1 or HAO[0] - 60 < v < HAO[1] + 60 or any(math.hypot(x - a, (y - b) * 2) < 170 for a, b in dat_): n += .02; continue
     i = int(n); dat_.append((x, y)); dcay(x, y, *[(200, 250), (240, 290), (180, 220)][i % 3], ['xanh', 'gia', 'xanh', 'vang', 'dao'][i % 5], 3 + i % 3); n += 1
 for i, (u, v) in enumerate(((-1000, -640), (-700, -760), (-1090, -690), (240, -840), (460, -850), (900, -720), (1090, -640), (1090, -330), (-1060, 700), (-860, 860), (-420, 880), (330, 900), (820, 880), (1080, 780), (600, 560), (1040, 860))): x, y = XY(u, v); dbui(x, y, [70, 90, 80][i % 3], [50, 62, 56][i % 3], ['xanh', 'gia'][i % 2], 3 + i % 3, [None, '#f4b4bd', None, '#fbf4ea'][i % 4])
-q = [''.join('#' if c else '.' for c in h) for h in o]
-dong_goi(W, H, dict(o=q, nuoc=[[HO[0], HO[1] + 22, HO[2], HO[3]], [-2000, HAO[0] + 32, 1900, HAO[1]]], tam=[CX, CY]), RW=3000, nua=2)
+dong_goi(W, H, dict(o=luoi_o(), nuoc=[[HO[0], HO[1] + 22, HO[2], HO[3]], [-2000, HAO[0] + 32, 1900, HAO[1]]], tam=[CX, CY]), RW=3000, nua=2)
 if __name__ == '__main__': Image.open('ra/xem.png').resize((2048, 1200), 1).save('/tmp/cheo/x.png')
