@@ -9,16 +9,16 @@ window.Chieu = (() => {
   // ---------------------------------------------------------------- người
   const [toC, tq] = Chung.vai(208, 176);
   const huong = a => { const c = Math.cos(a), s = Math.sin(a) * K; return Math.abs(c) > Math.abs(s) * .9 ? ['ngang', c < 0] : [s > 0 ? 'xuong' : 'len', false]; };
-  function veHinh(q, x, y, h, lat, dt, i, mau, a = 1) { // mau: tô đặc một màu, dùng cho viền và bóng lướt
-    const im = HINH[phai]?.[h]; if (!im) return; const [hang, so] = HANG[dt], sx = kep(Math.floor(i), 0, so - 1) * 208; let nguon = im, ox = sx, oy = hang * 176;
+  function veHinh(q, x, y, h, lat, dt, i, mau, a = 1) { // mau: tô đặc một màu, dùng cho viền và bóng lướt. Quay trái có hình riêng để vũ khí vẫn ở tay phải
+    const im = HINH[phai]?.[lat ? 'trai' : h]; if (!im) return; const [hang, so] = HANG[dt], sx = kep(Math.floor(i), 0, so - 1) * 208; let nguon = im, ox = sx, oy = hang * 176;
     if (mau) { tq.globalCompositeOperation = 'copy'; tq.drawImage(im, sx, oy, 208, 176, 0, 0, 208, 176); tq.globalCompositeOperation = 'source-in'; tq.fillStyle = mau; tq.fillRect(0, 0, 208, 176); nguon = toC; ox = oy = 0; }
-    q.save(); q.globalAlpha *= a; q.translate(x, y); if (lat) q.scale(-1, 1); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, 208, 176, dx - 104, dy - 144, 208, 176); q.restore();
+    q.save(); q.globalAlpha *= a; q.translate(x, y); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, 208, 176, dx - 104, dy - 144, 208, 176); q.restore();
   }
   Chung.veNguoi = (q, x = Math.round(ng.x), y = Math.round(ng.y)) => {
     if (!san || n.tat || !HINH[phai]) return veCu(q, x, y); const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
     if (n.vien) veHinh(q, x, y, h, lat, dt, i, n.vien); veHinh(q, x, y, h, lat, dt, i);
   };
-  const moPhai = async p => { if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len'].map(h => Chung.anh(`${goc}nguoi/${p}-${h}.webp`))); HINH[p] = { xuong: ds[0], ngang: ds[1], len: ds[2] }; } };
+  const moPhai = async p => { if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); } };
 
   // ---------------------------------------------------------------- hình nộm rơm
   const NOMC = {};
@@ -51,10 +51,10 @@ window.Chieu = (() => {
   const vuong = (x, y, a, b, rx, ry) => { const d = (u, v) => ((u - a) / rx) ** 2 + ((v - b) / ry) ** 2, t = d(x, y); return t < 1 && t < d(ng.x, ng.y); }; // đang đứng lọt bên trong thì vẫn bước ra được
 
   // ---------------------------------------------------------------- nhắm và ra chiêu
-  const cuaPhai = () => BC.PHAI[phai].chieu, ngam = k => k === 4 ? { h: 'quat', r: 78, nua: 1 } : cuaPhai()[k].ngam;
+  const cuaPhai = () => BC.PHAI[phai].chieu, ngam = k => k === 4 ? BC.THUONG[phai][0].ngam : cuaPhai()[k].ngam;
   const xaD = d => Math.hypot(d.x - ng.x, (d.y - ng.y) / K), gan = () => NOM.filter(d => d.hien > .5 && xaD(d) < 8 * O).sort((a, b) => xaD(a) - xaD(b))[0];
   function tung(k, a, diem) { // không có góc thì tự nhắm mục tiêu gần nhất, không có ai thì đánh theo hướng đang nhìn
-    if (!san || n.tat) return; if (a === undefined) { const d = gan(), m = ngam(k), tam = (m.xa || m.dai || m.r || 0) + (k === 4 ? 60 : 2 * O); if (d && xaD(d) < tam) { a = Math.atan2((d.y - ng.y) / K, d.x - ng.x); diem = { x: d.x, y: d.y }; } else a = n.goc; }
+    if (!san || n.tat) return; if (a === undefined) { const d = gan(), m = ngam(k), tam = (m.xa || m.dai || m.r || 0) + (k === 4 ? (phai === 'kiem-tong' ? 60 : 24) : 2 * O); if (d && xaD(d) < tam) { a = Math.atan2((d.y - ng.y) / K, d.x - ng.x); diem = { x: d.x, y: d.y }; } else a = n.goc; }
     return BC.tung(phai, k, n, a, diem);
   }
   const theoKeo = (k, dx, dy, tam = 52) => { const a = Math.atan2(dy / K, dx), m = ngam(k), xa = (m.xa || 0) * Math.min(1, Math.hypot(dx, dy) / tam); return [a, { x: ng.x + Math.cos(a) * xa, y: ng.y + Math.sin(a) * xa * K }]; };

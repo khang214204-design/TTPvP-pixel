@@ -7,7 +7,7 @@ Kiếm tông, Đan tông, Nho môn: mỗi phái 3 chiêu, 1 tuyệt kỹ và đ�
 | `bo-chieu.js` | Luật và hiệu ứng của 12 chiêu, `taoBoChieu({ K, kiem, chan, dich })`. Không phụ thuộc trang nào. `K` là độ dẹt của sàn: 0,5 cho map góc chéo, 0,48 cho trận góc thẳng |
 | `choi-chieu.js` | Gắn vào trang đi thử: người có động tác đánh, hình nộm, nút bấm, tự nhắm. Tạo ra `window.Chieu` |
 | `chieu.css` | Nút |
-| `nguoi/` | Người ba phái, ba hướng. Khung 208x176, chân ở (104, 144), mỗi hàng một động tác: dung, chay, danh1, danh2, danh3, dam, phep, tuyet. Đây là ba người mẫu dùng tạm |
+| `nguoi/` | Người ba phái: xuong, len, ngang (quay phải), trai (vẽ riêng để vũ khí vẫn ở tay phải, không lật hình). Xuất hướng trái: `nhan-vat/ma-ve/xuat_trai.py`. Khung 208x176, chân ở (104, 144), mỗi hàng một động tác: dung, chay, danh1, danh2, danh3, dam, phep, tuyet. Đây là ba người mẫu dùng tạm |
 
 ## Trong trang đi thử
 
@@ -16,6 +16,16 @@ Trang ở `map/trung-chau/choi/` đã ghép sẵn và giữ một bản chép c�
 Khu nào có hình nộm thì ghi `hinhNom: [[x, y], ...]` trong `canh-*.js` (toạ độ chân). Khu không ghi thì vẫn ra chiêu được, chỉ không có ai để đánh. `Chieu.tat(true)` ẩn nút khi áo đang mặc chưa có bộ chiêu; đổi phái thì trang nhận sự kiện `doiphai`.
 
 Các lớp vẽ trong `canh.js`: `veDat` ngay sau bóng, `vatDung` xếp chung hàng với vật theo chân, `veDen` ghi vào bản đồ sáng, `veSang` sau cùng để ban đêm không làm tối chiêu.
+
+## Đánh thường
+
+| Phái | Vũ khí | Tầm | Ba nhát |
+|---|---|---|---|
+| Kiếm tông | Kiếm | Khoảng 1,5 ô | Chém liền ba nhát, nhanh nhất |
+| Đan tông | Trượng hồ lô | 3,5 ô | Hai cầu lửa; nhát ba dộng trượng, có người ở gần thì lửa quét quanh mình 2 ô, không thì cầu lửa lớn |
+| Nho môn | Bút | 6 ô | Hai nét mực bay; nhát ba là hai nét chéo. Chậm nhất, mỗi nhát nhẹ hơn |
+
+Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.
 
 ## Bấm
 
