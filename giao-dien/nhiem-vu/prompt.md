@@ -18,7 +18,7 @@ Background: the same village seen from above in crisp pixel art, daytime, darken
 Interface:
 - Top left: round back button, then a hexagonal title plate. Top right: a hexagonal plate for the days left, with three small paper lanterns, two lit and one gone dark.
 - Left panel: three category tabs, the first one active in gold. Below them a list of quest rows, each with a round icon medallion on the left. The first row is selected and glows gold. Under a thin divider, two dimmer rows for quests not accepted yet.
-- Right panel, upper part: empty space for the quest title and two lines of story, then three objective rows with small diamond markers, the second one filled in gold as completed. On the right side of this area stands a half-body anime portrait of the old village elder from Image 1, grave expression, fading softly into the panel at the bottom.
+- Right panel, upper part: empty space for the quest title and two lines of story, then three objective rows with small diamond markers, the second one filled in gold as completed. On the right side of this area stands a half-body anime portrait of the grey-haired village chief in a brown robe from Image 1, grave expression, fading softly into the panel at the bottom.
 - Right panel, middle: a row of four clue cards made of aged rice paper with a red thread and a small wax seal. The first shows a white porcelain medicine bottle with thin black smoke, the second shows a beast paw print in mud. The last two are undiscovered: dark cards with a faint ink cloud.
 - Right panel, bottom: four reward slots with small pixel art items (spirit stones, a scroll, a pill bottle, a talisman), and one large gold action button at the lower right.
 

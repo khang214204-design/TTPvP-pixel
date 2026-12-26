@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id), man = $('man'), g = man.getContext(
 const NHIP = { chu: 26, phay: 130, cham: 260, doi: 1100, moiChu: 34 }; // mili giây: mỗi chữ cái, nghỉ ở dấu phẩy, dấu chấm; tự chạy thì chờ thêm
 let VW = 0, VH = 0, z = 1, cx = 0, cy = 0, cu = 0, moVe = false;
 let hang = [], dong = null, dangHien = 0, dangGo = false, hen = 0, tuChay = false, daNoi = [], dangNoi = false, chiSo = 0; const [nen, ng] = Chung.vai();
-const MAT = {}, CD = { 'truong-lang': 'cd-trai', 'nguoi-choi': 'cd-phai' }; let truocMat = 0;
+const MAT = {}, CD = { 'chu-thu-dien': 'cd-trai', 'nguoi-choi': 'cd-phai' }; let truocMat = 0;
 
 // ---- cảnh phía sau: khu Làng, máy quay đứng yên giữa hai người
 function doCo() {

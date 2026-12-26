@@ -31,9 +31,9 @@ Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang`
 - Chạm hoặc bấm chuột (Enter, phím cách) để hiện hết câu, lần nữa để sang câu kế. Khi có câu trả lời: chạm thẳng, hoặc phím 1 2 3, mũi tên lên xuống rồi Enter.
 - Ba nút tròn: xem lại lời đã nói (H), tự chạy (A), bỏ qua tới chỗ chọn (S).
 - Đổi lời hay nét mặt thì chỉ sửa `hoi-thoai/trang/loi-thoai.js`: `net` là nét mặt người nói (một dãy thì mỗi câu đổi một nét), `kia` là nét mặt người nghe. Lời lấy từ cảnh 5 của phần cốt truyện, hai câu đầu sửa nhẹ cho hợp cảnh hai người.
-- Nét mặt do `hoi-thoai/trang/net-mat.js` vẽ. Thêm NPC mới: chạy một bản của `ma-ve/tach_mat.py` để tách mày khỏi tranh, rồi ghi chỗ mắt, mày, miệng vào `BO`. Nét mặt người chơi lấy từ bộ chân dung bằng `ma-ve/chan_dung_nguoi_choi.js`.
+- Nét mặt do `hoi-thoai/trang/net-mat.js` vẽ. Thêm NPC mới: chép tranh nửa người vào `mau/npc/`, thêm một mục chỉ chỗ mắt, mày, miệng trong `ma-ve/chan_dung_npc.py` rồi chạy lại. Nét mặt người chơi lấy từ bộ chân dung bằng `ma-ve/chan_dung_nguoi_choi.js`.
 - Cảnh giếng làng dùng chung mã và hình của khu Làng (`map/trung-chau/lang/choi`): `buoi.js`, `chung.js`, `canh-lang.js`, `ve/` là bản chép, sửa ở bên map rồi chép lại.
-- Chân dung thôn trưởng Chu Thủ Điền cắt từ ảnh mẫu `mau/anh-mau.webp` bằng `ma-ve/chan_dung.py`, rồi chạy `ma-ve/tach_mat.py`. Hai người pixel vẽ bằng `ma-ve/nguoi.py`. Chân dung người chơi trong game thật vẽ theo lựa chọn ở màn Tạo nhân vật.
+- Chân dung thôn trưởng Chu Thủ Điền lấy từ bộ nhân vật cốt truyện đã duyệt (`nhan-vat/npc`). Ảnh mẫu `mau/anh-mau.webp` chỉ còn dùng cho bố cục. Hai người pixel vẽ bằng `ma-ve/nguoi.py`. Chân dung người chơi trong game thật vẽ theo lựa chọn ở màn Tạo nhân vật.
 
 ## Khung màn ngang dùng chung
 

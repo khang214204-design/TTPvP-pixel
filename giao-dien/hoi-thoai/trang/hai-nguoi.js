@@ -1,6 +1,6 @@
 // Hai người đứng nói chuyện bên giếng. Thay cách vẽ người của khu Làng, phải nạp trước canh-lang.js.
 {
-const HAI = [['truong-lang', 1320, false], ['nguoi-choi', 1454, true]], HINH = {}, { ng } = Chung;
+const HAI = [['chu-thu-dien', 1320, false], ['nguoi-choi', 1454, true]], HINH = {}, { ng } = Chung;
 ng.x = 1386; ng.y = 1012;
 Chung.moNguoi = () => Promise.all(HAI.map(async ([ten]) => { HINH[ten] = await Chung.anh(ten + '.webp'); }));
 Chung.anNguoi = false; // bật lên khi chụp cảnh nền không có người
