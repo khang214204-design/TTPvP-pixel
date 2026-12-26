@@ -25,6 +25,23 @@ Hung thủ là **thầy thuốc của làng**, người hiền nhất và từng
 
 Tra nhanh trên mạng thì chưa thấy nhân vật nổi tiếng nào trùng tên. Trước khi phát hành vẫn nên tra kỹ lại.
 
+### Mã hình dùng trong từng cảnh
+
+Hình pixel và tranh nửa người đã duyệt, mã lấy từ `npc.json` và `duong-khang.json` của phần nhân vật.
+
+| Nhân vật | Lúc nào | Mã hình |
+| --- | --- | --- |
+| Khương Bách Niên | Làng, cảnh 2 và 5 | `khuong-bach-nien` |
+| Khương Bách Niên | Làng, lúc chia tay ở cổng bắc | `khuong-bach-nien-1` |
+| Khương Bách Niên | Về Làng sau khu Ruộng | `khuong-bach-nien-2` |
+| Khương Bách Niên | Về Làng sau khu Thành lớn | `khuong-bach-nien-3` |
+| Lục Tiểu Mãn | Làng, cảnh 1 | `luc-tieu-man` |
+| Lục Tiểu Mãn | Từ cảnh 4 ở Làng trở đi | `luc-tieu-man-gia` |
+| Tô Vân Nương | Mọi cảnh | `to-van-nuong` |
+| Chu Thủ Điền | Mọi cảnh | `chu-thu-dien` |
+| Ông giữ ruộng | Khu Ruộng | `ong-giu-ruong` |
+| Đương Khang | Trùm ở khu Ruộng, rồi bản nhỏ đi theo | `duong-khang`, bản `to`, rồi bản `nho` |
+
 ## Đi qua từng khu ở Trung Châu
 
 Mỗi khu cho một manh mối, đi theo đúng bố cục Trung Châu đã duyệt.
