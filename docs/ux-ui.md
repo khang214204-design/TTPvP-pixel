@@ -1,6 +1,6 @@
 # UX/UI cho game tu tiên pixel
 
-*Cập nhật 25/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/55czexpvEUa24yVKr93Jfg).*
+*Cập nhật 26/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/55czexpvEUa24yVKr93Jfg).*
 
 Game nhìn chếch từ trên xuống, nhân vật đi được mọi hướng. Lúc đánh chỉ có cụm nút và thanh máu, còn mọi bảng tu luyện nằm ngoài trận. Tài liệu này bổ sung phần giao diện mà [Hệ thống tu luyện](he-thong-tu-luyen.md) và [Sổ tay ý tưởng](so-tay-y-tuong.md) chưa có.
 
@@ -131,6 +131,23 @@ Mỗi màn trả lời một câu hỏi của người chơi và chỉ có một
 ![Màn vào game](anh/ux-ui/1-vao-game.png)
 
 Nhân vật đang chơi đứng bên trái, nút Vào game màu đỏ bên phải. Tắt âm nằm ngay ngoài vì nhiều người mở web ở chỗ đông.
+
+### Tạo nhân vật
+
+![Màn tạo nhân vật: nhân vật đứng trên đài đá bên trái, năm mục chọn bên phải](anh/ux-ui/12-tao-nhan-vat.png)
+
+Người chơi đi qua năm mục: Tộc, Dáng (giới tính và tuổi), Mặt, Tóc, Tên. Bấm thử được ở [Tạo nhân vật, bản thử](https://claude.ai/artifact/HGTUKCPT4KeTZeyzu5z8qw). Kiểu tu, môn phái và vũ khí không nằm ở đây vì đã chốt là chọn trong lúc chơi.
+
+| Mẫu | Thấy ở đâu | Đưa vào game mình |
+| --- | --- | --- |
+| Nhân vật đứng lớn, xoay và phóng gần được. Chỉ một nút đỏ, tên dài 2 đến 14 chữ. | [Tàn Đăng Vấn Tiên](https://play.tandangvantien.com) (mở xem trực tiếp) | Giữ cách bày này, thêm nút Xem gần. Xoay thì chờ hình mặt lưng của mọi kiểu tóc. |
+| Mỗi lựa chọn có một câu giải thích, nút ngẫu nhiên nằm ngay đầu. | [Vô Định Tiên Đồ](https://play.voidpathgrown.workers.dev) (mở xem trực tiếp) | Mỗi tộc ghi điểm mạnh, điểm yếu, quê nhà. |
+| Chọn giới tính, chọn một mặt mẫu rồi mới chỉnh. | Where Winds Meet ([mẫu mặt và chỉnh mặt](https://allthings.how/where-winds-meet-character-presets-and-smart-creation-tools-explained)) | Năm mặt mẫu cho mỗi giới, sau đó chỉnh từng phần. |
+| Nút ngẫu nhiên nằm dưới chân nhân vật, đặt tên sau cùng. | Tiếu Ngạo Giang Hồ ([giới thiệu tạo nhân vật](https://news.17173.com/z/xajh/content/2013-03-04/20130304161111930.shtml)) | Giống vậy, thêm nút Hoàn tác để không mất mặt vừa ý. |
+| Ô chọn hiện chính nhân vật đang mặc món đó. Màu là các ô có sẵn, không dùng thanh kéo. | [Bài về màn tạo nhân vật pixel trên điện thoại](https://blakecrosley.com/blog/pixel-art-characters-on-iphone) | Mọi ô mặt và tóc đều vẽ đúng người đang tạo. |
+| Khí vận lúc tạo nhân vật là ngẫu nhiên, có người bấm lại hàng trăm lần để được loại hiếm. | Quỷ Cốc Bát Hoang ([hướng dẫn](https://www.3dmgame.com/gl/3824864_3.html)) | Không làm: ngoại hình không cộng sức mạnh, để đấu 1v1 công bằng. |
+
+Có hình sẵn cho 5 trong 12 tộc: Nhân, Hồ, Ma, Giao nhân, Linh. Áo vải thô trong hình là áo tạm cho người chưa vào phái.
 
 ### Sảnh
 
