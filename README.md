@@ -12,7 +12,7 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Tộc, phái, kiểu tu](docs/toc-phai-kieu-tu.md): tộc, môn phái, kiểu tu, vũ khí, xuất thân, tương khắc
 - [Bộ chiêu các phái](docs/bo-chieu-cac-phai.md): khung đấu 1v1 nhìn từ trên xuống, bộ chiêu của 16 phái, thứ tự nên làm
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
-- Cốt truyện chương 1: [dàn ý](docs/cot-truyen/chuong-1-dan-y.md), [lời thoại mở đầu ở Làng](docs/cot-truyen/chuong-1-mo-dau.md), [lời thoại ở Ruộng bậc thang](docs/cot-truyen/chuong-1-ruong-bac-thang.md), [lời thoại ở Thành lớn](docs/cot-truyen/chuong-1-thanh-lon.md), [lời thoại ở Sơn môn](docs/cot-truyen/chuong-1-son-mon.md) và [đoạn kết](docs/cot-truyen/chuong-1-ket.md) đã duyệt, [mở đầu theo tộc và tuổi](docs/cot-truyen/chuong-1-toc-va-tuoi.md) là bản thử
+- Cốt truyện chương 1: [dàn ý](docs/cot-truyen/chuong-1-dan-y.md), [lời thoại mở đầu ở Làng](docs/cot-truyen/chuong-1-mo-dau.md), [lời thoại ở Ruộng bậc thang](docs/cot-truyen/chuong-1-ruong-bac-thang.md), [lời thoại ở Thành lớn](docs/cot-truyen/chuong-1-thanh-lon.md), [lời thoại ở Sơn môn](docs/cot-truyen/chuong-1-son-mon.md) và [đoạn kết](docs/cot-truyen/chuong-1-ket.md) đã duyệt, [mở đầu theo tộc và tuổi](docs/cot-truyen/chuong-1-toc-va-tuoi.md) chờ duyệt lời thoại
 
 ## Map
 
