@@ -1,4 +1,4 @@
-// Đi thử trong khu: đi lại, máy quay, đồng hồ, nút bấm. Chỉ nạp cách làm cảnh đang xem.
+// Đi thử trong khu: đi lại, máy quay, đồng hồ, nút bấm. Chỉ nạp khu đang đứng.
 {
 const $ = id => document.getElementById(id), man = $('man'), g = man.getContext('2d', { alpha: false }), { ng } = Chung;
 let S, VW = 0, VH = 0, toan = false, tg = 0, cu = 0, noi = '', ghi = '', dangMo = false;
@@ -48,17 +48,16 @@ khung.addEventListener('pointerup', thaCan); khung.addEventListener('pointercanc
 $('buoi').append(...Buoi.TEN.map(b => { const n = document.createElement('button'); n.textContent = b.ten; n.dataset.ma = b.ma; n.onclick = () => Buoi.sang(b.ma); return n; }));
 $('tua').onclick = () => { Buoi.nhanh = !Buoi.nhanh; $('tua').setAttribute('aria-pressed', Buoi.nhanh); };
 $('toan').onclick = () => { toan = !toan; thaCan(); $('toan').setAttribute('aria-pressed', toan); };
-$('canh').onclick = () => sangCanh(S === CANH.anh ? 've' : 'anh').catch(loi);
 
 async function sangCanh(ma, luu) {
   if (dangMo) return; dangMo = true; const m = CANH[ma]; if (!daMo.has(ma)) { $('tai').hidden = false; try { await m.mo(); daMo.add(ma); } finally { dangMo = false; } }
   S = m; dangMo = false; Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = 'xuong'; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
-  $('canh').textContent = m.ten; $('tai').hidden = true; noi = null; theo(1);
+  $('tai').hidden = true; noi = null; theo(1);
 }
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được làng, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
-  if (luu.h >= 0) Buoi.h = luu.h; await Chung.moNguoi(); doCo(); await sangCanh(luu.c === 've' ? 've' : 'anh', luu); ngang.khi = doCo; doCo();
-  window.claude?.hot?.snapshot?.(() => ({ x: ng.x, y: ng.y, h: Buoi.h, c: S === CANH.ve ? 've' : 'anh' }));
+  if (luu.h >= 0) Buoi.h = luu.h; await Chung.moNguoi(); doCo(); await sangCanh('lang', luu); ngang.khi = doCo; doCo();
+  window.claude?.hot?.snapshot?.(() => ({ x: ng.x, y: ng.y, h: Buoi.h }));
   window.Lang = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
 }
 const bat = d => mo(d || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);

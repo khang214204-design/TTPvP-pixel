@@ -1,8 +1,8 @@
-// Khu dựng từ hình vẽ bằng mã: nền, bóng, các vật xếp theo hàng trước sau; ban đêm nhân màu trời rồi thắp đèn.
-CANH.ve = (() => {
+// Khu Làng, dựng từ hình vẽ bằng mã: nền, bóng, các vật xếp theo hàng trước sau; ban đêm nhân màu trời rồi thắp đèn.
+CANH.lang = (() => {
   const { vai, VUNG, QUANG, ng, anh, veNguoi, nhay } = Chung, HINH = {}, [sangC, sg] = vai(), [denC, dg] = vai(); // sangC: phần tự sáng; denC: bản đồ sáng nhỏ bằng 1/4
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng']), LUA = [26, 40];
-  const o = { ten: 'Cảnh: vẽ lại', batDau: [1386, 1010], loiRa: [[1384, 120, 150, 'Lối ra Ruộng bậc thang (chưa vẽ)'], [2740, 890, 110, 'Lối ra Phường thị biên (chưa vẽ)']], noi: [['Giếng làng', 1386, 880, 250], ['Nhà mình', 555, 690, 260], ['Nhà trưởng làng', 2240, 690, 300], ['Nhà thuốc', 655, 1250, 260], ['Sân tập', 2230, 1200, 330], ['Cổng làng', 1384, 290, 170]] }; let L, tgG = 0;
+  const o = { batDau: [1386, 1010], loiRa: [[1384, 120, 150, 'Lối ra Ruộng bậc thang (chưa vẽ)'], [2740, 890, 110, 'Lối ra Phường thị biên (chưa vẽ)']], noi: [['Giếng làng', 1386, 880, 250], ['Nhà mình', 555, 690, 260], ['Nhà trưởng làng', 2240, 690, 300], ['Nhà thuốc', 655, 1250, 260], ['Sân tập', 2230, 1200, 330], ['Cổng làng', 1384, 290, 170]] }; let L, tgG = 0;
   o.mo = async () => {
     [L] = await Promise.all([fetch('ve/lang.json').then(r => r.json()), ...['nen', 'bong', 'do', 'sang', 'lua'].map(async t => { HINH[t] = await anh(`ve/${t}.webp`); })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }

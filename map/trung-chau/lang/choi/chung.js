@@ -1,5 +1,5 @@
 // Đồ dùng chung cho mọi khu: bảng vẽ phụ, đốm đèn, đom đóm, khói, sương, và nhân vật.
-window.CANH = {}; // mỗi cách làm cảnh tự ghi tên vào đây: { mo(), chan(x, y), buoc(dt), ve(V) }
+window.CANH = {}; // mỗi khu tự ghi tên vào đây: { mo(), chan(x, y), buoc(dt), ve(V) }
 window.Chung = (() => {
   const vai = (w = 1, h = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   function dom(r, mau) { const [c, q] = vai(r * 2, r * 2), d = q.createRadialGradient(r, r, 0, r, r, r); for (const [k, a] of [[0, 1], [.25, .72], [.5, .34], [.75, .1], [1, 0]]) d.addColorStop(k, `rgba(${mau},${a})`); q.fillStyle = d; q.fillRect(0, 0, r * 2, r * 2); return c; }

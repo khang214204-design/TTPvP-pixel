@@ -20,9 +20,6 @@ window.Buoi = (() => {
     [20.6, [.40, .46, .74], [0, 0, 0], .35, 1, 0],
     [24, [.40, .46, .74], [0, 0, 0], .35, 1, 0],
   ];
-  // trộn ba ảnh ngày, chiều, đêm theo giờ
-  const ANH = [[0, 0, 0, 1], [4, 0, 0, 1], [5.6, .55, 0, .45], [7, 1, 0, 0], [15.4, 1, 0, 0], [17.2, 0, 1, 0], [18.4, 0, 1, 0], [20, 0, 0, 1], [24, 0, 0, 1]];
-  function anh(h) { let i = 0; while (ANH[i + 1][0] <= h && i < ANH.length - 2) i++; const a = ANH[i], c = ANH[i + 1], t = (h - a[0]) / (c[0] - a[0]); return { ngay: a[1] + (c[1] - a[1]) * t, chieu: a[2] + (c[2] - a[2]) * t, dem: a[3] + (c[3] - a[3]) * t }; }
   const tron = (a, b, t) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
   function troi(h) {
     let i = 0; while (MOC[i + 1][0] <= h && i < MOC.length - 2) i++;
@@ -30,7 +27,7 @@ window.Buoi = (() => {
     const [, mau, nang, bong, den, suong] = a.map((v, k) => tron(v, b[k], t));
     return { mau, nang, bong, den, suong };
   }
-  const o = { h: 10, nhanh: false, dich: null, TEN, troi, anh };
+  const o = { h: 10, nhanh: false, dich: null, TEN, troi };
   o.buoi = () => TEN.findLast(b => o.h >= b.tu) || TEN[3];
   o.canh = () => 'giờ ' + CANH[Math.floor(((o.h + 1) % 24) / 2)];
   o.sang = ma => { const t = TEN.find(b => b.ma === ma).toi; o.dich = o.h + ((t - o.h) % 24 + 24) % 24; o.buocDich = (o.dich - o.h) / 3; }; // tới buổi đó trong 3 giây, luôn đi tới
