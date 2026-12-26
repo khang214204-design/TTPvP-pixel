@@ -1,13 +1,15 @@
 # Bộ chiêu ba phái, bấm được trên map
 
-Kiếm tông, Đan tông, Nho môn: mỗi phái 3 chiêu, 1 tuyệt kỹ và đánh thường ba nhát. Bản thử, đánh hình nộm. Chưa đưa vào trận 1v1.
+Kiếm tông, Đan tông, Nho môn: mỗi phái 3 chiêu, 1 tuyệt kỹ, đánh thường ba nhát, cách né và phản kích riêng, cùng một kiểu đỡ chung. Bản thử, đánh hình nộm. Chưa đưa vào trận 1v1.
 
 | File | Làm gì |
 |---|---|
 | `bo-chieu.js` | Luật và hiệu ứng của 12 chiêu, `taoBoChieu({ K, kiem, chan, dich })`. Không phụ thuộc trang nào. `K` là độ dẹt của sàn: 0,5 cho map góc chéo, 0,48 cho trận góc thẳng |
 | `choi-chieu.js` | Gắn vào trang đi thử: người có động tác đánh, hình nộm, nút bấm, tự nhắm. Tạo ra `window.Chieu` |
 | `chieu.css` | Nút |
-| `nguoi/` | Người ba phái: xuong, len, ngang (quay phải), trai (vẽ riêng để vũ khí vẫn ở tay phải, không lật hình). Xuất hướng trái: `nhan-vat/ma-ve/xuat_trai.py`. Khung 208x176, chân ở (104, 144), mỗi hàng một động tác: dung, chay, danh1, danh2, danh3, dam, phep, tuyet. Đây là ba người mẫu dùng tạm |
+| `icon/` | Hình nút Né và Đỡ, lấy từ `giao-dien/nhiem-vu/trang/icon/` |
+| `ma-ve/ghep_nguoi.py` | Ghép `nhan-vat/dong-tac/` thành các tấm trong `nguoi/` |
+| `nguoi/` | Người ba phái: xuong, len, ngang (quay phải), trai (vẽ riêng để vũ khí vẫn ở tay phải, không lật hình). Xuất hướng trái: `nhan-vat/ma-ve/xuat_trai.py`. Khung 208x176, chân ở (104, 144), mỗi hàng một động tác: dung, chay, danh1, danh2, danh3, dam, phep, tuyet, ne, do, trung. Đây là ba người mẫu dùng tạm |
 
 ## Trong trang đi thử
 
@@ -16,6 +18,30 @@ Trang ở `map/trung-chau/choi/` đã ghép sẵn và giữ một bản chép c�
 Khu nào có hình nộm thì ghi `hinhNom: [[x, y], ...]` trong `canh-*.js` (toạ độ chân). Khu không ghi thì vẫn ra chiêu được, chỉ không có ai để đánh. `Chieu.tat(true)` ẩn nút khi áo đang mặc chưa có bộ chiêu; đổi phái thì trang nhận sự kiện `doiphai`.
 
 Các lớp vẽ trong `canh.js`: `veDat` ngay sau bóng, `vatDung` xếp chung hàng với vật theo chân, `veDen` ghi vào bản đồ sáng, `veSang` sau cùng để ban đêm không làm tối chiêu.
+
+Trang phải ghi `ng.can = [x, y]` (hướng cần hoặc phím đang đẩy) mỗi khung hình, **trước** khi xét `Chieu.khoa`, để bộ chiêu biết né về đâu và xoay mặt lúc đang đỡ:
+
+```js
+let x = ..., y = ...; ng.can = [x, y]; if (window.Chieu?.khoa) return;
+```
+
+Bảy nút đánh nằm trong `chieu/`. Trang đọc và ghi `Chieu.n.mau` (0 đến 100, nút thuốc cộng vào đây), đọc `Chieu.n.linh` (0 đến 100). Hai số này chỉ để thử: máu không xuống dưới 1, 5 giây không trúng đòn thì hồi dần; mỗi chiêu trừ 12 linh lực, tự hồi, chưa chặn ra chiêu.
+
+## Né, phản kích, đỡ
+
+Né tốn 1 trong 3 vạch thể lực, mỗi vạch hồi khoảng 2,2 giây. Mọi phái không trúng đòn trong 0,15 giây. Đòn chạm đúng lúc đó là né hoàn hảo: nút Đánh sáng 0,5 giây, bấm là ra phản kích. Né cắt được đánh thường, không cắt được chiêu.
+
+| Phái | Né | Phản kích |
+|---|---|---|
+| Kiếm tông | Yến Ảnh Bộ: lướt 2,5 ô, bấm Đánh lúc đang lướt thì đâm nhẹ, không đâm thì khựng 0,2 giây | Lướt xuyên người, đứng sau lưng, thêm 1 kiếm ý |
+| Đan tông | Đan Yên Bộ: lướt 1,8 ô, bỏ lại đám khói 1,5 giây làm chậm | Búng lửa vào khói, nổ 1,5 ô, đẩy lùi và cháy 2 giây |
+| Nho môn | Chữ Di: tan thành mực, hiện ra ở chữ cách 3 ô, chậm hơn 0,1 giây. Chưa cho đi xuyên tường và cột trên map | Áp lại vừa tầm bút rồi quét mực 120°, xa 2,5 ô. Chính khí chưa làm |
+
+Theo mục "Cách né riêng của từng phái" trong tài liệu Bộ chiêu thức. Tên và số liệu còn chờ Khang duyệt.
+
+Đỡ che nửa vòng phía trước, giảm 55% sát thương, chỉ đỡ được đòn xanh. Bấm Đỡ trong 0,2 giây cuối trước lúc đòn chạm (ô vàng trên thanh nhịp) là phản đòn: không mất máu, kẻ đánh choáng 1,6 giây. Bấm liên tục thì không được phản đòn.
+
+Hình nộm cuối danh sách `hinhNom` cầm gậy và đánh lại khi có người trong 3 ô: hai đòn xanh rồi một đòn đỏ.
 
 ## Đánh thường
 
@@ -30,11 +56,13 @@ Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.
 ## Bấm
 
 - Điện thoại: chạm nút là tự nhắm mục tiêu gần nhất; giữ rồi kéo là nhắm tay; kéo vào ✕ là bỏ. Giữ nút Đánh là đánh liên tục.
-- Máy tính: Q, E, R là ba chiêu, F là tuyệt kỹ, J hoặc phím cách là đánh, C là đổi phái.
+- Máy tính: Q, E, R là ba chiêu, F là tuyệt kỹ, J là đánh, phím cách là né, giữ K là đỡ, C là đổi phái.
 - Xuyên Vân Kiếm trúng rồi bấm lần nữa để đâm tiếp. Liên Hỏa bấm lần nữa để nổ sớm. Thổi Đan Hỏa vào lò đan thì lò nổ.
 
 ## Thêm quái sau này
 
-Mục tiêu chỉ cần `{ x, y, trung(t) }`. `t` có `st` (sát thương), `goc`, `day` (đẩy lùi, đơn vị mặt đất), `nga`; hoặc `{ chay: giây }`, `{ khoa: giây }`. Chữ Cấm ghi `cam > 0` lên mục tiêu đang đứng trong vùng.
+Mục tiêu chỉ cần `{ x, y, trung(t) }`. `t` có `st` (sát thương), `goc`, `day` (đẩy lùi, đơn vị mặt đất), `nga`; hoặc `{ chay: giây }`, `{ khoa: giây }`. Chữ Cấm ghi `cam > 0` lên mục tiêu đang đứng trong vùng, khói Đan Yên Bộ ghi `cham > 0`.
+
+Quái đánh người chơi thì gọi `Chieu.BC.danhNguoi(Chieu.n, { tu, st, pha, day, trung })` đúng lúc đòn chạm. `pha: true` là đòn đỏ, không đỡ được; `trung(x, y)` cho biết điểm đó có nằm trong vùng đòn không. Hàm trả về `hoan`, `phan`, `do`, `trung` hoặc rỗng.
 
 Số sát thương, thời gian hồi chiêu đang là số tạm.
