@@ -25,6 +25,7 @@ const DIEM = {
     await p.evaluate(() => Di.sangCanh('thanh')); await p.locator('#khu').tap(); await p.waitForFunction(() => Di.canh().ma === 'lang'); await p.waitForTimeout(500); ra.lang = await loang(p, DIEM.lang); await dat(p, 'l1', 10, 1386, 1010); await dat(p, 'l2', 22, 2240, 720); ra.msLang = await ms(p);
   })(), (async () => {
     const p = await mo({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.625, hasTouch: true, isMobile: true }); ra.cham = [await vt(p), await keo(p, [200, 250], [200, 310], 600), await keo(p, [200, 250], [200, 190], 600)];
+    ra.ao = await p.evaluate(async () => { const r = []; for (const [m, t] of Chung.AO) { document.getElementById('ao').click(); await new Promise(k => setTimeout(k, 60)); r.push(Di.ng.ao); } return new Set(r).size; });
     await p.locator('#buoi button').nth(3).tap(); await p.waitForTimeout(3600); ra.dem = await p.locator('#tenbuoi').innerText(); await p.screenshot({ path: ANH + 'doc.jpg', type: 'jpeg' });
   })(), (async () => { // đi bộ qua lại hai khu bằng phím
     const p = await mo({ viewport: { width: 1366, height: 768 } }), giu = async (k, dk) => { await p.keyboard.down(k); await p.waitForFunction(dk, null, { timeout: 15000 }); await p.keyboard.up(k); await p.waitForTimeout(500); };

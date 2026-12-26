@@ -44,4 +44,4 @@ Khu mới: đo vị trí từng mảng trên ảnh mẫu, viết mã nền và m
 
 Cách làm cảnh đã chốt 26/12/2026: vẽ lại từng món bằng mã theo ảnh mẫu. Từ khu 3 chỉ cần một ảnh mẫu ban ngày, chiều và đêm do game đổi ánh sáng.
 
-Ảnh mẫu do chủ dự án tạo bằng Gemini. Nhân vật trong bản đi thử là hình tạm để so cỡ.
+Ảnh mẫu do chủ dự án tạo bằng Gemini. Nhân vật và NPC lấy từ `nhan-vat/di-map` và `nhan-vat/npc`, đổi bằng `bo-ve/xuat_nguoi.py`.

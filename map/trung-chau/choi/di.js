@@ -9,12 +9,12 @@ function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm 
   VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; if (S) theo(1);
 }
 function buocNguoi(dt) {
-  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); const d = Math.hypot(x, y); ng.chay = d > .15; if (!ng.chay) { ng.t += dt * 6; return; }
+  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); const d = Math.hypot(x, y); ng.chay = d > .15; ng.cham = d < .6; if (!ng.chay) { ng.t += dt * 6; return; }
   const v = 215 * Math.min(1, d) * dt * S.cham(ng.x, ng.y), chan = S.chan; x /= d; y /= d;
   if (Math.abs(x) > Math.abs(y) * .9) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; }
   const a = ng.x + x * v, b = ng.y + y * v * .82; let di = false; if (!chan(a, ng.y)) { ng.x = a; di = true; } if (!chan(ng.x, b)) { ng.y = b; di = true; }
   if (!di) for (const s of [1, -1]) if (!chan(ng.x + y * s * v, ng.y + x * s * v)) { ng.x += y * s * v * .6; ng.y += x * s * v * .6; break; } // vướng thì trượt sang bên
-  ng.t += dt * 12 * Math.min(1, d);
+  ng.t += dt * 12;
 }
 function theo(k) {
   const L = S.L, z = toan ? Math.max(VW / L.w, VH / L.h) : 1, kep = (v, m) => m < 0 ? m / 2 : Math.max(0, Math.min(m, v)); may.z += (z - may.z) * k; if (Math.abs(may.z - z) < .004) may.z = z;
@@ -60,11 +60,13 @@ async function qua({ canh, den, huong }) { // qua lối ra: tối màn, đổi k
   if (dangQua) return; dangQua = true; $('toi').classList.add('hien'); await new Promise(r => setTimeout(r, 240));
   await sangCanh(canh, den ? { x: den[0], y: den[1], huong } : null); $('toi').classList.remove('hien'); dangQua = false;
 }
+async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] === ma)), [m, ten] = Chung.AO[i]; await Chung.mac(m); $('ao').textContent = 'Áo: ' + ten; Chung.anh(`nguoi/ao/${Chung.AO[(i + 1) % Chung.AO.length][0]}.webp`); } // nạp sẵn bộ kế tiếp
+$('ao').onclick = () => macAo(Chung.AO[(Chung.AO.findIndex(a => a[0] === ng.ao) + 1) % Chung.AO.length][0]).catch(console.error);
 $('khu').onclick = () => qua({ canh: S.sang });
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
-  if (luu.h >= 0) Buoi.h = luu.h; await Chung.moNguoi(); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'thanh', luu); ngang.khi = doCo; doCo();
-  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h }));
+  if (luu.h >= 0) Buoi.h = luu.h; await macAo(luu.ao); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'thanh', luu); ngang.khi = doCo; doCo();
+  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao }));
   window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
 }
 const bat = d => mo(d || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);
