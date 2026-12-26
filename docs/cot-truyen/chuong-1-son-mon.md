@@ -24,19 +24,31 @@ Các cảnh 1, 2, 4, 5, 6 giống nhau ở cả ba nơi. Chỉ cảnh 3 là riê
 | --- | --- |
 | Tỉ thí có luật gì? | Không được lấy mạng đồng môn. Nhận thua, hoặc ra khỏi vòng, là hết trận. |
 | Đối thủ là ai? | Một sư huynh nội môn. Ba năm nay chưa thua. |
-| Ta không có thời gian chờ. | Vậy lên núi học thêm một chiêu. Tay không thì chờ hay không cũng thua. |
+| Ta không có thời gian chờ. | Vậy lên núi học thêm hai chiêu. Tay không thì chờ hay không cũng thua. |
 
-*Nhiệm vụ: Học chiêu thứ hai (0/1). Qua thử thách của núi (0/1).*
+*Nhiệm vụ: Học hai chiêu còn lại (0/2). Qua thử thách của núi (0/1).*
 
 ## Cảnh 2. Chính điện, học chiêu
 
-*Ở Nho môn là giảng đường. Trưởng lão bạn gặp ở đài thu đồ đang chờ sẵn.*
+*Ở Nho môn là giảng đường. Trưởng lão bạn gặp ở đài thu đồ đang chờ sẵn, từ nay là sư phụ dạy chiêu cho bạn.*
 
-- **Trưởng lão:** Chiêu thứ nhất dạy ngươi đánh. Chiêu thứ hai dạy ngươi chờ.
+- **Trưởng lão:** Chiêu thứ nhất dạy ngươi đánh. Chiêu thứ hai dạy ngươi chờ. Chiêu thứ ba dạy ngươi dừng.
 
-*Bạn chọn một chiêu của phái mình, đánh thử vào hình nhân gỗ tới khi trúng ba lần.*
+*Bạn học hai chiêu còn lại của phái mình, đánh thử từng chiêu vào hình nhân gỗ tới khi trúng ba lần.*
 
 - **Trưởng lão:** Được rồi. Đi đi. Ngọn núi này còn muốn hỏi ngươi một chuyện.
+
+### Bài thử của sư phụ, về sau quay lại
+
+*Mở khi một chiêu đã luyện tới Lô hỏa thuần thanh. Bạn quay lại gặp trưởng lão lúc nào cũng được.*
+
+- **Trưởng lão:** Lửa trong lò đã xanh. Dùng đúng chiêu ấy, chạm được vào ta ba lần xem.
+
+*Trưởng lão chỉ né, không đánh trả. Hết một nén hương mà chưa đủ ba lần thì nghỉ rồi thử lại.*
+
+- **Trưởng lão:** Cùng một chiêu, từ đây có hai con đường. Ngươi đi đường nào?
+
+*Bạn chọn một nhánh cho chiêu đó. Sau này muốn đổi thì tốn linh thạch.*
 
 ## Cảnh 3. Thử thách riêng của mỗi núi
 

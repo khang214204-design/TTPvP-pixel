@@ -234,7 +234,7 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Các
 *Đạo cuối tan. Dưới chân bạn hiện ra một vòng khí mỏng.*
 
 - **Đệ tử chân truyền:** Trúc Cơ rồi. Thọ nguyên của ngươi giờ dài gấp đôi trước kia.
-- **Đệ tử chân truyền:** Thứ hắn cướp cả đời không được, ngươi nhận trong một đêm. Nhớ mà dùng cho đáng.
+- **Đệ tử chân truyền:** Thứ hắn cướp cả đời không được, ngươi nhận trong một đêm. Nhớ mà dùng cho đáng. Về núi một chuyến đi, sư phụ ngươi đang chờ để dạy tuyệt kỹ.
 
 | Bạn chọn nói | Đệ tử chân truyền đáp |
 | --- | --- |
