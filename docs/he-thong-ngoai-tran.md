@@ -57,6 +57,27 @@ Blade & Soul cũng [chuẩn hoá chỉ số, bỏ ảnh hưởng của trang b�
 
 Võ Lâm Truyền Kỳ chia đúng như vậy: bộ Định Quốc, An Bang [không giới hạn môn phái](https://news.17173.com/z/jx/news/news19.htm), còn [đồ hoàng kim môn phái](https://news.17173.com/z/jx/zhuangbei/huangjin.htm) thì chỉ phái đó mặc được.
 
+## Quái và đồ rơi ở Trung Châu
+
+*Đã duyệt ngày 26/12/2026.*
+
+| Bậc | Rơi gì |
+| --- | --- |
+| Quái thường | Da, nanh, ít linh thạch |
+| Tinh anh | Yêu đan mang một hành, đôi khi có bí tịch chiêu chung |
+| Trùm | Chắc chắn rơi một món riêng |
+
+| Khu | Quái | Trùm |
+| --- | --- | --- |
+| Ruộng bậc thang | Heo rừng, heo lớn | Đương Khang |
+| Hang linh thạch | Quái đào đá, nhện hang | Khương Bách Niên, giữ vật phẩm lên Trúc Cơ |
+| Hẻm Phong Ấn | Quái Trúc Cơ, lên cảnh giới rồi mới nên quay lại | Chưa chọn |
+
+- Quái thường trở lại sau mỗi ngày trong game. Trùm cốt truyện chỉ đánh một lần.
+- Yêu đan để dành cho luyện đan và đột phá.
+
+Mịch Trường Sinh cho yêu thú rơi [yêu đan theo phẩm và hành, kèm da, nanh, xương](https://wiki.biligame.com/mcs/%E5%A6%96%E5%85%BD). Quỷ Cốc Bát Hoang có [trùm chắc chắn rơi một món](https://www.3dmgame.com/gl/3824864_84.html).
+
 ## Thành trì
 
 ### Làm trước: thành là nơi an toàn
