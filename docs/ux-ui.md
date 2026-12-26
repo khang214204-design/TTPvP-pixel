@@ -150,6 +150,22 @@ Cách bày này đã được duyệt ngày 26/12/2026, theo ảnh mẫu của g
 
 Tai, sừng, đuôi, cánh là dấu hiệu của tộc. Chọn dấu hiệu của tộc khác thì tộc của nhân vật đổi theo. Ngoại hình không cộng sức mạnh, để đấu 1v1 công bằng. Đủ hình nhìn thẳng cho 12 tộc, chưa xoay được vì thiếu mặt lưng và mặt ngang.
 
+### Màn chính
+
+![Bốn hình màn ngang: màn chính chọn Lịch Luyện, màn chính chọn Luận Kiếm, bản đồ lớn và màn chuẩn bị đấu](anh/ux-ui/13-man-chinh.png)
+
+Màn này đã được duyệt ngày 26/12/2026 và thay sảnh làm nơi vào game đầu tiên. Bấm thử được ở [Màn chính](https://claude.ai/artifact/EsFdFdR6pqxNgMbSYbD7LU). Cả game là màn ngang. Mã nằm ở [giao-dien/man-chinh](../giao-dien/man-chinh).
+
+| Phần | Cách làm |
+| --- | --- |
+| Hai lựa chọn | Lịch Luyện là cốt truyện, Luận Kiếm là đấu PvP. Chọn phần nào thì cảnh nền đổi theo phần đó. |
+| Nút lớn | Chọn xong mới bấm nút lớn để vào: Lên đường hoặc Vào lôi đài. |
+| Chuyển cảnh | Nút tắt dần, máy quay bay lên nhìn xuống, sáng mờ rồi hòa sang bản đồ lớn. Vào lôi đài thì máy quay hạ xuống. Chạm lần nữa để bỏ qua. |
+| Nền nghiêng nhẹ | Nền dịch theo độ nghiêng điện thoại, ngón tay hoặc chuột. |
+| Góc trên | Bên trái là chân dung, tên, cảnh giới, lực chiến. Bên phải là linh thạch, tiên ngọc, thư, cài đặt. |
+
+Các con số, tiên ngọc và Luyện đan mới giữ chỗ. Vùng nào mở và chiêu nào học ở cảnh giới nào cũng chưa chốt.
+
 ### Sảnh
 
 ![Màn sảnh: sân tông môn nhìn từ trên xuống](anh/ux-ui/2-sanh.png)

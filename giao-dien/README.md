@@ -1,13 +1,14 @@
 # Giao diện ngoài trận
 
-Hai màn thử, chạy bằng trình duyệt trên PC và Android, màn hình ngang. Chưa phải bản chốt: làm tới đâu hỏi lại tới đó.
+Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình ngang. Chưa phải bản chốt: làm tới đâu hỏi lại tới đó.
 
 | Màn | Thư mục | Tình trạng |
 | --- | --- | --- |
-| Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | bản thử 5, chờ duyệt |
+| Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
+| Hội thoại | `hoi-thoai/` | mới có prompt, chờ ảnh mẫu |
 
-Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
+Hai màn đã làm có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
 
 ## Mở thử
 
