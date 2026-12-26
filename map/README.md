@@ -8,7 +8,8 @@ Phần cốt truyện là một bản đồ lớn chứa nhiều khu nhỏ, đ�
 | `trung-chau/` | Vùng đầu tiên: bản đồ vùng và mặt bằng 9 khu | Bố cục đã duyệt 26/12/2026 |
 | `trung-chau/choi/` | Bản đi thử chạy trên trình duyệt, nối các khu đã vẽ | Đang có Làng và Ruộng bậc thang |
 | `trung-chau/lang/` | Khu 1, Làng: mã vẽ, ảnh mẫu | Cảnh vẽ lại đã được chọn |
-| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: mã vẽ, ảnh mẫu, bản phác và prompt | Chờ xem |
+| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: mã vẽ, ảnh mẫu, bản phác và prompt | Đã duyệt 26/12/2026 |
+| `trung-chau/thanh-lon/` | Khu 3, Thành lớn: bản phác bố cục và prompt | Chờ ảnh mẫu |
 | `trung-chau/bo-ve/` | Bộ vẽ dùng chung: nhà, cây, đồ vật, đóng gói khu, thử tự động | |
 
 ## Đi thử
