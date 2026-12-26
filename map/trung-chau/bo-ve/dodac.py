@@ -11,7 +11,9 @@ GOTOI = ramp('#271820', '#3d2527', '#59372f', '#77503c', '#946a4a')
 SON = ramp('#4a1a24', '#6e2529', '#963a30', '#bb563b', '#d97a4c')
 VOI = ramp('#8f7a78', '#b39c8c', '#d3bea2', '#e9d9b8', '#f7ecd0')
 DA = ramp('#3b3748', '#555164', '#737082', '#93909c', '#b5b1b2', '#d6d0c6')
-NGOI = dict(xam=ramp('#1a2340', '#273759', '#374e74', '#4d688e', '#6d8bab', '#a0b8ca'), xanh=ramp('#142a42', '#1c405c', '#285874', '#39728c', '#5c95a6', '#98c2c8'), go=ramp('#33202a', '#523230', '#75492f', '#996538', '#bd884c', '#dcb06c'))
+NGOI = dict(xam=ramp('#1a2340', '#273759', '#374e74', '#4d688e', '#6d8bab', '#a0b8ca'), xanh=ramp('#142a42', '#1c405c', '#285874', '#39728c', '#5c95a6', '#98c2c8'), go=ramp('#33202a', '#523230', '#75492f', '#996538', '#bd884c', '#dcb06c'),
+            cam=ramp('#4a1f1e', '#7a3423', '#a84f2a', '#cc6e35', '#e39250', '#f4bd80'), ngoc=ramp('#12313a', '#1b4b4f', '#286a66', '#3a8a7e', '#62ab98', '#a0d0ba'), lam=ramp('#171d3c', '#243058', '#344878', '#4a6496', '#6e88b4', '#a4b8d2'), den=ramp('#1d1a26', '#2e2a36', '#443e4a', '#5c5460', '#7b717a', '#a49a9c'))
+VANG = ramp('#6b3f1c', '#966022', '#c4892e', '#e6b548', '#f7d976', '#fff0b4')      # bờ nóc mạ vàng
 TRANH = ramp('#5a3a30', '#7d5639', '#a27a45', '#c49c56', '#debd70', '#f0dc98')
 LA = dict(xanh=ramp('#1c3a35', '#27523c', '#377043', '#55904a', '#80b153', '#b3d067'), gia=ramp('#18313a', '#214740', '#2f6147', '#477f4e', '#6b9d56', '#99bd66'),
           vang=ramp('#4b3a2c', '#76552f', '#a87a35', '#d0a242', '#eac65c', '#f9e58c'), dao=ramp('#5b2e4a', '#8a4363', '#bb6483', '#df8ba0', '#f4b4bd', '#ffdcda'), truc=ramp('#1b3f38', '#28603f', '#3c8147', '#62a350', '#93c25f', '#c5dc82'))
@@ -126,7 +128,7 @@ def truc(w, h, seed, n=13):
 
 
 # ---------------------------------------------------------------- nhà
-def mai_ngoi(s, cx, yE, w, h, rp, noc=.62):
+def mai_ngoi(s, cx, yE, w, h, rp, noc=.62, bo=None):
     """Mái ngói dốc trước: noc = bề rộng nóc so với diềm; hai góc diềm hất lên."""
     a, n = w / 2, w * noc / 2; ye = yE
     P = [(cx - n, ye - h, 1), (cx + n, ye - h, 1), (cx + n + (a - n) * .30, ye - h * .52), (cx + a * .93, ye - h * .13), (cx + a + 7, ye - 19, 1), (cx + a + 3, ye - 4), (cx + a * .9, ye + 3), (cx + a * .5, ye + 6), (cx, ye + 7),
@@ -142,6 +144,7 @@ def mai_ngoi(s, cx, yE, w, h, rp, noc=.62):
     # diềm: đầu ngói tròn
     day = m & ~shift(m, 0, -5); s.fill(day, rp[1]); s.fill(day & (f < .5), rp[4]); s.fill(m & ~shift(m, 0, -1), VIEN)
     s.fill(m & ~erode(m), VIEN)
+    rp = rp if bo is None else bo
     for d in (-1, 1):      # bờ dải chạy xuống góc
         q = [(cx + d * n, ye - h + 2), (cx + d * (n + (a - n) * .30), ye - h * .52), (cx + d * a * .93, ye - h * .13), (cx + d * (a + 8), ye - 21)]
         s.fill(s.stroke(q, 12, 9), VIEN); s.fill(s.stroke(q, 8.5, 6), rp[2]); s.fill(s.stroke([(p, r - 2) for p, r in q], 3, 2), rp[4])
@@ -167,14 +170,14 @@ def mai_tranh(s, cx, yE, w, h, seed=3, rp=TRANH):
     return m
 
 
-def nha(w, hw, gian, mai, hr, noc=.62, seed=1, cot=GO, them=None, kieu={}, mo=False, tang2=None):
+def nha(w, hw, gian, mai, hr, noc=.62, seed=1, cot=GO, them=None, kieu={}, mo=False, tang2=None, bo=None, tuong=VOI):
     """Nhà nhìn thẳng mặt trước. Trả (ảnh, chân). Chân = (x giữa, y mép trước thềm)."""
     t2 = tang2 or {}; W = int(w + 150); H = int(hr + hw + 104 + (t2['hw'] + t2['hr'] + 10 if t2 else 0)); s = Sprite(W, H); cx = W / 2; yb = H - 32; y1 = yb - 17; y0 = y1 - hw; L, R = cx - w / 2, cx + w / 2
     hop = lambda a, b, c, d: s.poly([(a, b), (c, b), (c, d), (a, d)], False); vet = (noise(W, H, 30, 20, seed, 3) - .5); x, y = grid(W, H)
     # thềm đá
     e, val = o_voronoi(W, H, 30, seed + 3, .5); s.part(hop(L - 16, y1, R + 16, yb), DA, VIEN, base=.48, vol=.8, tex=(val - .5) * .3 + vet * .4 - np.where(e < 1.2, .3, 0)); s.fill(hop(L - 15, y1 + 1, R + 15, y1 + 4), DA[5])
     # tường vôi + gỗ
-    s.part(hop(L, y0, R, y1), VOI, VIEN, base=.72, vol=.25, tex=vet * .55 - np.clip((y - y1 + 26) / 26, 0, 1) * .22)
+    s.part(hop(L, y0, R, y1), tuong, VIEN, base=.72, vol=.25, tex=vet * .55 - np.clip((y - y1 + 26) / 26, 0, 1) * .22)
     b = w / gian
     for g in range(gian):
         a, c = L + g * b, L + (g + 1) * b; m = (a + c) / 2
@@ -210,20 +213,26 @@ def nha(w, hw, gian, mai, hr, noc=.62, seed=1, cot=GO, them=None, kieu={}, mo=Fa
     s.part(hop(L - 4, y0 + 2, R + 4, y0 + 15), cot, VIEN, base=.55, vol=.7)
     # bậc thềm
     for k in range(3): s.part(hop(cx - 48 - k * 7, y1 + 3 + k * 11, cx + 48 + k * 7, y1 + 16 + k * 11), DA, VIEN, base=.72, vol=.7, tex=vet * .4)
-    yE = y0 + 17; bo = hop(L, yE, R, yE + 30) & (y < yE + 24 + 3 * np.sin(x * .5)); s.px[bo, :3] = (s.px[bo, :3] * np.array([.56, .5, .62])).astype(np.uint8)
+    yE = y0 + 17; toi_ = hop(L, yE, R, yE + 30) & (y < yE + 24 + 3 * np.sin(x * .5)); s.px[toi_, :3] = (s.px[toi_, :3] * np.array([.56, .5, .62])).astype(np.uint8)
     for k in np.arange(L - 34, R + 36, 15): s.fill(hop(k, yE + 2, k + 6, yE + 13), VIEN); s.fill(hop(k + 1, yE + 3, k + 5, yE + 11), GO[2])
     if t2:                     # tầng trên: vách thấp có cửa sổ, mái thứ hai
-        w2 = w * t2['w']; yb2 = yE - hr + 6; yt = yb2 - t2['hw'] - 8; s.part(hop(cx - w2 / 2, yt - 6, cx + w2 / 2, yb2), SON, VIEN, base=.5, vol=.4, tex=vet * .4)
-        n2 = t2['gian']; b2 = w2 / n2
+        w2 = w * t2['w']; yb2 = yE - hr + 6; yt = yb2 - t2['hw'] - 8; cot2 = t2.get('cot', SON); lc = t2.get('lan_can'); d2 = 38 if lc else 12; s.part(hop(cx - w2 / 2, yt - 6, cx + w2 / 2, yb2), t2.get('tuong', SON), VIEN, base=.68 if 'tuong' in t2 else .5, vol=.4, tex=vet * .4)
+        n2 = t2['gian']; r2 = t2.get('cua', .36); b2 = w2 / n2
         for g in range(n2):
-            m = cx - w2 / 2 + (g + .5) * b2; o = hop(m - b2 * .36, yt + 16, m + b2 * .36, yb2 - 12); s.fill(han(o, 3), VIEN); s.part(o, ramp('#c98f4e', '#e8b766', '#f8d88e', '#fff0bc'), None, base=.6, vol=0, tex=vet * .8); phat(s, o)
-            for k in np.linspace(m - b2 * .36, m + b2 * .36, 6): s.fill(hop(k - 1, yt + 16, k + 1, yb2 - 12), GO[1])
-        for g in range(n2 + 1): k = cx - w2 / 2 + g * b2; s.part(hop(k - 5, yt, k + 5, yb2), SON, VIEN, base=.55, vol=1.2)
+            m = cx - w2 / 2 + (g + .5) * b2; o = hop(m - b2 * r2, yt + 16, m + b2 * r2, yb2 - d2); s.fill(han(o, 3), VIEN); s.part(o, ramp('#c98f4e', '#e8b766', '#f8d88e', '#fff0bc'), None, base=.6, vol=0, tex=vet * .8); phat(s, o)
+            for k in np.linspace(m - b2 * r2, m + b2 * r2, 6): s.fill(hop(k - 1, yt + 16, k + 1, yb2 - d2), GO[1])
+        for g in range(n2 + 1): k = cx - w2 / 2 + g * b2; s.part(hop(k - 5, yt, k + 5, yb2), cot2, VIEN, base=.55, vol=1.2)
     if mai == 'tranh': mai_tranh(s, cx, yE, w + 104, hr, seed)
-    else: mai_ngoi(s, cx, yE, w + 104, hr, NGOI[mai], noc)
+    else: mai_ngoi(s, cx, yE, w + 104, hr, NGOI[mai], noc, bo)
     if t2:
-        ye2 = yt + 14; bo = hop(cx - w2 / 2, ye2, cx + w2 / 2, ye2 + 12); s.px[bo, :3] = (s.px[bo, :3] * np.array([.6, .55, .66])).astype(np.uint8); s.sgm &= ~bo
-        mai_ngoi(s, cx, ye2, w2 + 96, t2['hr'], NGOI[mai], noc=.70)
+        if lc:                 # lan can lầu hai, đứng trên nóc mái dưới
+            yl = yE - hr + 4; s.fill(hop(cx - w2 / 2 - 9, yl - 36, cx + w2 / 2 + 9, yl + 3), VIEN); s.part(hop(cx - w2 / 2 - 7, yl - 34, cx + w2 / 2 + 7, yl + 1), cot2, None, base=.36, vol=.2)
+            for k in np.arange(cx - w2 / 2 - 2, cx + w2 / 2 + 2, 9): s.fill(hop(k, yl - 26, k + 4, yl - 6), cot2[3])
+            for a, b in ((-36, -27), (-7, 3)): s.part(hop(cx - w2 / 2 - 9, yl + a, cx + w2 / 2 + 9, yl + b), cot2, VIEN, base=.72, vol=.5)
+            for g in range(n2 + 1): k = cx - w2 / 2 + g * b2; s.part(hop(k - 6, yl - 42, k + 6, yl + 3), cot2, VIEN, base=.62, vol=1.2)
+        ye2 = yt + 14; toi = hop(cx - w2 / 2, ye2, cx + w2 / 2, ye2 + 12); s.px[toi, :3] = (s.px[toi, :3] * np.array([.6, .55, .66])).astype(np.uint8); s.sgm &= ~toi
+        mai_ngoi(s, cx, ye2, w2 + 96, t2['hr'], NGOI[mai], noc=t2.get('noc', .70), bo=bo)
+        for k in t2.get('den', ()): den(s, cx + k * w2, ye2 + 4, 'do', 120, .5, 1.1)
     k = them(s, cx, y0, y1, L, R) if them else None
     return xong(s, (cx, yb), khoi=k or ())
 

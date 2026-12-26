@@ -5,7 +5,7 @@ let S, VW = 0, VH = 0, toan = false, tg = 0, cu = 0, noi = '', ghi = '', dangMo 
 const may = { x: 0, y: 0, z: 1 }, can = { x: 0, y: 0, id: null, goc: null }, phim = new Set(), daMo = new Set();
 
 function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm màn hình để nét đều
-  const d = Math.min(devicePixelRatio || 1, 3), w = ngang.w * d, h = ngang.h * d, k = Math.max(1, Math.round(h / 590 * 2) / 2);
+  const d = Math.min(devicePixelRatio || 1, 3), w = ngang.w * d, h = ngang.h * d, k = Math.max(1, Math.round(h / (S?.tam || 590) * 2) / 2); // tam: khu nào cần nhìn rộng hơn thì ghi số lớn hơn 590
   VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; if (S) theo(1);
 }
 function buocNguoi(dt) {
@@ -52,7 +52,7 @@ $('toan').onclick = () => { toan = !toan; thaCan(); $('toan').setAttribute('aria
 async function sangCanh(ma, luu) { // luu: { x, y, huong } chỗ đứng khi vào
   if (dangMo) return; dangMo = true; const m = CANH[ma];
   try { if (!daMo.has(ma)) { $('tai').textContent = `Đang vào ${m.ten}…`; $('tai').hidden = false; await m.mo(); daMo.add(ma); } } catch (e) { loi(e); return; }
-  S = m; S.ma = ma; dangMo = false; Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = luu?.huong || 'xuong'; ng.lat = false; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
+  S = m; S.ma = ma; dangMo = false; doCo(); Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = luu?.huong || 'xuong'; ng.lat = false; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
   $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(1);
 }
 let dangQua = false;
@@ -63,7 +63,7 @@ async function qua({ canh, den, huong }) { // qua lối ra: tối màn, đổi k
 $('khu').onclick = () => qua({ canh: S.sang });
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
-  if (luu.h >= 0) Buoi.h = luu.h; await Chung.moNguoi(); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'ruong', luu); ngang.khi = doCo; doCo();
+  if (luu.h >= 0) Buoi.h = luu.h; await Chung.moNguoi(); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'thanh', luu); ngang.khi = doCo; doCo();
   window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h }));
   window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
 }

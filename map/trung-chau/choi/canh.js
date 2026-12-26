@@ -8,6 +8,7 @@ window.taoCanh = khu => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), ...['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])].map(async t => { HINH[t] = await anh(`${khu.duong}${t}.webp`); }), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
     L.ga = L.vat.filter(q => q.dong === 'ga'); L.va = L.vat.flatMap(q => (q.va || []).map(v => [...v, TRON.has(q.t)])); L.khoi = L.vat.find(q => q.khoi)?.khoi[0]; L.den = L.vat.flatMap(q => (q.den || []).map((d, i) => [...d, !!q.lua, q.x + i * 2.1, d[2] < 120]));
+    L.nhom = []; for (const q of L.vat) if (q.n >= 0) (L.nhom[q.n] ||= { mo: 1, cao: 0, manh: [] }).manh.push(q); for (const n of L.nhom) n.cao = Math.max(...n.manh.map(q => q.cao)); // nhà góc chéo cắt thành nhiều dải, mờ cùng nhau
     khu.moThem?.(L, HINH);
   };
   const O = (x, y) => L.o?.[Math.floor(y / 8)]?.[Math.floor(x / 8)] || '.'; // ô 8x8: # chặn, x lúa non, v lúa chín, n ruộng nước
@@ -35,10 +36,12 @@ window.taoCanh = khu => {
     const thap = T.den > .02; if (thap) { sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, VW, VH); dat(sg); }
     const thay = L.vat.filter(q => q.x < cx + W && q.x + q.rong > cx && q.y < cy + H && q.y + q.cao > cy).sort((a, b) => a.c - b.c), oSang = []; let daVe = false; // oSang: khung các phần tự sáng đã vẽ, để vật đứng trước che lại
     const che = (x, y, w, h, veLai) => { if (thap && oSang.some(s => x < s[0] + s[2] && x + w > s[0] && y < s[1] + s[3] && y + h > s[1])) { sg.globalCompositeOperation = 'destination-out'; veLai(sg); sg.globalCompositeOperation = 'source-over'; } };
+    for (const n of L.nhom) { const khuat = !toan && n.cao > 260 && n.manh.some(q => q.x < ng.x + 14 && q.x + q.rong > ng.x - 14 && q.c > ng.y && ng.y - 70 > q.y && ng.y - 30 < q.y + q.cao); n.mo += ((khuat ? .42 : 1) - n.mo) * Math.min(1, dt * 8); for (const q of n.manh) q.mo = n.mo; }
     const nguoi = () => { daVe = true; veNguoi(g); cheChan(g, tg); che(ng.x - 60, ng.y - 125, 120, 130, veNguoi); };
     for (const q of thay) {
       if (!daVe && q.c > ng.y) nguoi();
-      const khuat = q.lon && q.c > ng.y && ng.x > q.x + q.rong * .1 && ng.x < q.x + q.rong * .9 && ng.y - 70 > q.y && ng.y - 40 < q.y + q.cao * (q.t === 'cay' ? .72 : .9); q.mo += ((khuat && !toan ? .42 : 1) - q.mo) * Math.min(1, dt * 8);
+      const khuat = q.n === undefined && q.lon && q.c > ng.y && ng.x > q.x + q.rong * .1 && ng.x < q.x + q.rong * .9 && ng.y - 70 > q.y && ng.y - 40 < q.y + q.cao * (q.t === 'cay' ? .72 : .9); if (q.n === undefined) q.mo += ((khuat && !toan ? .42 : 1) - q.mo) * Math.min(1, dt * 8);
+      if (q.tuVe) { q.tuVe(g, tg); che(q.x, q.y, q.rong, q.cao, c => q.tuVe(c, tg)); continue; }
       const x = Math.round(q.x), y = Math.round(q.y - (q.nhay || 0)); g.globalAlpha = q.mo; if (!khu.veVat?.(q, g, tg, HINH)) veHinh(g, q.h, x, y, q.lat); g.globalAlpha = 1; che(q.x, q.y, q.rong, q.cao, c => { c.globalAlpha = q.mo; veHinh(c, q.h, x, y, q.lat); c.globalAlpha = 1; });
       const s = L.hinh[q.h]; if (thap && s.length > 4) { sg.globalAlpha = q.mo; sg.drawImage(HINH.sang, s[4], s[5], s[6], s[7], x + s[8], y + s[9], s[6], s[7]); sg.globalAlpha = 1; oSang.push([x + s[8], y + s[9], s[6], s[7]]); }
       if (q.lua && T.den > .25) { const i = Math.floor(tg * 10 + q.x) % 8, b = [q.lua[0] - 13, q.lua[1] - 34, ...LUA]; for (const c of [g, sg]) c.drawImage(HINH.lua, i * 26, 0, ...LUA, ...b); oSang.push(b); }
