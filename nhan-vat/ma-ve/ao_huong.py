@@ -3,6 +3,7 @@
 b, L: người nhún và chồm tới; hem: vạt áo xoè; ins: mảng vạt áo để thêu lên."""
 import math
 import ao_phai
+import toc_huong
 from ao_phai import BAC, DONG, G2, GO, KEM, LONG, MA, NAU, NGOC, XANH, _q, bo_canh, lua, net, ta_ao, tua, tui
 from nhanvat import CREAM, OUT, lerp
 from pix import dilate, erode, ramp
@@ -470,4 +471,4 @@ HONG = ramp('#a24a5c', '#d07a86', '#f0a8ac')
 DAU_NGANG = {'tai-soi': _tai([(40, 25, 1), (39.4, 15), (43, 6.6, 1), (50, 14), (53.4, 25, 1), (47, 27, 1)], [(45.4, 24, 1), (43.8, 15), (45, 11.4, 1), (49, 17), (50.6, 24, 1)], ramp('#6a605c', '#9c918a', '#cdc4ba'), 7),
              'tai-meo': _tai([(40, 26, 1), (42.6, 12, 1), (53.4, 24, 1), (47, 27, 1)], [(45, 24, 1), (44.6, 16.6, 1), (50.4, 23.4, 1)], HONG, 7),
              'tai-cao': _tai([(39, 26, 1), (42.6, 6.6, 1), (53.4, 24, 1), (47, 27, 1)], [(45, 24, 1), (44.6, 12.4, 1), (50.4, 23.4, 1)], HONG, 7),
-             'sung-rong': _sung_rong, 'long-chim': _long_chim, 'tram-da': _tram_da}
+             'sung-rong': _sung_rong, 'long-chim': _long_chim, 'tram-da': _tram_da} | toc_huong.DAU

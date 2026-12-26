@@ -9,7 +9,7 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | Thư mục | Là gì |
 | --- | --- |
 | `du-lieu/` | Hai file game dùng: `ghep-day-du.js` (pixel) và `chan-dung-day-du.js` (chân dung) |
-| `ma-ve/` | Mã Python vẽ hình pixel. Danh sách lựa chọn chung nằm ở `bang_chon.py`, lưng và mặt ngang của áo ở `ao_huong.py` |
+| `ma-ve/` | Mã Python vẽ hình pixel. Danh sách lựa chọn chung nằm ở `bang_chon.py`, lưng và mặt ngang của áo ở `ao_huong.py`, của tóc, tai, sừng ở `toc_huong.py` |
 | `chan-dung/` | Mã Python vẽ chân dung (SVG) và `chan-dung.js` để ghép lớp |
 | `dong-tac/` | Động tác của Kiếm tông, Đan tông, Nho môn: ba hướng, khung 208 x 176, chân ở (104, 144) |
 | `di-map/` | Đứng, đi, chạy tay không trên map của cả 25 bộ áo, mỗi áo một người mặc thử, cùng khung với `dong-tac/`. Số khung và tốc độ ghi ở `di-map.json`; hướng trái là lật của hướng ngang |
@@ -63,7 +63,8 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 
 - Đã duyệt: nét vẽ, các phần chọn, cả 25 bộ áo và 12 tộc nhìn từ mặt trước.
 - Đã duyệt: lưng, mặt ngang và dáng đi trên map của cả 25 bộ áo (`di-map/`, `anh/di-map-25-ao.png`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
-- Lưng và mặt ngang mới có 9 kiểu tóc (đuôi ngựa, xoã, búi nửa đầu, búi cao, búi thấp, ngắn, rối, nhiều bím nhỏ, cạo trọc) và các tai, sừng, đuôi trong `di-map/`; các kiểu khác chưa vẽ.
+- Chờ duyệt: lưng và mặt ngang của 12 kiểu tóc cùng các tai, sừng còn lại (`ma-ve/toc_huong.py`, `anh/toc-tai-sung-ba-huong.jpg`). Giờ đủ 21 kiểu tóc và mọi tai, sừng. Trâm xương hợp với tóc có búi, cài lên tóc xoã thì nằm lơ lửng trên đầu ở cả ba hướng.
+- Chờ ảnh mẫu: hộ vệ áo đen và quản kho ở Thành lớn (`mau/prompt-thanh-lon.md`).
 - Đã duyệt: 10 NPC trong `npc/`. Mới có đứng thở mặt trước, chưa có lưng, ngang và dáng đi.
 - Đã duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.

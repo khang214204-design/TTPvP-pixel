@@ -9,6 +9,7 @@ import nhanvat as nv
 import nhanvat2 as n2
 import ao_huong
 import ao_phai
+import toc_huong
 from nhanvat import W, H, OX, OY, OUT, LEATHER, CREAM, WHITE, SILVER, SLATE, INK, MOON, BLUE, CRIM, sleeve, lerp
 from nhanvat2 import GOLD, AZURE, FUR, HIDE, IRON
 from pix import Sprite, ramp, erode, dilate
@@ -1067,6 +1068,13 @@ def dau_sau(s, d):
     if k == 'troc':
         s.part(s.poly([(49, 22.4), (57, 24), (62.6, 30), (64, 38), (62.4, 45), (57, 50.4), (49, 52), (41, 50.4), (35.6, 45), (34, 38), (35.4, 30), (41, 24)]), da, '#8a5846' if d.get('da') not in ('nau', 'ngam', 'sam') else '#5a3020', base=.72, vol=1.2, folds=[(s.stroke([(43, 49), (49, 50.4), (55, 49)], 1.1), -.2, .5)])
         return
+    if k in toc_huong.LUNG:
+        toc_huong.LUNG[k](s, d, toc_huong.Mau(d, TOC))
+        if d['toc_nguoi'] == 'linh':
+            s.guong = True
+            la(s)
+            s.guong = False
+        return
     gay = 47 if k in ('bui-cao', 'quan', 'bui-thap', 'duoi-ngua') else 55
     m = s.poly([(49, 20.6), (57.4, 22.6), (63.6, 28.6), (65.6, 37), (64.4, 44), (60, gay), (55, gay + 3.4), (49, gay + 4.4), (43, gay + 3.4), (38, gay), (33.6, 44), (32.4, 37), (34.4, 28.6), (40.6, 22.6)])
     if gay == 47:  # tóc vuốt ngược lên búi
@@ -1196,7 +1204,7 @@ def mat_ngang(s, d, nhay):
         s.fill(s.stroke([(54.4 if nu else 55.4, yt), (57.4, ym - .3), (61, ym)], 1.2), vien)
     if d.get('mai') not in ('ngang', 'roi'):
         q, w = {'kiem': ([(54, 36.6), (58, 38), (61.6, 39.8)], 1.5), 'lieu': ([(54.4, 38), (57.6, 37.6), (61.4, 39)], 1), 'ram': ([(54, 38), (58, 38), (62, 39.4)], 2.5), 'cau': ([(54, 37.6), (58, 39), (61.8, 40.6)], 2), 'ngang': ([(54.4, 38.6), (58, 38.4), (61.4, 38.8)], 1.5),
-                'xuoi': ([(54, 40), (57.4, 38), (61.4, 38)], 1.2), 'bac-dai': ([(53.4, 44), (54.6, 39.6), (58, 37.6), (62.6, 38)], 1.9)}[d['may']]
+                'xuoi': ([(54, 40), (57.4, 38), (61.4, 38)], 1.2), 'cong': ([(54.2, 39.2), (57.8, 36.8), (61.4, 39.2)], 1.1), 'cham': ([(56.6, 37.4), (58.2, 37), (59.6, 37.4)], 2.8), 'dut': ([(54, 36.6), (58, 38), (61.6, 39.8)], 1.8), 'bac-dai': ([(53.4, 44), (54.6, 39.6), (58, 37.6), (62.6, 38)], 1.9)}[d['may']]
         s.fill(s.stroke(q, w, w * .8), d.get('may_mau', '#2b2428'))
     if tuoi in ('trung', 'lao'):
         s.fill(s.stroke([(56, 48.4), (59, 48.4)], .9), nhan)
@@ -1239,7 +1247,9 @@ def toc_ngang(s, d, sau_lung):
     ba, day = .62 if d['toc_mau'] in ('bac', 'muoi') else .52, d.get('day', '#8c2733')
     s.toc = True
     if sau_lung:
-        if k == 'duoi-ngua':
+        if k in toc_huong.NGANG:
+            toc_huong.NGANG[k](s, d, toc_huong.Mau(d, TOC), 'sau')
+        elif k == 'duoi-ngua':
             s.part(s.poly([(41, 18), (34, 15), (27, 22), (25, 36), (27, 50), (24, 64, 1), (31, 58), (34, 44), (37, 30)]), rp, ln, base=.46, folds=[(s.stroke([(34, 20), (30, 34), (29, 54)], 1.3), -.26, .6), (s.stroke([(37, 22), (32, 38), (31, 52)], 1.2), .18, .6)])
         elif k in ('xoa', 'nua-bui', 'mai'):
             s.part(s.poly([(36, 34), (47, 44), (44.5, 58), (43, 74), (40, 90, 1), (36, 84), (32, 86, 1), (31, 64), (31, 50)]), rp, ln, base=.42)
@@ -1260,14 +1270,15 @@ def toc_ngang(s, d, sau_lung):
         return
     if d.get('dac_diem') in ao_huong.DAU_NGANG:  # tai, sừng: phần xa vẽ trước tóc
         ao_huong.DAU_NGANG[d['dac_diem']](s, rp, True)
-    mai = {'roi': [(63.4, 27), (65.6, 33), (64.6, 40, 1), (62.4, 34.6), (61, 38.6, 1), (58.6, 34), (56, 38, 1), (54, 35)], 'ngang': [(63.4, 27), (65.4, 33), (64.4, 38, 1), (55, 37.6, 1), (54, 35)], 'lech': [(63.4, 27), (65.6, 34), (64.4, 44, 1), (60, 38), (55, 35)]}.get(d.get('mai'), [(63, 26.4), (65, 31.6, 1), (59.6, 30.6), (55.4, 33.4)])
-    if d['tuoi'] == 'lao':
-        mai = [(61.6, 25.4), (63.6, 29.6, 1), (58.4, 29.4), (54.4, 33)]
+    mai = toc_huong.mai_ngang(d)
     gay = [(43.4, 49.6, 1), (38, 48.6), (33.4, 44)] if k != 'ngan' else [(44, 55, 1), (37, 56), (31.6, 48)]
     m = s.poly([(49, 20.8), (57, 22)] + mai + [(52.8, 41), (52, 50 if k == 'duoi-ngua' else 48, 1), (49.4, 44), (46.4, 41.4), (43.8, 44)] + gay + [(31.8, 36), (34, 28), (41, 22.4)])
     dinh = {'duoi-ngua': (39, 21), 'bui-thap': (34, 31)}.get(k, (46, 20))
     fd = [(s.stroke([a, (lerp(a, dinh, .5)[0], lerp(a, dinh, .5)[1] + c), dinh], 1.6, 1), v, .55) for a, c, v in (((60, 28), -2, -.26), ((55, 32), -1, .16), ((53, 38), 0, -.28), ((46, 41), 1, .16), ((41, 46), 2, -.26), ((35, 42), 1, .14))]
-    s.part(m, rp, ln, base=ba, folds=fd)
+    if k in toc_huong.NGANG:
+        toc_huong.NGANG[k](s, d, toc_huong.Mau(d, TOC), 'truoc')
+    else:
+        s.part(m, rp, ln, base=ba, folds=fd)
     if d.get('soc_bac'):
         s.fill(s.stroke([(58, 26), (48, 28), (38, 26)], 1.6, 1), '#d8d2d0')
     if k == 'duoi-ngua':
@@ -1296,6 +1307,8 @@ def toc_ngang(s, d, sau_lung):
             s.fill(dilate(m), OUT)
             s.part(m, ramp('#9db4c8', '#cfdde8', '#f3f7fa', '#ffffff'), None, base=.68, round_=1)
             s.fill(s.stroke([(x + c * ln * .6, y + e * ln * .6), (x + c * ln, y + e * ln)], 2.2, 1), '#5b83b8')
+    if d.get('dac_diem') in ('tai-nhon', 'tai-vay'):
+        toc_huong.tai_ngang(s, d['dac_diem'], DA[d.get('da', 'trang')], '#5a3020' if d.get('da') in ('nau', 'ngam', 'sam') else VIEN_DA)
     if d['toc_nguoi'] == 'linh':
         for x, y, a in ((38, 23, 230), (45, 19.6, 262), (55, 21, 300)):
             P = _P(x, y, a)
@@ -1323,6 +1336,10 @@ def ve_ngang(d, q):
         if sau_lung:
             toc_ngang(s, d, True)
         else:
+            if d['toc'] in ('sam', 'buoc-thap'):
+                s.toc = True
+                toc_huong.NGANG[d['toc']](s, d, toc_huong.Mau(d, TOC), 'nguc')
+                s.toc = False
             mat_ngang(s, d, p.get('blink'))
             s.toc = True
             rau_ngang(s, d)
