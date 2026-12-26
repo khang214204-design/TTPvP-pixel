@@ -1,6 +1,6 @@
-# Lời thoại ở Sơn môn (bản thử)
+# Lời thoại ở Sơn môn
 
-*Cập nhật 26/12/2026. Bản thử, chờ duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
+*Cập nhật 26/12/2026. Đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
 Khu thứ tư của chương 1, chơi khoảng hai mươi phút. Bạn học chiêu, thắng tỉ thí để lấy lệnh bài, rồi đọc được trong sách cổ dấu hiệu của kẻ cướp thọ nguyên.
 
