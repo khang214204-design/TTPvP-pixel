@@ -6,9 +6,9 @@ Phần cốt truyện là một bản đồ lớn chứa nhiều khu nhỏ, đ�
 | --- | --- | --- |
 | `the-gioi/` | Sơ đồ 9 vùng, 69 khu (`so-do-vung-5.png`), cách ra vào map lớn, bản vẽ map lớn đầu tiên | Sơ đồ vùng đã duyệt 26/12/2026. Map lớn đã duyệt kiểu vẽ, vị trí các vùng còn theo sơ đồ cũ |
 | `trung-chau/` | Vùng đầu tiên: bản đồ vùng và mặt bằng 9 khu | Bố cục đã duyệt 26/12/2026 |
-| `trung-chau/choi/` | Bản đi thử chạy trên trình duyệt, nối các khu đã vẽ | Làng và Thành lớn góc chéo; Ruộng bậc thang còn góc thẳng, sẽ vẽ lại |
-| `trung-chau/lang/` | Khu 1, Làng (Vãn Hòa thôn): mã vẽ góc chéo, ảnh mẫu | Đã vẽ lại góc chéo, chờ duyệt |
-| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: mã vẽ, ảnh mẫu, bản phác và prompt | Đã duyệt 26/12/2026 |
+| `trung-chau/choi/` | Bản đi thử chạy trên trình duyệt, nối các khu đã vẽ | Làng, Ruộng bậc thang và Thành lớn, cả ba góc chéo |
+| `trung-chau/lang/` | Khu 1, Làng (Vãn Hòa thôn): mã vẽ góc chéo, ảnh mẫu | Góc chéo đã duyệt 26/12/2026 |
+| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: mã vẽ, ảnh mẫu, bản phác và prompt | Vẽ lại góc chéo, chờ duyệt |
 | `trung-chau/thanh-lon/` | Khu 3, Thành lớn (Thanh Hà thành): ảnh mẫu, bản phác, mã vẽ góc chéo | Đã duyệt 26/12/2026 |
 | `trung-chau/bo-ve/` | Bộ vẽ dùng chung: nhà, cây, đồ vật, đóng gói khu, thử tự động | |
 
@@ -37,6 +37,7 @@ cd trung-chau/lang/ma-ve && python3 nen_lang.py && python3 lang.py && cp ra/web/
 cd trung-chau/ruong-bac-thang/ma-ve && python3 nen_ruong.py && python3 ruong.py && cp ra/web/* ../../choi/ve/ruong/
 cd trung-chau/thanh-lon/ma-ve && python3 nen_thanh.py && python3 thanh.py && cp ra/web/* ../../choi/ve/thanh/
 cd trung-chau/bo-ve && node thu.js   # thử tự động, cần playwright và trang đang chạy ở cổng 8123
+cd trung-chau/bo-ve && node thu_cot.js   # đi thẳng vào từng cột đèn, cột cờ, biển, phải lách qua được
 ```
 
 Góc chéo (ô thoi 2:1): `bo-ve/cheo.py` dựng khối 3D bằng toạ độ sàn (u xuống phải, v xuống trái, z lên cao) rồi vẽ ra pixel (`bo-ve/nen_cheo.py` lo nền: gạch, đá, cỏ, nước), tự có viền, vân gỗ, ngói, bóng đổ. Nhà cửa, đồ vật dùng chung ở `bo-ve/nha_cheo.py`, đồ riêng của Làng ở `lang/ma-ve/nha_lang.py`; `bo-ve/dat_cheo.py` đặt khối lên khu và ghi ô chặn. Nhà to được cắt thành dải dọc để người đi quanh nhà che trước sau đúng.

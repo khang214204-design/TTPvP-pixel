@@ -1,7 +1,7 @@
 // Đi thử trong khu: đi lại, máy quay, đồng hồ, nút bấm. Chỉ nạp khu đang đứng.
 {
 const $ = id => document.getElementById(id), man = $('man'), g = man.getContext('2d', { alpha: false }), { ng } = Chung;
-let S, VW = 0, VH = 0, toan = false, tg = 0, cu = 0, noi = '', ghi = '', dangMo = false;
+let S, VW = 0, VH = 0, toan = false, tg = 0, cu = 0, noi = '', ghi = '', dangMo = false, ben = 1;
 const may = { x: 0, y: 0, z: 1 }, can = { x: 0, y: 0, id: null, goc: null }, phim = new Set(), daMo = new Set();
 
 function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm màn hình để nét đều
@@ -14,6 +14,10 @@ function buocNguoi(dt) {
   const v = 215 * Math.min(1, d) * dt * S.cham(ng.x, ng.y), chan = S.chan; x /= d; y /= d;
   if (Math.abs(x) > Math.abs(y) * .9) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; }
   const a = ng.x + x * v, b = ng.y + y * v * .82; let di = false; if (!chan(a, ng.y)) { ng.x = a; di = true; } if (!chan(ng.x, b)) { ng.y = b; di = true; }
+  if (chan(a, b)) lach: for (const s of [ben, -ben]) for (let k = 6; k <= 66; k += 6) { // vướng vật nhỏ như cột đèn: bước sang bên hở gần nhất rồi đi tiếp
+    const p = ng.x - y * s * k, q = ng.y + x * s * k * .82; if (chan(p, q)) break; if (chan(p + x * 16, q + y * 13)) continue;
+    const e = ng.x - y * s * v * .8, f = ng.y + x * s * v * .66; if (!chan(e, f)) { ng.x = e; ng.y = f; ben = s; di = true; break lach; }
+  }
   if (!di) for (const s of [1, -1]) if (!chan(ng.x + y * s * v, ng.y + x * s * v)) { ng.x += y * s * v * .6; ng.y += x * s * v * .6; break; } // vướng thì trượt sang bên
   ng.t += dt * 12;
 }

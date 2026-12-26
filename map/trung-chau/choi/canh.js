@@ -2,7 +2,7 @@
 // khu: { ten, duong, gioi: [x0, y0, x1, y1], batDau, loiRa, noi, cua, anhThem, nguoi: [[file, tên, x, y, khung?]] người, thú đứng trong khu, moThem(L, HINH), matNuoc(V, L), veVat(q, g, tg) -> true nếu tự vẽ }
 window.taoCanh = khu => {
   const { vai, VUNG, QUANG, ng, anh, veNguoi, nhay } = Chung, HINH = {}, [sangC, sg] = vai(), [denC, dg] = vai(); // sangC: phần tự sáng; denC: bản đồ sáng nhỏ bằng 1/4
-  const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng']), LUA = [26, 40];
+  const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng', 'den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc', 'ho-lo']), LUA = [26, 40];
   const o = { ...khu }, [loiC, lg] = vai(64, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
   o.mo = async () => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), ...['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])].map(async t => { HINH[t] = await anh(`${khu.duong}${t}.webp`); }), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;

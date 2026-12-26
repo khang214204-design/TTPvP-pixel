@@ -25,8 +25,8 @@ bm, bg = KG[0].bong(); IG[0].sang = None; dat('guong', (IG[0], (KG[0].ox - hop_[
 # cầu gỗ
 CV = CAU_W + float(D(880)); CU = float(song_u(CV)); kw = dict(b=58)
 khoi('san-cau', cau_go, CU, CV, 'san', dy=-170, chan=False, **kw); khoi('lan-can', cau_go, CU, CV, 'sau', noi=2, **kw); khoi('lan-can', cau_go, CU, CV, 'truoc', noi=2, **kw)
-for u, w in ((225, -700), (-20, -66), (-385, 20), (-150, 575), (165, 735), (740, 535), (1030, 690)): kh('den-da', den_da, u, w)
-kh('bien', bien_go, -160, 655, 1); kh('bien', bien_go, 160, 690, -1); kh('bien', bien_go, 190, -770, 1)
+for u, w in ((190, -700), (40, -146), (-385, 20), (-160, 526), (165, 735), (740, 535), (1030, 690)): kh('den-da', den_da, u, w)
+kh('bien', bien_go, -160, 655, 1); kh('bien', bien_go, 160, 690, -1); kh('bien', bien_go, 165, -770, 1)
 # đá quanh bãi trống lớn
 A, B, RA, RB = BAI[0]
 for i, (g, a, b) in enumerate(((180, 118, 84), (200, 60, 46), (218, 148, 104), (240, 74, 60), (254, 46, 34), (268, 124, 90), (287, 58, 44), (303, 84, 62), (320, 42, 30), (338, 96, 66), (356, 50, 36), (20, 72, 48), (40, 38, 26), (112, 62, 40), (128, 36, 24), (150, 86, 58))): t = math.radians(g); da(A + math.cos(t) * RA * 1.13, B + math.sin(t) * RB * 1.16, a, b, i + 1)
