@@ -17,12 +17,12 @@
 .nutchieu.giu { transform: scale(.93); filter: brightness(1.35); }
 .nutchieu.dangho .hinh { opacity: .55; }
 #chieu .nutchieu.lai { border-color: #fff; box-shadow: 0 0 0 2px #0b1020, 0 0 16px 6px var(--mau); }
-#chieu .phai { position: absolute; left: 14px; top: 76px; }
+#chieu .phai { position: absolute; left: 14px; top: 122px; }
 #chieu .huy { position: absolute; z-index: 2; right: 18px; bottom: 238px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #5a1c1cd8; border: 2px solid #ff8a7a; }
 #chieu .huy[hidden], .kiemy[hidden] { display: none; }
 #chieu .huy.vao { background: #d8402f; transform: scale(1.12); }
-#chieu .loi { position: absolute; left: 14px; top: 132px; max-width: 290px; padding: 6px 14px; background: #131c33e0; border: 2px solid #c99a4a; opacity: 0; transition: opacity .15s; }
+#chieu .loi { position: absolute; left: 14px; top: 178px; max-width: 290px; padding: 6px 14px; background: #131c33e0; border: 2px solid #c99a4a; opacity: 0; transition: opacity .15s; }
 #chieu .loi.hien { opacity: 1; }
-.kiemy { position: absolute; right: 23px; bottom: 218px; display: flex; gap: 7px; }
+.kiemy { position: absolute; right: 28px; bottom: 137px; display: flex; gap: 7px; }
 .kiemy i { width: 11px; height: 11px; transform: rotate(45deg); background: #131c33; border: 2px solid #8fc4fa; }
 .kiemy i.day { background: #d6eeff; box-shadow: 0 0 8px 2px #8fc4fa; }

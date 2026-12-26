@@ -8,13 +8,12 @@ Kiếm tông, Đan tông, Nho môn: mỗi phái 3 chiêu, 1 tuyệt kỹ và đ�
 | `choi-chieu.js` | Gắn vào trang đi thử: người có động tác đánh, hình nộm, nút bấm, tự nhắm. Tạo ra `window.Chieu` |
 | `chieu.css` | Nút |
 | `nguoi/` | Người ba phái, ba hướng. Khung 208x176, chân ở (104, 144), mỗi hàng một động tác: dung, chay, danh1, danh2, danh3, dam, phep, tuyet. Đây là ba người mẫu dùng tạm |
-| `ghep-map.patch` | Các chỗ cần sửa trong `map/trung-chau/choi/` |
 
-## Ghép vào trang đi thử
+## Trong trang đi thử
 
-1. Chép thư mục `chieu/` vào `map/trung-chau/choi/chieu/`.
-2. Ở gốc repo chạy `git apply chieu/ghep-map.patch`. Patch tạo từ nhánh `claude/project-thread-oxlurx`, commit f812233.
-3. Khu nào có hình nộm thì ghi `hinhNom: [[x, y], ...]` trong `canh-*.js` (toạ độ chân). Khu không ghi thì vẫn ra chiêu được, chỉ không có ai để đánh.
+Trang ở `map/trung-chau/choi/` đã ghép sẵn và giữ một bản chép của thư mục này ở `choi/chieu/`. Sửa ở `chieu/` rồi chép đè sang, đừng sửa riêng bản chép.
+
+Khu nào có hình nộm thì ghi `hinhNom: [[x, y], ...]` trong `canh-*.js` (toạ độ chân). Khu không ghi thì vẫn ra chiêu được, chỉ không có ai để đánh. `Chieu.tat(true)` ẩn nút khi áo đang mặc chưa có bộ chiêu; đổi phái thì trang nhận sự kiện `doiphai`.
 
 Các lớp vẽ trong `canh.js`: `veDat` ngay sau bóng, `vatDung` xếp chung hàng với vật theo chân, `veDen` ghi vào bản đồ sáng, `veSang` sau cùng để ban đêm không làm tối chiêu.
 
