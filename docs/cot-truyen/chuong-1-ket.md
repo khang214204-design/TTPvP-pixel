@@ -169,7 +169,7 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Các
 
 - **Khương Bách Niên:** Lão phu dành dụm cả một đời... thôi thì đốt hết hôm nay.
 
-*Ông mở bình ngọc uống cạn. Lưng thẳng dậy, nếp nhăn biến mất. Trước mặt bạn là một người trẻ tuổi, tóc đen tung bay.*
+*Ông mở bình ngọc, uống một hơi dài. Lưng thẳng dậy, nếp nhăn biến mất. Trước mặt bạn là một người trẻ tuổi, tóc đen tung bay.*
 
 ### Chặng hai: người trẻ tuổi
 
