@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Hội thoại, bản thử 1</title>
-<meta name="claude:search" content="Bản thử màn Hội thoại của game tu tiên pixel, màn hình ngang. Người chơi nói chuyện với trưởng làng bên giếng: chân dung lớn, khung lời thoại chữ hiện dần, ba câu trả lời, xem lại lời cũ, tự chạy, bỏ qua. NPC dialogue screen, xianxia pixel RPG.">
+<title>Hội thoại, bản thử 2</title>
+<meta name="claude:search" content="Bản thử màn Hội thoại của game tu tiên pixel, màn hình ngang. Người chơi nói chuyện với thôn trưởng bên giếng: chân dung lớn có nét mặt đổi theo lời, khung lời thoại chữ hiện dần, ba câu trả lời, xem lại lời cũ, tự chạy, bỏ qua. NPC dialogue screen, xianxia pixel RPG.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif:wght@700&display=swap";document.head.append(l)}</script>
 <style>
@@ -19,12 +19,14 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #hoi{--cao:clamp(100px,24cqh,260px);--le:clamp(12px,2cqw,36px);--day:clamp(10px,3cqh,30px);position:absolute;inset:0;transition:opacity .3s}
 #hoi::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0c102466,#0c102400 30%),linear-gradient(90deg,#0c102470,#0c102400 45%,#0c102400 60%,#0c102466)}
 /* chân dung */
-.cd{position:absolute;bottom:calc(var(--day) + var(--cao) - 3px);height:calc(94cqh - var(--cao) - var(--day));width:auto;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.3,1),opacity .22s,filter .25s}
+.cd{position:absolute;bottom:calc(var(--day) + var(--cao) - 12px);height:calc(94cqh - var(--cao) - var(--day));width:auto;pointer-events:none;transform-origin:50% 100%;transition:transform .32s cubic-bezier(.2,.8,.3,1),scale .32s cubic-bezier(.2,.8,.3,1),opacity .22s,filter .25s}
 #cd-trai{left:calc(var(--le) + .5cqw)}
 #cd-phai{right:calc(var(--le) + .5cqw);height:calc((94cqh - var(--cao) - var(--day))*.9)}
 .cd.an{opacity:0}
 #cd-trai.an{transform:translateX(-9cqw)}
 #cd-phai.an{transform:translateX(9cqw)}
+.cd:not(.nghe){scale:1.06}
+#cd-phai:not(.nghe){scale:1.02}
 .cd.nghe{filter:brightness(.55) saturate(.8)}
 /* khung lời */
 #loi{position:absolute;left:var(--le);right:var(--le);bottom:var(--day);height:var(--cao);padding:calc(var(--cao)*.23) clamp(28px,5cqw,90px) 10px;background:#111730e3;border:1px solid #0a0d1c;transition:transform .3s,opacity .3s}
@@ -81,12 +83,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="khung">
-  <canvas id="man" aria-label="Người chơi và trưởng làng đứng bên giếng làng"></canvas>
+  <canvas id="man" aria-label="Người chơi và thôn trưởng đứng bên giếng làng"></canvas>
   <button id="moi" class="vien" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>Nói chuyện</span></button>
   <div id="viec" class="vien mat" role="status"><small>Nhiệm vụ mới</small><b class="serif"></b><span></span></div>
   <div id="hoi" class="mat">
-    <img id="cd-trai" class="cd an" alt="Trưởng làng" src="cd-truong-lang.webp" draggable="false">
-    <img id="cd-phai" class="cd an" alt="Người chơi" src="cd-nguoi-choi.webp" draggable="false">
+    <canvas id="cd-trai" class="cd an" role="img" aria-label="Thôn trưởng"></canvas>
+    <canvas id="cd-phai" class="cd an" role="img" aria-label="Người chơi"></canvas>
     <div id="loi" class="vien mat"><b id="ten" class="serif"></b><p id="noi" aria-live="polite"></p><span id="tiep" hidden><svg viewBox="0 0 24 24"><path d="M12 1l4 4-4 4-4-4zM2 9l10 13L22 9l-10 6z"/></svg></span></div>
     <div id="chon" role="group" aria-label="Chọn câu trả lời" hidden></div>
     <div id="nut">
@@ -105,5 +107,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 <script src="hai-nguoi.js"></script>
 <script src="canh-lang.js"></script>
 <script src="loi-thoai.js"></script>
+<script src="net-mat.js"></script>
 <script src="man.js"></script>
 </body></html>
