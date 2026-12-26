@@ -5,10 +5,10 @@
   let VW = 960, VH = 540, HW = 480, HH = 270, tl = 2, ongNho = .8, xoay = false, rong = 0, cao = 0;
   const camUng = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   const luu = (() => { try { return JSON.parse(localStorage.getItem('sinhtudai') || '{}'); } catch { return {}; } })();
-  const cd = Object.assign({ a: 'thieu-nien', b: 'kiem-khach', bac: 'truc-co', tieng: true, rung: true, xoay: true }, luu);
-  if (!NV[cd.a]) cd.a = 'thieu-nien'; if (!NV[cd.b]) cd.b = 'kiem-khach'; if (!Dau.BAC[cd.bac]) cd.bac = 'truc-co';
+  const cd = Object.assign({ a: 'thieu-nien', b: 'kiem-khach', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true }, luu);
+  if (!NV[cd.a]) cd.a = 'thieu-nien'; if (!NV[cd.b]) cd.b = 'kiem-khach'; if (!Dau.BAC[cd.bac]) cd.bac = 'vua';
   const ghi = () => { try { localStorage.setItem('sinhtudai', JSON.stringify(cd)); } catch { /* trình duyệt chặn lưu thì thôi */ } };
-  Dau.it.rung = cd.rung; Am.dat(cd.tieng);
+  Dau.it.rung = cd.rung; Dau.it.chop = cd.chop; Am.dat(cd.tieng);
 
   // ---- cỡ màn: cầm dọc thì xoay cả sân 90 độ để chơi ngang
   function co() {
@@ -55,7 +55,7 @@
   const KIEU_TAP = ['Bù nhìn: đứng yên', 'Bù nhìn: đỡ đòn', 'Bù nhìn: đánh lại'];
   $('bunhin').onclick = () => { Dau.tap.kieu = (Dau.tap.kieu + 1) % 3; $('bunhin').textContent = KIEU_TAP[Dau.tap.kieu]; Am.phat('bam'); };
 
-  function vongXem() { Dau.batDau({ a: cd.a, b: cd.b, bac: 'truc-co', xem: true }); Dau.a.x = -96; Dau.b.x = 96; }
+  function vongXem() { Dau.batDau({ a: cd.a, b: cd.b, bac: 'vua', xem: true }); Dau.a.x = -96; Dau.b.x = 96; }
 
   // ---- cắt cảnh mở trận, liền mạch sang điều khiển
   function buocCanh(dt) {
@@ -79,7 +79,7 @@
   }
 
   // ---- nút bấm
-  const BTS = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'kiem-khi', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach'], NHAM = ['c1', 'c2', 'tuyet'];
+  const BTS = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'tram-nguyet', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach'], NHAM = ['c1', 'c2', 'tuyet'];
   let nutEl = {};
   function dungNut() {
     const d = NV[cd.a], pc = document.body.classList.contains('may-tinh');
@@ -177,7 +177,7 @@
   function tam() { dangTam = true; nhanBat(); mo('nghi'); }
   $('dung').onclick = () => { Am.phat('bam'); tam(); };
   function nhanBat() {
-    document.querySelectorAll('[data-bat]').forEach(b => { const k = b.dataset.bat; b.textContent = { tieng: 'Tiếng', rung: 'Rung màn hình', xoay: 'Tự xoay ngang' }[k] + ': ' + (cd[k] ? 'bật' : 'tắt'); b.hidden = k === 'xoay' && !camUng; });
+    document.querySelectorAll('[data-bat]').forEach(b => { const k = b.dataset.bat; b.textContent = { tieng: 'Tiếng', rung: 'Rung màn hình', chop: 'Chớp sáng', xoay: 'Tự xoay ngang' }[k] + ': ' + (cd[k] ? 'bật' : 'tắt'); b.hidden = k === 'xoay' && !camUng; });
   }
   function di(d) {
     if (d === 'chon') { che = 'chon'; dangTam = false; canh = null; vongXem(); veThe(); mo('chon'); }
@@ -191,7 +191,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; Am.mo();
     if (b.dataset.di) { Am.phat('bam'); di(b.dataset.di); }
-    if (b.dataset.bat) { const k = b.dataset.bat; cd[k] = !cd[k]; ghi(); if (k === 'tieng') Am.dat(cd.tieng); if (k === 'rung') Dau.it.rung = cd.rung; if (k === 'xoay') co(); nhanBat(); Am.phat('bam'); }
+    if (b.dataset.bat) { const k = b.dataset.bat; cd[k] = !cd[k]; ghi(); if (k === 'tieng') Am.dat(cd.tieng); if (k === 'rung') Dau.it.rung = cd.rung; if (k === 'chop') Dau.it.chop = cd.chop; if (k === 'xoay') co(); nhanBat(); Am.phat('bam'); }
   });
   $('vao').onclick = () => vaoTran(false);
 
@@ -215,11 +215,11 @@
   }
   function veCach() {
     const pc = document.body.classList.contains('may-tinh');
-    const ds = [['kiem', 'Đánh', 'J hoặc chuột trái', 'chạm liên tiếp ra chuỗi 3 đòn, tự quay về phía địch'], ['chuong', 'Hư chiêu', 'giữ', 'giữ nút đánh, chậm nhưng phá thế đỡ'],
-      ['do', 'Đỡ', 'K hoặc chuột phải', 'địch loé xanh thì đỡ được, bấm lúc vạch vào ô vàng là đỡ hoàn mỹ'], ['ne', 'Né', 'L hoặc Space', 'địch loé đỏ thì phải né, lướt theo hướng đang đi, tốn một vạch thể lực'],
-      ['kiem-khi', 'Hai chiêu', 'U I hoặc Q E', pc ? 'trỏ chuột để nhắm, tốn linh lực' : 'chạm là tự nhắm, giữ rồi kéo để tự chọn hướng'], ['van-kiem', 'Tuyệt kỹ', 'P hoặc F', 'dùng khi thanh vàng đầy, đánh và chịu đòn đều tích'],
-      ['dot-mach', BI.ten, 'O hoặc R', `đổi ${BI.mau} máu lấy đầy linh lực và đòn mạnh hơn ${BI.dai} giây`], ['hoa-tru', 'Hình trên sàn', '', 'hình đỏ là chỗ địch sắp đánh, phải bước ra khỏi trước khi đầy màu'],
-      ['hoa-long', 'Thiên kiếp', '', `sau ${Dau.GIO_KIEP} giây trời giáng sét vào vòng tím`]];
+    const ds = [['kiem', 'Đánh', 'J hoặc chuột trái', 'chạm liên tiếp ra chuỗi 3 đòn, tự quay về phía địch'], ['chuong', 'Hư chiêu', 'giữ', 'giữ nút đánh, viền tím, chậm nhưng phá thế đỡ'],
+      ['do', 'Đỡ', 'K hoặc chuột phải', 'địch viền màu hệ là đánh thật, đỡ được; bấm lúc vạch vào ô vàng là đỡ hoàn mỹ'], ['ne', 'Né', 'L hoặc Space', 'địch viền tím là hư chiêu, hãy né hoặc đánh ngắt; mỗi lần né tốn một vạch thể lực'],
+      ['tram-nguyet', 'Hai chiêu', 'U I hoặc Q E', pc ? 'trỏ chuột để nhắm, tốn linh lực' : 'chạm là tự nhắm, giữ rồi kéo để tự chọn hướng'], ['van-kiem', 'Tuyệt kỹ', 'P hoặc F', 'dùng khi thanh vàng đầy, đánh và chịu đòn đều tích'],
+      ['dot-mach', BI.ten, 'O hoặc R', `đổi ${BI.mau} máu lấy đầy linh lực và đòn mạnh hơn ${BI.dai} giây`], ['hoa-tru', 'Hình trên sàn', '', 'đỏ viền đứt là của địch, xanh ngọc viền liền là của bạn, đầy màu là đòn nổ'],
+      ['hoa-long', 'Thiên kiếp', '', `sau ${Dau.GIO_KIEP} giây sét đánh ngoài vòng tím, vòng thu nhỏ dần`]];
     $('bangcach').innerHTML = ds.map(([i, a, p, t]) => `<div><span class="bt" style="--i:${BTS.indexOf(i)}"></span><span><b>${a}</b>${pc && p ? ` <u>${p}</u>` : ''}: ${t}.</span></div>`).join('');
   }
 

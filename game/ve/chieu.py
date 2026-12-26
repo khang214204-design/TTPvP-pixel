@@ -23,21 +23,6 @@ def vien_sang(s, m, cs, th=(1, 1, 1)):
             k = erode(k)
 
 
-def kiem_khi(i):
-    """Kiếm khí lưỡi liềm bay sang phải, 44x72."""
-    s = Sprite(44, 72)
-    t = i / 4 * TAU
-    a = s.ell(8, 36, 32, 34) & ~s.ell(-2 + math.sin(t) * .8, 36, 32, 40)
-    vien_sang(s, a, KIEM[1:], (1, 2, 2))
-    for j in range(5):
-        y = 12 + j * 12
-        L = 10 + 6 * math.sin(t + j * 1.9)
-        x = 24 + 10 * math.cos((y - 36) / 34 * 1.4)
-        m = s.stroke([(x - L - 8, y), (x - 8, y)], 1)
-        s.fill(m & ~a, KIEM[1 + j % 2])
-    return s
-
-
 def ban_tay(s, cx, cy, k, cs, th=(1, 2, 3), xoay=0.):
     """Bàn tay xoè nhìn thẳng, ngón hướng lên."""
     F = [(-15, -8, -17, -33, 7.4), (-5.4, -13, -6, -43, 7.8), (4.6, -13, 5.6, -41, 7.8), (13.6, -8, 16, -31, 7)]
@@ -239,9 +224,9 @@ def bt(ten):
         S([(5, 24), (18, 10)], 3.6, '#6e4329'); S([(6, 23), (18, 10)], 1.4, '#c98a4a')
         for r, c in ((7, LUA[1]), (5, LUA[2]), (3, LUA[3]), (1.4, LUA[4])):
             s.fill(s.poly([(20, 1 + 7 - r, 1), (20 + r, 9), (20, 9 + r), (20 - r, 9)]), c)
-    elif ten == 'kiem-khi':
+    elif ten == 'tram-nguyet':
         a = s.ell(8, 14, 15, 13) & ~s.ell(2, 14, 15, 16)
-        vien_sang(s, a, KIEM[1:], (1, 1, 1)); S([(3, 9), (11, 9)], 1.4, KIEM[2]); S([(2, 18), (12, 18)], 1.4, KIEM[2])
+        vien_sang(s, a, ['#8c1420', '#ff3b38', '#ffb0a0', '#ffffff'], (1, 1, 1))
     elif ten == 'thuan-tram':
         S([(2, 24), (26, 4)], 5, KIEM[1], 1); S([(4, 22.6), (25, 5)], 2.4, KIEM[4], 1)
         for d in (0, 5):
@@ -275,7 +260,7 @@ def bt(ten):
     return s
 
 
-BT = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'kiem-khi', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach']
+BT = ['cau-ngoc', 'kiem', 'chuong', 'gay', 'tram-nguyet', 'thuan-tram', 'van-kiem', 'linh-dang', 'dai-thu-an', 'hoa-cau', 'hoa-tru', 'hoa-long', 'do', 'ne', 'nhay', 'dot-mach']
 
 
 def tua(txt, size, ten):
@@ -303,7 +288,6 @@ def luu(fr, ten):
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    luu([kiem_khi(i) for i in range(4)], 'kiem-khi')
     luu([dai_thu_an(i) for i in range(4)], 'dai-thu-an')
     luu([day_leo(i) for i in range(8)], 'linh-dang')
     luu([tru_lua(i) for i in range(8)], 'hoa-tru')

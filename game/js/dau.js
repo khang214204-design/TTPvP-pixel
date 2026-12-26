@@ -8,7 +8,7 @@ const NV = {
   'kiem-khach': {
     ten: 'Nữ kiếm khách', hanh: 'Kim', mau: '#8fc4fa', sang: '#d6eeff', nhanh: 1.07, danh: 'kiem', tam: 80, no: 'no-kiem', nut: '#4a78d0',
     ta: 'Tầm kiếm dài, áp sát nhanh. Hành Kim: xuyên thế đỡ.',
-    c1: { ten: 'Trảm Nguyệt', bt: 'kiem-khi', linh: 20, hoi: 2.4, nham: { h: 'duong', dai: 420, be: 40 } },
+    c1: { ten: 'Trảm Nguyệt', bt: 'tram-nguyet', linh: 20, hoi: 2.4, nham: { h: 'quat', r: 132, cung: 1.57 } },
     c2: { ten: 'Đạp Tuyết Thứ', bt: 'thuan-tram', linh: 28, hoi: 4.5, nham: { h: 'duong', dai: 230, be: 30 } },
     tuyet: { ten: 'Vạn Kiếm Quy Tông', bt: 'van-kiem', nham: { h: 'vong', r: 96 } },
   },
@@ -30,7 +30,9 @@ const NV = {
 const BI = { ten: 'Đốt Mạch', mau: 80, hoi: 18, dai: 6 };
 const HE_SO = .7;                                    // nhân chung mọi sát thương, chỉnh trận dài hay ngắn ở đây
 const HU_CHIEU = '#b06cff';
-const BAO = { do: '#4fb4ff', ne: '#ff3b30' };           // địch loé xanh: đỡ được; loé đỏ: phải né
+const TRANG_DO = '#ff3b38';
+const MAU_HE = { Kim: '#ffe48a', Mộc: '#7be05a', Hỏa: '#ff7a2e' };   // đánh thật viền màu hệ, hư chiêu viền tím
+const MAU_PHE = ['#5fffc0', '#ff4a3c'];               // vùng trên đất: xanh ngọc của mình, đỏ của địch
 const SUC = 3, HOI_SUC = 1.3;                         // vạch thể lực để né, giây hồi mỗi vạch
 const KHUNG_DO = .17;                                 // bấm đỡ sớm hơn đòn tới chừng này giây là đỡ hoàn mỹ
 
@@ -42,6 +44,7 @@ const DON = {
   danh3: { a: 'danh3', dmg: 64, stun: .5, day: 250, buoc: 150, nga: 1, vh: 230, nang: 1, cung: 1.4, xa: 1.15, quet: [-1.7, 1.7] },
   hu: { a: 'danh3', dmg: 60, stun: .7, day: 120, buoc: 170, phaDo: 1, nang: 1, cung: .9, xa: 1.1, quet: [-.9, .9], mau: HU_CHIEU, tl: [[0, .1], [1, .16], [2, .2], [3, .05], [4, .09], [5, .08], [6, .09], [7, .08]] },
   dam: { a: 'dam', dmg: 98, stun: .5, day: 210, buoc: 0, nga: 1, vh: 200, nang: 1, chieu: 1, cung: .7, quet: [-.25, .25], tl: [[0, .1], [1, .1], [2, .07], [3, .14], [4, .1], [5, .1]] },
+  tram: { a: 'danh3', dmg: 88, stun: .5, day: 170, buoc: 60, nang: 1, chieu: 1, cung: 1.57, xa: 1.5, quet: [-1.57, 1.57], mau: TRANG_DO, ret: 5, tl: [[0, .08], [1, .1], [2, .1], [3, .04], [4, .1], [5, .08], [6, .09], [7, .08]] },
   phep: { a: 'phep' },
   bi: { a: 'tuyet', tl: [[0, .05], [1, .07], [2, .09], [3, .22], [0, .06]] },
   tuyet: { a: 'tuyet', tl: [[0, .06], [1, .08], [2, .1], [3, .3], [4, .2], [5, .07], [6, .12], [7, .1], [8, .1], [9, .1]] },
@@ -50,7 +53,7 @@ const DON = {
 const Dau = (() => {
   let A, B, dan = [], vung = [], hat = [], chu = [], fx = [], viec = [];
   let satT = 0, t = 0, dung = 0, cham = 1, chamT = 0, rung = 0, toi = 0, canhTuyet = null, kiep = 0, kiepT = 0, setT = 0, luot = null, tap = null, ketThuc = null, tuXem = false, choDanh = false, thongBao = null;
-  const it = { rung: true };
+  const it = { rung: true, chop: true };
 
   const dt_ = (f, k) => BO_HINH.nhan_vat[f.k].dong_tac[k];
   function taoNV(k, phe, x, ai) {
@@ -87,7 +90,7 @@ const Dau = (() => {
   function dat(f, st, o) { f.st = st; f.t = 0; f.mv = null; if (o) Object.assign(f, o); }
   function raDon(f, k, o = {}) {
     const m = DON[k], b = dt_(f, m.a), tl = m.tl || Array.from({ length: b.so_khung }, (_, i) => [i, 1 / b.fps]);
-    const lay = f.ai ? BAC[f.ai.bac].bao * ({ danh1: 1, phep: 1, dam: .5 }[k] || 0) : 0;   // máy ra đòn có nhịp lấy đà để người chơi kịp thấy
+    const lay = f.ai ? BAC[f.ai.bac].bao * ({ danh1: 1, phep: 1, tram: .6, dam: .5 }[k] || 0) : 0;   // máy ra đòn có nhịp lấy đà để người chơi kịp thấy
     let q = lay; const moc = tl.map(([i, s]) => (q += s, [i, q]));
     f.st = 'don'; f.t = 0;
     f.mv = { k, m, b, moc, dai: q, i: moc[0][0], trung: false, xong: false, trungDich: false, id: ++id, ...o };
@@ -95,7 +98,8 @@ const Dau = (() => {
     if (m.phaDo) { Am.phat('bao'); hu('vongnho', f.x, mat(f), { mau: mauDon(f, m), theo: f }); }
   }
   let id = 0;
-  const mauDon = (f, m) => m.phaDo && f.phe ? BAO.ne : m.mau;     // hư chiêu của địch màu đỏ, của mình màu tím
+  const mauDon = (f, m) => m.mau;
+  const THEM = { dam: 130, tram: 84 }, voi = f => f.d.tam + (THEM[f.mv.k] || 44);   // tầm phải dè chừng khi f đang ra đòn
   const khungDon = mv => { for (const [i, q] of mv.moc) if (mv.t0 < q) return i; return mv.moc.at(-1)[0]; };
 
   // ---- nhận đòn. h: {dmg, stun, day, vy, nga, phaDo, x, chu, hanh, nang, dan}
@@ -122,11 +126,12 @@ const Dau = (() => {
         if (!h.dan && a && a.st === 'don') { dat(a, 'choang', { dai: .8 }); dayDi(a, a.goc, -120); }
         return 'parry';
       }
-      const xuyen = h.hanh === 'Kim' ? .26 : .12, st = h.dmg * xuyen * HE_SO;
+      const xuyen = h.hanh === 'Kim' ? .6 : .45, st = h.dmg * xuyen * HE_SO;
       d.xam = Math.min(TOI_DA.mau - d.mau + st, d.xam + st); d.mau = Math.max(1, d.mau - st);
       d.thu -= h.dmg * (h.thu || .36); d.hoiThu = 1.1; d.t = Math.max(d.t, .2); d.bi = .16;
       dayDi(d, toi_, h.day * .6); if (a && !h.dan) dayDi(a, a.goc, -40);
-      dung = .035; Am.phat('do'); hu('hu:toe-do', dx, dy);
+      d.tuyet = Math.min(100, d.tuyet + h.dmg * .1);           // đỡ giảm 55% sát thương và tích nộ; hành Kim xuyên thêm
+      dung = .04; Am.phat('do'); hu('hu:toe-do', dx, dy);
       if (d.thu <= 0) phaThu(d, h);
       return 'do';
     }
@@ -150,7 +155,7 @@ const Dau = (() => {
     const hy = mat(d) + rand(-10, 6), hx = d.x - Math.cos(toi_) * 8;
     hu('hu:toe-trung', hx, hy); if (h.nang) hu('cham', hx, hy);
     hatRa(h.nang ? 20 : 11, hx, hy, h.hanhMau || ['#ffffff', '#ffe6a6', '#d8343a'], h.nang ? 230 : 160, { vx: Math.cos(toi_) * 90, vy: Math.sin(toi_) * 50 - 40 });
-    dung = h.dung ?? (h.nang ? .085 : .05); rungMan(h.nang ? 4 : 2); Am.phat(h.nang ? 'trungNang' : 'trung');
+    dung = h.dung ?? (h.nang ? .07 : .05); rungMan(h.nang ? 4 : 2); Am.phat(h.nang ? 'trungNang' : 'trung');
     Map_.coVu(h.nang ? .25 : .08); if (h.nang) satT = .3;
     if (d.mau <= 0) {
       if (tapDo || tap) { d.mau = TOI_DA.mau; d.tre = TOI_DA.mau; d.xam = 0; noiChu('Hồi đầy máu', d.x, mat(d) - 80, '#7ff0c0', 32); } else return chet(d, a, toi_), 'trung';
@@ -182,9 +187,6 @@ const Dau = (() => {
   function datVung(f, x, z, r, cho, o) { const q = Math.hypot(x, z), k = q > BIEN ? BIEN / q : 1; vung.push({ chu: f, phe: f ? f.phe : 2, x: x * k, z: z * k, r, cho, t: 0, ...o }); }
 
   const CHIEU = {
-    'kiem-khach': {
-      c1: f => { Am.phat('kiem'); Am.phat('vungNang'); phongDan(f, { loai: 'kiem-khi', v: 400, r: 20, be: 40, dmg: 88, stun: .42, day: 170 }); },
-    },
     'thieu-nien': {
       c1: f => { Am.phat('ngoc'); phongDan(f, { loai: 'hu:dan-ngoc', v: 340, dmg: 84, stun: .46, day: 200 }); },
       c2: f => {
@@ -251,7 +253,7 @@ const Dau = (() => {
   function dungDuoc(f, k) {
     if (k === 'c1' || k === 'c2') return f.hoi[k] <= 0 && f.linh >= f.d[k].linh;
     if (k === 'bi') return f.hoi.bi <= 0 && f.mau > BI.mau + 20 && f.dotMach <= 0;
-    if (k === 'tuyet') return f.tuyet >= 100;
+    if (k === 'tuyet') return f.tuyet >= 100 && !canhTuyet;
     if (k === 'ne') return f.hoi.ne <= 0 && f.suc >= 1;
     return true;
   }
@@ -266,7 +268,7 @@ const Dau = (() => {
     if (k === 'hu') return raDon(f, 'hu');
     if (k === 'ne') {                                       // lướt theo cần; không kéo cần thì lùi ra xa địch
       const h = Math.hypot(f.vao.x, f.vao.z) > .3 ? Math.atan2(f.vao.z, f.vao.x) : huong(kia(f), f);
-      dat(f, 'ne', { neDep: false }); f.goc = h; f.bat = .24; f.hoi.ne = .4; f.suc -= 1; dayDi(f, h, f.troi > 0 ? 190 : 400);
+      dat(f, 'ne', { neDep: false }); f.goc = h; f.bat = .15; f.hoi.ne = .4; f.suc -= 1; dayDi(f, h, f.troi > 0 ? 190 : 400);
       Am.phat('ne'); bui(f, 7); return;
     }
     if (k === 'tuyet') { tungTuyet(f); return theoNham(f, n); }
@@ -275,11 +277,13 @@ const Dau = (() => {
       noiChu(BI.ten + '!', f.x, mat(f) - 66, '#ff9a8a', 32); song(f.x, f.z, 90, '#ff5a4a'); hatRa(30, f.x, mat(f), ['#ff5a4a', '#8c1f26', '#ffb0a0'], 170, { g: -80 }); return;
     }
     f.hoi[k] = f.d[k].hoi; f.linh -= f.d[k].linh; f.tenChieu = { s: f.d[k].ten, t: 1 };
+    if (f.k === 'kiem-khach' && k === 'c1') { raDon(f, 'tram'); theoNham(f, n); Am.phat('kiem'); return; }
     if (f.k === 'kiem-khach' && k === 'c2') { raDon(f, 'dam'); theoNham(f, n); Am.phat('vungNang'); return; }
     raDon(f, 'phep', { phong: CHIEU[f.k][k], vung: f.d[k].vung, bao: f.d[k].nham }); theoNham(f, n);
   }
 
   function buocNV(f) {
+    if (canhTuyet && canhTuyet.f === f) return;
     const d = kia(f), s = f.d.nhanh * (f.troi > 0 ? .45 : 1);
     f.t += DT; f.bat = Math.max(0, f.bat - DT); f.chop = Math.max(0, f.chop - DT); f.troi = Math.max(0, f.troi - DT); f.dotMach = Math.max(0, f.dotMach - DT);
     f.bi = Math.max(0, (f.bi || 0) - DT); f.cuoiTrung += DT; f.chuoiT -= DT; if (f.tenChieu && (f.tenChieu.t -= DT) <= 0) f.tenChieu = null;
@@ -364,7 +368,7 @@ const Dau = (() => {
     if (mv.k === 'dam' && i >= 2 && i <= 3 && Math.round(f.t * 60) % 2 === 0) themBong(f);
     if (kt !== undefined && m.dmg && i >= kt && i <= kt + 1 && !mv.trung) {
       const xa = kc(f, d), tam = f.d.tam * (m.xa || 1) + 12;
-      if (!mv.vet) { mv.vet = 1; Map_.themVet({ loai: 'chem', x: f.x, z: f.z, goc: f.goc, r: tam * .8, quet: m.quet, day: m.nang ? 3 : 2, mau: mauDon(f, m) || f.d.mau, doi: 7 }); }
+      if (!mv.vet) { mv.vet = 1; Map_.themVet({ loai: 'chem', x: f.x, z: f.z, goc: f.goc, r: tam * .8, quet: m.quet, day: m.ret || (m.nang ? 3 : 2), mau: mauDon(f, m) || (f.d.danh === 'kiem' ? '#5fe0b0' : MAU_HE[f.d.hanh]), doi: m.ret ? 8 : 7 }); }
       if (xa < tam && (xa < 30 || lech(huong(f, d), f.goc) < m.cung) && d.h < 100) {
         mv.trung = true;
         mv.kq = trungDon(d, { ...m, chu: f, x: f.x, z: f.z, goc: huong(f, d), hanh: f.d.hanh, hanhMau: m.mau ? ['#ffffff', mauDon(f, m)] : [f.d.sang, f.d.mau, '#ffffff'] });
@@ -446,7 +450,7 @@ const Dau = (() => {
   }
 
   // ---- thiên kiếp: trận kéo dài thì trời đánh sét, buộc hai bên phân sinh tử
-  const GIO_KIEP = 60;
+  const GIO_KIEP = 60, anToan = () => BIEN - (BIEN - 130) * kep((kiepT - 2) / 40, 0, 1);
   function buocKiep() {
     if (tap || ketThuc || choDanh) return;
     if (t > GIO_KIEP && !kiepT) { kiepT = .001; thongBao = { s: 'Thiên kiếp giáng lâm!', t: 2.4, mau: '#d9c0ff' }; Am.phat('set'); Map_.chopSet(1); Map_.coVu(1); setT = 2; }
@@ -454,8 +458,10 @@ const Dau = (() => {
     kiepT += DT; kiep = Math.min(1, kiepT / 2);
     if ((setT -= DT) <= 0) {
       setT = Math.max(.8, 2.1 - kiepT * .03);
-      const m = Math.random() < .5 ? A : B;
-      datVung(null, m.x + rand(-60, 60), m.z + rand(-60, 60), 48, .85, { no: v => {
+      const R = anToan(), ngoai = [A, B].filter(f => Math.hypot(f.x, f.z) > R - 6), m = ngoai[Math.floor(Math.random() * ngoai.length)];
+      const g = rand(0, 6.283), xa = rand(R + 48, Math.max(R + 48, BIEN)), sx = m ? m.x + rand(-24, 24) : Math.cos(g) * xa, sz = m ? m.z + rand(-24, 24) : Math.sin(g) * xa;
+      if (R > BIEN - 40 && !m) { setT = .4; return; }          // vùng ngoài còn quá hẹp thì chưa đánh
+      datVung(null, sx, sz, 48, .85, { no: v => {
         const y = v.z * K; hu('set', v.x, y, { doi: .32, tia: Array.from({ length: 18 }, () => rand(-12, 12)) }); Map_.chopSet(1); Map_.nut(v.x, v.z, '#c9b8ff', 52); Am.phat('set'); rungMan(6); hatRa(24, v.x, y, ['#ffffff', '#c9b8ff', '#8f7be8'], 240, { vy: -80, san: y + 16 }); song(v.x, v.z, 90, '#c9b8ff');
         quet(null, v, { dmg: 92, stun: .5, day: 60, nga: 1, vh: 230, nang: 1, chu: null, hanhMau: ['#ffffff', '#c9b8ff'] });
       } });
@@ -463,11 +469,11 @@ const Dau = (() => {
     }
   }
 
-  // ---- máy đấu: cảnh giới chỉ đổi phản xạ và cách nghĩ, không cộng máu hay sát thương
+  // ---- máy đấu: độ khó chỉ đổi phản xạ và cách nghĩ, không cộng máu hay sát thương
   const BAC = {
-    'luyen-khi': { ten: 'Luyện Khí', bao: .24, px: .30, nghi: .5, do: .28, parry: .04, ne: .12, noi: .45, chieu: .35, hu: .15, tuyet: .35 },
-    'truc-co': { ten: 'Trúc Cơ', bao: .15, px: .2, nghi: .3, do: .5, parry: .16, ne: .3, noi: .75, chieu: .6, hu: .45, tuyet: .7 },
-    'kim-dan': { ten: 'Kim Đan', bao: .08, px: .12, nghi: .16, do: .66, parry: .36, ne: .48, noi: .95, chieu: .85, hu: .75, tuyet: .95 },
+    'de': { ten: 'Dễ', bao: .24, px: .30, nghi: .5, do: .28, parry: .04, ne: .12, noi: .45, chieu: .35, hu: .15, tuyet: .35 },
+    'vua': { ten: 'Vừa', bao: .15, px: .2, nghi: .3, do: .5, parry: .16, ne: .3, noi: .75, chieu: .6, hu: .45, tuyet: .7 },
+    'kho': { ten: 'Khó', bao: .08, px: .12, nghi: .16, do: .66, parry: .36, ne: .48, noi: .95, chieu: .85, hu: .75, tuyet: .95 },
   };
   function may(f) {
     const q = f.ai, b = BAC[q.bac], d = kia(f), xa = kc(f, d), h = huong(f, d), v = f.vao, tam = f.d.tam;
@@ -477,7 +483,7 @@ const Dau = (() => {
     if (tap) return mayTap(f, q, d, xa, h);
     // nhận ra đòn tới
     let de = null;
-    if (d.st === 'don' && d.mv.m.dmg && !d.mv.trung && xa < d.d.tam + (d.mv.k === 'dam' ? 130 : 44)) de = { id: d.mv.id, hu: d.mv.m.phaDo };
+    if (d.st === 'don' && d.mv.m.dmg && !d.mv.trung && xa < voi(d)) de = { id: d.mv.id, hu: d.mv.m.phaDo };
     for (const p of dan) if (p.phe !== f.phe && p.v && kc(p, f) < p.v * (b.px + .24) && lech(huong(p, f), p.goc) < .5) de = { id: p, dan: p };
     for (const z of vung) if (z.phe !== f.phe && kc(z, f) < z.r + 14 && z.cho - z.t < .6 + b.px) de = { id: z, vung: z };
     if (de && de.id !== q.daThay) { q.daThay = de.id; q.cho = b.px * rand(.7, 1.25); q.de = de; }
@@ -502,6 +508,7 @@ const Dau = (() => {
         f.demT = .4;
       }
     }
+    if (kiepT && tuDo(f) && Math.hypot(f.x, f.z) > anToan() - 24) { di(Math.atan2(-f.z, -f.x)); q.giuDo = 0; return; }   // chạy vào khu an toàn
     if (q.t > 0 || q.giuDo > 0) return;
     q.t = b.nghi * rand(.6, 1.5); dung_(); if (Math.random() < .2) q.vong *= -1;
     if (!tuDo(f)) { q.t = .06; return; }
@@ -510,17 +517,18 @@ const Dau = (() => {
     if (f.hoi.bi <= 0 && f.mau > 260 && f.mau < 620 && f.linh < 30 && xa > 130 && r < .3 * b.chieu) return nhan(f, 'bi');
     if (nguy && xa < 110) { if (r < .5) di(h + Math.PI); else di(h + 1.57 * q.vong, .5); q.t = .3; return; }
     if (xa > 230) {
-      if (r < b.chieu * .5 && dungDuoc(f, 'c1')) return nhan(f, 'c1');
+      if (f.k !== 'kiem-khach' && r < b.chieu * .5 && dungDuoc(f, 'c1')) return nhan(f, 'c1');
       if (r < b.chieu * .75 && f.k === 'thieu-nien' && dungDuoc(f, 'c2')) return nhan(f, 'c2');
       di(h + rand(-.5, .5)); q.t = Math.min(q.t, .3);
     } else if (xa > tam + 26) {
       if (r < b.chieu * .3 && dungDuoc(f, 'c2')) return nhan(f, 'c2');
-      if (r < b.chieu * .42 && dungDuoc(f, 'c1')) return nhan(f, 'c1');
+      if (r < b.chieu * .42 && (f.k !== 'kiem-khach' || xa < 126) && dungDuoc(f, 'c1')) return nhan(f, 'c1');
       if (r > .76) { di(h + 1.5 * q.vong); q.t = rand(.2, .5); return; }                     // đi vòng quanh dò sơ hở
       if (r > .7 && dungDuoc(f, 'ne')) { di(h + .5 * q.vong); nhan(f, 'ne'); return; }
       di(h + rand(-.3, .3)); q.t = Math.min(q.t, .14);
     } else {
       if (d.st === 'do' && Math.random() < b.hu) return nhan(f, 'hu');
+      if (f.k === 'kiem-khach' && r < b.chieu * .2 && dungDuoc(f, 'c1')) return nhan(f, 'c1');
       if (hoDich || r < .5 + b.noi * .22) return nhan(f, 'danh');
       if (r < .84) { di(h + (r < .7 ? 1.7 : 2.6) * q.vong); q.t = rand(.15, .4); return; }
       q.giuDo = rand(.25, .5); f.lucDo = t;
@@ -542,7 +550,7 @@ const Dau = (() => {
   const lucTrung = f => { const mv = f.mv, m = mv.b.khung_trung ?? mv.b.khung_phong, j = mv.moc.findIndex(([i]) => i >= m); return j > 0 ? mv.moc[j - 1][1] : .01; };
   function denLuc() {                                      // còn bao lâu đòn đỡ được gần nhất chạm người chơi
     let q = Infinity; const xa = kc(A, B);
-    if (baoHieu(B) === 'do' && B.mv.m.dmg && xa < B.d.tam + (B.mv.k === 'dam' ? 130 : 44)) q = lucTrung(B) - B.t;
+    if (baoHieu(B) === 'do' && B.mv.m.dmg && xa < voi(B)) q = lucTrung(B) - B.t;
     for (const p of dan) if (p.phe && p.v && p.loai !== 'rong' && lech(huong(p, A), p.goc) < .35) q = Math.min(q, Math.max(0, kc(p, A) - p.r - 10) / p.v);
     return q;
   }
@@ -550,11 +558,10 @@ const Dau = (() => {
 
   // ---- một bước mô phỏng
   function buoc() {
-    if (canhTuyet) {                                      // cảnh diễn tuyệt chiêu, dưới 0,8 giây
+    if (canhTuyet) {                                      // cảnh diễn tuyệt chiêu dưới 0,8 giây, trận vẫn chạy; chỉ người ra chiêu đứng vận công
       canhTuyet.t += DT; const f = canhTuyet.f; f.t = Math.min(f.t + DT, .5); f.mv.t0 = f.t; f.mv.i = khungDon(f.mv);
-      buocPhu(DT);
-      if (canhTuyet.t > canhTuyet.dai) { canhTuyet = null; f.t = .54; f.bat = TUYET[f.k](f) + .3; toi = .5; }
-      return;
+      if (ketThuc) canhTuyet = null;
+      else if (canhTuyet.t > canhTuyet.dai) { canhTuyet = null; f.t = .54; f.bat = TUYET[f.k](f) + .3; toi = .5; }
     }
     if (dung > 0) { dung -= DT; for (const f of [A, B]) f.chop = Math.max(0, f.chop - DT); buocPhu(DT * .2); return; }
     if (!choDanh && !ketThuc) t += DT;
@@ -623,7 +630,7 @@ const Dau = (() => {
     for (const s of f.bong) { g.globalAlpha = .42 * (1 - s.t / .26); anh(g, s.hinh, toMau(s.hinh.im, f.d.nut), ox + s.x, oy + s.y); g.globalAlpha = 1; }
     if (f.dotMach > 0) quang(g, x, y - 50, 78, '#ff3b30', .3);
     if (f.st === 'do' && f.t < KHUNG_DO && f.parry) for (const [a, c] of BON) anh(g, h, toMau(im, '#ffe27a'), x + a, y + c);
-    const bao = baoHieu(f), mb = bao && (f.phe && !tuXem ? BAO[bao] : f.mv.m.phaDo && HU_CHIEU);
+    const bao = baoHieu(f), mb = bao && (f.mv.m.phaDo ? HU_CHIEU : MAU_HE[f.d.hanh]);
     if (mb) {                                             // viền sáng hai lớp quanh người đang lấy đà
       const vien = toMau(im, mb);
       g.globalAlpha = .45; for (const [a, c] of TAM_VIEN) anh(g, h, vien, x + a, y + c);
@@ -636,7 +643,7 @@ const Dau = (() => {
     const dd = h.q.dau_duoc && h.q.dau_duoc[h.i], lua = () => { if (!dd || f.chetHan) return; const e = BO_HINH.hieu_ung['lua-duoc'], X = x + (dd[0] - TAM[0]) * (h.lat ? -1 : 1), Y = y + dd[1] - TAM[1]; khung(g, H['hu:lua-duoc'], Math.floor(gio * 12) % e.so_khung, e.khung[0], e.khung[1], X - e.tam[0], Y - e.tam[1]); quang(g, X, Y - 10, 48, '#ff9a40', .4); };
     if (h.q.lua_khuat && h.q.lua_khuat[h.i]) lua();
     g.globalAlpha = nhay ? .55 : 1; anh(g, h, im, x, y);
-    if (f.chop > 0) anh(g, h, toMau(im, '#ffffff'), x, y);
+    if (f.chop > 0 && it.chop) anh(g, h, toMau(im, '#ffffff'), x, y);
     g.globalAlpha = 1; if (!(h.q.lua_khuat && h.q.lua_khuat[h.i])) lua();
     if (truoc) veChem(g, f, x, y);
     if (f.st === 'choang') for (let q = 0; q < 3; q++) { const a = gio * 6 + q * 2.1; g.fillStyle = '#ffe27a'; g.fillRect(Math.round(x + Math.cos(a) * 18), Math.round(y - 112 + Math.sin(a) * 6), 3, 3); }
@@ -650,7 +657,7 @@ const Dau = (() => {
     if (f.st !== 'don' || !f.mv.m.quet) return;
     const mv = f.mv, m = mv.m, kt = mv.b.khung_trung, j = mv.moc.findIndex(([i]) => i >= kt); if (j < 1) return;
     const u = (f.t - mv.moc[j - 1][1] + .035) / .2; if (u < 0 || u > 1) return;
-    const [a0, a1] = m.quet, dau = Math.min(1, u * 2.4), duoi = kep(u * 1.7 - .7, 0, 1), R = f.d.tam * (m.xa || 1) + 6, mau = mauDon(f, m), cs = mau ? [mau, '#ffd9ff', '#ffffff'] : [f.d.nut, f.d.mau, '#ffffff'], day = m.nang ? 20 : 14, n = Math.round(Math.abs(a1 - a0) * R / 1.6);
+    const [a0, a1] = m.quet, dau = Math.min(1, u * 2.4), duoi = kep(u * 1.7 - .7, 0, 1), R = f.d.tam * (m.xa || 1) + 6, mau = mauDon(f, m), cs = m.ret ? ['#8c1420', mau, '#ffffff'] : mau ? [mau, '#ffd9ff', '#ffffff'] : f.d.danh === 'kiem' ? ['#1c7560', '#5fe0b0', '#ffffff'] : [f.d.nut, MAU_HE[f.d.hanh], '#ffffff'], day = m.ret ? 46 : m.nang ? 20 : 14, n = Math.round(Math.abs(a1 - a0) * R / 1.6);
     for (let i = Math.floor(n * duoi); i < n * dau; i++) {
       const q = i / n, a = f.goc + a0 + (a1 - a0) * q, w = Math.sin(q * Math.PI) ** .7 * day * (1 - duoi * .6) * (.35 + .65 * (q - duoi) / Math.max(.01, dau - duoi)), c = Math.cos(a), s = Math.sin(a);
       for (const [l, r0, r1, al] of [[0, -1, 0, .55], [1, -.62, 0, .9], [2, -.25, .06, 1]]) {
@@ -698,13 +705,13 @@ const Dau = (() => {
       g.restore();
     }
   }
-  const mauVung = v => v.phe === 2 ? '#c9b8ff' : v.phe ? '#ff4a3c' : '#5fffc0';
+  const mauVung = v => v.phe === 2 ? '#c9b8ff' : MAU_PHE[v.phe];
   function veVung(g, v, ox, oy) {                         // vòng báo: đỏ phải ra khỏi, xanh ngọc của mình, tím là thiên kiếp
     if (v.da) return;
     const mau = mauVung(v), x = ox + v.x, y = oy + v.z * K, u = kep(v.t / v.cho, 0, 1), ry = v.r * K, r = v.r * u;
     g.globalAlpha = .13; g.fillStyle = mau; for (let i = -Math.floor(ry); i <= ry; i++) { const w = v.r * Math.sqrt(Math.max(0, 1 - (i / ry) ** 2)); g.fillRect(Math.round(x - w), Math.round(y + i), Math.round(w * 2), 1); }
     g.globalAlpha = .3; for (let i = -Math.floor(r * K); i <= r * K; i++) { const w = r * Math.sqrt(Math.max(0, 1 - (i / (r * K + .01)) ** 2)); g.fillRect(Math.round(x - w), Math.round(y + i), Math.round(w * 2), 1); }
-    g.globalAlpha = 1; vongTron(g, x, y, v.r, ry, mau, 3); vongTron(g, x, y, v.r * .8, ry * .8, mau, 1);
+    g.globalAlpha = 1; vongTron(g, x, y, v.r, ry, mau, 3, v.phe === 1); vongTron(g, x, y, v.r * .8, ry * .8, mau, 1);
     // trận pháp: vòng phù văn xoay chậm, sao trong lòng, bốn mũi khoá mục tiêu khép lại khi sắp nổ
     g.save(); g.translate(Math.round(x), Math.round(y)); g.scale(1, K); g.fillStyle = g.strokeStyle = mau; g.lineWidth = 1.5;
     phuVan(g, 0, 0, v.r * .9, 0, 6.2832, gio * (v.phe ? -.5 : .5));
@@ -715,7 +722,6 @@ const Dau = (() => {
     if (p.t < 0) return;
     const x = Math.round(ox + p.x), y0 = Math.round(oy + p.z * K), y = Math.round(y0 - p.h), nam = () => { g.save(); g.translate(x, y); g.transform(1, 0, 0, K, 0, 0); g.rotate(p.goc); g.scale(1, 1 / Math.sqrt(K)); };
     if (p.loai !== 'rong') { g.globalAlpha = .35; g.fillStyle = '#07050d'; g.fillRect(x - 9, y0 - 2, 18, 5); g.fillRect(x - 6, y0 - 4, 12, 9); g.globalAlpha = 1; }
-    if (p.loai === 'kiem-khi') { nam(); g.drawImage(H['kiem-khi'], (Math.floor(p.t * 14) % 4) * 44, 0, 44, 72, -26, -48, 58, 96); g.restore(); return; }
     if (p.loai === 'kiem-roi') {
       const a = kep(p.t / .15, 0, 1); g.save(); g.globalAlpha = a; g.translate(x, y - 40); g.rotate(Math.PI / 2); g.drawImage(H['phi-kiem'], -40, -7);
       if (p.t > p.bay) { g.globalAlpha = .4; g.drawImage(toMau(H['phi-kiem'], '#4a78d0'), -90, -7); } g.restore(); return;
@@ -735,13 +741,13 @@ const Dau = (() => {
     nam(); g.scale(1.25, 1.25); g.drawImage(H[p.loai], (Math.floor(p.t * m.fps) % m.so_khung) * m.khung[0], 0, m.khung[0], m.khung[1], -m.tam[0], -m.tam[1], m.khung[0], m.khung[1]); g.restore();
   }
   // hình báo đòn trên đất: quạt, đường thẳng hoặc vòng tròn; phần đậm đầy dần, đầy hẳn là lúc trúng
-  function veHinh(g, x, y, goc, h, mau, u) {
+  function veHinh(g, x, y, goc, h, mau, u, dich) {        // viền liền là của mình, viền đứt là của địch
     g.save(); g.translate(Math.round(x), Math.round(y)); g.scale(1, K); g.rotate(goc); g.fillStyle = g.strokeStyle = mau; g.lineWidth = 2.5;
     const ve1 = k => { g.beginPath(); if (h.h === 'quat') { g.moveTo(0, 0); g.arc(0, 0, h.r * k, -h.cung, h.cung); g.closePath(); } else if (h.h === 'vong') g.arc(0, 0, h.r * k, 0, 6.3); else g.rect(14, -h.be, (h.dai - 14) * k, h.be * 2); };
     g.globalAlpha = .16; ve1(1); g.fill(); if (u > 0) { g.globalAlpha = .3; ve1(u); g.fill(); }
     // lưới chéo mờ bên trong, viền đôi, phù văn dọc mép và vạch sáng chạy tới lúc trúng
     g.save(); ve1(1); g.clip(); g.globalAlpha = .3; g.lineWidth = 1.2; g.beginPath(); const L = h.dai || h.r; for (let i = -L; i < L * 2; i += 22) { g.moveTo(i, -L); g.lineTo(i + L * 2, L); g.moveTo(i, L); g.lineTo(i + L * 2, -L); } g.stroke(); g.restore();
-    g.lineWidth = 2.5; g.globalAlpha = .9; ve1(1); g.stroke();
+    g.lineWidth = 2.5; g.globalAlpha = .9; if (dich) g.setLineDash([12, 7]); ve1(1); g.stroke(); g.setLineDash([]);
     if (h.h === 'quat') { g.lineWidth = 1.2; g.beginPath(); g.arc(0, 0, h.r - 16, -h.cung, h.cung); g.stroke(); phuVan(g, 0, 0, h.r - 8, -h.cung, h.cung * 2, 0); }
     if (u > 0 && h.h !== 'vong') { g.globalAlpha = 1; g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.beginPath(); if (h.h === 'quat') g.arc(0, 0, h.r * u, -h.cung, h.cung); else { const X = 14 + (h.dai - 14) * u; g.moveTo(X, -h.be); g.lineTo(X, h.be); } g.stroke(); }
     g.restore();
@@ -749,8 +755,8 @@ const Dau = (() => {
   let nhamXem = null;                                      // hình ngắm khi người chơi giữ và kéo nút chiêu
   function veBaoDon(g, ox, oy) {
     const b = !tuXem && baoHieu(B);
-    if (b) { const m = B.mv.m, h = B.mv.k === 'dam' ? B.d.c2.nham : m.quet ? { h: 'quat', r: B.d.tam * (m.xa || 1) + 12, cung: m.cung } : B.mv.bao; if (h && h.h !== 'vong') veHinh(g, ox + B.x, oy + B.z * K, B.goc, h, BAO[b], kep(B.t / lucTrung(B), 0, 1)); }
-    if (nhamXem) { const { h, goc, xa, huy } = nhamXem, v = h.h === 'vong'; veHinh(g, ox + A.x + (v ? Math.cos(goc) * xa : 0), oy + (A.z + (v ? Math.sin(goc) * xa : 0)) * K, goc, h, huy ? '#8a8a96' : A.d.sang, 0); }
+    if (b) { const m = B.mv.m, h = B.mv.k === 'dam' ? B.d.c2.nham : m.quet ? { h: 'quat', r: B.d.tam * (m.xa || 1) + 12, cung: m.cung } : B.mv.bao; if (h && h.h !== 'vong') veHinh(g, ox + B.x, oy + B.z * K, B.goc, h, MAU_PHE[1], kep(B.t / lucTrung(B), 0, 1), true); }
+    if (nhamXem) { const { h, goc, xa, huy } = nhamXem, v = h.h === 'vong'; veHinh(g, ox + A.x + (v ? Math.cos(goc) * xa : 0), oy + (A.z + (v ? Math.sin(goc) * xa : 0)) * K, goc, h, huy ? '#8a8a96' : MAU_PHE[0], 0); }
   }
   function denSang(ox, oy) {                               // đèn của trận đấu, góp vào bản đồ sáng
     const D = Map_.den;
@@ -763,6 +769,7 @@ const Dau = (() => {
     gio = thoiGian; const ox = Math.round(VW / 2 - camX), oy = Math.round(VH / 2 - camY);
     Map_.nen(g, camX, camY, VW, VH, gio, kiep);
     veBaoDon(g, ox, oy); veBong(g, A, ox, oy); veBong(g, B, ox, oy);
+    if (kiepT) { const R = anToan(); g.globalAlpha = .85 + Math.sin(gio * 4) * .15; vongTron(g, ox, oy, R, R * K, '#e6dcff', 5); vongTron(g, ox, oy, R - 7, (R - 7) * K, '#8f7be8', 1); g.globalAlpha = 1; }
     for (const v of vung) veVung(g, v, ox, oy);
     for (const e of fx) if (e.ten === 'song') veFx(g, e, ox, oy);
     // mọi thứ đứng trên sàn xếp theo chiều sâu
@@ -784,15 +791,15 @@ const Dau = (() => {
     for (const e of fx) if (MAU_NO[e.ten]) quang(g, ox + e.x, oy + e.y, 96 * (e.k || 1), MAU_NO[e.ten], .5 * (1 - e.t / doiFx(e)));
     for (const h of hat) { g.fillStyle = h.mau; g.fillRect(Math.round(ox + h.x), Math.round(oy + h.y), h.c + 1, h.c + 1); }
     if (canhTuyet) {
-      const p = kep(Math.min(canhTuyet.t / .15, (canhTuyet.dai - canhTuyet.t) / .12), 0, 1), f = canhTuyet.f, x = ox + f.x, y = oy + mat(f), r = canhTuyet.t / canhTuyet.dai;
+      const p = kep(Math.min(canhTuyet.t / .06, (.42 - canhTuyet.t) / .12), 0, 1), f = canhTuyet.f, x = ox + f.x, y = oy + mat(f), r = canhTuyet.t / canhTuyet.dai;
       g.globalAlpha = .8 * p; g.fillStyle = '#07030a'; g.fillRect(0, 0, VW, VH);
       g.globalCompositeOperation = 'lighter'; g.fillStyle = f.d.mau;
-      for (let i = 0; i < 34; i++) { const a = i * 2.4, q = (1 - ((r * 1.7 + i * .137) % 1)) * 170 + 16; g.globalAlpha = .7 * p; g.fillRect(Math.round(x + Math.cos(a) * q), Math.round(y + Math.sin(a) * q * .8), 3, 3); }
+      for (let i = 0; i < 34; i++) { const a = i * 2.4, q = (1 - ((r * 1.7 + i * .137) % 1)) * 170 + 16; g.globalAlpha = .7; g.fillRect(Math.round(x + Math.cos(a) * q), Math.round(y + Math.sin(a) * q * .8), 3, 3); }
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-      quang(g, x, y, 170, f.d.mau, .5 * p); vongTron(g, x, y + 58, 80 * r + 20, (80 * r + 20) * K, f.d.sang, 3); vongTron(g, x, y + 58, 56 * r + 12, (56 * r + 12) * K, f.d.mau, 2); veNV(g, f, ox, oy);
+      quang(g, x, y, 170, f.d.mau, .3 + .2 * p); vongTron(g, x, y + 58, 80 * r + 20, (80 * r + 20) * K, f.d.sang, 3); vongTron(g, x, y + 58, 56 * r + 12, (56 * r + 12) * K, f.d.mau, 2); veNV(g, f, ox, oy);
     }
     for (const c of chu) { const e = Math.min(1, c.t / .12); viet(g, c.s, kep(ox + c.x, 60, VW - 60), oy + c.y - 34 * (1 - (1 - c.t / .9) ** 3) - (1 - e) * 8, c.mau, { canh: .5, co: c.co, a: kep((.9 - c.t) * 4, 0, 1) }); }
-    if (toi > 0) { g.globalAlpha = kep(toi * .5, 0, .5); g.fillStyle = ketThuc ? '#5a0a10' : '#fff0d0'; g.fillRect(0, 0, VW, VH); g.globalAlpha = 1; }
+    if (toi > 0 && it.chop) { g.globalAlpha = kep(toi * .5, 0, .5); g.fillStyle = ketThuc ? '#5a0a10' : '#fff0d0'; g.fillRect(0, 0, VW, VH); g.globalAlpha = 1; }
   }
 
   return {

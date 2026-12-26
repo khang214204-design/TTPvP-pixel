@@ -8,7 +8,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const kep = (v, a, b) => v < a ? a : v > b ? b : v;
 
 const DS_MAP = ['vuc', 'dai', 'tran', 'may', 'cong', 'nguoi-xem', 'co-sinh', 'co-tu', 'trong', 'den-long', 'bia-sinh', 'bia-tu', 'dinh', 'lua-lon', 'binh-khi', 'cot-den', 'tru-xich', 'xich', 'coc'];
-const DS_CHIEU = ['kiem-khi', 'dai-thu-an', 'linh-dang', 'hoa-tru', 'rong-dau', 'rong-dot', 'phi-kiem', 'no-ngoc', 'no-lua', 'no-kiem', 'cham', 'bieu-tuong', 'chu-chien', 'chu-thang', 'chu-bai', 'tua'];
+const DS_CHIEU = ['dai-thu-an', 'linh-dang', 'hoa-tru', 'rong-dau', 'rong-dot', 'phi-kiem', 'no-ngoc', 'no-lua', 'no-kiem', 'cham', 'bieu-tuong', 'chu-chien', 'chu-thang', 'chu-bai', 'tua'];
 
 function taiHinh(tienDo) {
   const ds = [];
@@ -194,7 +194,7 @@ const Map_ = (() => {
       l.globalCompositeOperation = 'source-over'; l.globalAlpha = 1; l.fillStyle = kiep > 0 ? `rgb(${Math.round(144 - kiep * 58)},${Math.round(136 - kiep * 58)},${Math.round(176 - kiep * 36)})` : '#9088b0'; l.fillRect(0, 0, w, h);
       for (const [x, y, r, mau, a] of dsDen) if (x > -r && y > -r && x < VW + r && y < VH + r) quang(l, x / 4, y / 4, r / 4, mau, a);
       dsDen.length = 0;
-      if (set > 0) { l.globalCompositeOperation = 'lighter'; l.globalAlpha = set * .7; l.fillStyle = '#c9b8ff'; l.fillRect(0, 0, w, h); l.globalAlpha = 1; }
+      if (set > 0 && Dau.it.chop) { l.globalCompositeOperation = 'lighter'; l.globalAlpha = set * .7; l.fillStyle = '#c9b8ff'; l.fillRect(0, 0, w, h); l.globalAlpha = 1; }
       g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true; g.drawImage(lop, 0, 0, w, h, 0, 0, w * 4, h * 4); g.imageSmoothingEnabled = false; g.globalCompositeOperation = 'source-over';
       // quầng và tàn lửa tự sáng
       DINH.forEach(([x, y], i) => quang(g, ox + x, oy + y - 50, 96, '#ff9a40', .42 * lung(13, i)));
