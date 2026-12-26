@@ -1,5 +1,5 @@
 // Một khu dựng từ hình vẽ bằng mã: nền, bóng, các vật xếp theo hàng trước sau; ban đêm nhân màu trời rồi thắp đèn.
-// khu: { ten, duong, gioi: [x0, y0, x1, y1], batDau, loiRa, noi, cua, anhThem, nguoi: [[file, tên, x, y]] người đứng trong khu, moThem(L, HINH), matNuoc(V, L), veVat(q, g, tg) -> true nếu tự vẽ }
+// khu: { ten, duong, gioi: [x0, y0, x1, y1], batDau, loiRa, noi, cua, anhThem, nguoi: [[file, tên, x, y, khung?]] người, thú đứng trong khu, moThem(L, HINH), matNuoc(V, L), veVat(q, g, tg) -> true nếu tự vẽ }
 window.taoCanh = khu => {
   const { vai, VUNG, QUANG, ng, anh, veNguoi, nhay } = Chung, HINH = {}, [sangC, sg] = vai(), [denC, dg] = vai(); // sangC: phần tự sáng; denC: bản đồ sáng nhỏ bằng 1/4
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng']), LUA = [26, 40];
@@ -9,9 +9,9 @@ window.taoCanh = khu => {
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
     L.ga = L.vat.filter(q => q.dong === 'ga'); L.va = L.vat.flatMap(q => (q.va || []).map(v => [...v, TRON.has(q.t)])); L.khoi = L.vat.find(q => q.khoi)?.khoi[0]; L.den = L.vat.flatMap(q => (q.den || []).map((d, i) => [...d, !!q.lua, q.x + i * 2.1, d[2] < 120]));
     L.nhom = []; for (const q of L.vat) if (q.n >= 0) (L.nhom[q.n] ||= { mo: 1, cao: 0, manh: [] }).manh.push(q); for (const n of L.nhom) n.cao = Math.max(...n.manh.map(q => q.cao)); // nhà góc chéo cắt thành nhiều dải, mờ cùng nhau
-    for (const [ma, , X, Y] of khu.nguoi || []) { // người đứng yên trong khu: dải khung thở, khung 208x176, chân ở (104, 144)
-      const im = await anh(`nguoi/npc/${ma}.webp`), n = im.width / 208, p = Math.abs(Math.sin(X * 12.9898)) * 6; L.va.push([X, Y - 4, 12, 5, false]);
-      L.vat.push({ t: 'npc', x: X - 104, y: Y - 144, c: Y, rong: 208, cao: 176, mo: 1, tuVe(q, tg) { q.save(); q.fillStyle = 'rgba(40,34,58,.34)'; q.beginPath(); q.ellipse(X - 3, Y, 24, 8, 0, 0, 7); q.fill(); q.drawImage(im, Math.floor(Chung.it ? 0 : tg * 5 + p) % n * 208, 0, 208, 176, X - 104, Y - 144, 208, 176); q.restore(); } });
+    for (const [ma, , X, Y, co] of khu.nguoi || []) { // người, thú đứng yên trong khu: dải khung thở; co = [rộng, cao, chân x, chân y] của một khung
+      const [fw, fh, ox, oy] = co || [208, 176, 104, 144], b = co ? 2.4 : 1, im = await anh(`nguoi/npc/${ma}.webp`), n = im.width / fw, p = Math.abs(Math.sin(X * 12.9898)) * 6; L.va.push([X, Y - 4, 12 * (co ? 4 : 1), 5 * (co ? 3 : 1), !!co]);
+      L.vat.push({ t: 'npc', x: X - ox, y: Y - oy, c: Y, rong: fw, cao: fh, mo: 1, tuVe(q, tg) { q.save(); q.fillStyle = 'rgba(40,34,58,.34)'; q.beginPath(); q.ellipse(X - 3, Y, 24 * b, 8 * b, 0, 0, 7); q.fill(); q.drawImage(im, Math.floor(Chung.it ? 0 : tg * 5 + p) % n * fw, 0, fw, fh, X - ox, Y - oy, fw, fh); q.restore(); } });
     }
     await khu.moThem?.(L, HINH);
   };
@@ -59,7 +59,7 @@ window.taoCanh = khu => {
     if (thap) { g.globalAlpha = T.den; g.drawImage(sangC, 0, 0); dat(g); g.globalCompositeOperation = 'lighter'; for (const [x, y, , a, , , nho] of L.den) if (!nho && trong(x, y, 60)) { g.globalAlpha = T.den * a * .34; g.drawImage(QUANG, x - 46, y - 46, 92, 92); } Chung.veDom(g, T.den, L, tg, trong); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = z !== 1; dat(g); window.Chieu?.veSang(g);
     const quen = !toan && (khu.nguoi || []).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.6), q]).sort((a, b) => a[0] - b[0])[0]; // lại gần thì hiện tên
-    if (quen?.[0] < 120) { const [, [, ten, X, Y]] = quen; g.globalAlpha = Math.min(1, (120 - quen[0]) / 30); g.font = '26px VT323, monospace'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#131c33'; g.strokeText(ten, Math.round(X), Math.round(Y - 116)); g.fillStyle = '#ffe9b0'; g.fillText(ten, Math.round(X), Math.round(Y - 116)); }
+    const gan = quen?.[1]?.[4] ? 220 : 120; if (quen?.[0] < gan) { const [, [, ten, X, y0, co]] = quen, Y = y0 - (co ? 70 : 0); g.globalAlpha = Math.min(1, (gan - quen[0]) / 30); g.font = '26px VT323, monospace'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#131c33'; g.strokeText(ten, Math.round(X), Math.round(Y - 116)); g.fillStyle = '#ffe9b0'; g.fillText(ten, Math.round(X), Math.round(Y - 116)); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   };
   return o;

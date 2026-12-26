@@ -5,7 +5,7 @@ CANH.thanh = (() => {
   let SONG = [];
   return taoCanh({
     ten: 'Thanh Hà thành', duong: 've/thanh/', gioi: [30, 60, 4066, 2370], batDau: P(-330, 20), sang: 'lang', tam: 760, nguoi: NGUOI,
-    cua: [{ o: [860, 640, 946, 734], canh: 'ruong', den: [3090, 1486], huong: 'ngang' }],
+    cua: [{ o: [860, 640, 946, 734], canh: 'ruong', den: [2330, 2030], huong: 'ngang' }],
     loiRa: [[...P(-1110, 0), 150, 'Cổng tây: về Ruộng bậc thang'], [...P(0, -900), 150, 'Cổng bắc (bên ngoài chưa vẽ)'], [...P(1330, 0), 200, 'Cổng đông (đường đi tiếp chưa vẽ)'], [...P(0, 1400), 240, 'Cổng nam (đường đi tiếp chưa vẽ)']],
     noi: [['Đài thu đồ', ...P(0, 0), 330], ['Tửu quán', ...P(-880, -200), 220], ['Học đường', ...P(-400, -300), 230], ['Đấu giá hội', ...P(780, -200), 260], ['Khách điếm', ...P(-720, 420), 210], ['Kho', ...P(-420, 560), 220], ['Phường thị', ...P(850, 470), 190], ['Chợ', ...P(380, 380), 270], ['Tiệm rèn', ...P(340, 860), 200], ['Giếng', ...P(340, -370), 160]],
     moThem(L) {
