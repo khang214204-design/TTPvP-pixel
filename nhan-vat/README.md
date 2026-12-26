@@ -65,5 +65,5 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - Đã duyệt: lưng, mặt ngang và dáng đi trên map của cả 25 bộ áo (`di-map/`, `anh/di-map-25-ao.png`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
 - Lưng và mặt ngang mới có 9 kiểu tóc (đuôi ngựa, xoã, búi nửa đầu, búi cao, búi thấp, ngắn, rối, nhiều bím nhỏ, cạo trọc) và các tai, sừng, đuôi trong `di-map/`; các kiểu khác chưa vẽ.
 - Đã duyệt: 10 NPC trong `npc/`. Mới có đứng thở mặt trước, chưa có lưng, ngang và dáng đi.
-- Chờ duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
+- Đã duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.
