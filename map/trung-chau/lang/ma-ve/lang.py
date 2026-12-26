@@ -1,30 +1,9 @@
-"""Khu Làng (Trung Châu, khu số 1), bản 2 theo ảnh mẫu của Khang. Đặt đồ vật lên nền, đóng gói cho bản đi thử.
+"""Khu Làng (Trung Châu, khu số 1), vẽ theo ảnh mẫu. Đặt đồ vật lên nền, đóng gói cho bản đi thử.
 Chạy: python3 nen_lang.py (một lần), rồi python3 lang.py
-  ra/lang-ngay.png ... ảnh xem trước các buổi; ra/web/: nen.webp, bong.webp, do.webp, sang.webp, lang.json (chép sang ../choi/ve)"""
-from dodac import *
-import json, os
-W, H = 2800, 1500; os.makedirs('ra/web', exist_ok=True); x, y = grid(W, H); r = np.random.default_rng(5)
-O = []
-# chỗ chặn chân mặc định, tính từ gốc: (dx, dy, nửa rộng, nửa cao)
-def dat(ten, im_goc, X, Y, bong=None, chan=None, dy=0, dong=None):
-    """dy: dời thứ tự trước sau; dong: vật cử động ('ga')."""
-    g, (a, b) = im_goc; O.append(dict(ten=ten, g=g, goc=(a, b), x=int(X - a), y=int(Y - b), X=X, Y=Y, yb=int(Y + dy), bong=bong, chan=chan, dong=dong))
-KHO = {}
-def mot(f, *a, **k):         # hình giống nhau chỉ vẽ một lần
-    q = (f.__name__, a, tuple(sorted(k.items())))
-    if q not in KHO: KHO[q] = f(*a, **k)
-    return KHO[q]
-def goc_giua(f, *a):
-    q = (f.__name__, a)
-    if q not in KHO: g = f(*a); KHO[q] = (g, (a[0] / 2, a[1] - (6 if f is cay else 8)))
-    return KHO[q]
-def dcay(X, Y, w, h, mau, sd): dat('cay', goc_giua(cay, w, h, mau, sd), X, Y, ('tan', w * .46, w * .20), (0, -4, w * .09, 9))
-def dbui(X, Y, w, h, mau, sd, hoa=None): dat('bui', goc_giua(bui, w, h, mau, sd, hoa), X, Y, ('tan', w * .46, h * .22), (0, -6, w * .38, 11))
-def dtruc(X, Y, w, h, sd): dat('truc', goc_giua(truc, w, h, sd), X, Y, ('tan', w * .36, w * .12), (0, -8, w * .30, 14))
-def dnha(ten, g, X, Y, w): dat(ten, g, X, Y, ('nha', w / 2 + 22, 46), (0, -48, w / 2 + 16, 50))
-nho = lambda a, b=8: ('tan', a, b)
-def do(ten, f, X, Y, rx, ry, *a, bong=None, **k): dat(ten, mot(f, *a), X, Y, nho(rx * 1.08, max(6, ry)) if bong is None else bong, (0, -ry * .6, rx, ry) if rx else None, **k)
-
+  ra/xem.png là ảnh xem trước; ra/web/ chép sang ../../choi/ve/lang/"""
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
+from khu import *
+W, H = 2800, 1500; r = np.random.default_rng(5)
 def nm(s, cx, y0, y1, L, R): den(s, L - 26, y0 + 20, 'vang', 170, .8); return ong_khoi(s, cx + 118, y0 - 62)
 def tl(s, cx, y0, y1, L, R):
     for k in (L - 22, L + 100, L + 196, R - 196, R - 100, R + 22): den(s, k, y0 + 24, 'vang', 160, .6, 1.05)
@@ -83,50 +62,4 @@ for i, (X, Y, w, h) in enumerate(((880, 560, 220, 300), (1180, 1290, 200, 270), 
 for i, (X, Y, w, h, m_, c_) in enumerate(((1200, 560, 90, 62, 'xanh', '#f4b4bd'), (1570, 500, 104, 70, 'gia', None), (1130, 420, 96, 64, 'gia', '#fbf4ea'), (1650, 372, 96, 64, 'xanh', '#f4b4bd'), (770, 980, 100, 66, 'xanh', '#b9a6ec'), (560, 990, 86, 60, 'gia', None), (1200, 1130, 110, 74, 'gia', '#fbf4ea'), (1620, 1130, 96, 64, 'xanh', '#f6d35c'), (2640, 1000, 110, 72, 'gia', None), (1290, 1400, 90, 60, 'xanh', '#f4b4bd'), (2110, 830, 90, 60, 'xanh', '#fbf4ea'), (2340, 806, 84, 58, 'gia', '#f4b4bd'))): dbui(X, Y, w, h, m_, 70 + i, c_)
 for i, (X, Y, w) in enumerate(((1180, 690, 60), (1640, 1016, 72), (1010, 884, 54), (1880, 440, 66), (1140, 1390, 78), (2700, 970, 70))): dat('da', mot(da_tang, w, i + 3), X, Y, nho(w * .48, w * .16), (0, -6, w * .42, 9))
 
-if __name__ == '__main__':
-    z = np.load('ra/nhieu.npz'); n3, n4 = z['n3'].astype(np.float32), z['n4'].astype(np.float32)
-    # bóng: nguồn sáng trên phải, bóng ngả xuống trái
-    bg = np.zeros((H, W), bool)
-    for o in O:
-        b = o['bong']
-        if not b: continue
-        k, a, c = b; cx, yb = o['X'] + (14 if o['ten'] == 'co' else 0), o['Y']; y0, y1, x0, x1 = max(0, int(yb - 70)), int(min(H, yb + c * 1.6 + 8)), max(0, int(cx - a * 1.7 - 50)), int(min(W, cx + a * 1.6))
-        if y1 <= y0 or x1 <= x0: continue
-        q = np.s_[y0:y1, x0:x1]; X, Y = x[q], y[q]
-        bg[q] |= np.hypot((X - cx + a * .18) / a + n3[q] * .25, (Y - yb - c * .25) / c + n4[q] * .2) < 1 if k == 'tan' else (Y > yb - 60) & (Y < yb + c * .55) & (X > cx - a - 44 + (Y - yb) * .5) & (X < cx + a - 8)
-    nen0 = Image.open('ra/nen0.png').convert('RGB')
-    # đóng gói hình: mỗi hình một ô trong tấm do.webp, phần tự sáng ở cùng ô trong sang.webp (cỡ riêng)
-    def xep(ds, RW=2048):
-        P, X, Y, hh = {}, 0, 0, 0
-        for i, g in sorted(ds, key=lambda t: -t[1].height):
-            if X + g.width > RW: X, Y, hh = 0, Y + hh + 1, 0
-            P[i] = (X, Y); X += g.width + 1; hh = max(hh, g.height)
-        t = Image.new('RGBA', (RW, Y + hh))
-        for i, g in ds: t.paste(g, P[i])
-        return t, P
-    H_, vi = [], {}
-    for o in O:
-        if id(o['g']) not in vi: vi[id(o['g'])] = len(H_); H_.append(o['g'])
-    t1, P1 = xep(list(enumerate(H_))); S_ = [(i, g.sang.crop(g.sang.getbbox())) for i, g in enumerate(H_) if getattr(g, 'sang', None)]; t2, P2 = xep(S_, 1024); SG = dict(S_)
-    hinh = []
-    for i, g in enumerate(H_): b = g.sang.getbbox() if i in SG else None; hinh.append([*P1[i], g.width, g.height] + ([*P2[i], *SG[i].size, b[0], b[1]] if b else []))
-    vat = []
-    for o in sorted(O, key=lambda o: o['yb']):
-        g = o['g']; v = dict(t=o['ten'], h=vi[id(g)], x=o['x'], y=o['y'], c=o['yb'])
-        if o['dong']: v['dong'] = o['dong']
-        ch = o.get('nhieu') or ([o['chan']] if o['chan'] else [])
-        if ch: v['va'] = [[round(o['X'] + a), round(o['Y'] + b), round(c), round(d)] for a, b, c, d in ch]
-        if getattr(g, 'den', None): v['den'] = [[round(o['X'] + a), round(o['Y'] + b), c, d] for a, b, c, d in g.den]
-        if getattr(g, 'khoi', None): v['khoi'] = [[round(o['X'] + a), round(o['Y'] + b)] for a, b in g.khoi]
-        if getattr(g, 'lua', None): v['lua'] = [round(o['X'] + g.lua[0]), round(o['Y'] + g.lua[1])]
-        vat.append(v)
-    json.dump(dict(w=W, h=H, hinh=hinh, vat=vat), open('ra/web/lang.json', 'w'), separators=(',', ':'))
-    bo = np.zeros((H, W, 4), np.uint8); bo[bg] = (153, 158, 194, 255)
-    nen0.save('ra/web/nen.webp', lossless=True, quality=60, method=3); Image.fromarray(bo).save('ra/web/bong.webp', lossless=True); t1.save('ra/web/do.webp', lossless=True, quality=60, method=3); t2.save('ra/web/sang.webp', lossless=True)
-    # ảnh xem trước
-    A = np.array(nen0); A[bg] = (A[bg] * np.array([.60, .62, .76])).astype(np.uint8); full = Image.fromarray(A).convert('RGBA'); E_ = Image.new('RGBA', (W, H))
-    for o in sorted(O, key=lambda o: o['yb']):
-        g, X, Y = o['g'], o['x'], o['y']; c = (max(0, -X), max(0, -Y), min(g.width, W - X), min(g.height, H - Y))
-        if c[2] <= c[0] or c[3] <= c[1]: continue
-        full.alpha_composite(g.crop(c), (max(0, X), max(0, Y)))
-    full.convert('RGB').save('ra/lang-ngay.png'); print(len(O), len(H_), t1.size, t2.size, {f: os.path.getsize('ra/web/' + f) // 1024 for f in os.listdir('ra/web')})
+if __name__ == '__main__': dong_goi(W, H)

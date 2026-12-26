@@ -6,33 +6,38 @@ Phần cốt truyện là một bản đồ lớn chứa nhiều khu nhỏ, đ�
 | --- | --- | --- |
 | `the-gioi/` | Sơ đồ 9 vùng, 69 khu (`so-do-vung-5.png`), cách ra vào map lớn, bản vẽ map lớn đầu tiên | Sơ đồ vùng đã duyệt 26/12/2026. Map lớn đã duyệt kiểu vẽ, vị trí các vùng còn theo sơ đồ cũ |
 | `trung-chau/` | Vùng đầu tiên: bản đồ vùng và mặt bằng 9 khu | Bố cục đã duyệt 26/12/2026 |
-| `trung-chau/lang/` | Khu 1, Làng: bản đi thử có bốn buổi | Cảnh vẽ lại đã được chọn |
-| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: bản phác bố cục để tạo ảnh mẫu | Chờ ảnh mẫu |
+| `trung-chau/choi/` | Bản đi thử chạy trên trình duyệt, nối các khu đã vẽ | Đang có Làng và Ruộng bậc thang |
+| `trung-chau/lang/` | Khu 1, Làng: mã vẽ, ảnh mẫu | Cảnh vẽ lại đã được chọn |
+| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: mã vẽ, ảnh mẫu, bản phác và prompt | Chờ xem |
+| `trung-chau/bo-ve/` | Bộ vẽ dùng chung: nhà, cây, đồ vật, đóng gói khu, thử tự động | |
 
-## Đi thử khu Làng
+## Đi thử
 
 ```
-cd map/trung-chau/lang/choi
+cd map/trung-chau/choi
 python3 -m http.server 8000
 ```
 
-Mở `http://localhost:8000`. Chạm kéo để đi, máy tính dùng mũi tên hoặc WASD. Màn luôn nằm ngang, cầm máy dọc thì khung tự xoay.
+Mở `http://localhost:8000`. Chạm kéo để đi, máy tính dùng mũi tên hoặc WASD. Màn luôn nằm ngang, cầm máy dọc thì khung tự xoay. Đi hết đường dưới của Ruộng bậc thang thì về Làng, qua cổng bắc của Làng thì lên lại.
 
 - `buoi.js`: đồng hồ trong game. Một ngày dài 24 phút thật, một canh giờ 2 phút: sáng sớm 3 phút, ban ngày 9, chiều 4, đêm 8 (đề xuất).
-- `canh-lang.js`: khu Làng dựng từ hình vẽ bằng mã, xếp trước sau, đèn và cửa sổ thắp riêng.
-- `di.js`, `chung.js`: đi lại, máy quay, nút bấm, khói, sương, đom đóm.
+- `canh.js`: khung cảnh dùng chung, xếp trước sau, đèn và cửa sổ thắp riêng, lội ruộng. Mỗi khu khai báo trong một file nhỏ: `canh-lang.js`, `canh-ruong.js`.
+- `di.js`, `chung.js`: đi lại, máy quay, nút bấm, chuyển khu, khói, sương, đom đóm.
 
-Trang chỉ nạp khu đang đứng, khu Làng nặng khoảng 1 MB. Ảnh mẫu ngày, chiều, đêm giữ ở `anh-goc/`, không nạp vào game.
+Trang chỉ nạp khu nào khi vào khu đó, mỗi khu nặng khoảng 1 MB. Ảnh mẫu giữ ở `anh-goc/` của từng khu, không nạp vào game.
 
 ## Làm lại hình
 
-Các lệnh chạy trong `trung-chau/lang/ma-ve/`, cần Python với `numpy`, `Pillow`.
+Cần Python với `numpy`, `Pillow`.
 
 ```
-python3 nen_lang.py && python3 lang.py && cp ra/web/* ../choi/ve/
-node thu.js   # thử tự động, cần playwright và trang đang chạy ở cổng 8123
+cd trung-chau/lang/ma-ve && python3 nen_lang.py && python3 lang.py && cp ra/web/* ../../choi/ve/lang/
+cd trung-chau/ruong-bac-thang/ma-ve && python3 nen_ruong.py && python3 ruong.py && cp ra/web/* ../../choi/ve/ruong/
+cd trung-chau/bo-ve && node thu.js   # thử tự động, cần playwright và trang đang chạy ở cổng 8123
 ```
 
-Cách làm cảnh đã chốt 26/12/2026: vẽ lại từng món bằng mã theo ảnh mẫu.
+Khu mới: đo vị trí từng mảng trên ảnh mẫu, viết mã nền và mã đặt đồ như hai khu trên, thêm một file `canh-*.js`.
+
+Cách làm cảnh đã chốt 26/12/2026: vẽ lại từng món bằng mã theo ảnh mẫu. Từ khu 3 chỉ cần một ảnh mẫu ban ngày, chiều và đêm do game đổi ánh sáng.
 
 Ảnh mẫu do chủ dự án tạo bằng Gemini. Nhân vật trong bản đi thử là hình tạm để so cỡ.

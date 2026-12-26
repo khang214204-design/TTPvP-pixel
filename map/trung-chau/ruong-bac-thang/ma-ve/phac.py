@@ -1,7 +1,7 @@
 """Bản phác bố cục khu 2, Ruộng bậc thang: dùng làm ảnh đầu vào để tạo ảnh mẫu, chưa phải hình trong game.
-Chạy: python3 phac.py  -> ../phac-1.png (dùng chung hình đồ vật với ../../lang/ma-ve/dodac.py)"""
+Chạy: python3 phac.py  -> ../phac-1.png (dùng chung hình đồ vật với ../../bo-ve/dodac.py)"""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../lang/ma-ve'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
 from dodac import *
 W, H, K = 2800, 1575, .48
 x, y = grid(W, H); N = lambda a, s, o=3: noise(W, H, a, a * .55, s, o) - .5
