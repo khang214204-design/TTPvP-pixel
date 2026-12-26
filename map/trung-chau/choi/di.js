@@ -6,11 +6,11 @@ const may = { x: 0, y: 0, z: 1 }, can = { x: 0, y: 0, id: null, goc: null }, phi
 
 function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm màn hình để nét đều
   const d = Math.min(devicePixelRatio || 1, 3), w = ngang.w * d, h = ngang.h * d, k = Math.max(1, Math.round(h / (S?.tam || 590) * 2) / 2); // tam: khu nào cần nhìn rộng hơn thì ghi số lớn hơn 590
-  VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; if (S) theo(1);
+  VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; NutMap.co(); if (S) theo(1);
 }
 function buocNguoi(dt) {
   if (window.Chieu?.khoa) return; // đang ra chiêu thì bộ chiêu giữ người
-  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); const d = Math.hypot(x, y); ng.chay = d > .15; ng.cham = d < .6; if (!ng.chay) { ng.t += dt * 6; return; }
+  let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); if (Math.hypot(x, y) > .15) NutMap.dung(); else { const h = NutMap.huong(); if (h) [x, y] = h; } const d = Math.hypot(x, y); ng.chay = d > .15; ng.cham = d < .6; if (!ng.chay) { ng.t += dt * 6; return; }
   const v = 215 * Math.min(1, d) * dt * S.cham(ng.x, ng.y), chan = S.chan; x /= d; y /= d;
   if (Math.abs(x) > Math.abs(y) * .9) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; }
   const a = ng.x + x * v, b = ng.y + y * v * .82; let di = false; if (!chan(a, ng.y)) { ng.x = a; di = true; } if (!chan(ng.x, b)) { ng.y = b; di = true; }
@@ -40,7 +40,7 @@ function xemNoi() {
   if (s !== noi) { noi = s; if (s) $('noi').textContent = s; $('noi').classList.toggle('hien', !!s); }
 }
 function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); window.Chieu?.buoc(dt); theo(Math.min(1, dt * 7)); S.buoc(dt); dongHo(); xemNoi(); const c = toan ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c) qua(c); }
-function ve(dt = 0) { const z = may.z, tr = z === 1 ? Math.round : v => v, [lx, ly] = window.Chieu?.rung() || [0, 0], giu = (v, m) => m < 0 ? v : Math.max(0, Math.min(m, v)); S.ve({ g, VW, VH, z, cx: tr(giu(may.x + lx, S.L.w - VW / z)), cy: tr(giu(may.y + ly, S.L.h - VH / z)), W: VW / z, H: VH / z, tg, toan, dt }); }
+function ve(dt = 0) { const z = may.z, tr = z === 1 ? Math.round : v => v, [lx, ly] = window.Chieu?.rung() || [0, 0], giu = (v, m) => m < 0 ? v : Math.max(0, Math.min(m, v)); S.ve({ g, VW, VH, z, cx: tr(giu(may.x + lx, S.L.w - VW / z)), cy: tr(giu(may.y + ly, S.L.h - VH / z)), W: VW / z, H: VH / z, tg, toan, dt }); NutMap.ve(may, VW, VH, tg, toan); }
 function vong(t) { const dt = Math.min(.05, (t - cu) / 1000 || 0); cu = t; if (!dangMo && !document.hidden) { buoc(dt); ve(dt); } requestAnimationFrame(vong); }
 
 // ---- điều khiển: chạm ở đâu cần hiện ở đó; máy tính dùng mũi tên hoặc WASD
@@ -58,7 +58,7 @@ async function sangCanh(ma, luu) { // luu: { x, y, huong } chỗ đứng khi và
   if (dangMo) return; dangMo = true; const m = CANH[ma];
   try { if (!daMo.has(ma)) { $('tai').textContent = `Đang vào ${m.ten}…`; $('tai').hidden = false; await m.mo(); daMo.add(ma); } } catch (e) { loi(e); return; }
   S = m; S.ma = ma; dangMo = false; doCo(); Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = luu?.huong || 'xuong'; ng.lat = false; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
-  window.Chieu?.vaoCanh({ hinhNom: m.hinhNom, chan: m.chan }); $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(1);
+  window.Chieu?.vaoCanh({ hinhNom: m.hinhNom, chan: m.chan }); NutMap.vaoCanh(m).catch(console.error); $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(1);
 }
 let dangQua = false;
 async function qua({ canh, den, huong }) { // qua lối ra: tối màn, đổi khu, sáng lại

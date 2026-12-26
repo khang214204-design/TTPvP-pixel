@@ -7,12 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="stylesheet" href="kieu.css">
 <link rel="stylesheet" href="chieu/chieu.css">
+<link rel="stylesheet" href="nut-map.css">
 </head>
 <body>
 <div id="khung">
   <canvas id="man" aria-label="Khu đang đứng"></canvas>
-  <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
-  <div id="nut">
+  <div id="nut" hidden>
+    <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
     <div id="buoi" role="group" aria-label="Chuyển buổi"></div>
     <div class="hang"><button id="ao">Đổi áo</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
   </div>
@@ -31,6 +32,8 @@
 <script src="canh-lang.js"></script>
 <script src="canh-ruong.js"></script>
 <script src="canh-thanh.js"></script>
+<script src="mini-map.js"></script>
+<script src="nut-map.js"></script>
 <script src="di.js"></script>
 </body>
 </html>

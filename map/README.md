@@ -47,3 +47,7 @@ Khu mới: đo vị trí từng mảng trên ảnh mẫu, viết mã nền và m
 Cách làm cảnh đã chốt 26/12/2026: vẽ lại từng món bằng mã theo ảnh mẫu. Từ khu 3 chỉ cần một ảnh mẫu ban ngày, chiều và đêm do game đổi ánh sáng.
 
 Ảnh mẫu do chủ dự án tạo bằng Gemini. Nhân vật và NPC lấy từ `nhan-vat/di-map` và `nhan-vat/npc`, đổi bằng `bo-ve/xuat_nguoi.py`.
+
+## Mini map và nút lúc đi map
+
+`trung-chau/choi/nut-map.js`, `nut-map.css`, `mini-map.js` ghép từ mẫu đã duyệt ở `giao-dien/nhiem-vu/` (PR 21): ảnh, máu, linh lực, việc đang theo dõi (chạm để tự đi, qua được nhiều khu), ba nút bảng, mini map (chạm để xem cả khu), thuốc, nói chuyện. Các nút đánh nằm trong `chieu/`. Nút Thử chỉ dành cho bản thử. Hình mini map là `ve/<khu>/mini.webp`; vẽ lại khu nào thì chạy `node bo-ve/chup_mini.js`.

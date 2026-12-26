@@ -3,7 +3,7 @@
 window.taoCanh = khu => {
   const { vai, VUNG, QUANG, ng, anh, veNguoi, nhay } = Chung, HINH = {}, [sangC, sg] = vai(), [denC, dg] = vai(); // sangC: phần tự sáng; denC: bản đồ sáng nhỏ bằng 1/4
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng', 'den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc', 'ho-lo']), LUA = [26, 40];
-  const o = { ...khu }, [loiC, lg] = vai(64, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
+  const o = { ...khu, nguoiDung: khu.nguoi, gioiHan: khu.gioi }, [loiC, lg] = vai(64, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
   o.mo = async () => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), ...['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])].map(async t => { HINH[t] = await anh(`${khu.duong}${t}.webp`); }), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
@@ -58,7 +58,7 @@ window.taoCanh = khu => {
     if (T.nang.some(v => v >= 1)) { g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgb(${T.nang.map(Math.round)})`; g.fillRect(0, 0, VW, VH); } g.globalCompositeOperation = 'source-over';
     if (thap) { g.globalAlpha = T.den; g.drawImage(sangC, 0, 0); dat(g); g.globalCompositeOperation = 'lighter'; for (const [x, y, , a, , , nho] of L.den) if (!nho && trong(x, y, 60)) { g.globalAlpha = T.den * a * .34; g.drawImage(QUANG, x - 46, y - 46, 92, 92); } Chung.veDom(g, T.den, L, tg, trong); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = z !== 1; dat(g); window.Chieu?.veSang(g);
-    const quen = !toan && (khu.nguoi || []).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.6), q]).sort((a, b) => a[0] - b[0])[0]; // lại gần thì hiện tên
+    const quen = !toan && (khu.nguoi || []).filter(q => q[4] || !window.NutMap).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.6), q]).sort((a, b) => a[0] - b[0])[0]; // lại gần thì hiện tên; tên người thì nút nói chuyện đã ghi
     const gan = quen?.[1]?.[4] ? 220 : 120; if (quen?.[0] < gan) { const [, [, ten, X, y0, co]] = quen, Y = y0 - (co ? 70 : 0); g.globalAlpha = Math.min(1, (gan - quen[0]) / 30); g.font = '26px VT323, monospace'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#131c33'; g.strokeText(ten, Math.round(X), Math.round(Y - 116)); g.fillStyle = '#ffe9b0'; g.fillText(ten, Math.round(X), Math.round(Y - 116)); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   };
