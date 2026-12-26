@@ -18,3 +18,7 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Map](map/README.md): sơ đồ 9 vùng, bố cục Trung Châu, khu Làng đi thử được
 
 Các tài liệu là ý tưởng và đề xuất, chưa phải thiết kế đã chốt.
+
+## Nhân vật
+
+Bộ nhân vật tùy biến (pixel và chân dung), mã vẽ và dữ liệu cho game: [nhan-vat](nhan-vat/README.md)
