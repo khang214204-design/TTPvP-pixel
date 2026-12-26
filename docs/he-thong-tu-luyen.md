@@ -135,7 +135,7 @@ Mức đó hợp với đánh quái. Trong PvP, thua từ lúc chọn hệ rất
 
 ### Linh căn trong game
 
-*Khang đã chọn ngày 26/12/2026: người chơi tự chọn một hành. Chỗ ghi “gợi ý” thì chưa duyệt.*
+*Đã chọn ngày 26/12/2026: người chơi tự chọn một hành. Chỗ ghi “gợi ý” thì chưa duyệt.*
 
 - **Lúc có linh căn:** khi chạm bia ở đài thu đồ trong Thành lớn. Trước đó nhân vật là phàm nhân, chiêu chưa có màu.
 - **Cách chọn:** bia hiện năm màu Kim, Mộc, Thủy, Hỏa, Thổ, người chơi chọn một. Không quay ngẫu nhiên nên không ai phải tạo lại nhân vật.
