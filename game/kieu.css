@@ -26,6 +26,7 @@ button:focus-visible { outline: 3px solid #a8e8ff; outline-offset: 6px; }
 #tua p { font-size: 1.1em; }
 #tua .hang { margin-top: auto; padding-bottom: calc(var(--u) * 6); font-size: 1.18em; }
 
+#dat { background: linear-gradient(#0b061066, #0b0610cc 30%, #0b061066); }
 #chon, #cach, #nghi { background: #0b0610cc; }
 .hai { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: stretch; width: min(100%, calc(var(--u) * 200)); }
 .nguoi { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px calc(var(--u) * 2.5) 4px; background: #24121bdd; font-size: .82em; }

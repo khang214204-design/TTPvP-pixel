@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 from pix import Sprite, ramp, noise, erode, dilate, shift, rgb, sheet, blur
 
 OUT = Path(sys.argv[1])
-W, H, CX, CY = 1600, 1240, 800, 650
-K = .62            # độ dẹt của mặt đất
+W, H, CX, CY = 2200, 1240, 1100, 650
+K = .48            # độ dẹt của mặt đất
 R = 410            # bán kính mặt đài, người chơi đi được tới 380
 FONT_HAN = os.environ.get('FONT_HAN', 'MaShanZheng-Regular.ttf')
 
@@ -243,7 +243,7 @@ def vuc():
 def mep_khan(x):
     """Mép khán đài phía trên, vòng cung ôm lấy đài (toạ độ màn hình, tâm đài là 0)."""
     q = np.clip((np.abs(x) - 350) / 420, 0, 2)
-    return -306 + q ** 1.7 * 330
+    return -240 + q ** 1.7 * 330
 
 
 def vach(s, tren, cao, seed, tan=1.):
@@ -319,7 +319,7 @@ def dai():
     s.px[da, :3], s.px[da, 3] = VACH[np.clip((vv * 5).astype(int), 0, 4)][da], 255
     s.fill(da & (cot < 1.4) & (t < .8), '#0d0915')
     # cầu nối
-    cau = (np.abs(X) < 46) & (Y >= -308) & (Y < -R * K + 6) & ~mat
+    cau = (np.abs(X) < 46) & (Y >= -242) & (Y < -R * K + 6) & ~mat
     s.px[cau, :3], s.px[cau, 3] = DEM[np.clip(((.5 + n * .4 + fine * .3) * 6).astype(int), 0, 5)][cau], 255
     s.fill(cau & (np.mod(Y, 12) < 1), DEM[0]); s.fill(cau & (np.abs(X) > 41), DEM[4]); s.fill(cau & (np.abs(X) > 45), LINE)
     # vách xây quanh đài

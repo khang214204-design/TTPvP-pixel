@@ -729,7 +729,7 @@ const Dau = (() => {
     for (const v of vung) if (!v.da) D(ox + v.x, oy + v.z * K, v.r * 1.6, mauVung(v), .4 + v.t / v.cho * .4);
     for (const e of fx) { const a = 1 - e.t / doiFx(e), m = MAU_NO[e.ten] || (e.ten === 'set' ? '#b8a4ff' : e.ten === 'hu:toe-do' || e.ten === 'cham' ? '#ffe0a0' : null); if (m) D(ox + e.x, oy + e.y, (e.ten === 'set' ? 260 : 150) * (e.k || 1), m, a); }
   }
-  function ve(g, camX, camY, VW, VH, thoiGian) {
+  function ve(g, camX, camY, VW, VH, thoiGian, phongChu = 1) {   // phongChu: máy quay lùi xa thì chữ bay to lên cho dễ đọc
     gio = thoiGian; const ox = Math.round(VW / 2 - camX), oy = Math.round(VH / 2 - camY);
     Map_.nen(g, camX, camY, VW, VH, gio, kiep);
     veBaoDon(g, ox, oy); veBong(g, A, ox, oy); veBong(g, B, ox, oy);
@@ -760,7 +760,7 @@ const Dau = (() => {
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
       quang(g, x, y, 170, f.d.mau, .3 + .2 * p); vongTron(g, x, y + 58, 80 * r + 20, (80 * r + 20) * K, f.d.sang, 3); vongTron(g, x, y + 58, 56 * r + 12, (56 * r + 12) * K, f.d.mau, 2); veNV(g, f, ox, oy);
     }
-    for (const c of chu) { const e = Math.min(1, c.t / .12); viet(g, c.s, kep(ox + c.x, 60, VW - 60), oy + c.y - 34 * (1 - (1 - c.t / .9) ** 3) - (1 - e) * 8, c.mau, { canh: .5, co: c.co, a: kep((.9 - c.t) * 4, 0, 1) }); }
+    for (const c of chu) { const e = Math.min(1, c.t / .12); viet(g, c.s, kep(ox + c.x, 60, VW - 60), oy + c.y - 34 * (1 - (1 - c.t / .9) ** 3) - (1 - e) * 8, c.mau, { canh: .5, co: Math.round(c.co * phongChu), a: kep((.9 - c.t) * 4, 0, 1) }); }
     if (toi > 0 && it.chop) { g.globalAlpha = kep(toi * .5, 0, .5); g.fillStyle = ketThuc ? '#5a0a10' : '#fff0d0'; g.fillRect(0, 0, VW, VH); g.globalAlpha = 1; }
   }
 

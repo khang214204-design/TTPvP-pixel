@@ -1,7 +1,7 @@
 // Tải hình, vẽ chữ pixel, vẽ map Lôi đài sinh tử.
 // Tâm đài là gốc toạ độ. Điểm (x, z) trên sàn lên màn hình ở (x, z*K).
-const K = .62, BIEN = 380, R_DAI = 410;          // độ dẹt mặt sàn, bán kính đi được, bán kính mặt đài
-const TAM_NEN = [800, 650];                      // tâm đài trong hai lớp nền
+const K = .48, BIEN = 380, R_DAI = 410;          // độ dẹt mặt sàn, bán kính đi được, bán kính mặt đài
+const TAM_NEN = [1100, 650];                      // tâm đài trong hai lớp nền
 const KHUNG = BO_HINH.khung, TAM = BO_HINH.tam;  // khung hình nhân vật và điểm chân
 const H = {};                                   // mọi hình đã tải
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -103,20 +103,20 @@ function khung(g, im, i, w, h, x, y, lat) {        // vẽ khung thứ i của d
 // ---------------------------------------------------------------- map
 const Map_ = (() => {
   // mép khán đài vòng cung, khớp với mep_khan() trong ve/loidai.py
-  const mep = x => -306 + Math.pow(kep((Math.abs(x) - 350) / 420, 0, 2), 1.7) * 330;
+  const mep = x => -240 + Math.pow(kep((Math.abs(x) - 350) / 420, 0, 2), 1.7) * 330;
   const khach = [], tan = [], may = [], vet = [], coc = [];
   let seed = 7; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  for (const [sau, x0] of [[122, 184], [92, 188], [62, 184], [26, 330]]) for (const d of [-1, 1]) for (let x = x0; x < 760; x += 21 + r() * 4) {
+  for (const [sau, x0] of [[122, 184], [92, 188], [62, 184], [26, 330]]) for (const d of [-1, 1]) for (let x = x0; x < 1080; x += 21 + r() * 4) {
     if (r() < .06) continue;
     khach.push({ x: d * x, y: mep(x) - sau - Math.max(0, x - 420) * .05, k: Math.floor(r() * 12), p: r() * 6.28, h: r() });
   }
   khach.sort((a, b) => a.y - b.y);
-  for (let i = 0; i < 70; i++) tan.push({ x: rand(-640, 640), y: rand(-330, 330), v: rand(8, 26), p: rand(0, 6), s: rand(.85, 1.3) });
-  for (let i = 0; i < 11; i++) may.push({ x: i * 150 - 800, y: [-90, 260, 60, 330, 170, 240, 20, 350, 120, 290, 210][i], k: i % 4, v: rand(5, 11) });
+  for (let i = 0; i < 105; i++) tan.push({ x: rand(-960, 960), y: rand(-330, 330), v: rand(8, 26), p: rand(0, 6), s: rand(.85, 1.3) });
+  for (let i = 0; i < 15; i++) may.push({ x: i * 155 - 1100, y: [-90, 260, 60, 330, 170, 240, 20, 350, 120, 290, 210][i % 11], k: i % 4, v: rand(5, 11) });
   for (let g = 7.5; g < 360; g += 15) { const a = g * Math.PI / 180, x = Math.cos(a) * 399, z = Math.sin(a) * 399; if ([36, 144, 216, 324].some(q => Math.abs(q - g) < 9) || Math.abs(g - 270) < 9) continue; coc.push([x, z * K]); }
   const DINH = [36, 144, 216, 324].map(g => [Math.cos(g * Math.PI / 180) * 428, Math.sin(g * Math.PI / 180) * 428 * K]);
   const TRU = [[-552, 40], [552, 40]];                     // trụ giữ xích hai bên
-  const DEN = [[-66, -300], [66, -300], [-330, -312], [330, -312], [-470, mep(470) - 8], [470, mep(470) - 8]];
+  const DEN = [[-66, -234], [66, -234], [-330, -246], [330, -246], [-470, mep(470) - 8], [470, mep(470) - 8]];
   const BINH = [[-338, 92, 0], [352, 70, 1], [-372, -62, 2], [300, -150, 3], [-250, 186, 3], [372, -30, 2]];
   let reo = 0, lucTran = 0, chopKG = [], set = 0;
 
@@ -131,8 +131,8 @@ const Map_ = (() => {
       reo = Math.max(.08, reo - dt * .3); lucTran = Math.max(0, lucTran - dt * .8); set = Math.max(0, set - dt * 3);
       for (const c of chopKG) c.t -= dt * 2; chopKG = chopKG.filter(c => c.t > 0);
       for (let i = vet.length; i--;) if ((vet[i].t += dt) > vet[i].doi) vet.splice(i, 1);
-      for (const e of tan) { e.y -= e.v * dt; e.x += Math.sin(e.y * .05 + e.p) * 10 * dt; if (e.y < -340) { e.y = 340; e.x = rand(-640, 640); } }
-      for (const m of may) { m.x += m.v * dt; if (m.x > 860) m.x = -860; }
+      for (const e of tan) { e.y -= e.v * dt; e.x += Math.sin(e.y * .05 + e.p) * 10 * dt; if (e.y < -340) { e.y = 340; e.x = rand(-960, 960); } }
+      for (const m of may) { m.x += m.v * dt; if (m.x > 1160) m.x = -1160; }
     },
     // vực, mây, khán đài, mặt đài: mọi thứ nằm dưới chân
     nen(g, camX, camY, VW, VH, t, kiep) {
@@ -159,10 +159,10 @@ const Map_ = (() => {
     // đồ vật đứng trên sàn: [chiều sâu, hàm vẽ], để xếp chung với nhân vật
     vat(t) {
       const ds = [], f8 = Math.floor(t * 8), f6 = Math.floor(t * 7), fr = Math.floor(t * 12), them = (y, v) => ds.push([y, v]);
-      them(-338, (g, x, y) => g.drawImage(H.cong, Math.round(x - 130), Math.round(y - 338 - 186)));
-      for (const [x, n, d] of [[-172, 'co-sinh', 0], [-258, 'co-sinh', 3], [172, 'co-tu', 5], [258, 'co-tu', 2]]) them(-316, (g, X, Y) => khung(g, H[n], (f8 + d) % 8, 46, 130, X + x - 23, Y - 316 - 128));
-      for (const [x, n] of [[-118, 'bia-sinh'], [118, 'bia-tu']]) them(-314, (g, X, Y) => { const a = Math.round(X + x - 24), b = Math.round(Y - 314 - 90); g.drawImage(H[n], 0, 0, 48, 92, a, b, 48, 92); g.globalAlpha = .7 + Math.sin(t * 2.2 + x) * .3; g.drawImage(H[n], 48, 0, 48, 92, a, b, 48, 92); g.globalAlpha = 1; });
-      for (const x of [-215, 215]) them(-310, (g, X, Y) => g.drawImage(H.trong, Math.round(X + x - 30), Math.round(Y - 310 - 64)));
+      them(-272, (g, x, y) => g.drawImage(H.cong, Math.round(x - 130), Math.round(y - 338 - 186)));
+      for (const [x, n, d] of [[-172, 'co-sinh', 0], [-258, 'co-sinh', 3], [172, 'co-tu', 5], [258, 'co-tu', 2]]) them(-250, (g, X, Y) => khung(g, H[n], (f8 + d) % 8, 46, 130, X + x - 23, Y - 316 - 128));
+      for (const [x, n] of [[-118, 'bia-sinh'], [118, 'bia-tu']]) them(-248, (g, X, Y) => { const a = Math.round(X + x - 24), b = Math.round(Y - 314 - 90); g.drawImage(H[n], 0, 0, 48, 92, a, b, 48, 92); g.globalAlpha = .7 + Math.sin(t * 2.2 + x) * .3; g.drawImage(H[n], 48, 0, 48, 92, a, b, 48, 92); g.globalAlpha = 1; });
+      for (const x of [-215, 215]) them(-244, (g, X, Y) => g.drawImage(H.trong, Math.round(X + x - 30), Math.round(Y - 310 - 64)));
       for (const [x, y] of DEN) them(y, (g, X, Y) => { const l = x < 0; g.save(); g.translate(Math.round(X + x), Math.round(Y + y)); if (l) g.scale(-1, 1); g.drawImage(H['cot-den'], -14, -93); khung(g, H['den-long'], (f6 + Math.abs(x)) % 6, 22, 44, 3, -73); g.restore(); });
       for (const [x, y] of coc) them(y, (g, X, Y) => g.drawImage(H.coc, Math.round(X + x - 7), Math.round(Y + y - 23)));
       for (const [x, z, k] of BINH) them(z * K, (g, X, Y) => g.drawImage(H['binh-khi'], k * 30, 0, 30, 50, Math.round(X + x - 15), Math.round(Y + z * K - 47), 30, 50));

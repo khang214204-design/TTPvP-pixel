@@ -2,11 +2,13 @@
 {
   const $ = i => document.getElementById(i), san = $('san'), man = $('man'), g = man.getContext('2d', { alpha: false });
   const [tg, q] = vai(8, 8), [hud, hg] = vai(8, 8);       // thế giới vẽ ở tg, thanh máu và chữ ở hud với pixel to gấp đôi
-  let VW = 960, VH = 540, HW = 480, HH = 270, tl = 2, ongNho = .8, xoay = false, rong = 0, cao = 0;
+  let VW = 960, VH = 540, HW = 480, HH = 270, tl = 2, ongNho = .8, ongTo = 1.34, xoay = false, rong = 0, cao = 0;
+  // tầm nhìn: máy quay phóng trong khoảng [lùi hết, gần hết], tính trên màn cao 540 px. Xa: người cao khoảng 1/8 màn.
+  const TAM_NHIN = { xa: { ten: 'Xa', ong: [.645, .72] }, vua: { ten: 'Vừa', ong: [.72, .98] }, gan: { ten: 'Gần', ong: [.8, 1.34] } };
   const camUng = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   const luu = (() => { try { return JSON.parse(localStorage.getItem('sinhtudai') || '{}'); } catch { return {}; } })();
-  const cd = Object.assign({ a: 'kiem-tong', b: 'nho-mon', pa: 'kiem-tong', pb: 'kiem-tong', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true }, luu);
-  for (const [k, m] of [['a', 'kiem-tong'], ['b', 'nho-mon']]) { if (!HINH[cd[k]]) cd[k] = m; if (!PHAI[cd['p' + k]]) cd['p' + k] = 'kiem-tong'; } if (!Dau.BAC[cd.bac]) cd.bac = 'vua';
+  const cd = Object.assign({ a: 'kiem-tong', b: 'nho-mon', pa: 'kiem-tong', pb: 'kiem-tong', bac: 'vua', tieng: true, rung: true, chop: true, xoay: true, tam: 'xa' }, luu);
+  for (const [k, m] of [['a', 'kiem-tong'], ['b', 'nho-mon']]) { if (!HINH[cd[k]]) cd[k] = m; if (!PHAI[cd['p' + k]]) cd['p' + k] = 'kiem-tong'; } if (!Dau.BAC[cd.bac]) cd.bac = 'vua'; if (!TAM_NHIN[cd.tam]) cd.tam = 'xa';
   const ghi = () => { try { localStorage.setItem('sinhtudai', JSON.stringify(cd)); } catch { /* trình duyệt chặn lưu thì thôi */ } };
   Dau.it.rung = cd.rung; Dau.it.chop = cd.chop; Am.dat(cd.tieng);
 
@@ -26,7 +28,7 @@
     if (VW > 1280) VW = 1280;
     HW = Math.ceil(VW / 2); HH = Math.ceil(VH / 2);
     tl = kep(Math.round(s), 2, 3);                         // vẽ to hơn thế giới để máy quay kéo gần, lùi xa mà nét vẫn gọn
-    ongNho = Math.max(.8, VW / 1540, VH / 860);            // lùi hết cỡ vẫn nằm trong hình nền
+    const [o0, o1] = TAM_NHIN[cd.tam].ong; ongNho = Math.max(o0 * VH / 540, VW / 2100, VH / 880); ongTo = Math.max(ongNho, o1 * VH / 540);   // lùi hết cỡ vẫn nằm trong hình nền
     tg.width = VW / ongNho + 8; tg.height = VH / ongNho + 8; hud.width = HW; hud.height = HH; man.width = VW * tl; man.height = VH * tl;
     g.imageSmoothingEnabled = q.imageSmoothingEnabled = hg.imageSmoothingEnabled = false;
     man.style.objectFit = 'contain'; man.style.imageRendering = 'auto';
@@ -36,7 +38,7 @@
   // ---- trạng thái
   let che = 'tai', truocCach = 'tua', dangTam = false, canh = null, cam = 0, camY = 0, ong = 1, sat = 0, hienKet = 0, hetGio = 0;
   const vao = { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false, giu: false };
-  const DS_LOP = ['tai', 'tua', 'chon', 'cach', 'nghi', 'ket'];
+  const DS_LOP = ['tai', 'tua', 'chon', 'cach', 'dat', 'nghi', 'ket'];
   function mo(ten) {
     DS_LOP.forEach(l => { $(l).hidden = l !== ten; });
     const choi = che === 'dau' && !ten;
@@ -175,16 +177,19 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden && che === 'dau' && !dangTam && !Dau.ketThuc && !canh) tam(); });
 
   // ---- thực đơn
-  function tam() { dangTam = true; nhanBat(); mo('nghi'); }
+  function tam() { dangTam = true; mo('nghi'); }
   $('dung').onclick = () => { Am.phat('bam'); tam(); };
   function nhanBat() {
     document.querySelectorAll('[data-bat]').forEach(b => { const k = b.dataset.bat; b.textContent = { tieng: 'Tiếng', rung: 'Rung màn hình', chop: 'Chớp sáng', xoay: 'Tự xoay ngang' }[k] + ': ' + (cd[k] ? 'bật' : 'tắt'); b.hidden = k === 'xoay' && !camUng; });
+    const o = $('tamnhin'); o.innerHTML = '';
+    for (const [k, v] of Object.entries(TAM_NHIN)) { const b = document.createElement('button'); b.textContent = v.ten; b.setAttribute('aria-pressed', k === cd.tam); b.onclick = () => { cd.tam = k; ghi(); co(); nhanBat(); Am.phat('bam'); }; o.append(b); }
   }
   function di(d) {
     if (d === 'chon') { che = 'chon'; dangTam = false; canh = null; vongXem(); veThe(); mo('chon'); }
     if (d === 'tua') { che = 'tua'; mo('tua'); }
     if (d === 'tap') vaoTran(true);
     if (d === 'cach') { truocCach = che === 'dau' ? 'nghi' : 'tua'; veCach(); mo('cach'); }
+    if (d === 'dat') { truocCach = che === 'dau' ? 'nghi' : 'tua'; nhanBat(); mo('dat'); }
     if (d === 'truoc') { if (truocCach === 'nghi') tam(); else di('tua'); }
     if (d === 'tiep') { dangTam = false; mo(null); }
     if (d === 'lai') vaoTran(!!Dau.tap);
@@ -327,16 +332,17 @@
     { const A = Dau.a, B = Dau.b; let m = 1;
       if (che === 'dau' && !canh) {
         const dx = Math.abs(A.x - B.x), dy = Math.abs(A.z - B.z) * K;
-        m = kep(Math.min(1.34 - (Math.hypot(dx, dy * 1.5) - 90) / 900, VW * .64 / (dx + 130), VH * .66 / (dy + 150)), ongNho, 1.34);
+        m = kep(Math.min(ongTo * (1 - (Math.hypot(dx, dy * 1.9) - 90) / 1200), VW * .64 / (dx + 130), VH * .66 / (dy + 150)), ongNho, ongTo);
       }
       ong += (m - ong) * (1 - Math.exp(-dt * (m < ong ? 4.5 : 2.2)));   // lùi nhanh để không ai lọt khung, lại gần thì từ tốn
+      ong = Math.max(ong, ongNho);                         // vừa đổi tầm nhìn thì không lùi quá khung vẽ
       sat += ((che === 'dau' && !canh && Dau.satOng ? 1 : 0) - sat) * (1 - Math.exp(-dt * (Dau.satOng ? 16 : 5)));
     }
     const e = document.body.classList.contains('may-tinh'), dau = che === 'dau'; let x = 0, y = -40;
-    if (dau) { x = (Dau.a.x + Dau.b.x) / 2 + (e ? 0 : VW * .06 / ong); y = (Dau.a.z + Dau.b.z) / 2 * K - 46 + (e ? 12 : 0) / ong; }
+    if (dau) { x = (Dau.a.x + Dau.b.x) / 2 + (e ? 0 : VW * .085 / ong); y = (Dau.a.z + Dau.b.z) / 2 * K - 46 + (e ? 12 : 0) / ong; }
     else { x = Math.sin(gioChay * .22) * 60; y = -150 + Math.sin(gioChay * .17) * 26; }
     if (canh) { const u = kep((canh.t - .5) / 1.5, 0, 1); x = 0; y = -290 + 262 * u * u * (3 - 2 * u); }
-    const vw = VW / ong, vh = VH / ong, hx = Math.max(20, 780 - vw / 2), k = 1 - Math.exp(-dt * (canh ? 30 : 6)); cam += (kep(x, -hx, hx) - cam) * k; camY += (kep(y, -630 + vh / 2, Math.max(-630 + vh / 2, Math.min(150, 580 - vh / 2))) - camY) * k;
+    const vw = VW / ong, vh = VH / ong, hx = Math.max(20, 1080 - vw / 2), k = 1 - Math.exp(-dt * (canh ? 30 : 6)); cam += (kep(x, -hx, hx) - cam) * k; camY += (kep(y, -630 + vh / 2, Math.max(-630 + vh / 2, Math.min(150, 580 - vh / 2))) - camY) * k;
   }
   function ve() {
     const r = Dau.layRung(), rx = Math.round(rand(-r, r)), ry = Math.round(rand(-r, r) * .7);
@@ -350,7 +356,7 @@
     const cx = f ? cam + kep(f.x - cam, -(w0 - w) / 2, (w0 - w) / 2) : cam, cy = f ? camY + kep(f.z * K - 50 - camY, -(h0 - h) / 2, (h0 - h) / 2) : camY;
     // vẽ đúng phần ống kính thấy, dư mép hai pixel để trượt mượt theo phần lẻ
     const vw = Math.ceil(w / 2) * 2 + 4, vh = Math.ceil(h / 2) * 2 + 4, ix = Math.round(cx), iy = Math.round(cy);
-    q.fillStyle = '#07030a'; q.fillRect(0, 0, vw, vh); Dau.ve(q, ix, iy, vw, vh, gioChay);
+    q.fillStyle = '#07030a'; q.fillRect(0, 0, vw, vh); Dau.ve(q, ix, iy, vw, vh, gioChay, kep(.95 / (ong * z), 1, 1.5));
     g.fillStyle = '#07030a'; g.fillRect(0, 0, W, HM);
     g.drawImage(tg, vw / 2 - w / 2 + cx - ix, vh / 2 - h / 2 + cy - iy, w, h, rx * tl, ry * tl, W, HM);
     hg.clearRect(0, 0, HW, HH);
