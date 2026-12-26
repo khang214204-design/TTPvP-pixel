@@ -7,6 +7,7 @@ Phần cốt truyện là một bản đồ lớn chứa nhiều khu nhỏ, đ�
 | `the-gioi/` | Sơ đồ 9 vùng, 69 khu (`so-do-vung-5.png`), cách ra vào map lớn, bản vẽ map lớn đầu tiên | Sơ đồ vùng đã duyệt 26/12/2026. Map lớn đã duyệt kiểu vẽ, vị trí các vùng còn theo sơ đồ cũ |
 | `trung-chau/` | Vùng đầu tiên: bản đồ vùng và mặt bằng 9 khu | Bố cục đã duyệt 26/12/2026 |
 | `trung-chau/lang/` | Khu 1, Làng: bản đi thử có bốn buổi | Cảnh vẽ lại đã được chọn |
+| `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: bản phác bố cục để tạo ảnh mẫu | Chờ ảnh mẫu |
 
 ## Đi thử khu Làng
 
