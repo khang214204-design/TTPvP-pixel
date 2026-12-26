@@ -6,9 +6,9 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | --- | --- | --- |
 | Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
-| Hội thoại | `hoi-thoai/` | mới có prompt, chờ ảnh mẫu |
+| Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | bản thử 1 theo ảnh mẫu, chờ duyệt; lời thoại là bản thử |
 
-Hai màn đã làm có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
+Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
 
 ## Mở thử
 
@@ -16,7 +16,7 @@ Hai màn đã làm có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Pyt
 python3 -m http.server 8000 --directory giao-dien/man-chinh/trang
 ```
 
-Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang` để xem màn kia.
+Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang` hoặc `giao-dien/hoi-thoai/trang` để xem màn khác.
 
 ## Điều khiển màn chính
 
@@ -24,6 +24,14 @@ Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang`
 - Nút lớn (Enter) để vào. Chạm thêm lần nữa lúc máy quay đang bay thì tới luôn. Esc để về.
 - Trong bản đồ: kéo để xem, phím mũi tên trái phải để đổi vùng.
 - Nền màn chính dời nhẹ theo độ nghiêng của điện thoại, theo ngón tay kéo hoặc theo chuột. Cảm biến nghiêng chỉ có khi trang chạy qua https.
+
+## Màn Hội thoại
+
+- Chạm hoặc bấm chuột (Enter, phím cách) để hiện hết câu, lần nữa để sang câu kế. Khi có câu trả lời: chạm thẳng, hoặc phím 1 2 3, mũi tên lên xuống rồi Enter.
+- Ba nút tròn: xem lại lời đã nói (H), tự chạy (A), bỏ qua tới chỗ chọn (S).
+- Đổi lời thì chỉ sửa `hoi-thoai/trang/loi-thoai.js`. Lời hiện lấy từ cảnh 5 của phần cốt truyện, câu đầu và câu thứ hai sửa nhẹ cho hợp cảnh hai người.
+- Cảnh giếng làng dùng chung mã và hình của khu Làng (`map/trung-chau/lang/choi`): `buoi.js`, `chung.js`, `canh-lang.js`, `ve/` là bản chép, sửa ở bên map rồi chép lại.
+- Chân dung trưởng làng cắt từ ảnh mẫu `mau/anh-mau.webp` bằng `ma-ve/chan_dung.py`. Hai người pixel vẽ bằng `ma-ve/nguoi.py`. Chân dung người chơi trong game thật vẽ theo lựa chọn ở màn Tạo nhân vật.
 
 ## Khung màn ngang dùng chung
 

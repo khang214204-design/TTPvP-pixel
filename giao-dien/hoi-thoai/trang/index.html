@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Hội thoại, bản thử 1</title>
+<meta name="claude:search" content="Bản thử màn Hội thoại của game tu tiên pixel, màn hình ngang. Người chơi nói chuyện với trưởng làng bên giếng: chân dung lớn, khung lời thoại chữ hiện dần, ba câu trả lời, xem lại lời cũ, tự chạy, bỏ qua. NPC dialogue screen, xianxia pixel RPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif:wght@700&display=swap";document.head.append(l)}</script>
+<style>
+:root{color-scheme:dark;--kem:#f4eddd;--mo:#c9c2b4;--vang:#f0cd8c;--vien:#d6aa5c;--toi:#0c1024}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--toi);color:var(--kem);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#khung{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;container:khung/size}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;text-align:left;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--vang);outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.serif{font-family:'Noto Serif',Georgia,serif;font-weight:700}
+#man{position:absolute;inset:0;width:100%;height:100%}
+#hoi{--cao:clamp(100px,24cqh,260px);--le:clamp(12px,2cqw,36px);--day:clamp(10px,3cqh,30px);position:absolute;inset:0;transition:opacity .3s}
+#hoi::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0c102466,#0c102400 30%),linear-gradient(90deg,#0c102470,#0c102400 45%,#0c102400 60%,#0c102466)}
+/* chân dung */
+.cd{position:absolute;bottom:calc(var(--day) + var(--cao) - 3px);height:calc(94cqh - var(--cao) - var(--day));width:auto;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.3,1),opacity .22s,filter .25s}
+#cd-trai{left:calc(var(--le) + .5cqw)}
+#cd-phai{right:calc(var(--le) + .5cqw);height:calc((94cqh - var(--cao) - var(--day))*.9)}
+.cd.an{opacity:0}
+#cd-trai.an{transform:translateX(-9cqw)}
+#cd-phai.an{transform:translateX(9cqw)}
+.cd.nghe{filter:brightness(.55) saturate(.8)}
+/* khung lời */
+#loi{position:absolute;left:var(--le);right:var(--le);bottom:var(--day);height:var(--cao);padding:calc(var(--cao)*.23) clamp(28px,5cqw,90px) 10px;background:#111730e3;border:1px solid #0a0d1c;transition:transform .3s,opacity .3s}
+.vien::after{content:"";position:absolute;inset:0;border:18px solid transparent;border-image:url(khung.webp) 9/18px stretch;image-rendering:pixelated;pointer-events:none}
+#noi{font-size:clamp(16px,4.35cqh,36px);line-height:1.5;max-width:46em;text-wrap:pretty}
+#noi span{opacity:0}
+#ten{position:absolute;z-index:1;left:clamp(26px,8cqw,150px);top:0;transform:translateY(-54%);min-width:clamp(150px,19cqw,330px);height:clamp(34px,7.4cqh,66px);display:grid;place-items:center;padding:0 34px;font-size:clamp(17px,4.2cqh,38px);line-height:1;color:var(--vang);white-space:nowrap;background:var(--vien);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);transition:opacity .2s}
+#ten::before{content:"";position:absolute;inset:2px;z-index:-1;background:#161d3d;clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%)}
+#ten{isolation:isolate}
+#ten.phai{left:auto;right:clamp(26px,8cqw,150px)}
+#tiep{position:absolute;right:clamp(16px,2.4cqw,40px);bottom:12px;width:24px;height:24px;color:var(--vang);animation:nhun 1s infinite alternate ease-in-out}
+#tiep svg{fill:currentColor;stroke:none}
+@keyframes nhun{to{transform:translateY(-5px)}}
+/* ba câu trả lời */
+#chon{position:absolute;right:var(--le);bottom:calc(var(--day) + var(--cao) + clamp(12px,3.4cqh,34px));width:clamp(268px,37cqw,760px);display:grid;gap:clamp(8px,2cqh,18px)}
+#chon button{position:relative;min-height:clamp(48px,9.4cqh,92px);display:flex;align-items:center;gap:12px;padding:7px 20px 7px 16px;font-size:clamp(15px,3.4cqh,32px);line-height:1.32;background:#111730e6;animation:vao .3s both cubic-bezier(.2,.8,.3,1)}
+#chon button:nth-child(2){animation-delay:.06s}#chon button:nth-child(3){animation-delay:.12s}
+@keyframes vao{from{opacity:0;transform:translateX(40px)}}
+#chon button.dang{background:linear-gradient(90deg,#6e5320f5,#4a3a1cf0);box-shadow:0 0 14px #f0cd8c80}
+#chon span{text-wrap:balance}
+#chon button:active{filter:brightness(1.25)}
+#chon i{flex:none;width:clamp(26px,5cqh,44px);aspect-ratio:1;display:grid;place-items:center;font:700 clamp(14px,2.9cqh,24px)/1 'Noto Serif',Georgia,serif;color:#33260f;background:radial-gradient(#f6dfa6,#cf9f4e);clip-path:polygon(50% 0,65% 11%,85% 15%,89% 35%,100% 50%,89% 65%,85% 85%,65% 89%,50% 100%,35% 89%,15% 85%,11% 65%,0 50%,11% 35%,15% 15%,35% 11%)}
+/* ba nút tròn */
+#nut{position:absolute;right:var(--le);top:clamp(10px,3cqh,30px);display:flex;gap:clamp(10px,1.6cqw,26px)}
+.tron{width:clamp(46px,8cqh,72px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--vang);background:#161d3df0;border:2px solid var(--vien);box-shadow:0 0 0 2px #0a0d1c,inset 0 0 0 2px #161d3d,inset 0 0 0 3px #d6aa5c80}
+.tron svg{width:52%;height:52%}
+.tron .dac{fill:currentColor}
+.tron:hover{filter:brightness(1.25)}
+.tron[aria-pressed=true]{background:var(--vang);color:#2a1f0c}
+.tron:disabled{opacity:.42;cursor:default;filter:none}
+/* xem lại */
+#so{position:absolute;inset:0;background:#0a0e20e0;display:grid;place-items:center}
+#so section{position:relative;width:min(88cqw,900px);height:88cqh;background:#111730;padding:14px 22px;display:flex;flex-direction:column}
+#so header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d6aa5c66;padding-bottom:6px}
+#so h2{font-size:20px;color:var(--vang)}
+#so .tron{width:46px;position:relative;z-index:1}
+#so ol{list-style:none;padding:6px 4px 10px;margin:0;overflow-y:auto;flex:1;overscroll-behavior:contain;touch-action:none}
+#so li{padding:9px 0;border-bottom:1px solid #ffffff14}
+#so li b{display:block;font-size:14px;color:var(--vang)}
+#so li.toi b{color:#8fd8c4}
+/* lúc chưa nói và lúc nhận việc */
+#moi{position:absolute;transform:translate(-50%,-100%);min-height:46px;padding:6px 26px;background:#111730f0;display:flex;align-items:center;gap:9px;font-weight:600;white-space:nowrap}
+#moi svg{width:20px;height:20px;color:var(--vang)}
+#moi.lai{left:50%!important;top:auto!important;bottom:var(--day,16px);transform:translateX(-50%)}
+#viec{position:absolute;left:var(--le,16px);top:16px;min-width:270px;padding:12px 24px 13px 20px;background:#111730f0;transition:transform .35s,opacity .35s}
+#viec small{display:block;font-size:14px;color:var(--mo)}
+#viec b{display:block;font-size:22px;line-height:1.35;color:var(--vang)}
+.mat{opacity:0!important;pointer-events:none!important}
+#viec.mat{transform:translateX(-30px)}
+#loi.mat{transform:translateY(24px)}
+#xoay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;padding:12px 22px;background:#111730;border:1px solid var(--vien)}
+#tai{position:absolute;inset:0;display:grid;place-items:center;background:var(--toi);z-index:8}
+@container khung (max-height:330px){#hoi{--cao:88px;--day:6px}#nut{top:4px}.tron{width:44px}#chon{gap:5px;bottom:calc(var(--day) + var(--cao) + 9px)}#chon{width:44cqw}#chon button{min-height:44px;font-size:13px;line-height:1.2;padding-block:2px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="khung">
+  <canvas id="man" aria-label="Người chơi và trưởng làng đứng bên giếng làng"></canvas>
+  <button id="moi" class="vien" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>Nói chuyện</span></button>
+  <div id="viec" class="vien mat" role="status"><small>Nhiệm vụ mới</small><b class="serif"></b><span></span></div>
+  <div id="hoi" class="mat">
+    <img id="cd-trai" class="cd an" alt="Trưởng làng" src="cd-truong-lang.webp" draggable="false">
+    <img id="cd-phai" class="cd an" alt="Người chơi" src="cd-nguoi-choi.webp" draggable="false">
+    <div id="loi" class="vien mat"><b id="ten" class="serif"></b><p id="noi" aria-live="polite"></p><span id="tiep" hidden><svg viewBox="0 0 24 24"><path d="M12 1l4 4-4 4-4-4zM2 9l10 13L22 9l-10 6z"/></svg></span></div>
+    <div id="chon" role="group" aria-label="Chọn câu trả lời" hidden></div>
+    <div id="nut">
+      <button class="tron" id="n-so" aria-label="Xem lại lời thoại" title="Xem lại (H)"><svg viewBox="0 0 24 24"><path d="M7 4h11a2 2 0 0 1 2 2v1h-3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1h9v1a2 2 0 0 0 2 2M7 4a2 2 0 0 0-2 2v11M8 9h6M8 13h6"/></svg></button>
+      <button class="tron" id="n-chay" aria-label="Tự chạy" aria-pressed="false" title="Tự chạy (A)"><svg viewBox="0 0 24 24" class="dac"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <button class="tron" id="n-qua" aria-label="Bỏ qua tới chỗ chọn" title="Bỏ qua (S)"><svg viewBox="0 0 24 24" class="dac"><path d="M4 5.500l8 6.500-8 6.500zM13 5.500l8 6.500-8 6.500z"/></svg></button>
+    </div>
+  </div>
+  <div id="so" hidden><section class="vien" role="dialog" aria-label="Lời đã nói"><header><h2 class="serif">Lời đã nói</h2><button class="tron" id="n-dong" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><ol></ol></section></div>
+  <p id="xoay" hidden>Xoay ngang máy để chơi</p>
+  <p id="tai">Đang vào làng…</p>
+</div>
+<script src="ngang.js"></script>
+<script src="buoi.js"></script>
+<script src="chung.js"></script>
+<script src="hai-nguoi.js"></script>
+<script src="canh-lang.js"></script>
+<script src="loi-thoai.js"></script>
+<script src="man.js"></script>
+</body></html>

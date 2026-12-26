@@ -1,6 +1,6 @@
 # Prompt tạo ảnh mẫu màn Hội thoại
 
-Gửi kèm ba ảnh theo đúng thứ tự: `mau-1-man-chinh.png` (khung, màu, nút), `mau-2-nhan-vat.png` (nét chân dung lớn và nhân vật pixel), `mau-3-lang.png` (cảnh nền). Chỉ cần một ảnh ban ngày.
+Gửi kèm ba ảnh theo đúng thứ tự: `mau/mau-1-man-chinh.png` (khung, màu, nút), `mau/mau-2-nhan-vat.png` (nét chân dung lớn và nhân vật pixel), `mau/mau-3-lang.png` (cảnh nền). Chỉ cần một ảnh ban ngày.
 
 Tài liệu 1 và 2 chưa tả màn này, nên bố cục dưới đây là đề xuất. Ảnh cố ý để trống chữ, chữ tiếng Việt game tự viết sau.
 
