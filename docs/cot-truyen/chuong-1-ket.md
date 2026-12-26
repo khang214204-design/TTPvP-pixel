@@ -1,6 +1,6 @@
-# Lời thoại đoạn kết chương 1 (bản thử)
+# Lời thoại đoạn kết chương 1
 
-*Cập nhật 26/12/2026. Bản thử, chờ duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
+*Cập nhật 26/12/2026. Đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
 Đoạn cuối của chương 1, chơi khoảng hai mươi lăm phút. Bạn chỉ mặt hung thủ ở Vãn Hòa thôn, đuổi theo vào Hang linh thạch, đánh trận cuối rồi đột phá Trúc Cơ.
 
@@ -249,7 +249,7 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Các
 - Khương Bách Niên phát thuốc không lấy tiền. Người đưa sách cho ông cũng không lấy tiền.
 - Bó linh thảo đẫm sương trước dược đường: vẫn có người trong thôn nhớ ông.
 
-## Phần mình đề xuất, chưa có trong dàn ý
+## Phần thêm so với dàn ý, đã duyệt
 
 - Đệ tử chân truyền chính là tiên sư tới bắt người, để khỏi vẽ thêm một nhân vật.
 - Người đưa sách trông trẻ mãi, và con dấu là một cành đào.
