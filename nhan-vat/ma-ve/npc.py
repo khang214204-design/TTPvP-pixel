@@ -1,10 +1,12 @@
 """NPC tông môn và phường thị, vẽ theo hai ảnh mẫu Khang gửi (mau/npc-tong-mon, npc-phuong-thi). Mới có mặt trước, đứng thở.
-python3 npc.py <thư mục>  ->  npc/<tên>.png (dải 6 khung 208x176, chân ở 104,144) và npc/npc.json"""
+python3 npc.py <thư mục>  ->  npc/<tên>.png (dải 6 khung 208x176, chân ở 104,144) và npc/npc.json. Người của cốt truyện ở npc_truyen.py."""
 import json
 import math
 import sys
 from multiprocessing import Pool
 from pathlib import Path
+import numpy as np
+from scipy import ndimage
 import ao_phai
 import tuy_bien as tb
 from ao_phai import BAC, DONG, G2, GO, KEM, NAU, NGOC, _q, net, tay_ngan, tua, tui
@@ -386,29 +388,47 @@ tb.P5.update(AO)
 FPS = 5
 
 
+def bit_tran(s, da):
+    """Khe trống nhỏ giữa chân tóc và trán người già: tô màu da."""
+    a = np.s_[45:82, 97:111]
+    lb, k = ndimage.label(s.px[..., 3] == 0)
+    for i in set(np.unique(lb[a])) - {0}:
+        if (lb == i).sum() < 9:
+            s.px[lb == i] = (*(int(v) for v in da[1]), 255)
+
+
 def khung(n):
     """Sáu khung đứng thở, có một khung chớp mắt."""
-    d = _c | NPC[n][2] | dict(phai=n)
-    r = 15 if d['ao'] == 'vo' else 15.6
+    d = _c | dict(phai=n) | NPC[n][2]
+    r = d.get('tay_dat') or (15 if d['ao'] == 'vo' else 15.6, 0, 0)
     o = []
     for i in range(6):
         t = i / 6 * math.tau
-        o.append(tb.ve(d, False, dict(bob=round(.5 - .5 * math.cos(t)), sway=math.sin(t - .8), blink=i == 4 and d['mat_kieu'] != 'nham', tay=(r, 0, 0), phu=(r, 0, 0))).image())
+        s = tb.ve(d, False, dict(bob=round(.5 - .5 * math.cos(t)), sway=math.sin(t - .8), blink=i == 4 and d['mat_kieu'] != 'nham', tay=r, phu=r))
+        bit_tran(s, tb.DA[d['da']])
+        o.append(s.image())
     return o
 
 
-def lam():
+def lam(ds=None):
+    ds = list(ds or NPC)
     with Pool(4) as p:
-        return dict(zip(NPC, p.map(khung, NPC, chunksize=1)))
+        return dict(zip(ds, p.map(khung, ds, chunksize=1)))
 
 
-if __name__ == '__main__':
-    R = Path(sys.argv[1]) / 'npc'
+def xuat(dich, ds):
+    """Ghi dải hình của ds vào <đích>/npc, cập nhật npc.json, giữ nguyên người khác đã có trong đó."""
+    R = Path(dich) / 'npc'
     R.mkdir(parents=True, exist_ok=True)
-    J = dict(khung=[208, 176], chan=[104, 144], fps=FPS, npc={})
-    for n, fs in lam().items():
+    f = R / 'npc.json'
+    J = dict(khung=[208, 176], chan=[104, 144], fps=FPS, npc=json.loads(f.read_text())['npc'] if f.exists() else {})
+    for n, fs in lam(ds).items():
         b = fs[0].getbbox()
         assert b[0] > 0 and b[1] > 0 and b[2] < 208 and b[3] < 176, (n, b)
         sheet(fs).save(R / f'{n}.png')
         J['npc'][n] = dict(ten=NPC[n][0], khu=NPC[n][1], so_khung=len(fs), hinh=f'{n}.png', tranh=f'tranh/{n}.webp')
-    (R / 'npc.json').write_text(json.dumps(J, ensure_ascii=False, indent=1))
+    f.write_text(json.dumps(J, ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    xuat(sys.argv[1], NPC)

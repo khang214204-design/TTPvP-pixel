@@ -13,8 +13,9 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | `chan-dung/` | Mã Python vẽ chân dung (SVG) và `chan-dung.js` để ghép lớp |
 | `dong-tac/` | Động tác của Kiếm tông, Đan tông, Nho môn: ba hướng, khung 208 x 176, chân ở (104, 144) |
 | `di-map/` | Đứng, đi, chạy tay không trên map của cả 25 bộ áo, mỗi áo một người mặc thử, cùng khung với `dong-tac/`. Số khung và tốc độ ghi ở `di-map.json`; hướng trái là lật của hướng ngang |
-| `npc/` | 10 NPC tông môn và phường thị: dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
-| `mau/` | Ảnh mẫu của 6 phái, 4 tộc và 10 NPC, bản thu nhỏ |
+| `npc/` | 10 NPC tông môn và phường thị, 6 nhân vật cốt truyện chương 1 (Khương Bách Niên có thêm ba mức tóc đen dần `-1`, `-2`, `-3`): dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
+| `duong-khang/` | Đương Khang đứng và đi ba hướng: bản `to` khung 320 x 288, chân ở (160, 240); bản `nho` đi theo người chơi khung 160 x 144, chân ở (80, 120); `tranh.webp` cho màn hội thoại. Số khung, tốc độ ở `duong-khang.json` |
+| `mau/` | Ảnh mẫu của 6 phái, 4 tộc, 10 NPC và nhân vật cốt truyện, bản thu nhỏ |
 | `anh/` | Bảng xem nhanh |
 | `kiem-tra/` | Kịch bản kiểm tra bằng Playwright |
 
@@ -37,7 +38,7 @@ Các hàm khác ghi ở đầu `ma-ve/ghep.js` và `chan-dung/chan-dung.js`.
 
 ## Xuất lại
 
-Cần Python 3 với numpy và Pillow; riêng video xem thử cần thêm ffmpeg.
+Cần Python 3 với numpy và Pillow (`npc.py` cần thêm scipy); riêng video xem thử cần thêm ffmpeg.
 
 ```sh
 cd ma-ve
@@ -46,6 +47,8 @@ python3 ../chan-dung/xuat_cd.py <thư mục>       # kho-chan-dung.json, chan-du
 python3 xuat_tuy_bien.py <thư mục>              # dong-tac/ và video xem thử
 python3 di_map.py <thư mục>                     # di-map/
 python3 npc.py <thư mục>                        # npc/, phần tranh/ cắt từ ảnh mẫu nên không xuất lại ở đây
+python3 npc_truyen.py <thư mục>                 # thêm nhân vật cốt truyện vào npc/
+python3 duong_khang.py <thư mục>                # duong-khang/
 node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp trong du-lieu/
 ```
 
@@ -62,4 +65,5 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - Đã duyệt: lưng, mặt ngang và dáng đi trên map của cả 25 bộ áo (`di-map/`, `anh/di-map-25-ao.png`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
 - Lưng và mặt ngang mới có 9 kiểu tóc (đuôi ngựa, xoã, búi nửa đầu, búi cao, búi thấp, ngắn, rối, nhiều bím nhỏ, cạo trọc) và các tai, sừng, đuôi trong `di-map/`; các kiểu khác chưa vẽ.
 - Đã duyệt: 10 NPC trong `npc/`. Mới có đứng thở mặt trước, chưa có lưng, ngang và dáng đi.
+- Chờ duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.

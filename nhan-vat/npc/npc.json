@@ -78,6 +78,69 @@
    "so_khung": 6,
    "hinh": "tan-tu.png",
    "tranh": "tranh/tan-tu.webp"
+  },
+  "khuong-bach-nien": {
+   "ten": "Khương Bách Niên",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien.png",
+   "tranh": "tranh/khuong-bach-nien.webp"
+  },
+  "khuong-bach-nien-1": {
+   "ten": "Khương Bách Niên, một lọn tóc đen",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-1.png",
+   "tranh": "tranh/khuong-bach-nien-1.webp"
+  },
+  "khuong-bach-nien-2": {
+   "ten": "Khương Bách Niên, vài lọn tóc đen",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-2.png",
+   "tranh": "tranh/khuong-bach-nien-2.webp"
+  },
+  "khuong-bach-nien-3": {
+   "ten": "Khương Bách Niên, tóc đen quá nửa",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-3.png",
+   "tranh": "tranh/khuong-bach-nien-3.webp"
+  },
+  "to-van-nuong": {
+   "ten": "Tô Vân Nương",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "to-van-nuong.png",
+   "tranh": "tranh/to-van-nuong.webp"
+  },
+  "luc-tieu-man": {
+   "ten": "Lục Tiểu Mãn",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "luc-tieu-man.png",
+   "tranh": "tranh/luc-tieu-man.webp"
+  },
+  "luc-tieu-man-gia": {
+   "ten": "Lục Tiểu Mãn, già đi sau một đêm",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "luc-tieu-man-gia.png",
+   "tranh": "tranh/luc-tieu-man-gia.webp"
+  },
+  "chu-thu-dien": {
+   "ten": "Chu Thủ Điền",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "chu-thu-dien.png",
+   "tranh": "tranh/chu-thu-dien.webp"
+  },
+  "ong-giu-ruong": {
+   "ten": "Ông giữ ruộng",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "ong-giu-ruong.png",
+   "tranh": "tranh/ong-giu-ruong.webp"
   }
  }
 }

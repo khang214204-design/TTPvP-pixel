@@ -1,0 +1,71 @@
+{
+ "ten": "Đương Khang",
+ "huong_ngang": "quay phải, quay trái thì lật gương",
+ "tranh": "tranh.webp",
+ "ban": {
+  "to": {
+   "khung": [
+    320,
+    288
+   ],
+   "chan": [
+    160,
+    240
+   ],
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "to-dung-xuong.png",
+      "len": "to-dung-len.png",
+      "ngang": "to-dung-ngang.png"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 9,
+     "lap": true,
+     "huong": {
+      "xuong": "to-di-xuong.png",
+      "len": "to-di-len.png",
+      "ngang": "to-di-ngang.png"
+     }
+    }
+   }
+  },
+  "nho": {
+   "khung": [
+    160,
+    144
+   ],
+   "chan": [
+    80,
+    120
+   ],
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "nho-dung-xuong.png",
+      "len": "nho-dung-len.png",
+      "ngang": "nho-dung-ngang.png"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 9,
+     "lap": true,
+     "huong": {
+      "xuong": "nho-di-xuong.png",
+      "len": "nho-di-len.png",
+      "ngang": "nho-di-ngang.png"
+     }
+    }
+   }
+  }
+ }
+}
