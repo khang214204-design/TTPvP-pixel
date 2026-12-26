@@ -1,0 +1,756 @@
+{
+ "ghi_chu": "khung_trung: khung chạm đòn; tam_voi: đầu vũ khí cách chân bao nhiêu khi quay ngang; khung_phong, diem_phong: khung và chỗ phi tiêu rời tay; giu: các khung lặp lại khi giữ thế; hướng trái là lật của ngang",
+ "khung": [
+  208,
+  176
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "npc": {
+  "ho-ve-dao": {
+   "ten": "Hộ vệ áo đen cầm đao",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "ho-ve-dao/dung-xuong.png",
+      "len": "ho-ve-dao/dung-len.png",
+      "ngang": "ho-ve-dao/dung-ngang.png"
+     }
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "ho-ve-dao/di-xuong.png",
+      "len": "ho-ve-dao/di-len.png",
+      "ngang": "ho-ve-dao/di-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "ho-ve-dao/chay-xuong.png",
+      "len": "ho-ve-dao/chay-len.png",
+      "ngang": "ho-ve-dao/chay-ngang.png"
+     }
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-dao/trung-xuong.png",
+      "len": "ho-ve-dao/trung-len.png",
+      "ngang": "ho-ve-dao/trung-ngang.png"
+     }
+    },
+    "danh1": {
+     "fps": 16,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-dao/danh1-xuong.png",
+      "len": "ho-ve-dao/danh1-len.png",
+      "ngang": "ho-ve-dao/danh1-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 76
+    },
+    "danh2": {
+     "fps": 16,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-dao/danh2-xuong.png",
+      "len": "ho-ve-dao/danh2-len.png",
+      "ngang": "ho-ve-dao/danh2-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 71
+    },
+    "danh3": {
+     "fps": 14,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-dao/danh3-xuong.png",
+      "len": "ho-ve-dao/danh3-len.png",
+      "ngang": "ho-ve-dao/danh3-ngang.png"
+     },
+     "khung_trung": 4,
+     "tam_voi": 78
+    },
+    "nga": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-dao/nga-xuong.png",
+      "len": "ho-ve-dao/nga-len.png",
+      "ngang": "ho-ve-dao/nga-ngang.png"
+     }
+    }
+   }
+  },
+  "ho-ve-phi-tieu": {
+   "ten": "Hộ vệ áo đen ném phi tiêu",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/dung-xuong.png",
+      "len": "ho-ve-phi-tieu/dung-len.png",
+      "ngang": "ho-ve-phi-tieu/dung-ngang.png"
+     }
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/di-xuong.png",
+      "len": "ho-ve-phi-tieu/di-len.png",
+      "ngang": "ho-ve-phi-tieu/di-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/chay-xuong.png",
+      "len": "ho-ve-phi-tieu/chay-len.png",
+      "ngang": "ho-ve-phi-tieu/chay-ngang.png"
+     }
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/trung-xuong.png",
+      "len": "ho-ve-phi-tieu/trung-len.png",
+      "ngang": "ho-ve-phi-tieu/trung-ngang.png"
+     }
+    },
+    "ne": {
+     "fps": 16,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/ne-xuong.png",
+      "len": "ho-ve-phi-tieu/ne-len.png",
+      "ngang": "ho-ve-phi-tieu/ne-ngang.png"
+     }
+    },
+    "nem": {
+     "fps": 13,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/nem-xuong.png",
+      "len": "ho-ve-phi-tieu/nem-len.png",
+      "ngang": "ho-ve-phi-tieu/nem-ngang.png"
+     },
+     "khung_phong": 3,
+     "diem_phong": {
+      "xuong": [
+       97,
+       112
+      ],
+      "len": [
+       119,
+       53
+      ],
+      "ngang": [
+       141,
+       83
+      ]
+     },
+     "dan": "phi-tieu-bay.png"
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "ho-ve-phi-tieu/quy-xuong.png",
+      "len": "ho-ve-phi-tieu/quy-len.png",
+      "ngang": "ho-ve-phi-tieu/quy-ngang.png"
+     },
+     "giu": [
+      3,
+      5
+     ]
+    }
+   }
+  },
+  "su-huynh-bac": {
+   "ten": "Sư huynh nội môn, một bên tóc mai đã bạc",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh-bac/dung-xuong.png",
+      "len": "su-huynh-bac/dung-len.png",
+      "ngang": "su-huynh-bac/dung-ngang.png"
+     }
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh-bac/di-xuong.png",
+      "len": "su-huynh-bac/di-len.png",
+      "ngang": "su-huynh-bac/di-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 16,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh-bac/chay-xuong.png",
+      "len": "su-huynh-bac/chay-len.png",
+      "ngang": "su-huynh-bac/chay-ngang.png"
+     }
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/trung-xuong.png",
+      "len": "su-huynh-bac/trung-len.png",
+      "ngang": "su-huynh-bac/trung-ngang.png"
+     }
+    },
+    "ne": {
+     "fps": 22,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/ne-xuong.png",
+      "len": "su-huynh-bac/ne-len.png",
+      "ngang": "su-huynh-bac/ne-ngang.png"
+     }
+    },
+    "do": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/do-xuong.png",
+      "len": "su-huynh-bac/do-len.png",
+      "ngang": "su-huynh-bac/do-ngang.png"
+     },
+     "khung_giu": [
+      1,
+      2
+     ],
+     "khung_bi_danh": 3
+    },
+    "danh1": {
+     "fps": 22,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/danh1-xuong.png",
+      "len": "su-huynh-bac/danh1-len.png",
+      "ngang": "su-huynh-bac/danh1-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 70
+    },
+    "danh2": {
+     "fps": 22,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/danh2-xuong.png",
+      "len": "su-huynh-bac/danh2-len.png",
+      "ngang": "su-huynh-bac/danh2-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 67
+    },
+    "danh3": {
+     "fps": 19,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/danh3-xuong.png",
+      "len": "su-huynh-bac/danh3-len.png",
+      "ngang": "su-huynh-bac/danh3-ngang.png"
+     },
+     "khung_trung": 4,
+     "tam_voi": 69
+    },
+    "dam": {
+     "fps": 19,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/dam-xuong.png",
+      "len": "su-huynh-bac/dam-len.png",
+      "ngang": "su-huynh-bac/dam-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 75
+    },
+    "tho": {
+     "fps": 7,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh-bac/tho-xuong.png",
+      "len": "su-huynh-bac/tho-len.png",
+      "ngang": "su-huynh-bac/tho-ngang.png"
+     }
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh-bac/quy-xuong.png",
+      "len": "su-huynh-bac/quy-len.png",
+      "ngang": "su-huynh-bac/quy-ngang.png"
+     },
+     "giu": [
+      3,
+      5
+     ]
+    }
+   }
+  },
+  "kiem-linh-gi": {
+   "ten": "Kiếm linh, kiếm gỉ sét",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "kiem-linh-gi/dung-xuong.png",
+      "len": "kiem-linh-gi/dung-len.png",
+      "ngang": "kiem-linh-gi/dung-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "kiem-linh-gi/chay-xuong.png",
+      "len": "kiem-linh-gi/chay-len.png",
+      "ngang": "kiem-linh-gi/chay-ngang.png"
+     }
+    },
+    "ne": {
+     "fps": 16,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gi/ne-xuong.png",
+      "len": "kiem-linh-gi/ne-len.png",
+      "ngang": "kiem-linh-gi/ne-ngang.png"
+     }
+    },
+    "danh1": {
+     "fps": 16,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gi/danh1-xuong.png",
+      "len": "kiem-linh-gi/danh1-len.png",
+      "ngang": "kiem-linh-gi/danh1-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 69
+    },
+    "danh2": {
+     "fps": 16,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gi/danh2-xuong.png",
+      "len": "kiem-linh-gi/danh2-len.png",
+      "ngang": "kiem-linh-gi/danh2-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 66
+    },
+    "dam": {
+     "fps": 14,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gi/dam-xuong.png",
+      "len": "kiem-linh-gi/dam-len.png",
+      "ngang": "kiem-linh-gi/dam-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 74
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gi/trung-xuong.png",
+      "len": "kiem-linh-gi/trung-len.png",
+      "ngang": "kiem-linh-gi/trung-ngang.png"
+     }
+    },
+    "tan": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gi/tan-xuong.png",
+      "len": "kiem-linh-gi/tan-len.png",
+      "ngang": "kiem-linh-gi/tan-ngang.png"
+     }
+    }
+   }
+  },
+  "su-huynh": {
+   "ten": "Sư huynh nội môn",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh/dung-xuong.png",
+      "len": "su-huynh/dung-len.png",
+      "ngang": "su-huynh/dung-ngang.png"
+     }
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh/di-xuong.png",
+      "len": "su-huynh/di-len.png",
+      "ngang": "su-huynh/di-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "su-huynh/chay-xuong.png",
+      "len": "su-huynh/chay-len.png",
+      "ngang": "su-huynh/chay-ngang.png"
+     }
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/trung-xuong.png",
+      "len": "su-huynh/trung-len.png",
+      "ngang": "su-huynh/trung-ngang.png"
+     }
+    },
+    "ne": {
+     "fps": 16,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/ne-xuong.png",
+      "len": "su-huynh/ne-len.png",
+      "ngang": "su-huynh/ne-ngang.png"
+     }
+    },
+    "do": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/do-xuong.png",
+      "len": "su-huynh/do-len.png",
+      "ngang": "su-huynh/do-ngang.png"
+     },
+     "khung_giu": [
+      1,
+      2
+     ],
+     "khung_bi_danh": 3
+    },
+    "danh1": {
+     "fps": 16,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/danh1-xuong.png",
+      "len": "su-huynh/danh1-len.png",
+      "ngang": "su-huynh/danh1-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 70
+    },
+    "danh2": {
+     "fps": 16,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/danh2-xuong.png",
+      "len": "su-huynh/danh2-len.png",
+      "ngang": "su-huynh/danh2-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 67
+    },
+    "danh3": {
+     "fps": 14,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/danh3-xuong.png",
+      "len": "su-huynh/danh3-len.png",
+      "ngang": "su-huynh/danh3-ngang.png"
+     },
+     "khung_trung": 4,
+     "tam_voi": 69
+    },
+    "dam": {
+     "fps": 14,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/dam-xuong.png",
+      "len": "su-huynh/dam-len.png",
+      "ngang": "su-huynh/dam-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 75
+    },
+    "uong": {
+     "fps": 8,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/uong-xuong.png",
+      "len": "su-huynh/uong-len.png",
+      "ngang": "su-huynh/uong-ngang.png"
+     }
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "su-huynh/quy-xuong.png",
+      "len": "su-huynh/quy-len.png",
+      "ngang": "su-huynh/quy-ngang.png"
+     },
+     "giu": [
+      3,
+      5
+     ]
+    }
+   }
+  },
+  "kiem-linh-sang": {
+   "ten": "Kiếm linh, kiếm sáng nhất",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "kiem-linh-sang/dung-xuong.png",
+      "len": "kiem-linh-sang/dung-len.png",
+      "ngang": "kiem-linh-sang/dung-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "kiem-linh-sang/chay-xuong.png",
+      "len": "kiem-linh-sang/chay-len.png",
+      "ngang": "kiem-linh-sang/chay-ngang.png"
+     }
+    },
+    "ne": {
+     "fps": 16,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-sang/ne-xuong.png",
+      "len": "kiem-linh-sang/ne-len.png",
+      "ngang": "kiem-linh-sang/ne-ngang.png"
+     }
+    },
+    "danh1": {
+     "fps": 16,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-sang/danh1-xuong.png",
+      "len": "kiem-linh-sang/danh1-len.png",
+      "ngang": "kiem-linh-sang/danh1-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 69
+    },
+    "danh2": {
+     "fps": 16,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-sang/danh2-xuong.png",
+      "len": "kiem-linh-sang/danh2-len.png",
+      "ngang": "kiem-linh-sang/danh2-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 66
+    },
+    "dam": {
+     "fps": 14,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-sang/dam-xuong.png",
+      "len": "kiem-linh-sang/dam-len.png",
+      "ngang": "kiem-linh-sang/dam-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 74
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-sang/trung-xuong.png",
+      "len": "kiem-linh-sang/trung-len.png",
+      "ngang": "kiem-linh-sang/trung-ngang.png"
+     }
+    },
+    "tan": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-sang/tan-xuong.png",
+      "len": "kiem-linh-sang/tan-len.png",
+      "ngang": "kiem-linh-sang/tan-ngang.png"
+     }
+    }
+   }
+  },
+  "kiem-linh-gay": {
+   "ten": "Kiếm linh, kiếm gãy mũi",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "huong": {
+      "xuong": "kiem-linh-gay/dung-xuong.png",
+      "len": "kiem-linh-gay/dung-len.png",
+      "ngang": "kiem-linh-gay/dung-ngang.png"
+     }
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "huong": {
+      "xuong": "kiem-linh-gay/chay-xuong.png",
+      "len": "kiem-linh-gay/chay-len.png",
+      "ngang": "kiem-linh-gay/chay-ngang.png"
+     }
+    },
+    "ne": {
+     "fps": 16,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gay/ne-xuong.png",
+      "len": "kiem-linh-gay/ne-len.png",
+      "ngang": "kiem-linh-gay/ne-ngang.png"
+     }
+    },
+    "danh1": {
+     "fps": 16,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gay/danh1-xuong.png",
+      "len": "kiem-linh-gay/danh1-len.png",
+      "ngang": "kiem-linh-gay/danh1-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 56
+    },
+    "danh2": {
+     "fps": 16,
+     "so_khung": 7,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gay/danh2-xuong.png",
+      "len": "kiem-linh-gay/danh2-len.png",
+      "ngang": "kiem-linh-gay/danh2-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 54
+    },
+    "dam": {
+     "fps": 14,
+     "so_khung": 6,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gay/dam-xuong.png",
+      "len": "kiem-linh-gay/dam-len.png",
+      "ngang": "kiem-linh-gay/dam-ngang.png"
+     },
+     "khung_trung": 3,
+     "tam_voi": 61
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gay/trung-xuong.png",
+      "len": "kiem-linh-gay/trung-len.png",
+      "ngang": "kiem-linh-gay/trung-ngang.png"
+     }
+    },
+    "tan": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "kiem-linh-gay/tan-xuong.png",
+      "len": "kiem-linh-gay/tan-len.png",
+      "ngang": "kiem-linh-gay/tan-ngang.png"
+     }
+    }
+   }
+  }
+ }
+}

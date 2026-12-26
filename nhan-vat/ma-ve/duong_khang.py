@@ -181,9 +181,9 @@ def bom(s, P, w=11, hat=7, vien=True, xuoi=(-1.6, 1)):
     long(s, m, BOM, hat, 1.2, xuoi, vien, base=.62)
 
 
-def ve(huong='xuong', c=TO, bob=0., dau=(0, 0), vay=0., duoi=0., nham=False, chan4=((0, 0),) * 4):
-    """dau: (ngang, dọc); vay: tai cụp; duoi: đuôi lắc; chan4: (tới trước, nhấc) của trước gần/trái, trước xa/phải, sau gần/trái, sau xa/phải."""
-    s = Lon(W, H, CX, CY)
+def ve(huong='xuong', c=TO, bob=0., dau=(0, 0), vay=0., duoi=0., nham=False, chan4=((0, 0),) * 4, doi=(0, 0)):
+    """dau: (ngang, dọc); vay: tai cụp; duoi: đuôi lắc; chan4: (tới trước, nhấc) của trước gần/trái, trước xa/phải, sau gần/trái, sau xa/phải; doi: dời cả con (điểm ảnh)."""
+    s = Lon(W, H, CX + doi[0], CY + doi[1])
     s.k = c['k']
     {'xuong': _xuong, 'len': _len, 'ngang': _ngang}[huong](s, c, bob, dau, vay, duoi, nham, chan4)
     s.dau = None

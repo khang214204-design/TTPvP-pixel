@@ -19,9 +19,11 @@ to_lon = lambda s: s.k > .5
 
 def mat_do(s, x, y, nham):
     a, c = (int(v) for v in s.tp(x, y))
-    s.px[c - 2:c + 3, a - 2:a + 3, :3] = (0x2c, 0x22, 0x1f)
     if nham:
+        s.px[c - 2:c + 2, a - 2:a + 3, :3] = (0x7f, 0x69, 0x55)
+        s.px[c + 1, a - 2:a + 3, :3] = (0x2c, 0x22, 0x1f)
         return
+    s.px[c - 2:c + 3, a - 2:a + 3, :3] = (0x2c, 0x22, 0x1f)
     s.px[c - 1:c + 2, a - 1:a + 2, :3] = (0xd8, 0x2c, 0x22)
     s.px[c, a, :3] = (0x4a, 0x0c, 0x0c)
     s.px[c - 1, a - 1, :3] = (0xff, 0xb0, 0x9c)
@@ -85,7 +87,7 @@ def khoi(s, huong, t, x, y):
                 s.px[v, u] = (0x2a, 0x26, 0x2c, max(70, 215 - j * 9))
 
 
-def ve(co, huong, t=0., **q):
+def ve(co, huong, t=0., co_khoi=True, **q):
     giu = {k: getattr(dk, k) for k in (*BANG_MAU, 'dau_thang', 'dau_ngang', '_duoi')}
     for k, v in BANG_MAU.items():
         setattr(dk, k, v)
@@ -95,14 +97,31 @@ def ve(co, huong, t=0., **q):
     finally:
         for k, v in giu.items():
             setattr(dk, k, v)
-    k, d = co['k'], q.get('dau', (0, 0))
+    k, d, (ex, ey) = co['k'], q.get('dau', (0, 0)), q.get('doi', (0, 0))
+    if not co_khoi:
+        return s
     if huong == 'xuong':
-        khoi(s, huong, t, dk.CX + 24 * k, dk.CY + (-70 + d[1]) * k)
+        khoi(s, huong, t, dk.CX + ex + 24 * k, dk.CY + ey + (-70 + d[1]) * k)
     elif huong == 'ngang':
-        khoi(s, huong, t, dk.CX + (56 * co['than'] + 52 * co['dau'] + d[0]) * k, dk.CY + (-92 + d[1]) * k)
+        khoi(s, huong, t, dk.CX + ex + (56 * co['than'] + 52 * co['dau'] + d[0]) * k, dk.CY + ey + (-92 + d[1]) * k)
     return s
 
 
-def the(viec, i):
-    q = dk.tu_the(viec, i, dk.NHO)
-    return q | dict(t=i / dk.SO[viec] * math.tau)
+# húc: lùi lấy đà, cào đất, lao tới, hất nanh. (đầu tới trước, đầu xuống), nhún, dời tới trước, bốn chân (tới trước, nhấc)
+_0 = (0, 0)
+HUC = [((-4, 6), 2, -1, (_0,) * 4), ((-9, 13), 5, -4, ((-10, 9), _0, _0, _0)), ((-10, 14), 6, -5, ((8, 2), _0, _0, _0)), ((8, 16), 0, 4, ((26, 10), (18, 12), (-24, 3), (-18, 8))), ((13, -6), -3, 9, ((14, 0), (8, 3), (-18, 0), (-12, 0))),
+       ((10, -20), -4, 9, ((8, 0), (2, 0), (-12, 0), (-6, 0))), ((5, -8), 0, 5, ((4, 0), _0, (-6, 0), _0)), ((0, 2), 1, 1, (_0,) * 4)]
+TRUNG = [((-9, -10), -2, -4), ((-12, -4), 5, -6), ((-5, 5), 5, -4), ((0, 2), 2, -1)]
+NGA = [((-9, -10), -2, -4), ((-6, 4), 16, -5), ((0, 12), 32, -4), ((4, 20), 44, -3), ((4, 17), 41, -3), ((5, 21), 44, -3)]
+
+
+def the(viec, i, huong='ngang'):
+    if viec in ('dung', 'di'):
+        return dk.tu_the(viec, i, dk.NHO) | dict(t=i / dk.SO[viec] * math.tau)
+    d, b, toi, *ch = {'danh': HUC, 'trung': TRUNG, 'nga': NGA}[viec][i]
+    n = viec == 'nga' and i > 1
+    dau, doi = {'ngang': (d, (toi, 0)), 'xuong': ((0, d[1] * .7 + d[0] * .6), (0, toi * .7)), 'len': ((0, d[1] * .5 - d[0] * .5), (0, -toi * .7))}[huong]
+    if n:  # khuỵu xuống, bốn chân choãi ra
+        x = min(1, (i - 1) / 2)
+        ch = [((22 * x, 0), (18 * x, 0), (-16 * x, 0), (-10 * x, 0))]
+    return dict(dau=dau, bob=b, doi=doi, nham=viec in ('trung', 'nga'), vay=6 if viec != 'danh' else 3, duoi=1. if i % 2 else -.6, t=i * .8, co_khoi=not n) | (dict(chan4=ch[0]) if ch else {})

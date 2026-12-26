@@ -106,6 +106,13 @@ tb.VU.update({
 })
 
 
+def hai_chan(s):
+    """Chỗ hai ống chân đang đứng (x, độ nhấc) ở mặt trước hoặc lưng, theo bước chân."""
+    a, b, c, e = s.chan
+    P = ((43 + a, b), (55 + c, e))
+    return [(98 - x, y) for x, y in P] if s.guong else P
+
+
 # ---------- hai hộ vệ áo đen ----------
 def khan_den(s):
     """Khăn đen che từ sống mũi xuống cổ."""
@@ -132,11 +139,13 @@ def ve_vat(s, d, ins, T):
 
 
 def quan_chan(s, ung=False):
-    for x in (43, 55):
+    if s.quy:
+        return
+    for x, e in hai_chan(s):
         for y in (106, 109, 112) if not ung else (106.6,):
-            net(s, [(x - 4, y + 1), (x + 4, y - .6)], sang(BANG, 2), 1)
+            net(s, [(x - 4, y + 1 + e), (x + 4, y - .6 + e)], sang(BANG, 2), 1)
         if not ung:
-            net(s, [(x - 4, y - 5), (x + 4, y - 2.6)], sang(BANG, 1), .8)
+            net(s, [(x - 4, y - 5 + e), (x + 4, y - 2.6 + e)], sang(BANG, 1), .8)
 
 
 def dai_vai(s, x0, y0, x1, y1, w=3.6):
@@ -245,9 +254,9 @@ def sh_hv(s, d, ins, T):
 
 
 def sh_pk(s, d):
-    for x in (43, 55):  # viền xanh trên cổ ủng
-        s.part(s.poly([(x - 5.2, 102, 1), (x + 5.2, 102, 1), (x + 5, 105.6, 1), (x, 108, 1), (x - 5, 105.6, 1)], False), CHAM_DAM, OUT, base=.66)
-        net(s, [(x - 4, 103.6), (x, 106), (x + 4, 103.6)], '#9dc0e2', 1)
+    for x, e in hai_chan(s) if not s.quy else ():  # viền xanh trên cổ ủng
+        s.part(s.poly([(x - 5.2, 102 + e, 1), (x + 5.2, 102 + e, 1), (x + 5, 105.6 + e, 1), (x, 108 + e, 1), (x - 5, 105.6 + e, 1)], False), CHAM_DAM, OUT, base=.66)
+        net(s, [(x - 4, 103.6 + e), (x, 106 + e), (x + 4, 103.6 + e)], '#9dc0e2', 1)
     s.part(s.poly([(39.6, 71), (58.4, 71), (58.8, 79.6), (39.2, 79.6)], False), CHAM_DAM, OUT, base=.6)
     net(s, [(40, 73), (49, 73.8), (58, 73)], sang(CHAM_DAM, 3), .8)
     net(s, [(43.4, 76), (46, 75), (49, 77), (52, 75), (54.6, 76)], '#9dc0e2', .9)
@@ -283,8 +292,8 @@ def kl_hv(s, d, ins, T):
 
 
 def kl_pk(s, d):
-    for x in (43, 55):
-        for y in (113, 115.6):
+    for x, e in hai_chan(s):
+        for y in (113 + e, 115.6 + e):
             net(s, [(x - 4, y), (x + 4, y + .8)], '#9a8c70', .9)
     for y in (74, 76.6):
         net(s, [(40.4, y), (49, y + .8), (57.6, y)], sang(AO[d['phai']][1], 0), .8)

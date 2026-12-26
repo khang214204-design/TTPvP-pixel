@@ -41,6 +41,8 @@ class Hinh(Sprite):
     mui = None  # đầu vũ khí
     neo = None  # điểm neo: vẽ vũ khí, bàn tay không bị kéo méo theo thân
     co = (1, 1, 1, 1, 0)
+    quy = False  # đang quỳ: đồ gắn ở ống chân không vẽ
+    chan = (0, 0, 0, 0)  # bước chân ở mặt trước, lưng
     vay_canh = 0  # góc vẫy cánh, độ
     bob = lean = sway = hem = 0.
 
@@ -779,6 +781,24 @@ def dau_rieng(s, dau):
 
 
 # ---------- thân ----------
+def quy_goi(s, C, G, sau):
+    """Quỳ hai gối (thân đã hạ xuống nhờ xf): nhìn trước thấy gối đẩy vạt áo, nhìn sau thấy đế giày."""
+    for x in (42.4, 55.6):
+        if sau:
+            s.part(s.ell(x, 104.4, 5, 3.4), G, OUT, base=.42, round_=1.6)
+            s.fill(s.stroke([(x - 2.6, 105), (x + 2.6, 105)], 1.2), '#1e1a20')
+        else:
+            s.part(s.ell(49 + (x - 49) * 1.12, 97, 6.6, 5), C, OUT, base=.66, round_=2.4)
+
+
+def quy_ngang(s, C, G, b, L):
+    """Quỳ nhìn ngang: gối phía trước, cẳng chân duỗi ra sau sát đất."""
+    for x, tt in ((4, .42), (0, .58)):
+        m = s.poly([(43 + x, 84 + b, 1), (55 + x, 84 + b, 1), (59 + x, 97), (57 + x, 104, 1), (38 + x, 104.6, 1), (38 + x, 98.6), (46 + x, 97)])
+        s.part(m, C, OUT, base=tt)
+        s.part(s.poly([(41 + x, 98, 1), (41 + x, 104.6, 1), (31 + x, 105), (28.6 + x, 101.6), (31 + x, 98.4)]), G, OUT, base=tt, round_=1.8)
+
+
 def ong(s, x0, x1, C, G, sole, y1=104, feet=(0, 0, 0, 0)):
     """Quần và ủng cho áo ngắn."""
     for g, bx, dy in ((-1, x0 + feet[0], feet[1]), (1, x1 + feet[2], feet[3])):
@@ -801,8 +821,11 @@ def ve(d, sau=False, q=None):
     s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]  # dang: tỉ lệ người riêng của NPC
     p = q or {}
     s.xf, s.bob, s.lean, s.sway, s.hem = p.get('xf', nv.NO), p.get('bob', 0), p.get('lean', 0), p.get('sway', 0), p.get('hem', 0)
-    s.vay_canh = p.get('canh', 0)
+    s.vay_canh, s.quy = p.get('canh', 0), p.get('quy')
+    if p.get('cui'):  # cúi đầu
+        s.co = (*s.co[:4], s.co[4] + p['cui'])
     feet, ben = p.get('feet', (0, 0, 0, 0)), 1 if sau else -1
+    s.chan = feet
     if p.get('blink'):
         d = d | dict(mat_kieu='nhay')
     nu = d['gioi'] == 'nu'
@@ -889,7 +912,10 @@ def ve(d, sau=False, q=None):
     if mau and not sau:
         ao_phai.sau_chan(s, d)
     # giày
-    if kieu == 'vo':
+    if p.get('quy') and (kieu == 'vo'):
+        if sau:
+            quy_goi(s, d.get('quan', U), G, True)
+    elif kieu == 'vo':
         ong(s, 41 if d.get('dung_rong') else 43, 57 if d.get('dung_rong') else 55, d.get('quan', U if d['phai'] != 'khi-tong' else SLATE), G, d.get('de', '#1e1a20'), feet=feet)
     else:
         for x, y in ((43 + feet[0], feet[1]), (55 + feet[2], feet[3])):
@@ -947,6 +973,8 @@ def ve(d, sau=False, q=None):
     else:
         hoa_van(s, d, ins, T)
     s.vay = False
+    if p.get('quy') and not sau:
+        quy_goi(s, C, G, False)
     # thân
     if nu:
         th = s.poly([(43, 53), (49, 52.4), (55, 53), (60.4, 56.4), (60.6, 64), (56.4, 76, 1), (41.6, 76, 1), (37.4, 64), (37.6, 56.4)])
@@ -1045,6 +1073,7 @@ def dau_day_du(s, d, sau):
             if truoc:
                 dau_sau(s, d)
                 buoc_sau(s, d.get('dau') or ())
+                ao_phai.rieng('lung_dau', s, d)
     else:
         mat(s, d)
         s.toc = True
@@ -1393,7 +1422,9 @@ def ve_ngang(d, q):
     s = Hinh(W, H, OX, OY)
     s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]
     p = dict(bob=0, lean=0, sway=0, hem=0, nel=None, fel=None, feet=(0, 0, 0, 0), ang=0, xf=nv.NO) | q
-    s.xf, s.sway = p['xf'], p['sway']
+    s.xf, s.sway, s.quy = p['xf'], p['sway'], p.get('quy')
+    if p.get('cui'):
+        s.co = (*s.co[:4], s.co[4] + p['cui'])
     b, L, near, far, feet, hem = p['bob'], p['lean'], p['near'], p['far'], p['feet'], p['hem']
     C, T, U, G = P5[d['phai']]
     da, vo, nu = DA[d.get('da', 'trang')], d['ao'] == 'vo', d['gioi'] == 'nu'
@@ -1412,6 +1443,7 @@ def ve_ngang(d, q):
             rau_ngang(s, d)
             s.toc = False
             toc_ngang(s, d, False)
+            ao_phai.rieng('ngang_dau', s, d)
         s.dau, s.bob, s.lean = False, 0, 0
     nam = lambda h, r=3.3: s.part(s.ell(*h, r, r), da, OUT, base=.7, round_=1.4)
     mau, canh = d['phai'] in ao_phai.MAU, d.get('sau_nguoi') == 'canh-vu'  # áo vẽ theo ảnh; có cánh
@@ -1445,7 +1477,9 @@ def ve_ngang(d, q):
         else:
             sleeve(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4, 4.2, 3.6, Ct[:4], OUT, G, 0)
         nam(far)
-        for i, (x, y, tt) in enumerate(((54 + feet[2], feet[3], .42), (47 + feet[0], feet[1], .56))):
+        if p.get('quy'):
+            quy_ngang(s, d.get('quan', U), G, b, L)
+        for i, (x, y, tt) in enumerate(((54 + feet[2], feet[3], .42), (47 + feet[0], feet[1], .56)) if not p.get('quy') else ()):
             hx = 51.4 if i == 0 else 48
             s.part(s.poly([(hx - 5.4, 82 + b, 1), (hx + 5.6, 82 + b, 1), (x + 5, 107 + y), (x - 5, 107 + y)]), d.get('quan', U if d['phai'] != 'khi-tong' else SLATE), OUT, base=tt)
             s.part(s.poly([(x - 4.8, 103 + y, 1), (x + 4.6, 103 + y, 1), (x + 4.4, 113 + y), (x + 8, 116 + y), (x + 7.8, 119.4 + y, 1), (x - 5, 119.4 + y, 1), (x - 4.6, 112 + y)]), G, OUT, base=tt)
@@ -1496,7 +1530,7 @@ def ve_ngang(d, q):
         canh_vu(s, ben=(-1,), dat=lambda a, y: (46 + L - a * .82, y + b))
         dau(True)
     dau(False)
-    if d.get('vu_khi'):
+    if d.get('vu_khi') and p.get('co_vk', True):
         s.neo, s.lat = near, -1 if -120 < p['ang'] < -60 else 1
         VU[d['vu_khi']](s, *near, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
         ghi_mui(s, d, *near, p['ang'], 1)

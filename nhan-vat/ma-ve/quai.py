@@ -1,5 +1,5 @@
 """Quái nhỏ ở Trung Châu, vẽ theo ảnh mẫu Khang gửi: quái đào đá (mau/ket-chuong-1), nhện hang (mau/quai-heo-rung-nhen-hang). Heo rừng, heo lớn vẽ ở heo_rung.py.
-Ba hướng xuong, len, ngang (quay phải, lật để ra trái). Khung 160x144, chân 80,120.
+Ba hướng xuong, len, ngang (quay phải, lật để ra trái). Khung 208x176, chân 104,144 như người.
 python3 quai.py <thư mục>  ->  quai/<tên>/<động tác>-<hướng>.png và quai/quai.json"""
 import json
 import math
@@ -8,7 +8,7 @@ from multiprocessing import Pool
 from pathlib import Path
 from pix import Sprite, dilate, erode, ramp, sheet
 
-W, H, CX, CY = 160, 144, 80, 120
+W, H, CX, CY = 208, 176, 104, 144
 OUT = '#221f22'
 VAY = ramp('#4a4a4c', '#6a696a', '#8c8a88', '#aeaba7')
 VAY_TOI = ramp('#363638', '#4d4c4e', '#686766', '#838180')
@@ -145,18 +145,22 @@ def xuc_tu(s, P, rp=VO):
     chan_nhen(s, *P, rp, 3.2)
 
 
-def nhen(huong, bob=0., chan8=((0, 0),) * 8, gat=0., nham=False, gio=0., mo=0.):
-    """chan8: (tới trước, nhấc) của bốn chân bên trái/gần rồi bốn chân bên phải/xa, từ trước ra sau; gio: hai chân trước giơ lên doạ; mo: há hàm."""
+def nhen(huong, bob=0., chan8=((0, 0),) * 8, gat=0., nham=False, gio=0., mo=0., doi=(0, 0), co=0.):
+    """chan8: (tới trước, nhấc) của bốn chân bên trái/gần rồi bốn chân bên phải/xa, từ trước ra sau; gio: hai chân trước giơ lên doạ; mo: há hàm; co: chân co quắp lại (lúc chết)."""
     s, b = Quai(), bob
+    s.ox, s.oy = s.ox + doi[0], s.oy + doi[1]
+    rut = lambda x, y: (x * (1 - .55 * co), y * (1 - co) - 3 * co)
     if huong == 'ngang':
         xa = ((14, 29, 40, -8), (9, 21, 27, -10), (3, 1, 4, -9), (-1, -20, -27, -9))  # gốc x, gối x, chỗ chạm đất
         gan = ((13, 31, 44, 0), (6, 7, 11, 6), (2, -9, -17, 5), (-2, -26, -44, 0))
         for i, (g, u, x, y) in enumerate(xa):
             f, n = chan8[4 + i]
+            x, y = rut(x, y)
             k = gio if i == 0 else 0
             chan_nhen(s, (g, -18 + b), (u + f * .5 + k * 2, (-34 if i in (0, 3) else -32) + b * .5 - n * .5 - k * 12), (x + f + k * 6, y - n - k * 38), VO_TOI, 4)
         bung_nhen(s, -18, -29 + b, 18.4, 15, ((-34, -33 + b, -50, 5, 1.8), (-25, -40 + b, -14, 10, 3.2), (-9, -42 + b, 12, 7, 2.2), (-3, -36 + b, 34, 6, 2), (-16, -32 + b, -16, 7, 2.6), (-28, -28 + b, -30, 5, 2), (-18, -23 + b, 0, 3, 1.4)))
         s.part(s.poly([(-34, -26 + b), (-40, -24 + b, 1), (-33, -19 + b)]), VO, OUT, base=.5)
+        gan = tuple((g, u * (1 - .3 * co), *rut(x, y)) for g, u, x, y in gan)
         ve_chan = lambda i: (lambda g, u, x, y, f, n, k: chan_nhen(s, (g, -13 + b), (u + f * .5 + k * 2, (-30 if i in (0, 3) else -27) + b * .5 - n * .5 - k * 16), (x + f + k * 4, y - n - k * 48), VO, 4.8))(*gan[i], *chan8[i], gio if i == 0 else 0)
         ve_chan(3)
         ve_chan(0)
@@ -179,6 +183,7 @@ def nhen(huong, bob=0., chan8=((0, 0),) * 8, gat=0., nham=False, gio=0., mo=0.):
 
         def mot(g, i):
             a, c, x, y = cac[i]
+            (x, y), c = rut(x, y), c * (1 - .3 * co)
             f, u = chan8[i if g < 0 else 4 + i]
             n = gio if i == 0 else 0
             cao = -28 if xa(i) else -27 + abs(i - 1.5) * 1.2
@@ -213,7 +218,15 @@ def nhen(huong, bob=0., chan8=((0, 0),) * 8, gat=0., nham=False, gio=0., mo=0.):
     return s
 
 
-def nhen_the(viec, i):
+# cắn: giơ hai chân trước doạ, chồm tới bập hàm. (giơ, dời tới, nhún, há, gật)
+NHEN = dict(danh=[(.4, -1, 0, 1, 0), (.85, -3, -2, 2, -1), (1., -4, -3, 2.4, -2), (.3, 8, 1, 2.6, 2), (0, 11, 3, 0, 4), (0, 6, 2, 0, 2), (0, 1, 0, 0, 0)], trung=[(.3, -5, -2, 1, -2), (.2, -7, 2, 1, 0), (0, -4, 3, 0, 1), (0, -1, 1, 0, 0)],
+            nga=[(.3, -5, -2, 1, -2), (.5, -5, 2, 1, 0), (.2, -4, 6, 0, 1), (0, -4, 10, 0, 2), (0, -4, 9, 0, 2), (0, -4, 10, 0, 2)])
+
+
+def nhen_the(viec, i, huong='ngang'):
+    if viec in NHEN:
+        g, toi, b, mo, gat = NHEN[viec][i]
+        return dict(gio=g, doi=huong_doi(huong, toi), bob=b, mo=mo, gat=gat, nham=viec == 'nga' and i > 1 or viec == 'trung' and i < 2, co=(0, .1, .45, .85, .8, .85)[i] if viec == 'nga' else 0)
     n = SO[viec]
     a = i / n * math.tau
     if viec == 'dung':
@@ -258,9 +271,14 @@ def dd_mat(s, x, y, nham, rong=2.2):
     s.dots([(x - .6, y - .8)], '#ffd0c0')
 
 
-def dao_da(huong, bob=0., gat=0., vung=0., duoi=0., nham=False, chan2=((0, 0), (0, 0)), nghieng=0.):
-    """gat: đầu gật; vung: tay vung; duoi: đuôi lắc; chan2: (tới trước, nhấc) của chân gần (trái) và chân xa (phải)."""
+def dao_da(huong, bob=0., gat=0., vung=0., duoi=0., nham=False, chan2=((0, 0), (0, 0)), nghieng=0., tay=None, doi=(0, 0), xf=None):
+    """gat: đầu gật; vung: tay vung; duoi: đuôi lắc; chan2: (tới trước, nhấc) của chân gần (trái) và chân xa (phải).
+    tay: hai bàn tay (gần hoặc trái, xa hoặc phải) dời (ngang, dọc) thay cho vung; doi: dời cả con; xf: (độ, dx, dy, tâm x, tâm y) khi ngã."""
     s, b = Quai(), bob
+    s.ox, s.oy = s.ox + doi[0], s.oy + doi[1]
+    if xf:
+        s.xf = xf
+    s.tay = tay
     {'xuong': dd_xuong, 'len': dd_len, 'ngang': dd_ngang}[huong](s, b, gat, vung, duoi, nham, chan2, nghieng)
     s.outline(OUT)
     return s
@@ -281,8 +299,9 @@ def dd_xuong(s, b, gat, vung, duoi, nham, ch, ng):
     s.part(bung, DA, OUT, base=.6, round_=5)
     for y in (-30, -24, -18, -13):
         s.net([(-12, y + b), (0, y + 1.6 + b), (12, y + b)], rgb(DA[1]), .9, None, erode(bung))
-    for g, v in ((-1, vung), (1, -vung)):
-        dd_tay(s, (g * 19, -42 + b), (g * 24.6, -31 + b), (g * (20 - abs(v) * .16), -19 + b + v), VAY, 90 + g * 4)
+    if s.tay is None:
+        for g, v in ((-1, vung), (1, -vung)):
+            dd_tay(s, (g * 19, -42 + b), (g * 24.6, -31 + b), (g * (20 - abs(v) * .16), -19 + b + v), VAY, 90 + g * 4)
     y = gat + b
     for g in (-1, 1):
         s.part(s.ell(g * 13, -51 + y, 2.8, 3.2), DA, OUT, base=.6, round_=1.4)
@@ -297,13 +316,15 @@ def dd_xuong(s, b, gat, vung, duoi, nham, ch, ng):
     s.fill(s.ell(0, -42.8 + y, 3.2, 2.1), MUI)
     s.dots([(-1.5, -44 + y), (-.5, -44 + y)], '#7d7472')
     s.net([(-3, -37.4 + y), (3, -37.4 + y)], MUI, .9)
+    for g, (x, v) in zip((-1, 1), s.tay or ()):  # tay đang đánh thì che trước mặt
+        dd_tay(s, (g * 19, -42 + b), (g * 24.6 + x * .5, -31 + b + v * .6), (g * 20 + x, -19 + b + v), VAY, 90 + g * 4 if v > -12 else -90 - g * 14)
 
 
 def dd_len(s, b, gat, vung, duoi, nham, ch, ng):
     KY = .5
     y = gat * .6 + b
-    for g, v in ((-1, -vung), (1, vung)):
-        dd_tay(s, (g * 19, -42 + b), (g * 25, -31 + b), (g * (22 - abs(v) * .16), -20 + b + v), VAY_TOI, 90 + g * 4)
+    for g, v, x in ((-1, -vung, 0), (1, vung, 0)) if s.tay is None else ((-1, s.tay[0][1], s.tay[0][0]), (1, s.tay[1][1], s.tay[1][0])):
+        dd_tay(s, (g * 19, -42 + b), (g * 25 + x * .5, -31 + b + v * (.6 if s.tay else 0)), (g * (22 - abs(v) * .16) + x, -20 + b + v), VAY_TOI, 90 + g * 4 if v > -12 else -90 + g * 14)
     for g in (-1, 1):
         s.part(s.ell(g * 13, -52 + y, 2.8, 3.2), DA_TOI, OUT, base=.6, round_=1.4)
     dau = s.poly([(0, -67 + y), (8.6, -64 + y), (13.6, -56 + y), (12, -44 + y), (-12, -44 + y), (-13.6, -56 + y), (-8.6, -64 + y)])
@@ -326,7 +347,9 @@ def dd_len(s, b, gat, vung, duoi, nham, ch, ng):
 
 def dd_ngang(s, b, gat, vung, duoi, nham, ch, ng):
     L = ng
-    dd_tay(s, (11 + L, -40 + b), (19 + L, -32 + b), (21 + L - vung * .7, -21 + b - abs(vung) * .2), VAY_TOI, 74)
+    gan, xa = s.tay or ((vung * .7, -abs(vung) * .2), (-vung * .7, -abs(vung) * .2))
+    goc = lambda q: 72 if q[1] > -8 else 20 if q[1] > -20 else -60
+    dd_tay(s, (11 + L, -40 + b), (19 + L + (xa[0] * .4 if s.tay else 0), -32 + b + (xa[1] * .5 if s.tay else 0)), (21 + L + xa[0], -21 + b + xa[1]), VAY_TOI, goc(xa) + 2)
     dd_chan(s, 5 + ch[1][0], -2 - ch[1][1], 0, VAY_TOI, b, 1)
     for a in ((-7 + L, -59 + b, -8, 11, 2.6), (-15 + L, -53 + b, -24, 20, 4.4), (-22 + L * .6, -41 + b, -46, 14, 3.4), (-24, -30 + b, -62, 9, 2.4)):
         tinh_the(s, *a)
@@ -361,10 +384,36 @@ def dd_ngang(s, b, gat, vung, duoi, nham, ch, ng):
     s.part(s.ell(x - 4, y + 1, 2.6, 3.2), DA, OUT, base=.6, round_=1.4)
     dd_mat(s, x + 5, y - 1, nham)
     s.net([(x + 2, y - 4.4), (x + 8, y - 3.4)], OUT, 1.2)
-    dd_tay(s, (1 + L, -39 + b), (7 + L, -28 + b), (15 + L + vung * .7, -19 + b - abs(vung) * .2), VAY, 72)
+    dd_tay(s, (1 + L, -39 + b), (7 + L + (gan[0] * .4 if s.tay else 0), -28 + b + (gan[1] * .5 if s.tay else 0)), (15 + L + gan[0], -19 + b + gan[1]), VAY, goc(gan))
 
 
-def dd_the(viec, i):
+# (gật đầu, nghiêng tới, dời tới, nhún, hai tay (tới trước, xuống))
+DD = dict(
+    danh=[(-1, 0, -1, 1, ((-4, -8), (0, 0))), (-2, -3, -3, 1, ((-6, -30), (0, -4))), (-2, -4, -4, 1, ((-8, -33), (0, -4))), (3, 6, 5, 1, ((16, -12), (2, 0))), (4, 7, 6, 2, ((10, 5), (2, 0))), (2, 3, 3, 1, ((2, 4), (0, 0)))],
+    huc=[(-1, -1, 0, 1, None), (-5, -5, -4, 1, None), (-6, -6, -5, 1, None), (6, 6, 5, 2, None), (10, 9, 8, 3, None), (7, 7, 7, 3, None), (3, 3, 3, 2, None), (0, 0, 1, 1, None)],
+    trung=[(-4, -5, -4, 0, None), (-2, -6, -6, 2, None), (2, -2, -4, 3, None), (1, 0, -1, 1, None)],
+    nga=[(-4, -5, -4, 0, None), (3, 3, -2, 3, None), (4, 4, 0, 3, None), (4, 4, 0, 3, None), (4, 4, 0, 3, None), (4, 4, 0, 3, None)])
+DD_NGA = ((0, 0), (14, -2), (34, -4), (50, -5), (46, -6), (50, -5))  # độ ngã khi quay ngang, nâng cho khỏi lún đất
+
+
+def huong_doi(huong, toi):
+    return {'ngang': (toi, 0), 'xuong': (0, toi * .7), 'len': (0, -toi * .7)}[huong]
+
+
+def dd_the(viec, i, huong='ngang'):
+    if viec in DD:
+        g, ng, toi, b, tay = DD[viec][i]
+        q = dict(gat=g, nghieng=ng, doi=huong_doi(huong, toi), bob=b, nham=viec in ('trung', 'nga') or viec == 'huc' and i in (4, 5), duoi=(2, -1)[i % 2], chan2=((-toi * .5, 0), (toi * .5, 0)))
+        if huong != 'ngang':
+            q['gat'] = g * (1 if huong == 'xuong' else -.6)
+        if tay:  # nhìn trước, sau thì tới trước là xuống, lên
+            q['tay'] = tay if huong == 'ngang' else tuple((x * .5 * k, y + x * (.6 if huong == 'xuong' else -.3)) for k, (x, y) in zip((1, -1), tay))
+        if viec == 'nga':
+            do, n = DD_NGA[i]
+            q['duoi'] = (0, 2, 4, 6, 4, 6)[i] if huong == 'ngang' else 0
+            do = do * 1.6 if huong != 'ngang' else do
+            q['xf'] = (do, 0, n, 12, 0) if huong == 'ngang' else (-do, 0, n * 2.6, -14, 0)
+        return q
     n = SO[viec]
     a = i / n * math.tau
     if viec == 'dung':
@@ -376,7 +425,10 @@ def dd_the(viec, i):
     return dict(bob=round(-abs(math.sin(a)) * 2.4) + 1, gat=1.2 * math.sin(2 * a), vung=4.4 * math.cos(a), duoi=2.6 * math.sin(a), chan2=(q(0), q(.5)), nghieng=2)
 
 
-SO, FPS = dict(dung=6, di=8), dict(dung=5, di=10)
+SO, FPS = dict(dung=6, di=8), dict(dung=5, di=10, danh=12, huc=12, trung=12, nga=11)
+DANH = {'dao-da': dict(danh=(6, 3), huc=(8, 4)), 'nhen-hang': dict(danh=(7, 4)), 'heo-rung': dict(danh=(8, 4)), 'heo-lon': dict(danh=(8, 4))}  # đòn -> (số khung, khung chạm)
+so = lambda n, v: SO.get(v) or DANH[n].get(v, (0,))[0] or dict(trung=4, nga=6)[v]
+viec_cua = lambda n: (*SO, *DANH[n], 'trung', 'nga')
 def heo(co):
     def ve(huong, **q):
         import heo_rung
@@ -387,9 +439,9 @@ def heo(co):
     return ve
 
 
-def heo_the(viec, i):
+def heo_the(viec, i, huong):
     import heo_rung
-    return heo_rung.the(viec, i)
+    return heo_rung.the(viec, i, huong)
 
 
 QUAI = {'dao-da': ('Quái đào đá', dao_da, dd_the), 'nhen-hang': ('Nhện hang', nhen, nhen_the), 'heo-rung': ('Heo rừng', heo('THUONG'), heo_the), 'heo-lon': ('Heo lớn', heo('LON'), heo_the)}
@@ -398,7 +450,7 @@ QUAI = {'dao-da': ('Quái đào đá', dao_da, dd_the), 'nhen-hang': ('Nhện ha
 def anh(a):
     n, viec, h, i = a
     _, ve, the = QUAI[n]
-    im = ve(h, **the(viec, i)).image()
+    im = ve(h, **the(viec, i, h)).image()
     b = im.getbbox()
     assert b[0] > 0 and b[1] > 0 and b[2] < W and b[3] < H, ('chạm mép', a, b)
     return im
@@ -409,15 +461,19 @@ def xuat(dich, ds=None):
     R.mkdir(parents=True, exist_ok=True)
     f = R / 'quai.json'
     J = json.loads(f.read_text()) if f.exists() else dict(khung=[W, H], chan=[CX, CY], huong_ngang='quay phải, quay trái thì lật gương', quai={})
-    viec = [(n, v, h, i) for n in ds or QUAI for v in SO for h in HUONG for i in range(SO[v])]
+    viec = [(n, v, h, i) for n in ds or QUAI for v in viec_cua(n) for h in HUONG for i in range(so(n, v))]
     with Pool(4) as p:
         D = dict(zip(viec, p.map(anh, viec, chunksize=4)))
     for n in ds or QUAI:
         (R / n).mkdir(exist_ok=True)
-        J['quai'][n] = dict(ten=QUAI[n][0], dong_tac={v: dict(so_khung=SO[v], fps=FPS[v], lap=True, huong={h: f'{n}/{v}-{h}.png' for h in HUONG}) for v in SO})
-        for v in SO:
+        E = J['quai'][n] = {k: v for k, v in J['quai'].get(n, {}).items() if k == 'tranh'} | dict(ten=QUAI[n][0], dong_tac={})
+        for v in viec_cua(n):
+            e = E['dong_tac'][v] = dict(so_khung=so(n, v), fps=FPS[v], lap=v in SO, huong={h: f'{n}/{v}-{h}.png' for h in HUONG})
+            if v in DANH[n]:
+                k = DANH[n][v][1]
+                e.update(khung_trung=k, tam_voi=D[n, v, 'ngang', k].getbbox()[2] - CX)
             for h in HUONG:
-                sheet([D[n, v, h, i] for i in range(SO[v])]).save(R / n / f'{v}-{h}.png')
+                sheet([D[n, v, h, i] for i in range(so(n, v))]).save(R / n / f'{v}-{h}.png')
     f.write_text(json.dumps(J, ensure_ascii=False, indent=1))
 
 

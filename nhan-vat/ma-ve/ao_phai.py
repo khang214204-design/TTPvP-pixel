@@ -39,7 +39,9 @@ MAC = {  # tuỳ chọn riêng cho tuy_bien.ve
     'ban-yeu': dict(ao='dai', ta_lien=True, mau_tay=KEM, dai=ramp('#b5694a', '#d98f6a', '#f0b692', '#fbd3b6'), khong_that=True),
 }
 G2 = (-1, 1)
-RIENG = {}  # mã áo -> dict(sau_chan, hoa_van, phu_kien, vai_ngoai, tren_dau): áo NPC đăng ký hàm vẽ riêng ở npc.py
+# mã áo -> các hàm vẽ riêng của áo NPC, đăng ký ở npc*.py. Mặt trước: sau_chan, hoa_van, phu_kien, vai_ngoai, tren_dau.
+# Lưng: lung_sau, lung_vay, lung_phu, lung_vai, lung_dau. Ngang: ngang_sau, ngang_than, ngang_vai, ngang_dau (tham số như các hàm cùng tên bên dưới).
+RIENG = {}
 
 
 def rieng(viec, s, d, *a):
@@ -109,7 +111,7 @@ def long_ria(s, P, ln, C, g):
 
 def sau_chan(s, d, sau=False):
     """Tà áo sau lưng: nhìn từ trước thì vẽ trước chân, nhìn từ lưng (sau) thì vẽ sau chân và liền hơn."""
-    if rieng('sau_chan', s, d):
+    if rieng('lung_sau' if sau else 'sau_chan', s, d):
         return
     if d['phai'] == 'ngu-thu' and sau:
         for g in G2:
@@ -312,7 +314,7 @@ def long_xep(s, g, P, ln, C, ngon=None):
 
 def vai_ngoai(s, d, sau=False):
     """Món phủ lên vai, đè cả ống tay; sau: nhìn từ lưng thì bỏ đồ đeo trước ngực."""
-    if rieng('vai_ngoai', s, d):
+    if rieng('lung_vai' if sau else 'vai_ngoai', s, d):
         return
     p = d['phai']
     C, T, U, G = MAU[p]
@@ -427,6 +429,8 @@ def vai_ngoai(s, d, sau=False):
 def lung_vay(s, d, ins, T):
     """Thêu, may trên vạt áo nhìn từ lưng."""
     p = d['phai']
+    if rieng('lung_vay', s, d, ins, T):
+        return
     if p == 'ngu-thu':
         net(s, [(49, 82), (49, 98)], '#3f2216', 1, ins)
         for g in G2:
@@ -440,6 +444,8 @@ def lung_vay(s, d, ins, T):
 def lung_phu_kien(s, d):
     """Đai và đồ đeo nhìn từ lưng. Gọi khi đang soi gương, nên toạ độ vẫn ghi theo mặt trước."""
     p = d['phai']
+    if rieng('lung_phu', s, d):
+        return
     if p == 'ngu-thu':
         s.part(s.poly([(40, 71), (58, 71), (58, 74), (40, 74)], False), XANH, OUT, base=.6)
         s.fill(s.stroke([(41, 56), (58.4, 74)], 4.6), OUT)
@@ -466,6 +472,8 @@ def ta_long(s, ben):
 
 def ngang_sau_chan(s, d, b, L, hem):
     """Tà sau nhìn ngang (quay phải), vẽ trước chân."""
+    if rieng('ngang_sau', s, d, b, L, hem):
+        return
     if d['phai'] == 'ngu-thu':
         m = s.poly([(39 + L * .5, 76 + b, 1), (52 + L * .5, 76 + b, 1), (50, 94), (46 - hem * .4, 108, 1), (38 - hem * 1.1, 112, 1), (31 - hem * 1.5, 107, 1), (35 - hem * .6, 92)])
         s.part(m, XANH, OUT, base=.54, folds=[(s.stroke([(43, 82 + b), (39 - hem, 108)], 1.2), -.22, .5)])
@@ -475,6 +483,8 @@ def ngang_sau_chan(s, d, b, L, hem):
 def ngang_than(s, d, b, L, hem, ins):
     """Vạt trước áo khoác, đai, đồ đeo nhìn ngang."""
     p = d['phai']
+    if rieng('ngang_than', s, d, b, L, hem, ins):
+        return
     M = lambda *P: [(x + L * .5, y + b, *r) for x, y, *r in P]
     N = lambda *P: [(x + L, y + b, *r) for x, y, *r in P]
     C, T, U, G = MAU[p]
@@ -500,6 +510,8 @@ def ngang_than(s, d, b, L, hem, ins):
 def ngang_vai(s, d, b, L, el):
     """Món phủ vai gần người xem, vẽ sau ống tay. el: khuỷu tay gần."""
     p = d['phai']
+    if rieng('ngang_vai', s, d, b, L, el):
+        return
     N = lambda *P: [(x + L, y + b, *r) for x, y, *r in P]
     C = MAU[p][0]
     ng = (el[0] - 40) * .35  # tay vung thì vạt vai đưa theo
