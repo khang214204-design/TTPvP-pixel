@@ -1174,8 +1174,9 @@ def toc_ngang(s, d, sau_lung):
         s.dots([(41, 29)], '#f4d983')
 
 
-def ve_ngang(d, q):
-    """Hướng ngang; q: tư thế như trong nhanvat (near, far, nel, fel, feet, ang...)."""
+def ve_ngang(d, q, trai=False):
+    """Hướng ngang; q: tư thế như trong nhanvat (near, far, nel, fel, feet, ang...).
+    trai: vẽ cho hướng quay trái. Hình vẫn quay phải, nhưng vũ khí nằm ở cánh tay phía xa, sau thân; lật hình lại thì vũ khí vẫn ở tay phải."""
     s = Hinh(W, H, OX, OY)
     s.co = THAN[d['gioi'], d['tuoi']]
     p = dict(bob=0, lean=0, sway=0, hem=0, nel=None, fel=None, feet=(0, 0, 0, 0), ang=0, xf=nv.NO) | q
@@ -1183,6 +1184,11 @@ def ve_ngang(d, q):
     b, L, near, far, feet, hem = p['bob'], p['lean'], p['near'], p['far'], p['feet'], p['hem']
     C, T, U, G = P5[d['phai']]
     da, vo = DA[d.get('da', 'trang')], d['ao'] == 'vo'
+    r1, r2, tua, ro = (5, 4, G, 0) if vo else (6.4, 6.6, T, 5)
+    if trai:  # đổi vai hai tay: tay xa cầm vũ khí theo thế của tay gần, tay gần để trống theo thế của tay xa
+        k = 11 * max(.35, min(1, 1 - (near[0] - 48) / 40))
+        cam, khuyu = (near[0] + k, near[1] - 2), p['nel'] and (p['nel'][0] + 12, p['nel'][1] - 1)
+        near, far, p['nel'], p['fel'] = (far[0] - 12, far[1] + 2), (50 + L, 74 + b), p['fel'] and (p['fel'][0] - 12, p['fel'][1] + 1), (52 + L, 66 + b)
 
     def dau(sau_lung):
         s.dau, s.bob, s.lean = True, b, L * 1.1
@@ -1196,14 +1202,27 @@ def ve_ngang(d, q):
             toc_ngang(s, d, False)
         s.dau, s.bob, s.lean = False, 0, 0
     nam = lambda h, r=3.3: s.part(s.ell(*h, r, r), da, OUT, base=.7, round_=1.4)
+
+    def cam_vu_khi(h):
+        s.neo, s.lat = h, -1 if -120 < p['ang'] < -60 else 1
+        VU[d['vu_khi']](s, *h, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
+        ghi_mui(s, d, *h, p['ang'], 1)
+        s.neo = None
     dau(True)
+    if trai:
+        cam_vu_khi(cam)
+        sh = (56 + L, 60 + b)
+        sleeve(s, sh, khuyu or lerp(sh, (cam[0] - 4, cam[1] + 3), .5), (cam[0] - 2.3, cam[1] + .5), 4.4, r1 * .92, r2 * .92, C[:4], OUT, tua, ro)
+        nam(cam)
     if not vo:
         n2.ao(s, b, L, hem, p['sway'], feet, near, far, p['nel'], p['fel'], C, T, U, G, T, '#%02x%02x%02x' % tuple(int(v) for v in G[0]), G)
-        nam(far)
+        if not trai:
+            nam(far)
     else:
         sh = (57 + L, 60 + b)
         sleeve(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4, 4.2, 3.6, C[:4], OUT, G, 0)
-        nam(far)
+        if not trai:
+            nam(far)
         for i, (x, y, tt) in enumerate(((54 + feet[2], feet[3], .42), (47 + feet[0], feet[1], .56))):
             hx = 51.4 if i == 0 else 48
             s.part(s.poly([(hx - 5.4, 82 + b, 1), (hx + 5.6, 82 + b, 1), (x + 5, 107 + y), (x - 5, 107 + y)]), U, OUT, base=tt)
@@ -1237,12 +1256,9 @@ def ve_ngang(d, q):
         for a, w in (([(38, 107), (39.6, 100), (40.4, 92)], (.9, .9)), ([(39.6, 100), (36.6, 97)], (1.5, .8)), ([(40, 98), (43.6, 95)], (1.5, .8)), ([(38.8, 104), (42.4, 101.6)], (1.5, .8))):
             s.fill(s.stroke(a, *w), '#4a4a55')
     dau(False)
-    s.neo, s.lat = near, -1 if -120 < p['ang'] < -60 else 1
-    VU[d['vu_khi']](s, *near, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
-    ghi_mui(s, d, *near, p['ang'], 1)
-    s.neo = None
+    if not trai:
+        cam_vu_khi(near)
     sh = (44 + L, 59.5 + b)
-    r1, r2, tua, ro = (5, 4, G, 0) if vo else (6.4, 6.6, T, 5)
     sleeve(s, sh, p['nel'] or (40 + L * .5, 71 + b), (near[0] - (2.3 if near[0] > 44 else -1), near[1] + .5), 5, r1, r2, C, OUT, tua, ro)
     nam(near)
     s.outline(OUT)
