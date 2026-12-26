@@ -15,7 +15,7 @@ window.Chieu = (() => {
     q.save(); q.globalAlpha *= a; q.translate(x, y); if (lat) q.scale(-1, 1); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, 208, 176, dx - 104, dy - 144, 208, 176); q.restore();
   }
   Chung.veNguoi = (q, x = Math.round(ng.x), y = Math.round(ng.y)) => {
-    if (!san || !HINH[phai]) return veCu(q, x, y); const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
+    if (!san || n.tat || !HINH[phai]) return veCu(q, x, y); const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
     if (n.vien) veHinh(q, x, y, h, lat, dt, i, n.vien); veHinh(q, x, y, h, lat, dt, i);
   };
   const moPhai = async p => { if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len'].map(h => Chung.anh(`${goc}nguoi/${p}-${h}.webp`))); HINH[p] = { xuong: ds[0], ngang: ds[1], len: ds[2] }; } };
@@ -54,7 +54,7 @@ window.Chieu = (() => {
   const cuaPhai = () => BC.PHAI[phai].chieu, ngam = k => k === 4 ? { h: 'quat', r: 78, nua: 1 } : cuaPhai()[k].ngam;
   const xaD = d => Math.hypot(d.x - ng.x, (d.y - ng.y) / K), gan = () => NOM.filter(d => d.hien > .5 && xaD(d) < 8 * O).sort((a, b) => xaD(a) - xaD(b))[0];
   function tung(k, a, diem) { // không có góc thì tự nhắm mục tiêu gần nhất, không có ai thì đánh theo hướng đang nhìn
-    if (!san) return; if (a === undefined) { const d = gan(), m = ngam(k), tam = (m.xa || m.dai || m.r || 0) + (k === 4 ? 60 : 2 * O); if (d && xaD(d) < tam) { a = Math.atan2((d.y - ng.y) / K, d.x - ng.x); diem = { x: d.x, y: d.y }; } else a = n.goc; }
+    if (!san || n.tat) return; if (a === undefined) { const d = gan(), m = ngam(k), tam = (m.xa || m.dai || m.r || 0) + (k === 4 ? 60 : 2 * O); if (d && xaD(d) < tam) { a = Math.atan2((d.y - ng.y) / K, d.x - ng.x); diem = { x: d.x, y: d.y }; } else a = n.goc; }
     return BC.tung(phai, k, n, a, diem);
   }
   const theoKeo = (k, dx, dy, tam = 52) => { const a = Math.atan2(dy / K, dx), m = ngam(k), xa = (m.xa || 0) * Math.min(1, Math.hypot(dx, dy) / tam); return [a, { x: ng.x + Math.cos(a) * xa, y: ng.y + Math.sin(a) * xa * K }]; };
@@ -71,7 +71,8 @@ window.Chieu = (() => {
   }
   function doiNut() { nut.forEach((b, i) => { const m = i === 4 ? null : cuaPhai()[i]; b.hinh.replaceChildren(bieuTuong(i)); b.chu.textContent = m ? m.ten : 'Đánh'; b.setAttribute('aria-label', m ? `${m.ten}: ${m.ta}` : 'Đánh thường'); }); nPhai.textContent = `Phái: ${BC.PHAI[phai].ten} ⇄`; kiemY.hidden = phai !== 'kiem-tong'; bang.style.setProperty('--mau', BC.PHAI[phai].mau); }
   function noi(s, lau = 2.6) { loi.textContent = s; loi.classList.add('hien'); ghiLoi = lau; }
-  async function doi(p) { if (BC.dangTung()) return; await moPhai(p); phai = p; BC.xoa(); n.tang = 0; n.dt = n.vien = null; n.khoa = false; n.nhanh = 1; n.dan2 = false; doiNut(); }
+  async function doi(p, im) { // im: áo đã đổi trước rồi, khỏi báo lại
+    if (BC.dangTung()) return; await moPhai(p); phai = p; BC.xoa(); n.tang = 0; n.dt = n.vien = null; n.khoa = false; n.nhanh = 1; n.dan2 = false; doiNut(); if (!im) dispatchEvent(new CustomEvent('doiphai', { detail: p })); }
   function thaCam(ra) { if (!cam) return; const c = cam; cam = null; nut[c.k].classList.remove('giu'); huy.hidden = true; loi.classList.remove('hien'); if (!ra || c.huy) return; if (c.keo) tung(c.k, ...theoKeo(c.k, c.dx, c.dy)); else tung(c.k); }
   function dungNut(cha) {
     bang = $('div', 'chieu', cha); bang.id = 'chieu'; loi = $('p', 'loi', bang); nPhai = $('button', 'phai', bang); nPhai.onclick = () => { const ds = Object.keys(BC.PHAI); doi(ds[(ds.indexOf(phai) + 1) % ds.length]); }; huy = $('div', 'huy', bang); huy.textContent = '✕'; huy.hidden = true;
@@ -99,6 +100,7 @@ window.Chieu = (() => {
     n, tung, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa; }, get nhanh() { return n.nhanh; },
     async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
     vaoCanh({ hinhNom: ds = [], chan }) { chanMap = chan; NOM = ds.map(DICH); BC?.xoa(); n.dt = n.vien = null; n.khoa = false; },
+    tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
     chan: (x, y) => san && (NOM.some(d => d.hien > .5 && vuong(x, y, d.x, d.y, 30, 13)) || BC.rao().some(([a, b, c, d]) => vuong(x, y, a, b, c + 13, d + 6))),
     buoc(dt) {
       if (!san) return; tg += dt; if (n.khoa) { ng.chay = false; [ng.h, ng.lat] = huong(n.goc); } else { const dx = ng.x - px, dy = ng.y - py; if (ng.chay && Math.hypot(dx, dy) > .2 && Math.hypot(dx, dy) < 40) n.goc = Math.atan2(dy / K, dx); }
