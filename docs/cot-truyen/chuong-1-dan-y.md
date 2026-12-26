@@ -1,4 +1,4 @@
-# Cốt truyện chương 1: vụ án đầu tiên (bản thử)
+# Cốt truyện chương 1: vụ án đầu tiên
 
 *Cập nhật 26/12/2026. Dàn ý đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
@@ -13,7 +13,17 @@ Hung thủ là **thầy thuốc của làng**, người hiền nhất và từng
 - **Vì sao người nuôi bạn bị bắt:** trong nhà có bình thuốc còn dính tà khí. Thật ra người đó cũng đang là nạn nhân.
 - **Dấu hiệu người chơi tự thấy được:** mỗi lần quay lại làng, tóc thầy thuốc lại bớt bạc một chút.
 
-Các nhân vật chưa có tên riêng. Tên sẽ đặt sau khi chốt cốt truyện.
+## Tên nhân vật
+
+| Vai | Tên | Ghi chú |
+| --- | --- | --- |
+| Thầy thuốc | Khương Bách Niên | Bách Niên là trăm năm |
+| Bạn thân | Lục Tiểu Mãn | Tiểu Mãn là tiết khí khi lúa bắt đầu chắc hạt |
+| Người nuôi bạn | Tô Vân Nương | Bạn gọi là nương |
+| Thôn trưởng | Chu Thủ Điền | Thủ Điền là giữ ruộng |
+| Tên làng | Vãn Hòa thôn | Vãn Hòa là lúa muộn |
+
+Tra nhanh trên mạng thì chưa thấy nhân vật nổi tiếng nào trùng tên. Trước khi phát hành vẫn nên tra kỹ lại.
 
 ## Đi qua từng khu ở Trung Châu
 

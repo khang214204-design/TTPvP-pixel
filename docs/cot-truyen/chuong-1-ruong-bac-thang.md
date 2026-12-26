@@ -1,6 +1,6 @@
-# Lời thoại ở Ruộng bậc thang (bản thử)
+# Lời thoại ở Ruộng bậc thang
 
-*Cập nhật 26/12/2026. Bản thử, chờ duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
+*Cập nhật 26/12/2026. Đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
 Khu thứ hai của chương 1, chơi khoảng mười lăm phút. Bạn đi tìm con thú gầm trong đêm và nhận ra nó cũng là nạn nhân.
 
@@ -78,24 +78,12 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Xưn
 
 ## Nếu bạn quay về Làng trước
 
-*Không bắt buộc. Đại phu đang ngồi cạnh giường bạn thân bạn, thay khăn cho cậu ấy.*
+*Không bắt buộc. Khương Bách Niên đang ngồi cạnh giường Lục Tiểu Mãn, thay khăn cho cậu ấy.*
 
-- **Đại phu:** Bã thuốc ngoài ruộng? Tiểu tử, nhãn lực khá lắm.
-- **Đại phu:** Lão phu già rồi, đổ ở đâu cũng quên mất. Để ta sai người dọn đi.
+- **Khương Bách Niên:** Bã thuốc ngoài ruộng? Tiểu tử, nhãn lực khá lắm.
+- **Khương Bách Niên:** Lão phu già rồi, đổ ở đâu cũng quên mất. Để ta sai người dọn đi.
 
 *Tóc ông giờ đã có mấy lọn đen. Đi thêm một vòng rồi quay lại, đống bã ngoài ruộng đã biến mất.*
-
-## Tên gợi ý
-
-Mình tra nhanh trên mạng thì chưa thấy nhân vật nổi tiếng nào trùng. Trước khi phát hành vẫn nên tra kỹ lại.
-
-| Vai | Bộ 1 | Bộ 2 |
-| --- | --- | --- |
-| Đại phu | Khương Bách Niên (trăm năm) | Tang Tế Sinh (cứu người) |
-| Bạn thân | Lục Tiểu Mãn (tên một tiết khí khi lúa bắt đầu chắc hạt) | Thạch Đầu (cục đá) |
-| Mẹ nuôi | Tô Vân Nương | Liễu Tam Nương |
-| Thôn trưởng | Chu Thủ Điền (giữ ruộng) | Hứa lão |
-| Tên làng | Vãn Hòa thôn (lúa muộn) | Cốc Vũ thôn (tiết mưa rào) |
 
 ## Mượn mô típ từ đâu
 
