@@ -13,10 +13,10 @@
     "sect_phap_ngu_hanh_luan": { "kieu": "nguHanhLuan", "nhan": "Đạn", "tam": 5, "r": 3, "layDa": 0.28, "lau": 3.2, "ta": "Bánh xe ngũ hành treo tại điểm, tự giật sét kẻ gần nhất, lan sang người bên cạnh" },
     "sect_phap_dan_loi_nhap_the": { "kieu": "danThe", "nhan": "Thân", "r": 1.9, "layDa": 0.45, "keTiep": 2, "hanKe": 6, "ta": "Gọi sét vào thân, giật quanh mình, thêm 3 Linh Ấn. Trong 6 giây, tuyệt kỹ mạnh gấp đôi" },
     "sect_phap_than_kiem_ngu_loi": { "kieu": "thienLoi", "nhan": "Vùng", "tam": 6, "r": 2.6, "layDa": 0.8, "ta": "Mây kiếp tụ lại, năm tia thần lôi giáng xuống. Cần 4 Linh Ấn" },
-    "sect_doc_bach_doc_bao_phat": { "kieu": "docBao", "nhan": "Vùng", "tam": 5, "r": 1.9, "layDa": 0.6, "ta": "Bào tử độc mọc lên rồi nổ dây chuyền. Tốn 3 Dược Khí" },
-    "sect_doc_than_nong_duoc_dinh": { "kieu": "duocDinh", "nhan": "Thân", "r": 2.3, "layDa": 0.4, "lau": 3.4, "hoiMau": 30, "ta": "Đỉnh thuốc rơi xuống, đẩy hai đợt lửa; đứng gần thì hồi máu dần" },
-    "sect_doc_dan_doc_cong_tam": { "kieu": "danThe", "nhan": "Thân", "r": 2, "layDa": 0.45, "keTiep": 3, "hanKe": 6, "mau": 10, "ta": "Mất 10 máu, độc toả quanh mình, thêm 5 Dược Khí. Trong 6 giây, chiêu độc kế tiếp mạnh gấp ba" },
-    "sect_doc_van_doc_phe_thien": { "kieu": "damDoc", "nhan": "Vùng", "tam": 5, "r": 2.7, "layDa": 0.8, "lau": 4.2, "khoa": 1.2, "ta": "Rễ cây trói 1,2 giây, đất thành đầm độc 4 giây. Cần 5 Dược Khí" }
+    "sect_doc_bach_doc_bao_phat": { "kieu": "docBao", "nhan": "Vùng", "tam": 7, "r": 2.1, "layDa": 0.6, "ta": "Bào tử độc mọc lên rồi nổ dây chuyền. Tốn 3 Dược Khí" },
+    "sect_doc_than_nong_duoc_dinh": { "kieu": "duocDinh", "nhan": "Thân", "r": 2.9, "layDa": 0.4, "lau": 3.4, "hoiMau": 30, "ta": "Đỉnh thuốc rơi xuống, đẩy hai đợt lửa; đứng gần thì hồi máu dần" },
+    "sect_doc_dan_doc_cong_tam": { "kieu": "danThe", "nhan": "Thân", "r": 2.7, "layDa": 0.45, "keTiep": 3, "hanKe": 6, "mau": 10, "ta": "Mất 10 máu, độc toả quanh mình, thêm 5 Dược Khí. Trong 6 giây, chiêu độc kế tiếp mạnh gấp ba" },
+    "sect_doc_van_doc_phe_thien": { "kieu": "damDoc", "nhan": "Vùng", "tam": 7, "r": 2.7, "layDa": 0.8, "lau": 4.2, "khoa": 1.2, "ta": "Rễ cây trói 1,2 giây, đất thành đầm độc 4 giây. Cần 5 Dược Khí" }
   },
   "ve": {
     "tran-kiem": {

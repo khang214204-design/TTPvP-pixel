@@ -50,7 +50,7 @@ Hình nộm cuối danh sách `hinhNom` cầm gậy và đánh lại khi có ng�
 | Phái | Vũ khí | Tầm | Ba nhát |
 |---|---|---|---|
 | Kiếm tông | Kiếm | Khoảng 1,5 ô | Chém liền ba nhát, nhanh nhất |
-| Đan tông | Trượng hồ lô | 3,5 ô | Hai cầu lửa; nhát ba dộng trượng, có người ở gần thì lửa quét quanh mình 2 ô, không thì cầu lửa lớn |
+| Đan tông | Trượng hồ lô | 5,5 ô | Hai cầu lửa; nhát ba dộng trượng, có người ở gần thì lửa quét quanh mình 2 ô, không thì cầu lửa lớn |
 | Nho môn | Bút | 6 ô | Hai nét mực bay; nhát ba là hai nét chéo. Chậm nhất, mỗi nhát nhẹ hơn |
 
 Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.

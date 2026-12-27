@@ -29,35 +29,53 @@ Chỗ ở theo sơ đồ 9 vùng đã duyệt, không đổi vùng nào.
 
 Đạo môn, Đan tông đã ghép. Thứ tự tiếp: Phật môn, Huyết sát tông → Trận tông, Âm luật môn → các phái chờ gói bổ sung. Phái chưa ghép thì vẫn hiện trên bản đồ, chưa cho gia nhập.
 
-## Luật đề xuất, lần 2
+## Luật đề xuất, lần 3
 
-**Chờ Khang duyệt.** Lần 1 (học chiêu lần lượt bằng cống hiến) Khang nói chưa hợp lý. Lần 2 theo ý Khang: vào tông môn rồi tới Tàng Kinh Các tự chọn. Mọi con số là số thử.
+**Chờ Khang duyệt.** Lần 2 Khang nói cần tham khảo thêm. Khang đã đồng ý: chuyển phái không bắt chờ. Màn Tông môn trên trang thử vẫn theo lần 2. Mọi con số là số thử. **Mới** là chỗ thêm so với lần 2.
 
-1. **Bái nhập** ở Đài thu đồ hoặc tới thẳng sơn môn. Phái ở vùng chưa mở có người đại diện ở thành, mang theo sách tầng một, nên phái nào cũng chơi được từ đầu.
-2. **Tàng Kinh Các, tầng một (Ngoại môn).** Cuốn đầu miễn phí, tự chọn cuốn nào cũng được. Các cuốn sau 20 cống hiến, không ép thứ tự.
-3. **Mang ba chiêu và một tuyệt kỹ** vào trận. Học nhiều hơn thì đổi ở Tàng Kinh Các.
-4. **Điện Chấp sự** giao việc: quét sân, hái thuốc, trừ yêu, được 10 đến 30 cống hiến.
-5. **Lên Nội môn:** đạt Trúc Cơ, làm đủ 60 cống hiến, thắng tỉ thí. Được bái sư, sư phụ dạy tuyệt kỹ. Khớp chương 1 đã duyệt: thắng tỉ thí, Trúc Cơ xong thì về núi học tuyệt kỹ.
-6. **Tầng hai (Nội môn):** hai nhánh của từng chiêu. **Tầng ba (Chân truyền, Kim Đan):** bí truyền và đồ trấn phái. Cả hai chưa làm.
-7. **Chuyển phái:** tới tạ sư rồi đi, mất bậc và cống hiến, tuyệt kỹ bị khoá. Chiêu tầng một đã học vẫn giữ, nhưng mỗi trận chỉ mang **một** chiêu ngoài phái, theo luật cũ ở [hệ thống ngoài trận](../he-thong-ngoai-tran.md). Quay về thì bắt đầu lại từ Ngoại môn, sách đã học còn nguyên.
-8. **PvP** mở đủ chiêu của phái đang theo, để người mới không thua vì chưa cày.
-9. **Miêu tả chiêu** chỉ nằm ở Thông tin nhân vật, mục Công pháp (Khang dặn 27/12). Tàng Kinh Các và lúc đánh chỉ ghi tên; ở Tàng Kinh Các chạm tên thì mở mục đó.
+**Vào phái**
+1. Bái nhập ở Đài thu đồ hoặc sơn môn. Phái ở vùng chưa mở có người đại diện ở thành.
+2. **Mới: chọn một chức việc**: gác núi, coi vườn thuốc, chép sách hoặc chạy việc ngoài. Mỗi chức cho cống hiến kèm một món riêng, như vườn thuốc cho dược liệu. Đổi chức lúc nào cũng được.
 
-Còn phải hỏi: chuyển phái có bắt chờ một ngày không.
+**Học chiêu**
 
-**Chỗ còn yếu:** muốn "lựa chiêu" có nghĩa thì mỗi phái cần hơn ba cuốn ở tầng một. Hiện chỉ Kiếm tông (5) và Đan tông (6) có, nhờ gộp chiêu cũ.
+3. Tàng Kinh Các có 28 cuốn mỗi phái, xem [bộ sách](bo-sach-moi-phai.md). Cuốn đầu miễn phí, tự chọn.
+4. **Mới: học xong ra sân Truyền Công** đánh thử vào hình nhân, trúng ba lần là dùng được. Khớp chương 1.
+5. Vào trận mang ba chiêu và một tuyệt kỹ.
+
+**Lên bậc**
+
+| Bậc | Cần | Được |
+|---|---|---|
+| Ngoại môn | Bái nhập | Tầng một, 12 cuốn |
+| Nội môn | Trúc Cơ, đủ tổng cống hiến, thắng tỉ thí | Bái sư, sư phụ dạy một tuyệt kỹ tự chọn; tầng hai, thêm 12 cuốn |
+| Chân truyền | Kim Đan, chọn một trưởng lão, thắng một đệ tử của người đó | Ba tuyệt kỹ còn lại, đồ trấn phái |
+| Trưởng lão | Nguyên Anh, thắng trưởng lão đang giữ chức | Nhận đệ tử, giao việc. Để dành cho bản online |
+
+6. **Mới: hai con số cống hiến.** Tổng đã làm dùng để lên bậc, không bị trừ. Số còn lại dùng để đổi sách.
+7. **Mới: bổng lộc mỗi ngày** theo bậc: ít linh thạch và cống hiến. Không vào chơi thì không bị phạt.
+8. Cống hiến chỉ có được nhờ làm việc, không mua bằng linh thạch.
+
+**Rời phái**
+
+9. Tạ sư rồi đi ngay, không phải chờ. Mất bậc và số cống hiến còn lại.
+10. Chiêu tầng một, tầng hai vẫn giữ, mỗi trận mang một chiêu ngoài phái. Tuyệt kỹ và đồ trấn phái bị khoá, quay về lên lại bậc thì mở.
+
+**Chung**
+
+11. PvP: cả 28 cuốn của phái đang theo đều mở, để không thua vì chưa cày.
+12. Miêu tả chiêu nằm ở Thông tin nhân vật, mục Công pháp (Khang dặn).
 
 ### Lấy từ đâu
 
-Đọc qua bản tóm tắt tìm kiếm, chưa đọc trọn từng trang.
+Trang gốc bị chặn từ máy làm việc, nên chỉ đọc qua tóm tắt tìm kiếm.
 
-| Game | Cách làm | Mình lấy |
+| Nguồn | Họ làm thế nào | Mình lấy |
 |---|---|---|
-| Quỷ Cốc Bát Hoang ([wiki](https://wiki.biligame.com/ggbh/%E5%AE%97%E9%97%A8), [Steam](https://steamcommunity.com/app/1468810/discussions/0/3118172724621705341)) | Tàng Kinh Các nhiều tầng mở theo chức, đổi sách bằng cống hiến; lên chức cần cống hiến và tỉ thí | Tầng, cống hiến, tỉ thí |
-| Mịch Trường Sinh ([360](https://360game.360.cn/article/content?id=63c0e4e94ad84fa443d968e1)) | Tầng một công pháp cơ bản, tầng hai bí truyền; Trúc Cơ thì chọn sư phụ; rời phái mất cống hiến | Bái sư ở Trúc Cơ, cái giá khi rời phái |
-| Where Winds Meet ([cách chuyển phái](https://allthings.how/where-winds-meet-sects-and-switching-explained/), [thử thách rời phái](https://nerdschalk.com/severance-trials-explained-where-winds-meet/)) | Rời phái phải qua thử thách, chờ khoảng một ngày, võ công đã học vẫn giữ | Giữ chiêu đã học |
-
-Chưa tìm được nguồn chắc cho Phàm Nhân Tu Tiên.
+| Quỷ Cốc Bát Hoang ([wiki](https://wiki.biligame.com/ggbh/%E5%AE%97%E9%97%A8), [chức vị](https://gl.ali213.net/html/2021-11/733547_3.html), [hướng dẫn](https://taleofimmortal.com/guides/sect-promotion)) | Bảy bậc; bậc cao thì lương cao, mở tầng sách cao; lên chân truyền phải chọn trưởng lão rồi thắng đệ tử của người đó; tổng cống hiến khác số còn lại | Mục 6, 7 và cách lên Chân truyền |
+| Mịch Trường Sinh ([hướng dẫn](https://www.gamersky.com/handbook/202301/1556623.shtml)) | Tầng một mở hết ở Trúc Cơ, tầng hai ở Kim Đan; Trúc Cơ thì chọn thầy; đổi được linh thạch lấy cống hiến | Tầng sách và bái sư. Không lấy chỗ mua cống hiến |
+| Phàm Nhân Tu Tiên ([đọc lại truyện](https://zhuanlan.zhihu.com/p/431793815), [bản game](https://www.sohu.com/a/501340980_100204787)) | Hàn Lập cầm lệnh bài vào Hoàng Phong Cốc, nhận việc coi vườn thuốc; trong bản game, đệ tử mới tới Truyền Công Các học và thử sức | Mục 2 và mục 4 |
+| Bài về tông môn trong truyện ([bilibili](https://www.bilibili.com/opus/1149924218793623569)) | Tạp dịch, ngoại môn, nội môn; ngoại môn vào thư các bị giới hạn; tỉ thí ngoại môn chọn người lên nội môn | Bậc và tỉ thí |
 
 ## Điều cần biết
 
