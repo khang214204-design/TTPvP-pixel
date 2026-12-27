@@ -14,6 +14,9 @@ Game pixel tu tiên. Hiện kho chỉ có tài liệu thiết kế, phần game 
 - [Bộ chiêu các phái](docs/bo-chieu-cac-phai.md): khung đấu 1v1 nhìn từ trên xuống, bộ chiêu của 16 phái, thứ tự nên làm
 - [Ý tưởng từ các bộ truyện](docs/y-tuong-tu-truyen.md): hệ thống lạ trong truyện tu tiên và võ hiệp
 - [Tư liệu để làm game](docs/tu-lieu-lam-game.md): hình còn cần tìm, pháp bảo, yêu thú, luyện đan, đột phá, trang phục, cỡ vũ khí, khôi lỗi
+- Cốt truyện chương 1: [dàn ý](docs/cot-truyen/chuong-1-dan-y.md), [lời thoại mở đầu ở Làng](docs/cot-truyen/chuong-1-mo-dau.md), [lời thoại ở Ruộng bậc thang](docs/cot-truyen/chuong-1-ruong-bac-thang.md), [lời thoại ở Thành lớn](docs/cot-truyen/chuong-1-thanh-lon.md), [lời thoại ở Sơn môn](docs/cot-truyen/chuong-1-son-mon.md), [đoạn kết](docs/cot-truyen/chuong-1-ket.md) và [mở đầu theo tộc và tuổi](docs/cot-truyen/chuong-1-toc-va-tuoi.md) đã duyệt
+- Cốt truyện toàn bộ: [ba hướng cho người đứng sau](docs/cot-truyen/toan-truyen.md), [nhánh truyện và cách chia bản đồ](docs/cot-truyen/nhanh-va-ban-do.md), [bản rẽ đường sớm để so](docs/cot-truyen/re-duong-som.md), chờ chọn
+- [Cách trùm xuất hiện](docs/cot-truyen/trum-xuat-hien.md): sáu bước vào và ra trận, áp dụng cho Đương Khang và Khương Bách Niên, chờ duyệt
 
 ## Map
 
