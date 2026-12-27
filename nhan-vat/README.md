@@ -12,6 +12,7 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | `ma-ve/` | Mã Python vẽ hình pixel. Danh sách lựa chọn chung nằm ở `bang_chon.py`, lưng và mặt ngang của áo ở `ao_huong.py`, của tóc, tai, sừng ở `toc_huong.py` |
 | `chan-dung/` | Mã Python vẽ chân dung (SVG) và `chan-dung.js` để ghép lớp |
 | `dong-tac/` | Động tác của Kiếm tông, Đan tông, Nho môn: ba hướng, khung 208 x 176, chân ở (104, 144) |
+| `tren-map/` | Người chơi tự tạo trên trang map: `di/` là các lớp hình (mỗi tệp 20 đến 280 KB, chỉ tải tệp cần), `ghep-di.js` ghép hình đi và hình đánh, `tao.js` và `tao.css` là bảng tạo nhân vật, `trang-map.patch` là chỗ phải sửa trong `map/trung-chau/choi/` |
 | `di-map/` | Đứng, đi, chạy tay không trên map của cả 25 bộ áo, mỗi áo một người mặc thử, cùng khung với `dong-tac/`. Số khung và tốc độ ghi ở `di-map.json`; hướng trái là lật của hướng ngang |
 | `npc/` | 10 NPC tông môn và phường thị, 6 nhân vật cốt truyện chương 1 (Khương Bách Niên có thêm ba mức tóc đen dần `-1`, `-2`, `-3`): dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
 | `duong-khang/` | Đương Khang đứng và đi ba hướng: bản `to` khung 320 x 288, chân ở (160, 240); bản `nho` đi theo người chơi khung 160 x 144, chân ở (80, 120); `tranh.webp` cho màn hội thoại. Số khung, tốc độ ở `duong-khang.json` |
@@ -53,7 +54,7 @@ python3 npc_truyen.py <thư mục>                 # thêm nhân vật cốt tru
 python3 duong_khang.py <thư mục>                # duong-khang/
 python3 npc_danh.py <thư mục>                   # npc-danh/
 python3 quai.py <thư mục>                       # quai/ (heo vẽ ở heo_rung.py)
-python3 xuat_di.py <thư mục>                    # dữ liệu cho ghep-di.js, chạy khoảng 8 phút
+python3 xuat_di.py <thư mục>                    # tren-map/di/, chạy khoảng 9 phút
 node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp trong du-lieu/
 ```
 
@@ -69,9 +70,9 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - Đã duyệt: nét vẽ, các phần chọn, cả 25 bộ áo và 12 tộc nhìn từ mặt trước.
 - Đã duyệt: lưng, mặt ngang và dáng đi trên map của cả 25 bộ áo (`di-map/`, `anh/di-map-25-ao.png`). Ảnh mẫu chỉ có mặt trước, phần khuất được suy ra từ đó.
 - Đã duyệt: lưng và mặt ngang của 12 kiểu tóc cùng các tai, sừng còn lại (`ma-ve/toc_huong.py`, `anh/toc-tai-sung-ba-huong.jpg`). Giờ đủ 21 kiểu tóc và mọi tai, sừng. Trâm xương hợp với tóc có búi, cài lên tóc xoã thì màn Tạo nhân vật đã hạ thấp xuống, còn mã Python chưa.
-- Đã duyệt: hai hộ vệ áo đen, quản kho, sư huynh nội môn (thêm bản bạc tóc mai) và ba kiếm linh (`ma-ve/npc_thanh_son.py`, `anh/thanh-son-so-sanh.jpg`, `anh/thanh-son-ban-khac.jpg`). Động tác đánh ở `npc-danh/` (`anh/npc-danh.jpg`) chờ duyệt.
+- Đã duyệt: hai hộ vệ áo đen, quản kho, sư huynh nội môn (thêm bản bạc tóc mai) và ba kiếm linh (`ma-ve/npc_thanh_son.py`, `anh/thanh-son-so-sanh.jpg`, `anh/thanh-son-ban-khac.jpg`). Động tác đánh ở `npc-danh/` (`anh/npc-danh.jpg`), đã duyệt.
 - Chờ duyệt: Khương Bách Niên trẻ lại, người canh kho, vợ người gác cổng và bản bị già đi (`ma-ve/npc_ket.py`, `anh/ket-chuong-1-so-sanh.jpg`); bốn con quái (`anh/quai-trung-chau.jpg`). Lưng quái suy ra từ ảnh mẫu.
-- Chờ duyệt: nhân vật tự tạo đi trên map. `ma-ve/ghep-di.js` ghép các lớp do `xuat_di.py` xuất thành một ảnh 8 cột x 9 hàng (đứng, đi, chạy; mỗi động tác ba hàng xuong, ngang, len). Dữ liệu chưa đưa vào repo.
+- Đã duyệt: nhân vật tự tạo đi trên map (`tren-map/`). Áo Kiếm tông, Đan tông, Nho môn có thêm đủ động tác đánh, bốn hướng, đúng cách xếp của `chieu/nguoi/`. Ghép vào trang: chép `tren-map/` (trừ bản vá) và `du-lieu/ghep-day-du.js` vào `choi/tao/`, rồi chạy `patch -p1 < trang-map.patch` trong `choi/`.
 - Đã duyệt: 10 NPC trong `npc/`. Mới có đứng thở mặt trước, chưa có lưng, ngang và dáng đi.
 - Đã duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.

@@ -4,6 +4,7 @@ python3 xuat_di.py <thư mục> [vóc,vóc] [áo,áo]      (áo là - thì chỉ
   dau-<vóc>.json      tóc, mặt, tai, sừng nhìn từ trước, từ lưng, từ bên
   duoi-<vóc>-<đuôi>.json  đuôi, cánh, từng khung hình
   ao-<vóc>-<áo>.json  thân áo, từng khung hình
+  danh-<vóc>-<áo>.json  thân áo cầm vũ khí của Kiếm tông, Đan tông, Nho môn, đủ động tác đánh, bốn hướng (trai vẽ như quay phải, di.js lật lại)
 Vóc là giới-tuổi, thêm -cu cho Cự nhân. Đầu chỉ vẽ một lần rồi dời theo người; tóc bay thì di.js đẩy lệch từng hàng điểm."""
 import base64
 import json
@@ -15,13 +16,18 @@ import numpy as np
 import ao_huong
 import bang_chon as b
 import di_map
+import dongtac_huong
 import toc_huong
 import tuy_bien as tb
 import xuat_ghep as xg
+import xuat_huong
+import xuat_tuy_bien
 from pix import ramp
 
 HUONG = di_map.HUONG
 KHUNG = {h: [(k, i, q) for k, qs in di_map.bang(h).items() for i, q in enumerate(qs)] for h in HUONG}
+DT_DANH = ('dung', 'chay', 'danh1', 'danh2', 'danh3', 'dam', 'phep', 'tuyet', 'ne', 'do', 'trung')  # đúng thứ tự hàng của bộ chiêu
+VU_KHI = {'kiem-tong': 'kiem', 'dan-tong': 'truong', 'nho-mon': 'but'}
 GOC = {k: getattr(tb, k) for k in ('toc_sau', 'dau_day_du', 'duoi', 'canh_vu', 'mat_ngang', 'rau_ngang', 'toc_ngang')}
 CHAM = []
 TRONG = lambda *a, **k: None
@@ -79,6 +85,39 @@ def than_ao(a):
             else:
                 o[f'{h}/{k}{i}/0'] = cat(s.px)
     return f'ao-{voc}-{ao}', o
+
+
+def bang_danh(ao, h):
+    """Tư thế từng khung của động tác đánh, lấy từ bộ dong-tac/ đã duyệt."""
+    ten = xuat_tuy_bien.NGUOI[ao][1]
+    A = xuat_huong.ngang(ten) if h in ('ngang', 'trai') else dongtac_huong.tat_ca(ten, h == 'len')
+    return {k: A[k] for k in DT_DANH}
+
+
+def than_danh(a):
+    """Thân cầm vũ khí. Nhìn từ trước: lớp s là tay đưa ra sau lưng, 0 là thân, 1 là tay và vũ khí đè lên đầu tóc."""
+    voc, ao = a
+    dat_mau()
+    d, o, tach = nen(voc) | xg.AO_VE[ao] | dict(vu_khi=VU_KHI[ao]), {}, {}
+
+    def moc(s, ten):
+        tach[ten] = cat(s.px)
+        s.px[:] = 0
+    for k in GOC:
+        setattr(tb, k, TRONG)
+    for h in HUONG + ('trai',):
+        tb.toc_sau = (lambda s, d: moc(s, 's')) if h == 'xuong' else TRONG
+        tb.dau_day_du = (lambda s, *_: moc(s, '0')) if h == 'xuong' else TRONG
+        tb.toc_ngang = (lambda s, d, sau: None if sau else moc(s, '0')) if h in ('ngang', 'trai') else TRONG
+        for k, qs in bang_danh(ao, h).items():
+            for i, q in enumerate(qs):
+                tach.clear()
+                s = tb.ve_ngang(d, q, h == 'trai') if h in ('ngang', 'trai') else tb.ve(d, h == 'len', q)
+                tach['1' if tach else '0'] = cat(s.px)
+                for t, px in tach.items():
+                    if px[..., 3].any():
+                        o[f'{h}/{k}{i}/{t}'] = px
+    return f'danh-{voc}-{ao}', o
 
 
 def duoi_canh(a):
@@ -211,6 +250,14 @@ def bang_khung():
     return {h: {k: [[q.get('bob', 0), round(q.get('lean', 0) * 1.2 * (1.1 if h == 'ngang' else 1), 3), round(q.get('sway', 0) * 1.2, 3), int(bool(q.get('blink')))] for q in qs] for k, qs in di_map.bang(h).items()} for h in HUONG}
 
 
+def khung_danh():
+    """Như bang_khung, thêm góc nghiêng cả người quanh điểm (49, 118): độ, ngang, dọc."""
+    def so(q, h):
+        xf = q.get('xf') or (0, 0, 0)
+        return [q.get('bob', 0), round(q.get('lean', 0) * 1.2 * (1.1 if h in ('ngang', 'trai') else 1), 3), round(q.get('sway', 0) * 1.2, 3), int(bool(q.get('blink'))), *(round(v, 3) for v in xf[:3])]
+    return dict(thu_tu=DT_DANH, tam=[49 + tb.OX, 118 + tb.OY], khung={ao: {h: {k: [so(q, h) for q in qs] for k, qs in bang_danh(ao, h).items()} for h in HUONG + ('trai',)} for ao in VU_KHI})
+
+
 if __name__ == '__main__':
     R = Path(sys.argv[1])
     R.mkdir(parents=True, exist_ok=True)
@@ -220,6 +267,7 @@ if __name__ == '__main__':
     J = dict(khung_hinh=[tb.W, tb.H], chan=[104, 144], vien=tb.OUT, khong_mai=b.KHONG_MAI, da={k: hexm(tb.DA[k]) + [xg.VIEN_DA.get(k, tb.VIEN_DA)] for k, _ in b.DA}, toc={k: hexm(tb.TOC[k]) for k, _ in b.TOC_MAU},
              dau_da=[*xg.DA_DEM, xg.VIEN_DEM], dau_toc=xg.TOC_DEM, dau_mat=xg.DAU_MAT, dau_may=xg.DAU_MAY, fps=di_map.FPS, khung=bang_khung(), dau={v: [round(120 + (54 - 120) * nen(v)['dang'][2] + (46 - 54) * nen(v)['dang'][3] + nen(v)['dang'][4] + tb.OY, 2), round(nen(v)['dang'][3], 3)] for v in VOC})
     (R / 'chung.json').write_text(json.dumps(J, separators=(',', ':')))
+    (R / 'chung-danh.json').write_text(json.dumps(khung_danh(), separators=(',', ':')))
     with Pool(4) as p:
-        for r in p.imap_unordered(viec, [(than_ao, (v, a)) for v in VOC for a in AO] + [(duoi_canh, (v, k)) for v in VOC for k, *_ in b.SAU_NGUOI[1:]] + [(dau, v) for v in VOC], chunksize=1):
+        for r in p.imap_unordered(viec, [(than_danh, (v, a)) for v in VOC for a in AO if a in VU_KHI] + [(than_ao, (v, a)) for v in VOC for a in AO] + [(duoi_canh, (v, k)) for v in VOC for k, *_ in b.SAU_NGUOI[1:]] + [(dau, v) for v in VOC], chunksize=1):
             print(*r, flush=True)

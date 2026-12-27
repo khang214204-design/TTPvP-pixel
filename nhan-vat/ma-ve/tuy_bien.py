@@ -1414,8 +1414,9 @@ def toc_ngang(s, d, sau_lung):
         s.dots([(41, 29)], '#f4d983')
 
 
-def ve_ngang(d, q):
-    """Hướng ngang; q: tư thế như trong nhanvat (near, far, nel, fel, feet, ang...)."""
+def ve_ngang(d, q, trai=False):
+    """Hướng ngang; q: tư thế như trong nhanvat (near, far, nel, fel, feet, ang...).
+    trai: vẽ cho hướng quay trái. Hình vẫn quay phải, nhưng vũ khí nằm ở cánh tay phía xa, sau thân; lật hình lại thì vũ khí vẫn ở tay phải."""
     if d['ao'] in ('long', 'vu', 'cu'):
         import ba_toc
         d = ba_toc.do_ngang(d)
@@ -1428,6 +1429,11 @@ def ve_ngang(d, q):
     b, L, near, far, feet, hem = p['bob'], p['lean'], p['near'], p['far'], p['feet'], p['hem']
     C, T, U, G = P5[d['phai']]
     da, vo, nu = DA[d.get('da', 'trang')], d['ao'] == 'vo', d['gioi'] == 'nu'
+    r1, r2, tua, ro = (5, 4, G, 0) if vo else (6.4, 6.6, d.get('mep_tay', T), 5)
+    if trai:  # đổi vai hai tay: tay xa cầm vũ khí theo thế của tay gần, tay gần để trống theo thế của tay xa
+        k = 11 * max(.35, min(1, 1 - (near[0] - 48) / 40))
+        cam, khuyu = (near[0] + k, near[1] - 2), p['nel'] and (p['nel'][0] + 12, p['nel'][1] - 1)
+        near, far, p['nel'], p['fel'] = (far[0] - 12, far[1] + 2), (50 + L, 74 + b), p['fel'] and (p['fel'][0] - 12, p['fel'][1] + 1), (52 + L, 66 + b)
 
     def dau(sau_lung):
         s.dau, s.bob, s.lean = True, b, L * 1.1
@@ -1446,6 +1452,12 @@ def ve_ngang(d, q):
             ao_phai.rieng('ngang_dau', s, d)
         s.dau, s.bob, s.lean = False, 0, 0
     nam = lambda h, r=3.3: s.part(s.ell(*h, r, r), da, OUT, base=.7, round_=1.4)
+
+    def cam_vu_khi(h):
+        s.neo, s.lat = h, -1 if -120 < p['ang'] < -60 else 1
+        VU[d['vu_khi']](s, *h, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
+        ghi_mui(s, d, *h, p['ang'], 1)
+        s.neo = None
     mau, canh = d['phai'] in ao_phai.MAU, d.get('sau_nguoi') == 'canh-vu'  # áo vẽ theo ảnh; có cánh
     Ct = d.get('mau_tay', C)
     s.vay_canh = p.get('canh', 0)
@@ -1460,6 +1472,11 @@ def ve_ngang(d, q):
         duoi(s, d, True, -p.get('canh', 0), -3)
         s.bob = s.lean = 0
     s.chan_ngang = feet
+    if trai:
+        cam_vu_khi(cam)
+        sh = (56 + L, 60 + b)
+        sleeve(s, sh, khuyu or lerp(sh, (cam[0] - 4, cam[1] + 3), .5), (cam[0] - 2.3, cam[1] + .5), 4.4, r1 * .92, r2 * .92, C[:4], OUT, tua, ro)
+        nam(cam)
     bao, to = None if d.get('khong_bao') else d.get('bao_tran', G), d.get('to', ao_huong.TO[d['gioi']])
     D = d.get('dai', G)
     tran = d.get('tay_tran')  # tay trần
@@ -1469,14 +1486,16 @@ def ve_ngang(d, q):
             tay = lambda sh, el, h: ao_huong.canh_tran(s, sh, el, h, to * .92, da[:3], bao)
         n2.ao(s, b, L, hem, p['sway'], feet, near, far, p['nel'], p['fel'], C, T if d['ao'] != 'ca-sa' else C[:3], U, D if len(D) > 3 else np.vstack([D, D[-1:]]), None if d.get('khong_that') else T, '#%02x%02x%02x' % tuple(int(v) for v in G[0]), G,
               ke='#%02x%02x%02x' % tuple(int(v) for v in (G[-1] if d['ao'] != 'ca-sa' else C[1])), da=da, lot=C[:3] if d.get('ta_lien') or d['ao'] == 'ca-sa' else d.get('mau_ta'), co=d.get('mau_co'), rach=d.get('rach', False), tay=tay, cao=8 if d['ao'] == 'vay' else 0)
-        nam(far)
+        if not trai:
+            nam(far)
     else:
         sh = (57 + L, 60 + b)
         if tran:
             ao_huong.canh_tran(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), far, to * .92, da[:3], bao)
         else:
             sleeve(s, sh, p['fel'] or lerp(sh, (far[0] - 4, far[1] + 4), .5), (far[0] - 3.3, far[1] + .3), 4, 4.2, 3.6, Ct[:4], OUT, G, 0)
-        nam(far)
+        if not trai:
+            nam(far)
         if p.get('quy'):
             quy_ngang(s, d.get('quan', U), G, b, L)
         for i, (x, y, tt) in enumerate(((54 + feet[2], feet[3], .42), (47 + feet[0], feet[1], .56)) if not p.get('quy') else ()):
@@ -1530,13 +1549,9 @@ def ve_ngang(d, q):
         canh_vu(s, ben=(-1,), dat=lambda a, y: (46 + L - a * .82, y + b))
         dau(True)
     dau(False)
-    if d.get('vu_khi') and p.get('co_vk', True):
-        s.neo, s.lat = near, -1 if -120 < p['ang'] < -60 else 1
-        VU[d['vu_khi']](s, *near, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
-        ghi_mui(s, d, *near, p['ang'], 1)
-        s.neo = None
+    if d.get('vu_khi') and p.get('co_vk', True) and not trai:
+        cam_vu_khi(near)
     sh = (44 + L, 59.5 + b)
-    r1, r2, tua, ro = (5, 4, G, 0) if vo else (6.4, 6.6, d.get('mep_tay', T), 5)
     el = p['nel'] or (40 + L * .5, 71 + b)
     ha = (near[0] - (2.3 if near[0] > 44 else -1), near[1] + .5)
     if tran or d['ao'] == 'ca-sa' and not nu:

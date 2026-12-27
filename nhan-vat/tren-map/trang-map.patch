@@ -1,0 +1,88 @@
+diff -ru A/choi/chieu/choi-chieu.js B/choi/chieu/choi-chieu.js
+--- A/choi/chieu/choi-chieu.js	2026-12-27 00:35:41.239803018 +0000
++++ B/choi/chieu/choi-chieu.js	2026-12-27 00:35:41.241375569 +0000
+@@ -18,7 +18,9 @@
+     if (!san || n.tat || !HINH[phai]) return veCu(q, x, y); if (n.an) return; const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
+     if (n.vien) veHinh(q, x, y, h, lat, dt, i, n.vien); veHinh(q, x, y, h, lat, dt, i);
+   };
+-  const moPhai = async p => { if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); } };
++  const moPhai = async p => {
++    const rieng = await window.Tao?.hinhDanh(p).catch(e => console.error(e)); if (rieng) { for (const k of Object.keys(BC?.PHAI || {})) if (k !== p) delete HINH[k]; HINH[p] = rieng; return; } // người tự tạo: chỉ giữ hình của phái đang dùng
++    if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); } };
+ 
+   // ---------------------------------------------------------------- hình nộm rơm
+   const NOMC = {};
+@@ -127,6 +129,7 @@
+   let tg = 0, px = 0, py = 0;
+   return {
+     n, tung, ne, do: doDon, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
++    napHinh: moPhai, // đổi nét mặt, tóc mà vẫn phái cũ thì gọi lại
+     async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
+     vaoCanh({ hinhNom: ds = [], chan }) { chanMap = chan; NOM = ds.map(DICH); BC?.xoa(); n.dt = n.vien = null; n.khoa = n.do = n.an = false; },
+     tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
+diff -ru A/choi/chung.js B/choi/chung.js
+--- A/choi/chung.js	2026-12-27 00:35:41.233732721 +0000
++++ B/choi/chung.js	2026-12-27 00:35:41.235279425 +0000
+@@ -9,8 +9,8 @@
+   const ng = { x: 0, y: 0, h: 'xuong', lat: false, chay: false, t: 0 };
+   async function anh(duong) { if (!HINH[duong]) HINH[duong] = (async () => { const i = new Image(); i.src = duong; await i.decode(); return i; })(); return HINH[duong]; }
+   // Áo của nhân vật: mỗi bộ một tấm 8 cột, 9 hàng (đứng, đi, chạy; mỗi dáng ba hướng xuống, ngang, lên), khung 208x176, chân ở (104, 144).
+-  const AO = [['tho-ngan', 'Vải thô ngắn'], ['tho-dai', 'Vải thô dài'], ['kiem-tong', 'Kiếm tông'], ['dao-mon', 'Đạo môn'], ['phat-mon', 'Phật môn'], ['nho-mon', 'Nho môn'], ['dan-tong', 'Đan tông'], ['khi-tong', 'Khí tông'], ['am-luat', 'Âm luật môn'], ['hop-hoan', 'Hợp Hoan tông'], ['huyet-sat', 'Huyết sát tông'], ['tran-tong', 'Trận tông'], ['ngu-thu', 'Ngự thú tông'], ['quy-tong', 'Quỷ tông'], ['ngu-doc', 'Ngũ độc môn'], ['khoi-loi', 'Khôi lỗi môn'], ['sat-thu', 'Sát thủ lâu'], ['thuong-hoi', 'Thương hội'], ['long', 'Áo Long tộc'], ['vu', 'Áo Vu tộc'], ['cu', 'Áo Cự nhân'], ['yeu', 'Áo Yêu tộc'], ['vu-toc', 'Áo Vũ tộc'], ['quy', 'Áo Quỷ tộc'], ['ban-yeu', 'Áo Bán yêu']], DANG = { dung: [0, 6], di: [3, 8], chay: [6, 8] }, HUONG = { xuong: 0, ngang: 1, len: 2 }; let tamAo;
+-  async function mac(ma) { const im = await anh(`nguoi/ao/${ma}.webp`); tamAo = im; ng.ao = ma; }
++  const AO = [['tho-ngan', 'Vải thô ngắn'], ['tho-dai', 'Vải thô dài'], ['kiem-tong', 'Kiếm tông'], ['dao-mon', 'Đạo môn'], ['phat-mon', 'Phật môn'], ['nho-mon', 'Nho môn'], ['dan-tong', 'Đan tông'], ['khi-tong', 'Khí tông'], ['am-luat', 'Âm luật môn'], ['hop-hoan', 'Hợp Hoan tông'], ['huyet-sat', 'Huyết sát tông'], ['tran-tong', 'Trận tông'], ['ngu-thu', 'Ngự thú tông'], ['quy-tong', 'Quỷ tông'], ['ngu-doc', 'Ngũ độc môn'], ['khoi-loi', 'Khôi lỗi môn'], ['sat-thu', 'Sát thủ lâu'], ['thuong-hoi', 'Thương hội'], ['long', 'Áo Long tộc'], ['vu', 'Áo Vu tộc'], ['cu', 'Áo Cự nhân'], ['yeu', 'Áo Yêu tộc'], ['vu-toc', 'Áo Vũ tộc'], ['quy', 'Áo Quỷ tộc'], ['ban-yeu', 'Áo Bán yêu']], DANG = { dung: [0, 6], di: [3, 8], chay: [6, 8] }, HUONG = { xuong: 0, ngang: 1, len: 2 }; let tamAo, luotMac = 0;
++  async function mac(ma) { const l = ++luotMac, im = await window.Tao?.hinhDi(ma).catch(e => console.error(e)) || await anh(`nguoi/ao/${ma}.webp`); if (l !== luotMac) return; tamAo = im; ng.ao = ma; } // người tự tạo (tao/); ghép lỗi thì dùng người mẫu
+   function veNguoi(q, x = Math.round(ng.x), y = Math.round(ng.y)) { const [hang, n] = DANG[ng.chay ? (ng.cham ? 'di' : 'chay') : 'dung'], i = Math.floor(ng.t) % n; q.save(); q.translate(x, y); if (ng.lat) q.scale(-1, 1); q.drawImage(tamAo, i * 208, (hang + HUONG[ng.h]) * 176, 208, 176, -104, -144, 208, 176); q.restore(); }
+   const nhay = (tg, lua, p) => it ? 1 : lua ? .86 + .14 * Math.sin(tg * 9 + p) * Math.sin(tg * 5.3 + p) : .96 + .04 * Math.sin(tg * 2 + p);
+   let tre = 0;
+diff -ru A/choi/di.js B/choi/di.js
+--- A/choi/di.js	2026-12-27 00:35:41.236698904 +0000
++++ B/choi/di.js	2026-12-27 00:35:41.238208676 +0000
+@@ -65,15 +65,15 @@
+   if (dangQua) return; dangQua = true; $('toi').classList.add('hien'); await new Promise(r => setTimeout(r, 240));
+   await sangCanh(canh, den ? { x: den[0], y: den[1], huong } : null); $('toi').classList.remove('hien'); dangQua = false;
+ }
+-async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] === ma)), [m, ten] = Chung.AO[i]; await Chung.mac(m); if (ng.ao !== m) return; const coChieu = !!window.Chieu?.BC.PHAI[m]; window.Chieu?.tat(!coChieu); if (coChieu && Chieu.phai !== m) await Chieu.doi(m, true); if (ng.ao !== m) return; $('ao').textContent = 'Áo: ' + ten; Chung.anh(`nguoi/ao/${Chung.AO[(i + 1) % Chung.AO.length][0]}.webp`); } // nạp sẵn bộ kế tiếp
++async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] === ma)), [m, ten] = Chung.AO[i]; await Chung.mac(m); if (ng.ao !== m) return; const coChieu = !!window.Chieu?.BC.PHAI[m]; window.Chieu?.tat(!coChieu); if (coChieu) await (Chieu.phai !== m ? Chieu.doi(m, true) : Chieu.napHinh(m)); if (ng.ao !== m) return; $('ao').textContent = 'Áo: ' + ten; if (!window.Tao) Chung.anh(`nguoi/ao/${Chung.AO[(i + 1) % Chung.AO.length][0]}.webp`); } // nạp sẵn bộ kế tiếp
+ addEventListener('doiphai', e => { if (ng.ao !== e.detail) macAo(e.detail).catch(console.error); }); // áo và bộ chiêu luôn cùng một phái; áo chưa có chiêu thì ẩn nút chiêu
+ $('ao').onclick = () => macAo(Chung.AO[(Chung.AO.findIndex(a => a[0] === ng.ao) + 1) % Chung.AO.length][0]).catch(console.error);
+ $('khu').onclick = () => qua({ canh: S.sang });
+ $('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong').catch(console.error); qua({ canh: 'lang', den: CANH.lang.sanTap, huong: 'len' }); }; // tới thẳng chỗ hình nộm, mặc sẵn áo có bộ chiêu
+ const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
+ async function mo(luu) {
+-  if (luu.h >= 0) Buoi.h = luu.h; await window.Chieu?.mo('chieu/'); await macAo(luu.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'lang', luu); ngang.khi = doCo; doCo();
+-  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao }));
++  if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'lang', luu); ngang.khi = doCo; doCo();
++  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay() }));
+   window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
+ }
+ const bat = d => mo(d || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);
+diff -ru A/choi/index.html B/choi/index.html
+--- A/choi/index.html	2026-12-27 00:35:41.230453244 +0000
++++ B/choi/index.html	2026-12-27 00:35:41.231903330 +0000
+@@ -8,6 +8,7 @@
+ <link rel="stylesheet" href="kieu.css">
+ <link rel="stylesheet" href="chieu/chieu.css">
+ <link rel="stylesheet" href="nut-map.css">
++<link rel="stylesheet" href="tao/tao.css">
+ </head>
+ <body>
+ <div id="khung">
+@@ -15,7 +16,7 @@
+   <div id="nut" hidden>
+     <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
+     <div id="buoi" role="group" aria-label="Chuyển buổi"></div>
+-    <div class="hang"><button id="ao">Đổi áo</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
++    <div class="hang"><button id="tao">Tạo nhân vật</button><button id="ao">Đổi áo</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
+   </div>
+   <p id="noi" aria-live="polite"></p>
+   <div id="can" hidden><i></i></div>
+@@ -26,6 +27,9 @@
+ <script src="ngang.js"></script>
+ <script src="buoi.js"></script>
+ <script src="chung.js"></script>
++<script src="tao/ghep-day-du.js"></script>
++<script src="tao/ghep-di.js"></script>
++<script src="tao/tao.js"></script>
+ <script src="chieu/bo-chieu.js"></script>
+ <script src="chieu/choi-chieu.js"></script>
+ <script src="canh.js"></script>
