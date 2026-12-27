@@ -513,7 +513,7 @@ window.taoBoChieu = ({ K = .5, kiem, chan = () => false, dich = () => [] } = {})
     if (n.nhanhT > 0 && (n.nhanhT -= dt) <= 0) n.nhanh = 1; if (n.nhanhT > 0 && n.chay) { moAnh({ n }, '#ffd45a'); if (Math.random() < dt * 20) bui(n.x, n.y / K, rand(0, 6.28), rand(20, 60), rand(6, 9), .4); } }
 
   return {
-    PHAI, THUONG, NE, K, O, tung, ne, do: doDon, danhNguoi, NHIP, conHoi, lai, buoc, buocNguoi, quang, anhMo, MAUDT,
+    PHAI, THUONG, NE, K, O, tung, ne, do: doDon, danhNguoi, NHIP, bao, lac, bui: (x, y, a, v) => bui(x, y / K, a, v, rand(8, 14), .45), conHoi, lai, buoc, buocNguoi, quang, anhMo, MAUDT,
     veDat(q) { g = q; for (const v of dau) veDau(v); for (const s of CH) s.m0?.dat?.(s); },
     vatDung() { const ds = []; for (const s of CH) s.m0?.dung?.(s, ds); if (dangDo) { const n = dangDo; ds.push({ y: n.y - 1, ve: () => veDo(n, false) }, { y: n.y + 1, ve: () => veDo(n, true) }); } for (const p of hat) if (p.loai === 'bui' || p.loai === 'khoi' || p.loai === 'da' || p.loai === 'muc') ds.push({ y: p.z * K + (p.loai === 'bui' ? 3 : 0), ve: () => veHat(p) }); for (const v of ds) { const f = v.ve; v.ve = q => { g = q; f(); }; } return ds; },
     veSang(q) { g = q; vePhun(); for (const p of hat) veHatSang(p); for (const s of CH) s.m0?.sang?.(s); for (const s of CH) if (s.phu && s.r) sao(s.x, s.y, s.r, s.t / .13, s.cs); for (const c of so) { const k = c.t < .08 ? 1.25 : 1; chu(c.s, c.x, c.y - ez(c.t / .5) * 22, c.mau, tron(c.co * k), kep((1.1 - c.t) * 4, 0, 1)); } },

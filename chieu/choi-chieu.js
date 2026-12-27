@@ -56,7 +56,7 @@ window.Chieu = (() => {
     if (d.quet > 0 && !sau) { q.fillStyle = '#ffffff'; for (let i = 0; i < 60; i++) { const b = a - i / 60 * 2.2; q.globalAlpha = .5 * (1 - i / 60) * d.hien; for (const s of [0, PI]) q.fillRect(Math.round(d.x + Math.cos(b + s) * 80) - 2, Math.round(y0 + Math.sin(b + s) * 80 * K) - 2, 5, 4); } } q.globalAlpha = 1;
   }
   function veNhip(g) { // thanh nhịp trên đầu: vạch trắng vào ô vàng thì bấm Đỡ là phản đòn
-    const d = NOM.find(d => d.don && !d.don.pha && trongDon(d, ng.x, ng.y)); if (!d || n.khoa && !n.do) return; const { t, doi } = d.don, W = 76, x = Math.round(ng.x - W / 2), y = Math.round(ng.y - 132), v = BC.NHIP / doi * W; g.globalAlpha = 1; g.fillStyle = '#0b1020'; g.fillRect(x - 3, y - 3, W + 6, 14); g.fillStyle = '#4a3a20'; g.fillRect(x, y, W, 8); g.fillStyle = '#ffc94a'; g.fillRect(Math.round(x + W - v), y, Math.round(v), 8); g.fillStyle = '#ffffff'; g.fillRect(Math.round(x + W * Math.min(1, t / doi)) - 2, y - 4, 4, 16);
+    const d = NOM.find(d => d.don && !d.don.pha && (d.rieng ? d.trongDon(ng.x, ng.y) : trongDon(d, ng.x, ng.y))); if (!d || n.khoa && !n.do) return; const { t, doi } = d.don, W = 76, x = Math.round(ng.x - W / 2), y = Math.round(ng.y - 132), v = BC.NHIP / doi * W; g.globalAlpha = 1; g.fillStyle = '#0b1020'; g.fillRect(x - 3, y - 3, W + 6, 14); g.fillStyle = '#4a3a20'; g.fillRect(x, y, W, 8); g.fillStyle = '#ffc94a'; g.fillRect(Math.round(x + W - v), y, Math.round(v), 8); g.fillStyle = '#ffffff'; g.fillRect(Math.round(x + W * Math.min(1, t / doi)) - 2, y - 4, 4, 16);
   }
   const DICH = (d, i, ds) => ({ gay: i === ds.length - 1, don: null, quet: 0, nghi: 1.2, luot: 0, choang: 0, cham: 0, x: d[0], y: d[1], x0: d[0], y0: d[1], vx: 0, vz: 0, ng: 0, vng: 0, nhay: 0, yen: 9, hien: 1, chay: 0, khoa: 0, cam: 0,
     trung(t) { if (t.chay) { this.chay = Math.max(this.chay, t.chay); return; } if (t.khoa) { this.khoa = t.khoa; return; } this.nhay = .1; this.yen = 0; this.vx = Math.cos(t.goc) * t.day * 9; this.vz = Math.sin(t.goc) * t.day * 9; this.vng += (Math.cos(t.goc) >= 0 ? 1 : -1) * (t.nga ? 15 : 5 + Math.min(5, t.st / 30)); } });
@@ -128,21 +128,21 @@ window.Chieu = (() => {
   return {
     n, tung, ne, do: doDon, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
     async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
-    vaoCanh({ hinhNom: ds = [], chan }) { chanMap = chan; NOM = ds.map(DICH); BC?.xoa(); n.dt = n.vien = null; n.khoa = n.do = n.an = false; },
+    vaoCanh({ hinhNom: ds = [], quai = [], chan }) { chanMap = chan; NOM = ds.map(DICH); n.kiet = 0; if (window.Quai) { const lo = quai.filter(q => Quai.LOAI[q[0]]).map(q => Quai.tao(q, { BC, n, ng, chan, dan: () => NOM })); NOM.push(...lo); } BC?.xoa(); n.dt = n.vien = null; n.khoa = n.do = n.an = false; },
     tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
-    chan: (x, y) => san && (NOM.some(d => d.hien > .5 && vuong(x, y, d.x, d.y, 30, 13)) || BC.rao().some(([a, b, c, d]) => vuong(x, y, a, b, c + 13, d + 6))),
+    chan: (x, y) => san && (NOM.some(d => d.hien > .5 && !(d.tt === 'lao') && vuong(x, y, d.x, d.y, d.than || 30, 13)) || BC.rao().some(([a, b, c, d]) => vuong(x, y, a, b, c + 13, d + 6))),
     buoc(dt) {
       if (!san) return; tg += dt; if (giuDo && !n.do && !n.khoa) BC.do(n, true, true); if (n.khoa || n.do) { const a = n.do ? huongCan() : null; if (a !== null) n.goc = a; ng.chay = false; [ng.h, ng.lat] = huong(n.goc); } else { const dx = ng.x - px, dy = ng.y - py; if (ng.chay && Math.hypot(dx, dy) > .2 && Math.hypot(dx, dy) < 40) n.goc = Math.atan2(dy / K, dx); }
-      px = ng.x; py = ng.y; n.chay = ng.chay; for (const d of NOM) buocNom(d, dt); BC.buocNguoi(n, dt); BC.buoc(dt); ghiNut(dt);
+      px = ng.x; py = ng.y; n.chay = ng.chay; for (const d of NOM) d.rieng ? d.buoc(dt) : buocNom(d, dt); if (n.kiet > 0) n.kiet -= dt; else if (n.mau <= 1 && NOM.some(d => d.rieng)) { n.kiet = 6; n.mau = 30; noi('Bạn kiệt sức. Quái bỏ đi, nghỉ một lát rồi đánh tiếp', 5); } BC.buocNguoi(n, dt); BC.buoc(dt); ghiNut(dt);
     },
-    veDat(g) { if (!san) return; g.fillStyle = '#241c34'; for (const d of NOM) { g.globalAlpha = .34 * d.hien; g.beginPath(); g.ellipse(d.x - 3, d.y, 30, 11, 0, 0, 7); g.fill(); } g.globalAlpha = 1; for (const d of NOM) veDon(g, d); BC.veDat(g); if (cam?.keo && !cam.huy) { const [a, p] = theoKeo(cam.k, cam.dx, cam.dy); BC.veNgam(g, cuaPhai()[cam.k], n, a, p); } g.globalAlpha = 1; },
+    veDat(g) { if (!san) return; g.fillStyle = '#241c34'; for (const d of NOM) if (!d.rieng) { g.globalAlpha = .34 * d.hien; g.beginPath(); g.ellipse(d.x - 3, d.y, 30, 11, 0, 0, 7); g.fill(); } g.globalAlpha = 1; for (const d of NOM) d.rieng ? d.veDat(g) : veDon(g, d); BC.veDat(g); if (cam?.keo && !cam.huy) { const [a, p] = theoKeo(cam.k, cam.dx, cam.dy); BC.veNgam(g, cuaPhai()[cam.k], n, a, p); } g.globalAlpha = 1; },
     vatDung() { // vật đứng, trả về đúng dạng canh.js đang xếp hàng: c là hàng chân
       if (!san) return []; const ds = BC.vatDung().map(v => ({ c: v.y, x: v.che?.[0], y: v.che?.[1], rong: v.che?.[2] || 0, cao: v.che?.[3] || 0, tuVe: v.ve }));
       for (const a of BC.anhMo) ds.push({ c: a.y - 1, rong: 0, tuVe(q) { const [h, lat] = huong(a.n.goc); veHinh(q, Math.round(a.x), Math.round(a.y), h, lat, a.n.dt || 'chay', a.n.dt ? a.n.i : ng.t % 8, a.mau, .5 * (1 - a.t / a.doi)); } });
-      for (const d of NOM) ds.push({ c: d.y, x: d.x - 50, y: d.y - 108, rong: 100, cao: 112, tuVe: q => veNom(q, d, tg) }); return ds;
+      for (const d of NOM) if (d.rieng) { ds.push({ c: d.y, x: d.x - 60, y: d.y - 100, rong: 120, cao: 104, loi: d.hien ? [d.x, d.y, d.ma === 'heo-lon' ? 110 : 80, d.dt === 'di'] : null, tuVe: q => d.ve(q, tg) }); } else ds.push({ c: d.y, x: d.x - 50, y: d.y - 108, rong: 100, cao: 112, tuVe: q => veNom(q, d, tg) }); return ds;
     },
     veDen(q, z, cx, cy) { if (!san) return; const t = BC.toi(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; if (t > 0) { q.globalAlpha = t; q.fillStyle = '#1a1838'; q.fillRect(0, 0, q.canvas.width, q.canvas.height); q.globalAlpha = 1; } for (const [x, y, r, m, a] of BC.den()) BC.quang(q, (x - cx) * z / 4, (y - cy) * z / 4, r * z / 4, m, a * .8); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; },
-    veSang(g) { if (san) { BC.veSang(g); veNhip(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; } },
+    veSang(g) { if (san) { for (const d of NOM) d.veTren?.(g, tg); BC.veSang(g); veNhip(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; } },
     rung: () => san ? BC.rung() : [0, 0],
   };
 })();
