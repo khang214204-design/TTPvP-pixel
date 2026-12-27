@@ -1,0 +1,222 @@
+{
+  "elements": [
+    {
+      "id": "kim",
+      "name": "Kim",
+      "category": "ngu_hanh",
+      "colorHex": "#e2b84a",
+      "paletteId": "thanh_nguyen",
+      "statusId": "armor_break",
+      "statusName": "Phá Giáp",
+      "statusFxId": "impacts/crit-hit",
+      "desc": "Sắc bén, xuyên giáp và kiếm khí bạo kích.",
+      "bonusDesc": "Khắc Mộc (+25% ST), Sinh Thủy (+20% hồi Linh Lực)."
+    },
+    {
+      "id": "moc",
+      "name": "Mộc",
+      "category": "ngu_hanh",
+      "colorHex": "#4ade80",
+      "paletteId": "van_doc",
+      "statusId": "poisoned",
+      "statusName": "Trúng Độc",
+      "statusFxId": "status/poisoned",
+      "desc": "Sinh cơ dồi dào, trói buộc dây leo và kịch độc tích tầng.",
+      "bonusDesc": "Khắc Thổ (+25% ST), Sinh Hỏa (+20% hồi Linh Lực)."
+    },
+    {
+      "id": "thuy",
+      "name": "Thủy",
+      "category": "ngu_hanh",
+      "colorHex": "#38bdf8",
+      "paletteId": "han_bang",
+      "statusId": "slowed",
+      "statusName": "Ẩm Ướt / Chậm",
+      "statusFxId": "status/slowed",
+      "desc": "Nhu hòa mà bền bỉ, làm chậm mục tiêu và dẫn truyền Băng/Lôi.",
+      "bonusDesc": "Khắc Hỏa (+25% ST), Sinh Mộc (+20% hồi Linh Lực)."
+    },
+    {
+      "id": "hoa",
+      "name": "Hỏa",
+      "category": "ngu_hanh",
+      "colorHex": "#f97316",
+      "paletteId": "tam_muoi_hoa",
+      "statusId": "burning",
+      "statusName": "Thiêu Đốt",
+      "statusFxId": "status/burning",
+      "desc": "Cuồng bạo thiêu đốt liên tục, bạo phát sát thương diện rộng.",
+      "bonusDesc": "Khắc Kim (+25% ST), Sinh Thổ (+20% hồi Linh Lực)."
+    },
+    {
+      "id": "tho",
+      "name": "Thổ",
+      "category": "ngu_hanh",
+      "colorHex": "#ca8a04",
+      "paletteId": "phat_quang",
+      "statusId": "petrified",
+      "statusName": "Hóa Đá / Trọng Áp",
+      "statusFxId": "status/petrified",
+      "desc": "Hậu trọng vững chãi, tạo khiên hộ thể, trấn áp và phá băng.",
+      "bonusDesc": "Khắc Thủy (+25% ST), Sinh Kim (+20% hồi Linh Lực)."
+    },
+    {
+      "id": "loi",
+      "name": "Lôi",
+      "category": "di_linh_can",
+      "colorHex": "#a855f7",
+      "paletteId": "tu_tieu_loi",
+      "statusId": "electrified",
+      "statusName": "Tê Liệt",
+      "statusFxId": "lightning/electrified",
+      "desc": "Dị Linh Căn tối cường công phạt: tê liệt, cắt chiêu và phá khiên.",
+      "bonusDesc": "Khắc chế Ma Tu & Khiên, kích hoạt Lôi Kiếm Chấn & Cảm Điện Lan."
+    },
+    {
+      "id": "bang",
+      "name": "Băng",
+      "category": "di_linh_can",
+      "colorHex": "#67e8f9",
+      "paletteId": "han_bang",
+      "statusId": "frozen",
+      "statusName": "Đóng Băng",
+      "statusFxId": "status/frozen",
+      "desc": "Dị Linh Căn cực hàn: đóng băng khống chế cứng và làm giòn mục tiêu.",
+      "bonusDesc": "Phối Thủy đóng băng cực hạn, phối Thổ gây Vỡ Băng sát thương % HP."
+    },
+    {
+      "id": "phong",
+      "name": "Phong",
+      "category": "di_linh_can",
+      "colorHex": "#2dd4bf",
+      "paletteId": "thanh_lien_hoa",
+      "statusId": "haste",
+      "statusName": "Phong Tốc",
+      "statusFxId": "status/haste",
+      "desc": "Dị Linh Căn cực tốc: tăng tốc độ đánh, độn tẩu và khuếch tán nguyên tố.",
+      "bonusDesc": "Phối Hỏa tạo Hỏa Long Quyển khuếch đại phạm vi sát thương."
+    },
+    {
+      "id": "am_huyet",
+      "name": "Ám / Huyết Ma",
+      "category": "di_linh_can",
+      "colorHex": "#f43f5e",
+      "paletteId": "huyet_ma",
+      "statusId": "cursed",
+      "statusName": "Nguyền Rủa / Huyết Sát",
+      "statusFxId": "status/cursed",
+      "desc": "Dị Linh Căn Ma Đạo: hút máu, chảy máu, khắc chế hồi phục và xuyên kháng.",
+      "bonusDesc": "Bỏ qua một phần kháng Ngũ Hành nhưng bị Quang / Phật khắc chế nặng."
+    },
+    {
+      "id": "quang_phat",
+      "name": "Quang / Phật",
+      "category": "di_linh_can",
+      "colorHex": "#facc15",
+      "paletteId": "phat_quang",
+      "statusId": "blessing",
+      "statusName": "Thánh Quang Thanh Tẩy",
+      "statusFxId": "holy/blessing",
+      "desc": "Dị Linh Căn Chính Đạo: thanh tẩy tà khí, phản đòn và phục ma.",
+      "bonusDesc": "Gây +35% sát thương lên Ma/Quỷ/Ám Huyết, giải trừ Nguyền Rủa."
+    }
+  ],
+  "sheng": {
+    "kim": "thuy",
+    "thuy": "moc",
+    "moc": "hoa",
+    "hoa": "tho",
+    "tho": "kim"
+  },
+  "ke": {
+    "kim": "moc",
+    "moc": "tho",
+    "tho": "thuy",
+    "thuy": "hoa",
+    "hoa": "kim",
+    "loi": "am_huyet",
+    "quang_phat": "am_huyet"
+  },
+  "reactions": [
+    {
+      "id": "loi_kiem_chan",
+      "elements": ["kim", "loi"],
+      "name": "Lôi Kiếm Chấn",
+      "dmgBonus": 0.45,
+      "effect": "Tăng +40% tỷ lệ chí mạng, xuyên giáp và đánh tê liệt mục tiêu.",
+      "status": "electrified",
+      "vfxFxId": "lightning/thunderclap",
+      "paletteId": "tu_tieu_loi"
+    },
+    {
+      "id": "nhien_moc_bao",
+      "elements": ["moc", "hoa"],
+      "name": "Nhiên Mộc Bạo",
+      "dmgBonus": 0.55,
+      "effect": "Kích nổ toàn bộ tầng Độc Cổ trên mục tiêu thành vụ nổ Chân Hỏa.",
+      "status": "burning",
+      "vfxFxId": "explosions/big-explosion",
+      "paletteId": "tam_muoi_hoa"
+    },
+    {
+      "id": "dong_bang_cuc_han",
+      "elements": ["thuy", "bang"],
+      "name": "Đóng Băng Cực Hàn",
+      "dmgBonus": 0.35,
+      "effect": "Hàn khí kết tinh đóng băng cứng 2.5s và giảm phòng ngự mục tiêu.",
+      "status": "frozen",
+      "vfxFxId": "ice/frost-nova",
+      "paletteId": "han_bang"
+    },
+    {
+      "id": "cam_dien_lan",
+      "elements": ["thuy", "loi"],
+      "name": "Cảm Điện Lan",
+      "dmgBonus": 0.48,
+      "effect": "Phóng chuỗi hồ quang điện lan diện rộng, cắt ngang phép đang niệm.",
+      "status": "electrified",
+      "vfxFxId": "lightning/chain-lightning",
+      "paletteId": "tu_tieu_loi"
+    },
+    {
+      "id": "hoa_long_quyen",
+      "elements": ["hoa", "phong"],
+      "name": "Hỏa Long Quyển",
+      "dmgBonus": 0.52,
+      "effect": "Gió trợ thế lửa tạo lốc xoáy Hỏa Long nhân đôi tầm lan và đốt liên tục.",
+      "status": "burning",
+      "vfxFxId": "fire/fire-tornado",
+      "paletteId": "tam_muoi_hoa"
+    },
+    {
+      "id": "dung_nham_vo",
+      "elements": ["tho", "hoa"],
+      "name": "Dung Nham Vỡ",
+      "dmgBonus": 0.50,
+      "effect": "Nóng chảy địa mạch phun cột dung nham đốt sàn và phá vỡ khiên hộ thể.",
+      "status": "burning",
+      "vfxFxId": "fire/flame-pillar",
+      "paletteId": "tam_muoi_hoa"
+    },
+    {
+      "id": "vo_bang_pha_giap",
+      "elements": ["bang", "tho"],
+      "name": "Vỡ Băng Phá Giáp",
+      "dmgBonus": 0.60,
+      "effect": "Đòn trọng kích đập nát lớp băng giòn gây bạo phát sát thương chuẩn.",
+      "status": "stunned",
+      "vfxFxId": "ice/ice-shatter",
+      "paletteId": "han_bang"
+    },
+    {
+      "id": "thanh_quang_phuc_ma",
+      "elements": ["quang_phat", "am_huyet"],
+      "name": "Thánh Quang Phục Ma",
+      "dmgBonus": 0.65,
+      "effect": "Tịnh hóa Ma Khí & Nguyền Rủa bằng bùng nổ Phật Quang cực đại.",
+      "status": "stunned",
+      "vfxFxId": "holy/sunburst",
+      "paletteId": "phat_quang"
+    }
+  ]
+}

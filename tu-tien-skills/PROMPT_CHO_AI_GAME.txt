@@ -1,0 +1,15 @@
+Mình bàn giao cho bạn gói Hệ Thống Kỹ Năng Game Tu Tiên v2 (`tu-tien-skills/`) đã thiết kế, dựng mẫu chạy thử và kiểm thử xong (46/46 QA pass).
+
+Hãy đọc theo đúng thứ tự sau trước khi lên kế hoạch tích hợp vào game của mình:
+1. Đọc `AI_HANDOFF.md` để nắm toàn bộ bản đồ file, JSON schema thực tế, công thức chiến đấu, hệ VFX và hướng dẫn tối ưu PC/Mobile.
+2. Đọc `docs/MASTER_SPEC.md` nếu cần bối cảnh thiết kế chi tiết từng tông môn, vũ khí, cảnh giới, bí pháp và cơ chế Phong Vân Truyền Kỳ (PVTK).
+3. Kiểm tra 7 file dữ liệu gốc trong `data/` (`realms.json`, `tiers.json`, `palettes.json`, `elements.json`, `sects.json`, `weapons.json`, `skills.json` — tổng 118 kỹ năng) và coi đây là Single Source of Truth (không hard-code danh sách kỹ năng).
+4. Tham khảo logic chuẩn trong `src/combat-sim.js` (công thức sát thương, Ngũ Hành tương sinh/khắc + 8 phản ứng combo, quy đổi tài nguyên chéo phái, Risk-Reward Tâm Ma/Suy Nhược, và 16 Kỹ Năng Chung PVTK: 8 Chủ Động, 4 Tự Động max 2, 4 Bị Động max 3 Lv 1–20 + chỉ số Xuất Thủ).
+5. Tham khảo VFX trong `src/fx-xianxia/` (10 hiệu ứng Tu Tiên pixel-art chế tác riêng, xem ảnh mẫu trong `previews/*.png`), `src/xianxia-fx.js`, và chiến lược tối ưu hiệu năng trong `src/perf-config.js` (3 mức cấu hình PC/Mobile, phân loại `32 live_procedural | 86 prebake_atlas`, ưu tiên pre-bake sprite sheet atlas + 1D Palette LUT cho Mobile để không giật lag).
+
+Lưu ý bắt buộc khi triển khai:
+- Giữ chuẩn thẩm mỹ Tu Tiên phương Đông, KHÔNG dùng hiệu ứng Sci-Fi.
+- Tối ưu mượt cho cả PC (60 FPS) và điện thoại (30–45 FPS, Zero-GC, không nổ draw call, nút chạm >= 44px).
+- Sau này mình có thể bổ sung hoặc tinh chỉnh thêm kỹ năng/chỉ số trực tiếp trong `data/*.json`, nên hãy thiết kế kiến trúc game data-driven để dễ cập nhật.
+
+Hãy kiểm tra gói bàn giao này, đối chiếu với kiến trúc hiện tại của dự án game, rồi đề xuất kế hoạch tích hợp từng bước cho mình duyệt trước khi code.
