@@ -1,0 +1,635 @@
+{
+  "phai": "sat-thu-lau",
+  "taiNguyen": {
+    "ten": "Sát Ý",
+    "max": 10
+  },
+  "dau": {
+    "ten": "Sát Cơ Ấn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#0a090c",
+    "#1d1b22",
+    "#3a3842",
+    "#686673",
+    "#8c1d28",
+    "#d63644",
+    "#f5e6e8"
+  ],
+  "danhThuong": {
+    "ten": "Đoản Nhận Tam Thích",
+    "ta": "Đâm đoản đao linh khí 3 nhịp nhanh tầm gần, nhịp cuối tích 1 Sát Ý."
+  },
+  "luot": {
+    "ten": "Ảnh Độn Bộ",
+    "ta": "Ở gần thì lướt vòng ra sau lưng đối thủ, ở xa thì lướt ngắn theo hướng ngắm."
+  },
+  "sach": [
+    {
+      "id": "satthu_am_anh_thich",
+      "ten": "Ám Ảnh Đột Thích",
+      "loai": "Một mục tiêu",
+      "ta": "Lướt áp sát 3.5 ô đâm đoản đao vào một mục tiêu; đánh sau lưng nhân 1.3 và gieo dấu.",
+      "tamO": 3.5,
+      "rongO": 0.9,
+      "layDa": 0.3,
+      "hoi": 4,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.02,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "sauLung": 1.3,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thân hình hóa vệt khói đen xám trượt gấp 3.5 ô rồi vung đoản đao linh khí đâm thẳng một nhát sắc lạnh. Mũi đao lóe tia đỏ thẫm rực hơn khi trúng cung sau lưng đối thủ. Vệt khói đen mờ tan ngay tại chỗ."
+    },
+    {
+      "id": "satthu_phi_dao_xuyen_anh",
+      "ten": "Phi Đao Xuyên Ảnh",
+      "loai": "Một mục tiêu",
+      "ta": "Phóng phi đao linh khí xa 6.5 ô xuyên một mục tiêu, gieo Sát Cơ Ấn và tích 1 Sát Ý.",
+      "tamO": 6.5,
+      "rongO": 0.6,
+      "layDa": 0.32,
+      "hoi": 3.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.98,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thanh phi đao mỏng kết từ linh khí đen đỏ phóng vút 6.5 ô để lại đuôi khói xám mảnh. Đao chạm mục tiêu làm tóe hoa lửa đỏ thẫm và khắc dấu Sát Cơ Ấn. Thanh đao tan thành làn sương tối."
+    },
+    {
+      "id": "satthu_doan_nhan_lien_tram",
+      "ten": "Đoản Nhận Liên Trảm",
+      "loai": "Một mục tiêu",
+      "ta": "Chém chéo 2 nhịp đoản đao tầm 2.5 ô; đánh sau lưng nhân 1.25 và gieo Sát Cơ Ấn.",
+      "tamO": 2.5,
+      "rongO": 1,
+      "layDa": 0.28,
+      "hoi": 4.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.04,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "sauLung": 1.25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai nhát đoản đao vẽ chữ X đỏ thẫm chớp nhoáng trong tầm 2.5 ô. Nếu ra đòn từ phía sau lưng, đường chém sáng trắng viền đỏ sắc lẹm hơn hẳn. Tia khói xám cuộn nhẹ rồi tan."
+    },
+    {
+      "id": "satthu_tuyet_anh_truy_hon",
+      "ten": "Tuyệt Ảnh Truy Hồn",
+      "loai": "Một mục tiêu",
+      "ta": "Đâm sâu tầm 3 ô ăn Sát Cơ Ấn để đánh đau hơn; đánh sau lưng nhân 1.35.",
+      "tamO": 3,
+      "rongO": 0.9,
+      "layDa": 0.42,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.14,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "sauLung": 1.35,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Lưỡi đoản đao tụ toàn bộ sát khí đỏ thẫm rồi đâm thẳng vào mục tiêu ở tầm 3 ô. Toàn bộ Sát Cơ Ấn trên người đối thủ vỡ tung thành chớp đỏ đen rực rỡ. Mặt đất còn vệt bóng sẫm nhỏ."
+    },
+    {
+      "id": "satthu_phu_anh_dinh_than",
+      "ten": "Phù Ảnh Định Thân",
+      "loai": "Một mục tiêu",
+      "ta": "Dán phù bóng tối xa 5 ô khóa chân một mục tiêu trong 1 giây.",
+      "tamO": 5,
+      "rongO": 0.7,
+      "layDa": 0.4,
+      "hoi": 8,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.9,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói chân",
+        "giay": 1
+      },
+      "hinh": "Lá phù đen viền đỏ bay thẳng 5 ô rồi dính vào bóng dưới chân đối thủ. Bóng đen phồng lên ghìm chặt chân mục tiêu đứng yên 1 giây. Hết thời gian, lá phù cháy thành tro xám."
+    },
+    {
+      "id": "satthu_doan_dao_hoanh_kich",
+      "ten": "Đoản Đao Hoành Kích",
+      "loai": "Một mục tiêu",
+      "ta": "Vung sống đoản đao đánh bật mục tiêu tầm 2.5 ô lùi 0.9 ô; sau lưng nhân 1.2.",
+      "tamO": 2.5,
+      "rongO": 1,
+      "layDa": 0.34,
+      "hoi": 5.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.98,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "sauLung": 1.2,
+      "dayO": 0.9,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cổ tay lật ngược vung sống đoản đao đen đánh ngang gọn ghẽ trong tầm 2.5 ô. Luồng khí xám đỏ bật ra đẩy đối thủ lùi 0.9 ô. Bóng đen quanh chân nhân vật tan nhanh."
+    },
+    {
+      "id": "satthu_anh_nhan_xuyen_van",
+      "ten": "Ảnh Nhận Xuyên Phong",
+      "loai": "Đường thẳng",
+      "ta": "Lướt thẳng 5.5 ô xuyên qua hàng địch và gieo Sát Cơ Ấn; đánh sau lưng nhân 1.25.",
+      "tamO": 5.5,
+      "rongO": 1.1,
+      "layDa": 0.38,
+      "hoi": 5.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "sauLung": 1.25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thân hình hóa thành đường chớp đen viền đỏ phóng thẳng 5.5 ô xuyên qua mục tiêu. Dọc đường lướt để lại vệt chém sáng trắng đỏ rồi mới bùng tia sát khí. Khói xám mỏng cuộn theo gót chân."
+    },
+    {
+      "id": "satthu_huyen_tieu_lien_xa",
+      "ten": "Huyền Tiêu Liên Xạ",
+      "loai": "Đường thẳng",
+      "ta": "Phóng liên tiếp 3 phi đao linh khí thẳng 6.5 ô xuyên mục tiêu 3 nhịp.",
+      "tamO": 6.5,
+      "rongO": 1,
+      "layDa": 0.42,
+      "hoi": 6,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.84,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba thanh phi đao linh khí xếp nối đuôi bay thẳng tắp 6.5 ô như ba tia sao đỏ sẫm. Mỗi thanh chạm đích tạo tia sáng đỏ rồi xuyên qua mục tiêu. Đường bay còn vệt khói xám mảnh."
+    },
+    {
+      "id": "satthu_sat_khi_truc_tram",
+      "ten": "Sát Khí Trực Trảm",
+      "loai": "Đường thẳng",
+      "ta": "Chém luồng đao khí đỏ đen thẳng 6 ô, ăn Sát Cơ Ấn để đánh đau hơn.",
+      "tamO": 6,
+      "rongO": 1.2,
+      "layDa": 0.46,
+      "hoi": 7,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.88,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đoản đao vung dọc phóng vệt đao khí màu đỏ đen sắc bén trượt sát đất suốt 6 ô. Khi cắt qua đối thủ có Sát Cơ Ấn, luồng khí bùng sáng đỏ rực tăng mạnh sát thương. Mặt đất còn rãnh cháy xám nhạt."
+    },
+    {
+      "id": "satthu_tam_doc_tieu",
+      "ten": "Tẩm Độc Tiêu",
+      "loai": "Quạt",
+      "ta": "Phóng 3 phi tiêu linh khí tỏa quạt 30 độ xa 6 ô và gieo Sát Cơ Ấn.",
+      "tamO": 6,
+      "rongO": 2.2,
+      "layDa": 0.36,
+      "hoi": 4.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.8,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cổ tay vẩy nhẹ phóng ba thanh phi tiêu linh khí màu xám đen đầu đỏ thẫm tỏa quạt hẹp 30 độ bay xa 6 ô. Các mũi tiêu rít gió sắc lạnh để lại vệt khói mỏng song song. Chạm đích làm tóe đốm sáng đỏ đậm gieo Sát Cơ Ấn."
+    },
+    {
+      "id": "satthu_am_vu_phien_tram",
+      "ten": "Ám Vụ Phiến Trảm",
+      "loai": "Quạt",
+      "ta": "Quét màn khói đen kèm 2 nhát đao hình quạt 3.5 ô; đánh sau lưng nhân 1.25.",
+      "tamO": 3.5,
+      "rongO": 2.4,
+      "layDa": 0.4,
+      "hoi": 6,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "sauLung": 1.25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai đường đao hình quạt 3.5 ô quét chéo trong làn khói xám đen đặc quánh. Khi chém từ phía sau lưng, vệt lưỡi đao ánh lên tia đỏ chói. Làn khói tản ra theo hình vòng cung rồi mất."
+    },
+    {
+      "id": "satthu_thoi_phong_hoanh_dao",
+      "ten": "Thôi Phong Hoành Đao",
+      "loai": "Quạt",
+      "ta": "Vung đao quạt gió xa 3.5 ô đẩy lùi kẻ địch 1.1 ô và làm chậm 0.9 giây.",
+      "tamO": 3.5,
+      "rongO": 2.3,
+      "layDa": 0.44,
+      "hoi": 8,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.74,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1.1,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 0.9
+      },
+      "hinh": "Lưỡi đao xoay ngang tạo luồng gió xám đen hình quạt 3.5 ô ép thẳng trước mặt. Đối thủ bị đẩy lùi 1.1 ô và nặng bước trong 0.9 giây. Bụi tro xám cuốn bay theo hướng gió."
+    },
+    {
+      "id": "satthu_am_vu_linh_tran",
+      "ten": "Ám Vụ Linh Trận",
+      "loai": "Vùng",
+      "ta": "Tung phù tạo vùng khói xám bán kính 2.2 ô làm chậm kẻ đứng trong 1 giây.",
+      "tamO": 5.5,
+      "rongO": 2.2,
+      "layDa": 0.48,
+      "hoi": 9,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1
+      },
+      "hinh": "Lá phù đen vỡ tại điểm ngắm bung màn khói xám đặc bán kính 2.2 ô. Kẻ đứng trong khói bị sát khí rỉa hai nhịp và chậm bước 1 giây. Làn khói cuộn thấp sát đất rồi loãng dần."
+    },
+    {
+      "id": "satthu_phi_dao_van_vu",
+      "ten": "Phi Đao Vẫn Vũ",
+      "loai": "Vùng",
+      "ta": "Triệu mưa phi đao linh khí rơi xuống vòng 2.2 ô trong 3 nhịp liên tiếp.",
+      "tamO": 6,
+      "rongO": 2.2,
+      "layDa": 0.5,
+      "hoi": 7.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hàng chục thanh phi đao đen viền đỏ hiện trên không rồi lao xuống vòng bán kính 2.2 ô thành ba đợt. Mỗi thanh cắm đất lóe tia sáng đỏ rồi vỡ thành sương xám. Mặt đất còn dấu chấm sáng mờ."
+    },
+    {
+      "id": "satthu_sat_an_dan_bao",
+      "ten": "Sát Ấn Dẫn Bạo",
+      "loai": "Vùng",
+      "ta": "Kích nổ vòng phù đỏ bán kính 2 ô tại điểm ngắm, đẩy lùi địch 0.8 ô.",
+      "tamO": 5,
+      "rongO": 2,
+      "layDa": 0.52,
+      "hoi": 8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.66,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 0.8,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng ấn đỏ thẫm hiện nhanh tại điểm ngắm rồi bùng nổ sóng khói đen đỏ rộng bán kính 2 ô. Lực nổ đẩy giật đối thủ ra ngoài 0.8 ô. Vòng tro đen in mờ trên mặt đất rồi tan."
+    },
+    {
+      "id": "satthu_u_anh_hoan_kich",
+      "ten": "U Ảnh Hoàn Kích",
+      "loai": "Vùng",
+      "ta": "Gọi 3 bóng đen chém chéo trong vòng 2.2 ô; đánh trúng sau lưng nhân 1.25.",
+      "tamO": 5,
+      "rongO": 2.2,
+      "layDa": 0.52,
+      "hoi": 8.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "sauLung": 1.25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba bóng sát thủ mờ xám hiện quanh viền vòng 2.2 ô rồi lao chéo qua tâm chém ba nhịp liên tiếp. Vệt đao đỏ thẫm đan hình sao sáng rực trong màn khói. Cả ba bóng tan biến ngay khi chạm viền."
+    },
+    {
+      "id": "satthu_toan_nhan_hoan_tram",
+      "ten": "Toàn Nhận Hoàn Trảm",
+      "loai": "Quanh mình",
+      "ta": "Xoay đôi đoản đao chém tròn 2 ô quanh thân 2 nhịp và gieo Sát Cơ Ấn.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.3,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.62,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thân hình xoay tròn chớp nhoáng vung đôi đoản đao tạo hai vòng sáng đỏ đen bán kính 2 ô quanh người. Đường đao mảnh cắt qua mọi kẻ áp sát kèm làn khói xám cuốn theo. Vòng sáng thu gọn vào mũi đao."
+    },
+    {
+      "id": "satthu_huyen_vu_chan_thoi",
+      "ten": "Huyền Vụ Chấn Thoái",
+      "loai": "Quanh mình",
+      "ta": "Bung vòng khói xám bán kính 2 ô quanh mình đẩy lùi kẻ áp sát 1.2 ô.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.34,
+      "hoi": 6.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.58,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1.2,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một lá phù khói vỡ ngay dưới chân bung vòng sóng xám đậm bán kính 2 ô. Lực chấn đẩy lùi toàn bộ kẻ cận chiến 1.2 ô tạo khoảng trống rút lui. Khói xám lảng vảng nửa giây rồi tan."
+    },
+    {
+      "id": "satthu_am_nhan_tuyet_hoan",
+      "ten": "Ám Nhận Tuyệt Hoàn",
+      "loai": "Quanh mình",
+      "ta": "Vung 6 phi đao xoay vòng 2.2 ô quanh thân gây 3 nhịp sát thương cận chiến.",
+      "tamO": 2.2,
+      "rongO": 2.2,
+      "layDa": 0.38,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Sáu thanh phi đao linh khí xoay tròn quanh thân thành lưỡi cưa ánh đỏ bán kính 2.2 ô. Vòng đao chém ba nhịp đều lên bất kỳ kẻ nào đứng gần. Cuối nhịp, phi đao hóa thành tia khói đen."
+    },
+    {
+      "id": "satthu_dia_loi_phu",
+      "ten": "Địa Lôi Phù",
+      "loai": "Bẫy",
+      "ta": "Đặt phù nổ dưới chân bán kính 1.5 ô, bấm lần nữa để kích nổ đẩy lùi 1 ô.",
+      "tamO": 4,
+      "rongO": 1.5,
+      "layDa": 0.38,
+      "hoi": 8.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.78,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một lá phù đen vẽ ấn lôi đỏ dán sát xuống đất rồi chìm mờ bán kính 1.5 ô. Khi tu sĩ bấm kích hoạt, cột chớp đỏ xám bùng thẳng lên đẩy lùi đối thủ 1 ô. Mặt đất còn vệt cháy xám đen hình lá phù."
+    },
+    {
+      "id": "satthu_am_anh_phuc_phu",
+      "ten": "Ám Ảnh Phục Phù",
+      "loai": "Bẫy",
+      "ta": "Đặt phù bóng ẩn bán kính 1.6 ô; địch giẫm vào bị bóng trói choáng 1.1 giây.",
+      "tamO": 4.5,
+      "rongO": 1.6,
+      "layDa": 0.45,
+      "hoi": 9.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.7,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng",
+        "giay": 1.1
+      },
+      "hinh": "Lá phù xám đen ẩn dưới lớp bóng mờ bán kính 1.6 ô trên mặt đất. Kẻ địch bước vào sẽ kích hoạt hai luồng bóng đen siết chéo gây choáng 1.1 giây. Lá phù hóa tro tản ra theo gió."
+    },
+    {
+      "id": "satthu_the_than_moc",
+      "ten": "Thế Thân Mộc",
+      "loai": "Hộ thân",
+      "ta": "Bị đánh trong 0.4 giây thì để lại khúc gỗ thế thân và hiện ngay sau lưng địch.",
+      "tamO": 5,
+      "rongO": 1,
+      "layDa": 0.15,
+      "hoi": 11,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Tu sĩ kết ấn độn trong 0.4 giây; hễ nhận đòn, thân hình lập tức đổi thành khúc gỗ dán phù nổ khói xám. Bản thể hóa làn bóng đen hiện ngay sau lưng kẻ tấn công trong tầm 5 ô. Khúc gỗ nứt đôi rơi xuống đất."
+    },
+    {
+      "id": "satthu_u_anh_ho_the",
+      "ten": "U Ảnh Hộ Thể",
+      "loai": "Hộ thân",
+      "ta": "Quấn lớp màn bóng tối quanh thân tạo khiên đỡ 25 máu trong 3 giây.",
+      "tamO": 1,
+      "rongO": 1.2,
+      "layDa": 0.28,
+      "hoi": 10,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khien": 25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Làn khói đen viền đỏ thẫm cuộn quanh thân kết thành lớp màng hộ thuẫn đỡ 25 máu trong 3 giây. Mỗi lần đỡ đòn, màn bóng gợn sóng xám triệt tiêu lực va chạm. Hết giờ, làn khói lắng xuống đất."
+    },
+    {
+      "id": "satthu_tinh_tam_ngung_sat",
+      "ten": "Tĩnh Tâm Ngưng Sát",
+      "loai": "Hộ thân",
+      "ta": "Thu liễm linh khí hồi 20 máu cho bản thân và tích ngay 3 điểm Sát Ý.",
+      "tamO": 1,
+      "rongO": 1.2,
+      "layDa": 0.4,
+      "hoi": 12,
+      "tieu": 0,
+      "them": 3,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "hoiMau": 20,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai tay thu đoản đao vào vỏ, vòng khói xám đỏ thu gọn về đan điền hồi 20 máu và dâng 3 điểm Sát Ý. Ánh sáng đỏ mảnh lóe dọc sống đao báo hiệu sát khí đã đầy. Làn hơi trắng tan nhanh."
+    },
+    {
+      "id": "satthu_vo_thanh_nhat_kich",
+      "ten": "Vô Thanh Nhất Kích",
+      "loai": "Tuyệt kỹ",
+      "ta": "Ẩn thân 2.5 giây (còn bóng gợn và dấu chân) rồi đâm 2 ô; sau lưng nhân 1.4.",
+      "tamO": 2,
+      "rongO": 1.1,
+      "layDa": 0.45,
+      "hoi": 19,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.32,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "sauLung": 1.4,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Lá phù ẩn hình cháy xám làm thân hình mờ hẳn trong 2.5 giây, chỉ còn gợn bóng nhòe và dấu chân mờ khi bước. Khi ra tay, đoản đao đâm thẳng 2 ô tạo một đường sáng đỏ trắng sắc gọn. Nếu trúng sau lưng, tia đỏ bùng rực gấp bội."
+    },
+    {
+      "id": "satthu_thap_phuong_tuyet_sat",
+      "ten": "Thập Phương Tuyệt Sát",
+      "loai": "Tuyệt kỹ",
+      "ta": "Chớp bóng chém 4 nhịp trong vòng 2.8 ô, ăn Sát Cơ Ấn để đánh đau hơn.",
+      "tamO": 5,
+      "rongO": 2.8,
+      "layDa": 0.7,
+      "hoi": 18,
+      "tieu": 5,
+      "them": 0,
+      "nhan": 1.26,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thân hình chớp biến bốn góc quanh vòng bán kính 2.8 ô vẽ mạng lưới vệt đao đỏ đen đan kín. Mọi tầng Sát Cơ Ấn trong vòng đồng loạt vỡ tung ở nhát chém cuối cùng. Làn khói xám lắng xuống mặt đất."
+    },
+    {
+      "id": "satthu_bach_nhan_hoanh_thien",
+      "ten": "Bách Nhận Hoành Thiên",
+      "loai": "Tuyệt kỹ",
+      "ta": "Phóng cơn bão phi đao linh khí quạt rộng 5 ô phía trước suốt 3 nhịp dày đặc.",
+      "tamO": 5,
+      "rongO": 3.5,
+      "layDa": 0.72,
+      "hoi": 18,
+      "tieu": 5,
+      "them": 0,
+      "nhan": 1.22,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai tay tung hàng loạt phi đao đen đỏ thành ba đợt quạt rộng 5 ô càn quét phía trước. Luồng đao rạch rít xé gió phủ kín không gian bằng tia sáng đỏ xám. Cuối tầm, phi đao vỡ thành bụi linh khí."
+    },
+    {
+      "id": "satthu_anh_don_lien_hoan",
+      "ten": "Ảnh Độn Liên Hoàn",
+      "loai": "Tuyệt kỹ",
+      "ta": "Lướt chéo 3 nhịp xuyên qua mục tiêu tầm 5 ô; đánh sau lưng nhân 1.35.",
+      "tamO": 5,
+      "rongO": 1.8,
+      "layDa": 0.68,
+      "hoi": 18,
+      "tieu": 5,
+      "them": 0,
+      "nhan": 1.24,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "sauLung": 1.35,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bản thể thực hiện ba cú độn chéo liên tiếp tầm 5 ô tạo hình tam giác sắc lạnh xuyên qua địch. Mỗi điểm dừng để lại bóng khói đen và tia chém đỏ thẫm đậm hơn khi trúng sau lưng. Cả ba bóng mờ tan cùng lúc."
+    }
+  ]
+}
