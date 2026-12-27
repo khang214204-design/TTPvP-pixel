@@ -166,6 +166,53 @@ Màn này đã được duyệt ngày 26/12/2026 và thay sảnh làm nơi vào 
 
 Các con số, tiên ngọc và Luyện đan mới giữ chỗ. Vùng nào mở và chiêu nào học ở cảnh giới nào cũng chưa chốt.
 
+### Hội thoại
+
+![Bốn hình màn hội thoại: thôn trưởng nghiêm mặt, người chơi giận, lúc chọn câu trả lời, thôn trưởng dịu lại](anh/ux-ui/14-hoi-thoai.png)
+
+Màn này đã được duyệt ngày 26/12/2026. Bấm thử được ở [Hội thoại](https://claude.ai/artifact/AhXCbebbDdaQB3N8vh8ZM4). Mã nằm ở [giao-dien/hoi-thoai](../giao-dien/hoi-thoai).
+
+| Phần | Cách làm |
+| --- | --- |
+| Chân dung | Người đang nói sáng và nhích lớn hơn, người nghe tối đi. NPC đứng bên trái, người chơi hiện bên phải khi nói. |
+| Nét mặt | Đổi theo từng câu, người nghe cũng đổi nét. Có chớp mắt, miệng cử động khi nói, đầu và vai động nhẹ. |
+| Khung lời | Chữ hiện dần, ngắt ở dấu phẩy và dấu chấm. Chạm một lần để hiện hết câu, lần nữa để sang câu kế. |
+| Câu trả lời | Hai đến ba câu, xếp dọc bên phải, mỗi câu dẫn tới một lời đáp và một nét mặt khác. |
+| Ba nút tròn | Xem lại lời cũ, tự chạy, bỏ qua tới chỗ phải chọn. |
+| Nhận việc | Nói xong thì tên nhiệm vụ và bước đầu tiên hiện ở góc trên trái. |
+
+NPC dùng tranh có sẵn, người chơi dùng chân dung ghép theo lựa chọn ở màn Tạo nhân vật. Hiện mới có thôn trưởng cử động được, NPC khác làm thêm khi có lời thoại.
+
+### Nhiệm vụ
+
+![Màn nhiệm vụ: danh sách bên trái, bên phải là các bước, thẻ manh mối, phần thưởng và nút Đi tới](anh/ux-ui/15-nhiem-vu.png)
+
+Màn này đã được duyệt ngày 26/12/2026. Bấm thử được ở [Nhiệm vụ và đi map](https://claude.ai/artifact/DZwKmJMYxG3bXdQZnBUvdd). Mã nằm ở [giao-dien/nhiem-vu](../giao-dien/nhiem-vu).
+
+| Phần | Cách làm |
+| --- | --- |
+| Danh sách | Ba thẻ Chính, Phụ, Tông môn. Việc chưa mở nằm dưới, có khoá và ghi cách mở, giấu tên để không lộ truyện. |
+| Các bước | Mỗi bước một dòng, có số đếm. Bước chưa biết để nét đứt. |
+| Manh mối | Thẻ giấy nằm ngay trong nhiệm vụ, chạm để đọc lời kể và người kể. Thẻ chưa tìm thấy là mảng mực, chạm vào có gợi ý. |
+| Hạn ngày | Ba đèn lồng, hết một ngày thì tắt một đèn. |
+| Đi tới | Đóng bảng, nhân vật tự đi tới chỗ cần gặp. |
+
+Phần thưởng của việc chính đang để tạm, vì truyện chưa ghi.
+
+### Lúc đi map
+
+![Lúc đi trong Thanh Hà thành: máu và việc đang theo dõi ở góc trái, mini map ở góc phải, cụm nút ở góc phải dưới](anh/ux-ui/16-di-map.png)
+
+Bộ nút và mini map cũng đã được duyệt ngày 26/12/2026.
+
+| Phần | Cách làm |
+| --- | --- |
+| Góc trái trên | Ảnh, cảnh giới, máu, linh lực. Dưới là một việc đang theo dõi, chạm để tự đi, đẩy cần thì dừng. |
+| Góc phải trên | Mini map tròn, chạm để mở Bản đồ. Cạnh đó là ba nút Nhiệm vụ, Túi đồ, Nhân vật. |
+| Mini map | Mũi tên vàng là mình, chấm xanh là người nói chuyện được, ô xanh dương là cổng, ô đỏ là chỗ của nhiệm vụ. Chỗ ở xa thì ô đỏ nằm ở mép và chỉ hướng. |
+| Cụm nút | Như trong trận: Đánh, Né, Đỡ, ba chiêu, tuyệt chiêu. Thêm nút uống thuốc có số còn lại. |
+| Nói chuyện | Nút chỉ hiện khi lại gần một người. |
+
 ### Sảnh
 
 ![Màn sảnh: sân tông môn nhìn từ trên xuống](anh/ux-ui/2-sanh.png)

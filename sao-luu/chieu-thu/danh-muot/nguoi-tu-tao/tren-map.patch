@@ -1,0 +1,78 @@
+--- a/nhan-vat/tren-map/ghep-di.js
++++ b/nhan-vat/tren-map/ghep-di.js
+@@ -5,6 +5,8 @@
+ // lật để đi trái), lên. Đúng cách xếp của tấm áo trong trang đi thử trên map, nên thay thẳng vào chỗ đó được.
+ //   const h = await D.tamDanh(n)           chỉ cho áo Kiếm tông, Đan tông, Nho môn (D.DANH.has(n.ao)); h là { xuong, ngang, len, trai }
+ // Mỗi canvas 10 cột, 11 hàng, đúng cách xếp của chieu/nguoi/<phái>-<hướng>.webp; trai đã quay trái sẵn, vũ khí vẫn ở tay phải.
++//   const m = await D.tamMuot(n)           ba nhát đánh thường mượt (chieu/ma-ve/danh_muot.py ... tao); m là { anh, o: { hướng: [[x, y, rộng, cao, lệch x, lệch y], ...] } }
++// Mọi hình cắt sát người rồi xếp chung một canvas cho nhẹ; lệch tính từ góc khung 208x176.
+ //   const b = await D.tamBay(n)            tư thế gọi vật bay, nhảy lên, đứng bay, đáp đất: tấm 8 cột, 6 hàng; D.CHO_BAY cho biết
+ // { hướng: { dáng: [hàng, cột, số khung] } }. Chỉ cần nạp khi người chơi đã lên Trúc Cơ. phi-hanh.js dùng tấm này.
+ async function taoDi(nguon) {
+@@ -44,7 +46,7 @@
+   // danh: hướng trong file đòn đánh (xuong, ngang, len, trai); khi đó đuôi, cánh mượn khung của dáng đứng rồi nghiêng theo người
+   function xepLop(n, huong, dau, ao, duoi, sg, danh) {
+     const L = [], che = n.dau.includes('khan-che'), mai = C.khong_mai.includes(n.toc) ? '' : n.mai, dd = n.dac_diem, rau = n.gioi === 'nam' && n.tuoi !== 'thieu' && !che ? n.rau : '';
+-    const than = lop => L.push([ao, k => `${danh || huong}/${k}/${lop}`]), sau = lop => duoi && L.push([duoi, (k, _, i) => `${huong}/${danh ? 'dung' + i % 6 : k}/${lop}`]);
++    const than = lop => L.push([ao, k => `${danh || huong}/${k}/${lop}`]), sau = lop => duoi && L.push([duoi, (k, _, i) => `${huong}/${danh ? 'dung' + Math.floor(i) % 6 : k}/${lop}`]);
+     const toc = ten => L.push([dau, ten, true, true]), mat = ten => L.push([dau, ten]);
+     const maiChe = mai === 'ngang' || mai === 'roi', ngoai = ['bang-tran', 'khan-che'], trong = n.dau.filter(k => !ngoai.includes(k));
+     const mieng = `mieng${n.mat === 'dai' ? 1 : 0}-${n.mieng}`, mk = nham => 'mk-' + (nham ? 'nhay' : n.mat_kieu);
+@@ -196,6 +198,32 @@
+     }
+     return o;
+   }
++  async function tamMuot(n) {
++    const nap = nho.get('#muot') || tai('chung-muot').catch(e => { nho.delete('#muot'); throw e; });
++    nho.set('#muot', nap);
++    const [D, { dau, ao, duoi, sg, co: cd }] = await Promise.all([nap, mang(n, 'muot')]), hinhCat = [], RONG = 1024;
++    for (const h of [...HUONG, 'trai']) {
++      const L = xepLop(n, h === 'trai' ? 'ngang' : h, dau, ao, duoi, sg, h);
++      D.khung[n.ao][h].forEach((f, i, F) => {
++        ve(ra, L, 'm' + i, i / 5, f, ao, duoi, cd, D.tam); // đuôi, cánh đổi dáng chậm hơn thân năm lần
++        vien(ra, co);
++        if (n.toc_nguoi === 'quy') hoaQuy(ra, i / F.length * Math.PI * 2);
++        if (h === 'trai') for (let y = 0; y < H; y++) ra.subarray(y * W, y * W + W).reverse();
++        let x0 = W, x1 = 0, y0 = H, y1 = 0;
++        for (let y = 0, k = 0; y < H; y++) for (let x = 0; x < W; x++, k++) if (ra[k]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
++        const w = x1 - x0 + 1, cao = y1 - y0 + 1, d = new Uint32Array(w * cao);
++        for (let y = 0; y < cao; y++) d.set(ra.subarray((y0 + y) * W + x0, (y0 + y) * W + x0 + w), y * w);
++        hinhCat.push({ h, i, w, cao, x0, y0, d });
++      });
++      await new Promise(r => setTimeout(r));
++    }
++    let x = 0, y = 0, hang = 0;
++    for (const c of [...hinhCat].sort((a, b) => b.cao - a.cao)) { if (x + c.w > RONG) { x = 0; y += hang; hang = 0; } c.x = x; c.y = y; x += c.w; hang = Math.max(hang, c.cao); }
++    const anh = document.createElement('canvas'), q = anh.getContext('2d'), o = {};
++    anh.width = RONG; anh.height = y + hang;
++    for (const c of hinhCat) { q.putImageData(new ImageData(new Uint8ClampedArray(c.d.buffer), c.w, c.cao), c.x, c.y); (o[c.h] ||= [])[c.i] = [c.x, c.y, c.w, c.cao, c.x0, c.y0]; }
++    return { anh, o };
++  }
+   const CHO_BAY = {};
+   async function tamBay(n) {
+     const nap = nho.get('#bay') || tai('chung-bay').catch(e => { nho.delete('#bay'); throw e; });
+@@ -213,5 +241,5 @@
+     }
+     return c;
+   }
+-  return { tam, tamDanh, tamBay, CHO_BAY, DANH, yDau: n => C.dau[`${n.gioi}-${n.tuoi}${n.toc_nguoi === 'cu' ? '-cu' : ''}`][0],  KHUNG: C.khung_hinh, CHAN: C.chan };
++  return { tam, tamDanh, tamMuot, tamBay, CHO_BAY, DANH, yDau: n => C.dau[`${n.gioi}-${n.tuoi}${n.toc_nguoi === 'cu' ? '-cu' : ''}`][0],  KHUNG: C.khung_hinh, CHAN: C.chan };
+ }
+--- a/nhan-vat/tren-map/tao.js
++++ b/nhan-vat/tren-map/tao.js
+@@ -14,7 +14,7 @@
+     if (nho[loai]?.khoa !== khoa) { const c = ham(m); nho[loai] = { khoa, c }; c.catch(() => { if (nho[loai]?.c === c) delete nho[loai]; }); }
+     return nho[loai].c;
+   }
+-  const hinhDanh = ao => hinh('danh', m => D.tamDanh(m), ao);
++  const hinhDanh = ao => hinh('danh', m => D.tamDanh(m), ao), hinhMuot = ao => hinh('muot', m => D.tamMuot(m), ao); // hinhMuot: ba nhát đánh thường mượt
+   async function hinhDi(ao) {
+     const c = await hinh('di', m => D.tam(m), ao); tam = c; n = G.sua({ ...n, ao });
+     try { localStorage.setItem(NHO, JSON.stringify(n)); } catch { /* máy chặn lưu thì thôi */ }
+@@ -48,5 +48,5 @@
+       const q = $('xem').getContext('2d'), k = khungXem++; q.clearRect(0, 0, 128, 150); q.drawImage(tam, (k % 8) * 208 + 40, (3 + Math.floor(k / 16) % 3) * 176, 128, 150, 0, 0, 128, 150);
+     }, 110);
+   }
+-  return { mo, doi, hinhDi, hinhDanh, lay: () => n, dat: m => san.then(() => { n = G.sua({ ...n, ...m }); }) };
++  return { mo, doi, hinhDi, hinhDanh, hinhMuot, lay: () => n, dat: m => san.then(() => { n = G.sua({ ...n, ...m }); }) };
+ })();

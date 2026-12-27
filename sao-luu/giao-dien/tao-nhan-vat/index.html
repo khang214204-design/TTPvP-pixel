@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tạo nhân vật, bản thử</title>
+<meta name="claude:search" content="Bản thử màn Tạo nhân vật của một game tu tiên pixel. Người xem chọn tộc, giới tính, tuổi, khuôn mặt, tóc rồi đặt đạo hiệu, nhân vật pixel đổi ngay trên đài đá đêm trăng. Giống màn tạo nhân vật của game nhập vai.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--dem:#10162a;--vien:#56658c;--chu:#f2ead2;--phu:#b9c3d8;--vang:#f0c766;--ngoc:#5cc4a4;--ngoc2:#1f5a55}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0c1230;color:var(--chu);font:15px/1.45 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff6dc;outline-offset:2px}
+h1,h2{font-family:'Noto Serif',Georgia,serif;font-weight:700;color:var(--vang);margin:0;line-height:1.15}
+.cat{clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))}
+#man{height:100dvh;display:grid;grid-template:minmax(0,1fr)/minmax(0,44fr) minmax(0,56fr)}
+#dai{position:relative;overflow:hidden;background:#0c1230}
+#dai canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#dai h1{position:absolute;left:16px;top:12px;font-size:22px;text-shadow:0 2px 0 #0a0e1c,0 0 8px #0a0e1c}
+#ten-hien{position:absolute;left:12px;right:12px;bottom:62px;text-align:center;font-weight:700;text-shadow:0 1px 2px #0a0e1c,0 0 6px #0a0e1c}
+.nut-dai{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:8px;justify-content:center}
+.nut{white-space:nowrap;min-height:44px;padding:0 14px;border:2px solid #6a7aa4;background:#1c2440;font-weight:600;font-size:14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}
+.nut:disabled{color:#7f8cad;border-color:#3c4868;background:#141b32;cursor:default}
+.nut:active{filter:brightness(1.25)}
+.do{background:#8c2f28;border-color:#f0b060;font:700 17px 'Noto Serif',Georgia,serif;color:#fff6dc}
+#bang{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--dem);border-left:2px solid var(--vien)}
+#muc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:10px 10px 0}
+#muc button{min-height:44px;padding:0 2px;border:2px solid #3c4868;background:#141b32;color:var(--phu);font-weight:600;font-size:14px}
+#muc button[aria-selected=true]{background:var(--ngoc2);border-color:var(--ngoc);color:#fff6dc}
+#noi{overflow-y:auto;padding:14px 14px 18px;scrollbar-color:#56658c transparent;scrollbar-width:thin}
+#noi h2{font-size:15px;margin:16px 0 8px}
+#noi h2:first-child{margin-top:0}
+.luoi{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.o{padding:4px 2px 7px;border:2px solid #3c4868;background:#151d36;display:grid;justify-items:center;gap:3px;font-size:13px;line-height:1.2;text-align:center}
+.o canvas{width:100%;max-width:92px;aspect-ratio:1;image-rendering:pixelated;background:#24305a}
+.o[aria-pressed=true]{border-color:var(--vang);background:#2c3a68;color:#fff6dc;font-weight:600}
+.dang .o canvas{aspect-ratio:3/4;max-width:88px}
+.dang{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chon{min-height:44px;border:2px solid #3c4868;background:#151d36;font-weight:600}
+.chon[aria-pressed=true]{border-color:var(--ngoc);background:var(--ngoc2);color:#fff6dc}
+.mau{display:flex;flex-wrap:wrap;gap:8px}
+.mau button{width:44px;height:44px;border:3px solid #0a0e1c;outline:2px solid #3c4868;padding:0;position:relative}
+.mau button[aria-pressed=true]{outline:3px solid var(--vang)}
+.mau button[aria-pressed=true]::after{content:"";position:absolute;left:14px;top:8px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.toc{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sau{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ke{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px}
+.ke dt{color:var(--phu)}.ke dd{margin:0}
+.nho{color:var(--phu);font-size:13px;margin:10px 0 0}
+#chan{display:flex;gap:8px;padding:10px 12px;border-top:2px solid #2a3558}
+#chan .do{flex:1;min-height:50px}
+.dat{display:flex;gap:8px}
+.dat input{flex:1;min-height:48px;font-size:17px;padding:0 12px;background:#0a0e1c;border:2px solid var(--vien);border-radius:0}
+#xong{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,11,24,.78);padding:16px}
+#xong[hidden]{display:none}
+#xong>div{max-width:420px;background:var(--dem);border:2px solid var(--vang);padding:20px}
+#xong h2{font-size:24px}#xong p{margin:10px 0 16px}
+#tai{position:absolute;inset:0;display:grid;place-items:center;color:var(--phu)}
+@media (max-width:640px) and (orientation:portrait){
+ #man{grid-template:minmax(0,42fr) minmax(0,58fr)/minmax(0,1fr)}
+ #bang{border-left:0;border-top:2px solid var(--vien)}
+ #muc button{font-size:13px}
+ .sau{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-height:430px){
+ .nut-dai{gap:6px;left:8px;right:8px}.nut-dai .nut{padding:0 10px;font-size:13px}
+ #dai h1{font-size:18px;top:8px}#muc{padding-top:8px}#muc button{min-height:40px}
+ #noi{padding:10px 12px 12px}#chan{padding:7px 12px}#chan .do{min-height:44px}
+}
+</style></head><body>
+<main id="man">
+ <section id="dai" aria-label="Nhân vật đang tạo">
+  <canvas id="hinh"></canvas><p id="tai">Đang vẽ nhân vật…</p>
+  <h1>Tạo nhân vật</h1><div id="ten-hien" aria-live="polite"></div>
+  <div class="nut-dai"><button class="nut cat" id="ngau">Ngẫu nhiên</button><button class="nut cat" id="lui" disabled>Hoàn tác</button><button class="nut cat" id="gan">Xem gần</button></div>
+ </section>
+ <section id="bang">
+  <div id="muc" role="tablist" aria-label="Các bước"></div>
+  <div id="noi" role="tabpanel"></div>
+  <div id="chan"><button class="nut do cat" id="tiep"></button></div>
+ </section>
+</main>
+<div id="xong" hidden role="dialog" aria-modal="true" aria-labelledby="xong-t"><div><h2 id="xong-t"></h2><p id="xong-p"></p><button class="nut cat" id="ve" style="width:100%">Quay lại chỉnh tiếp</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---------- lựa chọn ----------
+const DA={trang:['#c08a6c','#dcab88','#f0cba6','#fbe0c0','#8a5846'],hong:['#c98878','#e6ae9c','#f8d4c2','#ffeade','#8a5846'],ngam:['#8a4f38','#b06c49','#cf8c62','#e6ab7f','#5a3020'],nau:['#5e3526','#7f4c34','#a06747','#bd8460','#5a3020'],tai:['#8e8596','#b4a9b6','#d6cbd2','#efe6e8','#6a5a6e']};
+const TOC={'den':['#1f1f2e','#2b2c40','#3a3d56','#4f5472','#6f7796'],'huyen':['#1a171c','#272329','#38323a','#4e4650','#6c626c'],'nau':['#2e1d1a','#452b24','#603d30','#7d5440','#9c7053'],'do':['#32130f','#541f18','#7a3022','#9f4731','#c26a48'],'lam':['#173f52','#20596e','#2f7a8e','#4b9fae','#7cc6cc'],'muoi':['#3a3a44','#55555f','#74747c','#96959a','#bab8b8'],'bac':['#85797c','#a89c9c','#c9bfbb','#e6dfd8','#fbf8f2']}; // dải màu tóc, lấy từ bộ vẽ nhân vật
+const T_DA={trang:'Trắng',hong:'Hồng',ngam:'Bánh mật',nau:'Nâu',tai:'Tái'},T_TOC={den:'Đen xanh',huyen:'Đen tuyền',nau:'Nâu',do:'Đỏ',lam:'Lam',muoi:'Muối tiêu',bac:'Bạc'};
+const MAT_MAU={'#5a4030':'Nâu','#2f3a4c':'Đen','#4a6f98':'Lam','#4f8a5a':'Lục','#c8862c':'Hổ phách','#e03a2c':'Đỏ'};
+const TOCN=[['nhan','Nhân tộc','Học công pháp nào cũng được','Không trội mặt nào','Làng dưới chân núi tông môn'],['ho','Hồ tộc','Huyễn thuật, để lại bóng giả','Thân mỏng, sợ bị áp sát','Đồi hoa đào, miếu cũ'],['ma','Ma tộc','Càng mất máu càng mạnh','Dễ mất kiểm soát, kỵ Phật quang','Vùng đất nứt có dung nham'],['giao','Giao nhân','Hồi phục tốt','Yếu ở nơi khô nóng','Làng san hô'],['linh','Linh tộc','Hồi máu khi đứng yên','Bộc phát chậm, kỵ hành khắc mình','Thung lũng linh dược']];
+const TUOI=[['thieu','Thiếu niên'],['thanh','Thanh niên'],['trung','Trung niên'],['lao','Lão niên']];
+const KHUON=[['trai-xoan','Trái xoan'],['tron','Tròn'],['nhon','Nhọn'],['vuong','Vuông'],['dai','Dài']];
+const MAT=[['thuong','Thường'],['tron','Tròn'],['phuong','Phượng'],['dao-hoa','Đào hoa'],['hep','Hẹp'],['sup','Sụp']];
+const MAY=[['ngang','Ngang'],['kiem','Lưỡi kiếm'],['lieu','Lá liễu'],['ram','Rậm'],['cau','Cau'],['xuoi','Xuôi']];
+const MIENG=[['mim','Mím'],['cuoi','Cười'],['nhech','Nhếch'],['son','Tô son'],['xe','Trễ']];
+const DAU=[['','Không'],['tan-nhang','Tàn nhang'],['not-ruoi','Nốt ruồi'],['seo-ma','Sẹo má'],['seo-mat','Sẹo mắt'],['dien','Điểm trán']];
+const RAU=[['','Không'],['de','Râu dê'],['ba-chom','Ba chòm'],['quai-non','Quai nón']];
+const KTOC=[['duoi-ngua','Đuôi ngựa'],['nua-bui','Nửa búi'],['bui-cao','Búi cao'],['bui-thap','Búi lệch'],['hai-bui','Hai búi'],['tet','Tết bím'],['xoa','Xõa'],['ngan','Ngắn'],['roi','Rối'],['troc','Cạo trọc']];
+const MAI=[['','Hở trán'],['hai-ben','Hai bên'],['roi','Rối'],['ngang','Bằng'],['lech','Lệch']];
+const HO=['Hàn','Tùng','Lạc','Vân','Thanh','Tĩnh','Mộ','Sương','Trúc','Cô'],DEM=['Khê','Hà','Phong','Nguyệt','Sơn','Tuyết','Ảnh','Vũ','Lam','Dao'];
+const MUC=[['toc','Tộc'],['dang','Dáng'],['mat','Mặt'],['kieu','Tóc'],['ten','Tên']];
+const goc={toc:'nhan',gioi:'nam',tuoi:'thanh',khuon:'trai-xoan',da:'trang',mat:'thuong',may:'kiem',trong:'#5a4030',mieng:'mim',dau:'',rau:'',ktoc:'nua-bui',mai:'hai-ben',mtoc:'huyen',ten:''};
+// mẫu mặt: chọn một mẫu rồi chỉnh tiếp
+const MAU={nam:[['Hiền',{khuon:'tron',mat:'tron',may:'ngang',mieng:'cuoi',dau:''}],['Lạnh',{khuon:'trai-xoan',mat:'phuong',may:'kiem',mieng:'mim',dau:''}],['Phong lưu',{khuon:'nhon',mat:'dao-hoa',may:'lieu',mieng:'cuoi',dau:'not-ruoi'}],['Cương nghị',{khuon:'vuong',mat:'thuong',may:'ram',mieng:'mim',dau:'seo-ma'}],['Ngang tàng',{khuon:'dai',mat:'hep',may:'cau',mieng:'nhech',dau:'seo-mat'}]],
+ nu:[['Hiền',{khuon:'tron',mat:'tron',may:'ngang',mieng:'cuoi',dau:''}],['Lạnh',{khuon:'nhon',mat:'phuong',may:'kiem',mieng:'mim',dau:''}],['Kiều diễm',{khuon:'trai-xoan',mat:'dao-hoa',may:'lieu',mieng:'son',dau:'dien'}],['Tinh nghịch',{khuon:'tron',mat:'thuong',may:'xuoi',mieng:'nhech',dau:'tan-nhang'}],['Sắc sảo',{khuon:'dai',mat:'hep',may:'cau',mieng:'son',dau:'not-ruoi'}]]};
+let nv={...goc},muc='toc',gan=false,luu=[],nhay=false,nhun=0,lop=null,anh=null,nen=null;
+const sang=d=>d.mtoc==='bac'||d.mtoc==='muoi'?1:0;
+const hop=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const kho=new Map();
+// ---------- ghép hình ----------
+const RW=208,RH=176;
+function ghep(d,kieu=0){ // kieu: 1 là nhắm mắt, 2 là nhún đầu
+ const k=JSON.stringify([d.toc,d.gioi,d.tuoi,d.khuon,d.da,d.mat,d.may,d.trong,d.mieng,d.dau,d.rau,d.ktoc,d.mai,d.mtoc,kieu]);
+ if(kho.has(k))return kho.get(k);
+ const p=d.gioi+'.'+d.tuoi+'.',s=sang(d),che=d.mai==='ngang'||d.mai==='roi',trocs=d.ktoc==='troc';
+ const ds=[d.toc==='ho'&&!(kieu&4)&&'duoi',`sau.${d.ktoc}.${s}`,'than',`khuon.${d.khuon}.${d.toc==='giao'?0:1}`,'mat.'+(kieu&1?'nhay':d.mat),(!che||trocs)&&'may.'+d.may,`mieng.${d.mieng}.${d.khuon==='dai'?1:0}`,d.gioi==='nam'&&d.tuoi!=='thieu'&&d.rau&&`rau.${d.rau}.${s}`,`truoc.${d.ktoc}.${trocs||!d.mai?'khong':d.mai}.${s}`,d.toc!=='nhan'&&'toc.'+d.toc,d.dau&&'dau.'+d.dau];
+ const doi=new Map(),da=DA[d.da],tc=TOC[d.mtoc],so=(a,b,c)=>a<<16|b<<8|c,dat=(a,h)=>doi.set(so(...hop(a)),hop(h));
+ ['#010a00','#020a00','#030a00','#040a00','#010c00'].forEach((a,i)=>dat(a,da[i]));
+ ['#010b00','#020b00','#030b00','#040b00','#050b00'].forEach((a,i)=>dat(a,tc[i]));
+ dat('#010d00',d.mtoc==='bac'?'#a89c9c':d.mtoc==='muoi'?'#74747c':d.mtoc==='lam'?'#2f5a72':d.mtoc==='do'?'#54281e':'#2b2428');dat('#010e00',d.trong);
+ if(d.mtoc!=='bac')dat('#5b5058','#2b2320');
+ const ra=new ImageData(RW,RH),o=ra.data;
+ for(const n of ds){const e=n&&lop[p+n];if(!e)continue;const[ax,ay,w,h,x,y]=e,dy=(kieu&2)&&n!=='than'&&n!=='duoi'?1:0;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=((ay+j)*anh.width+ax+i)*4;if(!anh.data[q+3])continue;const r=((y+j+dy)*RW+x+i)*4,m=doi.get(so(anh.data[q],anh.data[q+1],anh.data[q+2]));
+   o[r]=m?m[0]:anh.data[q];o[r+1]=m?m[1]:anh.data[q+1];o[r+2]=m?m[2]:anh.data[q+2];o[r+3]=255}}
+ // viền ngoài một điểm ảnh
+ const co=new Uint8Array(RW*RH);for(let i=0;i<co.length;i++)co[i]=o[i*4+3]?1:0;
+ for(let y=1;y<RH-1;y++)for(let x=1;x<RW-1;x++){const i=y*RW+x;if(!co[i]&&(co[i-1]||co[i+1]||co[i-RW]||co[i+RW])){o[i*4]=43;o[i*4+1]=35;o[i*4+2]=32;o[i*4+3]=255}}
+ const c=document.createElement('canvas');c.width=RW;c.height=RH;c.getContext('2d').putImageData(ra,0,0);
+ if(kho.size>400)kho.clear();kho.set(k,c);return c}
+const dinhDau=d=>{const e=lop[d.gioi+'.'+d.tuoi+'.khuon.tron.1'];return e[5]+e[3]/2}; // giữa khuôn mặt theo chiều dọc
+// ---------- cảnh lớn ----------
+function ve(){if(!lop)return;const c=$('hinh'),r=c.getBoundingClientRect(),px=devicePixelRatio||1,W=Math.round(r.width*px),H=Math.round(r.height*px);if(!W||!H)return;
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ const day=62*px,mat=dinhDau(nv);let z,cy;
+ if(gan){z=Math.max(1,Math.floor(Math.min((H-day)/70,W/96)));cy=mat-2}else{z=Math.max(1,Math.floor(Math.min((H-day*.8)/138,W/130)));cy=92}
+ z=Math.max(z,Math.ceil(W/360)); const giua=(H-day*(gan?1:.72))/2;
+ const x=Math.round(W/2-104*z),y=Math.round(giua-cy*z);
+ // nền: chân người (104,144) trùng tâm đài đá (180,186)
+ let nx=x-(180-104)*z,ny=y-(186-144)*z;
+ g.fillStyle='#0c1230';g.fillRect(0,0,W,H);g.drawImage(nen,nx,ny,nen.width*z,nen.height*z);
+ if(ny+nen.height*z<H){g.fillStyle='#0f1a30';g.fillRect(0,ny+nen.height*z,W,H)}
+ g.fillStyle='rgba(10,14,28,.45)';g.beginPath();g.ellipse(x+104*z,y+144*z,25*z,9*z,0,0,7);g.fill();
+ g.drawImage(ghep(nv,(nhay?1:0)|(nhun?2:0)),x,y,RW*z,RH*z);
+ const t=TOCN.find(t=>t[0]===nv.toc)[1],u=TUOI.find(t=>t[0]===nv.tuoi)[1].toLowerCase();
+ $('ten-hien').textContent=(nv.ten?nv.ten+'. ':'')+`${t}, ${nv.gioi==='nam'?'nam':'nữ'}, ${u}`}
+function dau(c,d,kieu){ // hình nhỏ trên ô chọn, vẽ đúng người đang tạo
+ const g=c.getContext('2d'),ca=kieu==='dang';c.width=ca?72:60;c.height=ca?120:60;g.imageSmoothingEnabled=false;const h=ghep(d,ca?0:4);
+ if(ca)g.drawImage(h,68,28,72,120,0,0,72,120);else g.drawImage(h,74,Math.round(dinhDau(d))-(kieu==='toc'?32:36),60,60,0,0,60,60);if(kieu==='mat'){const y=Math.round(dinhDau(d));c.width=34;c.height=34;g.imageSmoothingEnabled=false;g.drawImage(h,87,y-18,34,34,0,0,34,34)}}
+// ---------- bảng chọn ----------
+const O=(k,ds,kieu,lopCss=ds.length===6?'sau':ds.length===5?'toc':'')=>`<div class="luoi ${lopCss}">${ds.map(([v,t])=>`<button class="o cat" data-k="${k}" data-v="${v}" data-h="${kieu}" aria-pressed="${nv[k]===v}"><canvas aria-hidden="true"></canvas>${t}</button>`).join('')}</div>`;
+const M=(k,ds,mau)=>`<div class="mau">${Object.entries(ds).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${nv[k]===v}" aria-label="${t}" title="${t}" style="background:${mau(v)}"></button>`).join('')}</div>`;
+const TRANG={
+ toc(){const t=TOCN.find(t=>t[0]===nv.toc);return O('toc',TOCN,'toc','toc')+`<dl class="ke"><dt>Điểm mạnh</dt><dd>${t[2]}</dd><dt>Điểm yếu</dt><dd>${t[3]}</dd><dt>Quê nhà</dt><dd>${t[4]}</dd></dl><p class="nho">Bảy tộc còn lại trong tài liệu chưa có hình: Yêu, Long, Vũ, Quỷ, Vu, Cự nhân, Bán yêu.</p>`},
+ dang(){return `<h2>Giới tính</h2><div class="hai">${[['nam','Nam'],['nu','Nữ']].map(([v,t])=>`<button class="chon cat" data-k="gioi" data-v="${v}" aria-pressed="${nv.gioi===v}">${t}</button>`).join('')}</div><h2>Độ tuổi</h2>`+O('tuoi',TUOI,'dang','dang')},
+ mat(){return `<h2>Chọn mẫu</h2><div class="luoi toc">${MAU[nv.gioi].map(([t,m],i)=>`<button class="o cat" data-mau="${i}" data-h="mat" aria-pressed="${Object.entries(m).every(([a,b])=>nv[a]===b)}"><canvas aria-hidden="true"></canvas>${t}</button>`).join('')}</div><h2>Màu da</h2>`+M('da',T_DA,v=>DA[v][2])+'<h2>Khuôn mặt</h2>'+O('khuon',KHUON,'mat')+'<h2>Mắt</h2>'+O('mat',MAT,'mat')+'<h2>Màu mắt</h2>'+M('trong',MAT_MAU,v=>v)+(nv.ktoc!=='troc'&&(nv.mai==='ngang'||nv.mai==='roi')?'<h2>Lông mày</h2><p class="nho" style="margin:0">Mái tóc đang che lông mày.</p>':'<h2>Lông mày</h2>'+O('may',MAY,'mat'))+'<h2>Miệng</h2>'+O('mieng',MIENG,'mat')+'<h2>Dấu riêng</h2>'+O('dau',DAU,'mat')+(nv.gioi==='nam'&&nv.tuoi!=='thieu'?'<h2>Râu</h2>'+O('rau',RAU,'toc'):'')},
+ kieu(){return `<h2>Kiểu tóc</h2>`+O('ktoc',KTOC,'toc','toc')+(nv.ktoc==='troc'?'':'<h2>Mái</h2>'+O('mai',MAI,'toc','toc'))+(nv.ktoc==='troc'&&!nv.rau&&nv.toc!=='ho'?'':'<h2>Màu tóc</h2>'+M('mtoc',T_TOC,v=>TOC[v][2]))},
+ ten(){const n=(ds,v)=>(ds.find(x=>x[0]===v)||['',''])[1];return `<h2>Đạo hiệu</h2><div class="dat"><input id="ten" maxlength="14" placeholder="2 đến 14 chữ cái" aria-label="Đạo hiệu" autocomplete="off"><button class="nut cat" id="goi">Gợi ý</button></div><dl class="ke"><dt>Tộc</dt><dd>${n(TOCN,nv.toc)}</dd><dt>Dáng</dt><dd>${nv.gioi==='nam'?'Nam':'Nữ'}, ${n(TUOI,nv.tuoi).toLowerCase()}</dd><dt>Quê nhà</dt><dd>${TOCN.find(t=>t[0]===nv.toc)[4]}</dd></dl><p class="nho">Kiểu tu, môn phái và vũ khí chọn sau, trong lúc chơi.</p>`}};
+function dung(giu){const cu=giu?$('noi').scrollTop:0,f=giu&&document.activeElement?.dataset;
+ $('muc').innerHTML=MUC.map(([k,t])=>`<button class="cat" role="tab" data-muc="${k}" aria-selected="${k===muc}">${t}</button>`).join('');
+ $('noi').innerHTML=TRANG[muc]();$('noi').scrollTop=cu;
+ for(const b of $('noi').querySelectorAll('.o')){const d={...nv};if(b.dataset.mau)Object.assign(d,MAU[nv.gioi][b.dataset.mau][1]);else d[b.dataset.k]=b.dataset.v;dau(b.firstChild,d,b.dataset.h)}
+ if(f?.k)$('noi').querySelector(`[data-k="${f.k}"][data-v="${f.v}"]`)?.focus({preventScroll:true});else if(f?.mau)$('noi').querySelector(`[data-mau="${f.mau}"]`)?.focus({preventScroll:true});
+ const i=MUC.findIndex(m=>m[0]===muc);$('tiep').textContent=i<4?'Tiếp: '+MUC[i+1][1]:'Bước vào tiên lộ';
+ $('gan').textContent=gan?'Cả người':'Xem gần';$('lui').disabled=!luu.length;
+ if($('ten')){$('ten').value=nv.ten;$('ten').oninput=e=>{nv.ten=e.target.value.replace(/\s+/g,' ').trimStart();ghi();ve()};$('goi').onclick=()=>{nv.ten=lay(HO)+' '+lay(DEM);$('ten').value=nv.ten;ghi();ve()}}
+ ve()}
+const lay=a=>a[Math.random()*a.length|0],khoa=o=>Object.keys(o);
+function doi(moi){luu.push({...nv});if(luu.length>30)luu.shift();Object.assign(nv,moi);ghi();dung(true)}
+function ghi(){try{localStorage.setItem('tao-nv-1',JSON.stringify(nv))}catch{}}
+function sangMuc(m){muc=m;gan=m==='mat'||m==='kieu';dung(false)}
+function ngau(){const g=lay(['nam','nu']),u=lay(TUOI)[0],m=lay(MAU[g])[1],gia=u==='lao';
+ doi({toc:lay(TOCN)[0],gioi:g,tuoi:u,...m,khuon:lay(KHUON)[0],mat:lay(gia?[['sup'],['hep'],['thuong']]:MAT)[0],da:lay(khoa(DA)),trong:lay(khoa(MAT_MAU)),ktoc:lay(g==='nam'?['duoi-ngua','nua-bui','bui-cao','xoa','ngan','roi','troc']:['duoi-ngua','nua-bui','bui-thap','hai-bui','tet','xoa','ngan']),mai:lay(gia?['','hai-ben']:MAI.map(x=>x[0])),mtoc:lay(gia?['bac','muoi']:['den','huyen','nau','do','lam']),rau:g==='nam'&&(u==='trung'||gia)?lay(RAU)[0]:''})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!lop)return;const d=b.dataset;
+ if(d.muc)sangMuc(d.muc);else if(d.mau)doi(MAU[nv.gioi][d.mau][1]);else if(d.k){if(nv[d.k]!==d.v)doi({[d.k]:d.v,...(d.k==='gioi'&&d.v==='nu'||d.k==='tuoi'&&d.v==='thieu'?{rau:''}:{})})}
+ else if(b.id==='ngau')ngau();else if(b.id==='lui'){nv={...luu.pop(),ten:nv.ten};ghi();dung(true)}else if(b.id==='gan'){gan=!gan;$('gan').textContent=gan?'Cả người':'Xem gần';ve()}
+ else if(b.id==='tiep'){const i=MUC.findIndex(m=>m[0]===muc);if(i<4)sangMuc(MUC[i+1][0]);else if(nv.ten.trim().length<2){$('ten').focus();$('ten').placeholder='Nhập tên trước đã'}else{$('xong-t').textContent=nv.ten.trim();$('xong-p').textContent=`Trong game, đoạn này sẽ mở cảnh đầu ở quê nhà: ${TOCN.find(t=>t[0]===nv.toc)[4].toLowerCase()}. Bản thử dừng ở đây.`;$('xong').hidden=false;$('ve').focus()}}
+ else if(b.id==='ve')$('xong').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('xong').hidden=true});
+addEventListener('resize',ve);new ResizeObserver(ve).observe($('dai'));
+const tai=s=>new Promise((o,k)=>{const i=new Image;i.onload=()=>o(i);i.onerror=k;i.src=s});
+async function bat(cu){try{const c=JSON.parse(localStorage.getItem('tao-nv-1')||'null');if(c)nv={...goc,...c}}catch{}
+ if(cu?.nv){nv={...goc,...cu.nv};muc=cu.muc||'toc';luu=cu.luu||[];gan=!!cu.gan}
+ try{const[l,i,n]=await Promise.all([fetch('lop.json').then(r=>r.json()),tai('lop.png'),tai('nen.png')]);
+  const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);anh=g.getImageData(0,0,i.width,i.height);nen=n;lop=l;$('tai').remove();dung(false);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{nhun^=1;ve()},800);setInterval(()=>{nhay=true;ve();setTimeout(()=>{nhay=false;ve()},140)},3700)}
+ }catch(e){$('tai').textContent='Không tải được hình nhân vật. Bạn mở lại trang giúp nhé.'}}
+const h=window.claude?.hot;h?.snapshot?.(()=>({nv,muc,luu,gan}));h?.ready?h.ready(bat):bat(h?.data);
+}
+</script></body></html>

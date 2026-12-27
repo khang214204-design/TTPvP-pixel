@@ -1,0 +1,812 @@
+{
+ "khung": [
+  208,
+  176
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "nhan_vat": {
+  "tho-ngan": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "tho-ngan/dung-xuong.png",
+     "len": "tho-ngan/dung-len.png",
+     "ngang": "tho-ngan/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "tho-ngan/di-xuong.png",
+     "len": "tho-ngan/di-len.png",
+     "ngang": "tho-ngan/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "tho-ngan/chay-xuong.png",
+     "len": "tho-ngan/chay-len.png",
+     "ngang": "tho-ngan/chay-ngang.png"
+    }
+   }
+  },
+  "tho-dai": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "tho-dai/dung-xuong.png",
+     "len": "tho-dai/dung-len.png",
+     "ngang": "tho-dai/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "tho-dai/di-xuong.png",
+     "len": "tho-dai/di-len.png",
+     "ngang": "tho-dai/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "tho-dai/chay-xuong.png",
+     "len": "tho-dai/chay-len.png",
+     "ngang": "tho-dai/chay-ngang.png"
+    }
+   }
+  },
+  "kiem-tong": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "kiem-tong/dung-xuong.png",
+     "len": "kiem-tong/dung-len.png",
+     "ngang": "kiem-tong/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "kiem-tong/di-xuong.png",
+     "len": "kiem-tong/di-len.png",
+     "ngang": "kiem-tong/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "kiem-tong/chay-xuong.png",
+     "len": "kiem-tong/chay-len.png",
+     "ngang": "kiem-tong/chay-ngang.png"
+    }
+   }
+  },
+  "dao-mon": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "dao-mon/dung-xuong.png",
+     "len": "dao-mon/dung-len.png",
+     "ngang": "dao-mon/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "dao-mon/di-xuong.png",
+     "len": "dao-mon/di-len.png",
+     "ngang": "dao-mon/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "dao-mon/chay-xuong.png",
+     "len": "dao-mon/chay-len.png",
+     "ngang": "dao-mon/chay-ngang.png"
+    }
+   }
+  },
+  "phat-mon": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "phat-mon/dung-xuong.png",
+     "len": "phat-mon/dung-len.png",
+     "ngang": "phat-mon/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "phat-mon/di-xuong.png",
+     "len": "phat-mon/di-len.png",
+     "ngang": "phat-mon/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "phat-mon/chay-xuong.png",
+     "len": "phat-mon/chay-len.png",
+     "ngang": "phat-mon/chay-ngang.png"
+    }
+   }
+  },
+  "nho-mon": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "nho-mon/dung-xuong.png",
+     "len": "nho-mon/dung-len.png",
+     "ngang": "nho-mon/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "nho-mon/di-xuong.png",
+     "len": "nho-mon/di-len.png",
+     "ngang": "nho-mon/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "nho-mon/chay-xuong.png",
+     "len": "nho-mon/chay-len.png",
+     "ngang": "nho-mon/chay-ngang.png"
+    }
+   }
+  },
+  "dan-tong": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "dan-tong/dung-xuong.png",
+     "len": "dan-tong/dung-len.png",
+     "ngang": "dan-tong/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "dan-tong/di-xuong.png",
+     "len": "dan-tong/di-len.png",
+     "ngang": "dan-tong/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "dan-tong/chay-xuong.png",
+     "len": "dan-tong/chay-len.png",
+     "ngang": "dan-tong/chay-ngang.png"
+    }
+   }
+  },
+  "khi-tong": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "khi-tong/dung-xuong.png",
+     "len": "khi-tong/dung-len.png",
+     "ngang": "khi-tong/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "khi-tong/di-xuong.png",
+     "len": "khi-tong/di-len.png",
+     "ngang": "khi-tong/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "khi-tong/chay-xuong.png",
+     "len": "khi-tong/chay-len.png",
+     "ngang": "khi-tong/chay-ngang.png"
+    }
+   }
+  },
+  "am-luat": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "am-luat/dung-xuong.png",
+     "len": "am-luat/dung-len.png",
+     "ngang": "am-luat/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "am-luat/di-xuong.png",
+     "len": "am-luat/di-len.png",
+     "ngang": "am-luat/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "am-luat/chay-xuong.png",
+     "len": "am-luat/chay-len.png",
+     "ngang": "am-luat/chay-ngang.png"
+    }
+   }
+  },
+  "hop-hoan": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "hop-hoan/dung-xuong.png",
+     "len": "hop-hoan/dung-len.png",
+     "ngang": "hop-hoan/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "hop-hoan/di-xuong.png",
+     "len": "hop-hoan/di-len.png",
+     "ngang": "hop-hoan/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "hop-hoan/chay-xuong.png",
+     "len": "hop-hoan/chay-len.png",
+     "ngang": "hop-hoan/chay-ngang.png"
+    }
+   }
+  },
+  "huyet-sat": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "huyet-sat/dung-xuong.png",
+     "len": "huyet-sat/dung-len.png",
+     "ngang": "huyet-sat/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "huyet-sat/di-xuong.png",
+     "len": "huyet-sat/di-len.png",
+     "ngang": "huyet-sat/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "huyet-sat/chay-xuong.png",
+     "len": "huyet-sat/chay-len.png",
+     "ngang": "huyet-sat/chay-ngang.png"
+    }
+   }
+  },
+  "sat-thu": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "sat-thu/dung-xuong.png",
+     "len": "sat-thu/dung-len.png",
+     "ngang": "sat-thu/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "sat-thu/di-xuong.png",
+     "len": "sat-thu/di-len.png",
+     "ngang": "sat-thu/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "sat-thu/chay-xuong.png",
+     "len": "sat-thu/chay-len.png",
+     "ngang": "sat-thu/chay-ngang.png"
+    }
+   }
+  },
+  "tran-tong": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "tran-tong/dung-xuong.png",
+     "len": "tran-tong/dung-len.png",
+     "ngang": "tran-tong/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "tran-tong/di-xuong.png",
+     "len": "tran-tong/di-len.png",
+     "ngang": "tran-tong/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "tran-tong/chay-xuong.png",
+     "len": "tran-tong/chay-len.png",
+     "ngang": "tran-tong/chay-ngang.png"
+    }
+   }
+  },
+  "ngu-thu": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "ngu-thu/dung-xuong.png",
+     "len": "ngu-thu/dung-len.png",
+     "ngang": "ngu-thu/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "ngu-thu/di-xuong.png",
+     "len": "ngu-thu/di-len.png",
+     "ngang": "ngu-thu/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "ngu-thu/chay-xuong.png",
+     "len": "ngu-thu/chay-len.png",
+     "ngang": "ngu-thu/chay-ngang.png"
+    }
+   }
+  },
+  "quy-tong": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "quy-tong/dung-xuong.png",
+     "len": "quy-tong/dung-len.png",
+     "ngang": "quy-tong/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "quy-tong/di-xuong.png",
+     "len": "quy-tong/di-len.png",
+     "ngang": "quy-tong/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "quy-tong/chay-xuong.png",
+     "len": "quy-tong/chay-len.png",
+     "ngang": "quy-tong/chay-ngang.png"
+    }
+   }
+  },
+  "ngu-doc": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "ngu-doc/dung-xuong.png",
+     "len": "ngu-doc/dung-len.png",
+     "ngang": "ngu-doc/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "ngu-doc/di-xuong.png",
+     "len": "ngu-doc/di-len.png",
+     "ngang": "ngu-doc/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "ngu-doc/chay-xuong.png",
+     "len": "ngu-doc/chay-len.png",
+     "ngang": "ngu-doc/chay-ngang.png"
+    }
+   }
+  },
+  "khoi-loi": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "khoi-loi/dung-xuong.png",
+     "len": "khoi-loi/dung-len.png",
+     "ngang": "khoi-loi/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "khoi-loi/di-xuong.png",
+     "len": "khoi-loi/di-len.png",
+     "ngang": "khoi-loi/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "khoi-loi/chay-xuong.png",
+     "len": "khoi-loi/chay-len.png",
+     "ngang": "khoi-loi/chay-ngang.png"
+    }
+   }
+  },
+  "thuong-hoi": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "thuong-hoi/dung-xuong.png",
+     "len": "thuong-hoi/dung-len.png",
+     "ngang": "thuong-hoi/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "thuong-hoi/di-xuong.png",
+     "len": "thuong-hoi/di-len.png",
+     "ngang": "thuong-hoi/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "thuong-hoi/chay-xuong.png",
+     "len": "thuong-hoi/chay-len.png",
+     "ngang": "thuong-hoi/chay-ngang.png"
+    }
+   }
+  },
+  "long": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "long/dung-xuong.png",
+     "len": "long/dung-len.png",
+     "ngang": "long/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "long/di-xuong.png",
+     "len": "long/di-len.png",
+     "ngang": "long/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "long/chay-xuong.png",
+     "len": "long/chay-len.png",
+     "ngang": "long/chay-ngang.png"
+    }
+   }
+  },
+  "yeu": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "yeu/dung-xuong.png",
+     "len": "yeu/dung-len.png",
+     "ngang": "yeu/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "yeu/di-xuong.png",
+     "len": "yeu/di-len.png",
+     "ngang": "yeu/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "yeu/chay-xuong.png",
+     "len": "yeu/chay-len.png",
+     "ngang": "yeu/chay-ngang.png"
+    }
+   }
+  },
+  "vu-toc": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "vu-toc/dung-xuong.png",
+     "len": "vu-toc/dung-len.png",
+     "ngang": "vu-toc/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "vu-toc/di-xuong.png",
+     "len": "vu-toc/di-len.png",
+     "ngang": "vu-toc/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "vu-toc/chay-xuong.png",
+     "len": "vu-toc/chay-len.png",
+     "ngang": "vu-toc/chay-ngang.png"
+    }
+   }
+  },
+  "quy": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "quy/dung-xuong.png",
+     "len": "quy/dung-len.png",
+     "ngang": "quy/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "quy/di-xuong.png",
+     "len": "quy/di-len.png",
+     "ngang": "quy/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "quy/chay-xuong.png",
+     "len": "quy/chay-len.png",
+     "ngang": "quy/chay-ngang.png"
+    }
+   }
+  },
+  "vu": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "vu/dung-xuong.png",
+     "len": "vu/dung-len.png",
+     "ngang": "vu/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "vu/di-xuong.png",
+     "len": "vu/di-len.png",
+     "ngang": "vu/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "vu/chay-xuong.png",
+     "len": "vu/chay-len.png",
+     "ngang": "vu/chay-ngang.png"
+    }
+   }
+  },
+  "cu": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "cu/dung-xuong.png",
+     "len": "cu/dung-len.png",
+     "ngang": "cu/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "cu/di-xuong.png",
+     "len": "cu/di-len.png",
+     "ngang": "cu/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "cu/chay-xuong.png",
+     "len": "cu/chay-len.png",
+     "ngang": "cu/chay-ngang.png"
+    }
+   }
+  },
+  "ban-yeu": {
+   "dung": {
+    "fps": 6,
+    "so_khung": 6,
+    "lap": true,
+    "huong": {
+     "xuong": "ban-yeu/dung-xuong.png",
+     "len": "ban-yeu/dung-len.png",
+     "ngang": "ban-yeu/dung-ngang.png"
+    }
+   },
+   "di": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "ban-yeu/di-xuong.png",
+     "len": "ban-yeu/di-len.png",
+     "ngang": "ban-yeu/di-ngang.png"
+    }
+   },
+   "chay": {
+    "fps": 12,
+    "so_khung": 8,
+    "lap": true,
+    "huong": {
+     "xuong": "ban-yeu/chay-xuong.png",
+     "len": "ban-yeu/chay-len.png",
+     "ngang": "ban-yeu/chay-ngang.png"
+    }
+   }
+  }
+ }
+}

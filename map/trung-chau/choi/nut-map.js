@@ -1,0 +1,66 @@
+// Nút lúc đi trên map, theo mẫu đã duyệt ở giao-dien/nhiem-vu: máu, việc đang theo dõi, mini map, ba nút bảng, thuốc, nói chuyện, tự đi tới đích qua nhiều khu.
+// di.js gọi: NutMap.vaoCanh(S), NutMap.co(), NutMap.huong() mỗi bước (hướng tự đi, null nếu không), NutMap.ve(may, VW, VH, tg, toan) mỗi khung hình.
+window.NutMap = (() => {
+  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif:wght@700&display=swap'; document.head.append(l); }
+  const goc = document.createElement('div'), $ = s => goc.querySelector(s), { ng } = Chung, S16 = 16; goc.id = 'di-map';
+  goc.innerHTML = `<div id="goc-trai"><img src="icon/anh-dai-dien.webp" alt="Người chơi"><div class="than"><b>Phàm nhân</b><div class="thanh mau" role="img" aria-label="Máu"><i></i></div><div class="thanh linh" role="img" aria-label="Linh lực"><i></i></div></div><button id="theo"><b></b><span></span><small></small></button></div>
+    <div id="goc-phai"><div id="bang-nut"><div><button id="m-viec" aria-label="Nhiệm vụ" title="Nhiệm vụ (L)"><img src="icon/sach.webp" alt=""></button><button id="m-tui" aria-label="Túi đồ" title="Túi đồ"><img src="icon/tui.webp" alt=""></button><button id="m-nguoi" aria-label="Nhân vật" title="Nhân vật"><img src="icon/nguoi.webp" alt=""></button></div><p><b></b><br><span></span></p></div><button id="mini" aria-label="Mini map, chạm để xem cả khu" title="Xem cả khu"><canvas></canvas></button></div>
+    <button class="nn" id="n-thuoc" aria-label="Uống thuốc trị thương" style="--x:304;--y:68;--d:53;--m:#e88a7a"><img src="icon/dan.webp" alt="" draggable="false"><i class="cho"></i><kbd>1</kbd><em></em></button>
+    <button id="mo-thu" aria-expanded="false" aria-controls="nut">Thử</button><button id="noi-chuyen" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span></span></button><p id="bao" role="status"></p>`;
+  document.getElementById('noi').before(goc);
+  // việc đang theo dõi (truyện đã duyệt, docs/cot-truyen); KE: muốn tới khu kia thì qua khu nào trước
+  const VIEC = { ten: 'Người mua không lộ mặt', buoc: 'Đem gói bã thuốc đi hỏi trong thành (2/3)', khu: 'thanh', nguoi: 'Chủ tửu quán' }, KE = { lang: { ruong: 'ruong', thanh: 'ruong' }, ruong: { lang: 'lang', thanh: 'thanh' }, thanh: { lang: 'ruong', ruong: 'ruong' } };
+  let S, mini, bang = {}, duong = [], tuDi = false, gan = null, hen = 0, mauRieng = 100, thuoc = 3, hoi = 0, tgCu = 0, cuGhi = '', luoi;
+  const mau = { get v() { return window.Chieu?.n?.mau ?? mauRieng; }, set v(x) { if (window.Chieu?.n && 'mau' in Chieu.n) Chieu.n.mau = x; else mauRieng = x; } };
+  function bao(s, lau = 1700) { const b = $('#bao'); b.textContent = s; b.classList.add('hien'); clearTimeout(hen); hen = setTimeout(() => b.classList.remove('hien'), lau); }
+  function dich() { // đích trong khu đang đứng: người cần gặp, hoặc lối ra dẫn về phía đó
+    if (S.ma === VIEC.khu) { const q = S.nguoiDung?.find(q => q[1] === VIEC.nguoi) || null; if (q) return { x: q[2], y: q[3], nguoi: true }; }
+    const ke = KE[S.ma]?.[VIEC.khu], c = S.cua?.find(c => c.canh === ke); if (!c) return null; const [a, b, x, y] = c.o; return { x: (Math.max(a, S.gioiHan[0]) + Math.min(x, S.gioiHan[2])) / 2, y: (Math.max(b, S.gioiHan[1]) + Math.min(y, S.gioiHan[3])) / 2 };
+  }
+
+  // ---- đường tự đi: loang trên lưới 16 điểm, rồi bỏ các điểm thừa
+  const chan = (x, y) => { const a = Math.floor(x / S16), b = Math.floor(y / S16), i = b * luoi.w + a; if (a < 0 || b < 0 || a >= luoi.w || b >= luoi.h) return true; return (luoi.o[i] ||= S.chan(a * S16 + 8, b * S16 + 8) ? 2 : 1) === 2; };
+  function timDuong([dx, dy], cach) {
+    const n = luoi.w, w = i => [i % n * S16 + 8, Math.floor(i / n) * S16 + 8], dau = Math.floor(ng.y / S16) * n + Math.floor(ng.x / S16), truoc = new Int32Array(n * luoi.h).fill(-2), hang = [dau]; truoc[dau] = -1; let tot = dau, gn = 1e9;
+    for (const c of hang) { const [x, y] = w(c), d = Math.hypot(x - dx, (y - dy) * 1.5); if (d < gn) { gn = d; tot = c; } if (d < cach) break; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const p = x + a * S16, q = y + b * S16; if (chan(p, q) || (a && b && (chan(p, y) || chan(x, q)))) continue; const m = c + a + b * n; if (truoc[m] !== -2) continue; truoc[m] = c; hang.push(m); } }
+    const d = []; for (let c = tot; c >= 0; c = truoc[c]) d.unshift(w(c)); d[0] = [ng.x, ng.y];
+    const thong = (a, b) => { const m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); for (let i = 1; i <= m; i++) { const x = a[0] + (b[0] - a[0]) * i / m, y = a[1] + (b[1] - a[1]) * i / m; if (S.chan(x, y) || chan(x + 7, y) || chan(x - 7, y)) return false; } return true; }, r = [];
+    for (let i = 0; i < d.length - 1;) { let j = Math.min(d.length - 1, i + 60); while (j > i + 1 && !thong(d[i], d[j])) j--; r.push(d[j]); i = j; } return r;
+  }
+  const dai = d => d.reduce((s, p, i) => s + Math.hypot(p[0] - (i ? d[i - 1][0] : ng.x), p[1] - (i ? d[i - 1][1] : ng.y)), 0);
+  function tim() { // với người thì dừng ở bên cạnh hoặc phía trước, không đứng khuất sau lưng họ
+    const d = dich(); if (!d) return []; const cho = d.nguoi ? [[-60, 16], [60, 16], [-44, 36], [44, 36], [0, 46]].map(([a, b]) => timDuong([d.x + a, d.y + b], 14)).filter(q => q.length && Math.hypot(q.at(-1)[0] - d.x, q.at(-1)[1] - d.y) < 110).sort((a, b) => dai(a) - dai(b))[0] : null; return cho || timDuong([d.x, d.y], 12);
+  }
+  const dung = () => { if (tuDi) { tuDi = false; duong = []; theoDoi(); } };
+  function theoDoi() { const d = dich(), t = $('#theo').children, toi = d?.nguoi && Math.hypot(ng.x - d.x, (ng.y - d.y) * 1.4) < 120, s = tuDi ? 'Đang tự đi, đẩy cần để dừng' : toi ? 'Đã tới nơi' : 'Chạm để tự đi tới'; if (s === cuGhi) return; cuGhi = s; t[0].textContent = VIEC.ten; t[1].textContent = VIEC.buoc; t[2].textContent = s; }
+
+  $('#theo').onclick = () => { if (tuDi) return dung(); tuDi = true; duong = tim(); if (!duong.length || dai(duong) < 12) { tuDi = false; duong = []; } theoDoi(); };
+  $('#mini').onclick = () => document.getElementById('toan').click();
+  $('#m-viec').onclick = () => bao('Màn Nhiệm vụ đã có bản thử riêng, sẽ ghép vào sau'); $('#m-tui').onclick = () => bao('Màn Túi đồ sẽ làm sau'); $('#m-nguoi').onclick = () => bao('Bảng nhân vật sẽ làm sau');
+  $('#noi-chuyen').onclick = () => bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
+  const uong = () => { if (hoi > 0 || !thuoc) return; if (mau.v >= 100) return bao('Máu đang đầy'); thuoc--; mau.v = Math.min(100, mau.v + 22); hoi = 6; bao('Uống thuốc trị thương, hồi máu'); }; $('#n-thuoc').onclick = uong;
+  const thu = document.getElementById('nut'), moThu = v => { thu.hidden = !v; $('#mo-thu').setAttribute('aria-expanded', v); }; $('#mo-thu').onclick = () => moThu(thu.hidden); moThu(false);
+  addEventListener('keydown', e => { if (e.repeat) return; if (e.code === 'Digit1') uong(); else if (e.code === 'KeyT' && gan) $('#noi-chuyen').click(); else if (e.code === 'KeyL') $('#m-viec').click(); });
+
+  function ve(may, VW, VH, tg, toan) {
+    const dt = Math.min(.1, Math.max(0, tg - tgCu)); tgCu = tg; if (!S) return; if (hoi > 0) { hoi = Math.max(0, hoi - dt); $('#n-thuoc .cho').style.setProperty('--p', hoi / 6 * 360 + 'deg'); }
+    $('#n-thuoc em').textContent !== '' + thuoc && ($('#n-thuoc em').textContent = thuoc); $('.thanh.mau i').style.setProperty('--p', Math.round(mau.v) + '%'); $('.thanh.linh i').style.setProperty('--p', Math.round(window.Chieu?.n?.linh ?? 100) + '%'); const b = Buoi.buoi().ten + ', ' + Buoi.canh(), p = $('#bang-nut span'); if (p.textContent !== b) p.textContent = b; theoDoi();
+    if (tuDi && window.Chieu?.n?.yen < .2) { dung(); bao('Có quái đánh, dừng tự đi'); } // yen: số giây từ lần trúng đòn gần nhất
+    const q = toan || tuDi ? null : (S.nguoiDung || []).filter(q => !q[4]).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.4), q]).sort((a, b) => a[0] - b[0])[0], g = q?.[0] < 120 ? q[1] : null, n = $('#noi-chuyen'); if (g !== gan) { gan = g; n.hidden = !g; if (g) n.lastElementChild.textContent = g[1]; }
+    if (gan) { const px = (gan[2] - may.x) * may.z / VW * ngang.w, Y = y => (y - may.y) * may.z / VH * ngang.h, r = n.offsetWidth / 2, dau = Y(gan[3] - 116), duoi = dau < 100; n.style.left = (duoi ? px : Math.max($('#goc-trai').offsetWidth + 22 + r, px)) + 'px'; n.style.top = (duoi ? Y(Math.max(gan[3], ng.y) + 16) + n.offsetHeight : dau) + 'px'; }
+    const d = dich(); mini?.ve({ x: ng.x, y: ng.y, goc: { ngang: ng.lat ? Math.PI : 0, len: -Math.PI / 2, xuong: Math.PI / 2 }[ng.h], nguoi: (S.nguoiDung || []).map(q => [q[1], q[2], q[3]]), cong: S.loiRa.map(q => [q[3], q[0], q[1]]), dich: d && [d.x, d.y], duong, t: tg });
+  }
+  return {
+    ve, bao, dung, mau, get tuDi() { return tuDi; }, get duong() { return duong; },
+    co() { document.getElementById('khung').style.setProperty('--s', Math.max(.85, Math.min(1.45, ngang.h / 400, ngang.w / 700)).toFixed(3)); },
+    async vaoCanh(s) {
+      const phai = document.querySelector('#chieu .phai'); if (phai) thu.querySelector('.hang').append(phai); // nút đổi phái chỉ để thử
+      S = s; luoi = { w: Math.ceil(s.L.w / S16), h: Math.ceil(s.L.h / S16) }; luoi.o = new Uint8Array(luoi.w * luoi.h); gan = null; $('#noi-chuyen').hidden = true; cuGhi = ''; $('#bang-nut b').textContent = s.ten; duong = tuDi ? tim() : []; mini = null; const ma = s.ma, hinh = bang[ma] ||= await Chung.anh(`${s.duong}mini.webp`); if (S.ma === ma) mini = miniMap($('#mini canvas'), { hinh, w: s.L.w, h: s.L.h });
+    },
+    huong() { // hướng đi tới điểm kế tiếp trên đường
+      while (duong.length) { const [a, b] = duong[0], x = a - ng.x, y = (b - ng.y) / .82, d = Math.hypot(x, y); if (d >= 7) return [x / d, y / d]; duong.shift(); }
+      if (tuDi && !dich()?.nguoi) { const d = dich(), x = d.x - ng.x, y = d.y - ng.y, k = Math.hypot(x, y); if (k > 6) return [x / k, y / k]; } // sát lối ra thì bước thêm cho qua cửa
+      if (tuDi) { const d = dich(); dung(); if (d) { const x = d.x - ng.x, y = d.y - ng.y; if (Math.abs(x) > Math.abs(y) * .9) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; } } } return null;
+    },
+  };
+})();

@@ -1,110 +1,38 @@
-"""Nền khu Ruộng bậc thang (Trung Châu, khu số 2): ba tầng ruộng, tường đá, bậc đá, đường, sông có ba thác. 3200x1800.
-Hình các mảng ghi theo toạ độ đo trên ảnh mẫu (khung 2576x1449), nhân F ra điểm vẽ. Mọi nét đều vẽ bằng mã.
-Chạy: python3 nen_ruong.py  -> ra/nen0.png, ra/nhieu.npz, ra/o.json (ô đi được, ruộng, nước; dùng cho ruong.py)"""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
-from dodac import *
-import json
-W, H, KK, F = 3200, 1800, .48, 1800 / 1449
-os.makedirs('ra', exist_ok=True); x, y = grid(W, H); r = np.random.default_rng(8)
-N = lambda a, s, o=3, b=None: noise(W, H, a, b or a * .55, s, o) - .5
-n1, n2, n3, n4 = N(420, 1), N(90, 2), N(20, 3), N(5, 4, 2); loang = N(62, 6, 3, 17); loang2 = N(150, 7, 3, 40)
-Q = lambda v, rp: rp[np.clip((v * len(rp)).astype(int), 0, len(rp) - 1)]
-NON = ramp('#3f8a43', '#5fa64c', '#84bd55', '#a5cf62', '#bfdc74'); CHIN = ramp('#8a5a22', '#b07a28', '#d09a34', '#e8b944', '#f7d465', '#fdeb9a')
-NUOC = ramp('#23618a', '#2f79a3', '#3f93b8', '#5fb0c9', '#8bd0da', '#c9eeea'); NAU = ramp('#4a2f28', '#6b4431', '#8a5a3c', '#a8754a', '#c2935e'); XAM = ramp('#2c2d38', '#45474f', '#62656b', '#83867f', '#a3a698', '#c3c5b2'); BO = ramp('#3d3a2a', '#5c5333', '#7c6d3e', '#99884c', '#b7a45e')
+"""Nền khu Ruộng bậc thang góc chéo: sáu bậc ruộng cao thấp thật, tường đá, bờ đất, sông có thác.
+Toạ độ sàn u (xuống phải), v (xuống trái). Các bậc uốn theo đường D(u), nên mọi mảng ghi bằng (u, w) với w = v - D(u);
+w càng lớn càng xuống thấp. XY(u, v) đã cộng độ cao của bậc.
+Chạy: python3 nen_ruong.py  -> ra/nen0.png, ra/nhieu.npz, ra/o.json (dùng cho ruong.py)"""
+import sys, os, json; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
+from nen_cheo import *
+W, H, CX, CY = 3600, 2200, 1800, 1250
+NON = ramp('#3f8a43', '#5fa64c', '#84bd55', '#a5cf62', '#bfdc74'); CHIN = ramp('#8a5a22', '#b07a28', '#d09a34', '#e8b944', '#f7d465', '#fdeb9a'); LUONG = ramp('#3c2a2c', '#553a34', '#70503e', '#8c694c')
+NUOCR = ramp('#23618a', '#2f79a3', '#3f93b8', '#5fb0c9', '#8bd0da', '#c9eeea'); NAU = ramp('#4a2f28', '#6b4431', '#8a5a3c', '#a8754a', '#c2935e'); XAM = ramp('#2c2d38', '#45474f', '#62656b', '#83867f', '#a3a698', '#c3c5b2'); BO = ramp('#3d3a2a', '#5c5333', '#7c6d3e', '#99884c', '#b7a45e')
+# ---- sáu bậc: độ cao, và năm mép bậc (mép 1, 3 là tường đá; 0, 2, 4 là bờ đất)
+Z = [330, 300, 190, 160, 50, 24]; B = [-620, -290, 50, 380, 760]
+_u = np.arange(-6000, 6001, 4.); _bac = lambda c, k: 1 / (1 + np.exp(-(_u - c) / k)); _D = .11 * _u + 26 * np.sin(_u / 210) - 120 * _bac(-640, 15) - 130 * _bac(420, 16) + 100
+_E = [16 * np.sin(_u / 97 + j * 2.1) + 9 * np.sin(_u / 41 + j) for j in range(5)]
+def D(u): return np.interp(u, _u, _D)
+def mep(j, u): return B[j] + np.interp(u, _u, _E[j])
+def bac(u, w): return sum(int(w >= mep(j, u)) for j in range(5))
+def cao(u, v): return Z[bac(u, v - D(u))]
+def XY(u, v): return u - v + CX, (u + v) / 2 + CY - cao(u, v)
+def UW(u, w): return XY(u, w + float(D(u)))
+# ---- mảng ruộng theo từng bậc: (u0, u1, loại, w0, w1); x lúa non, v lúa chín, n ruộng nước
+RUONG = [(-800, -560, 'x', -930, -645), (-560, -290, 'v', -930, -645), (-290, -30, 'x', -930, -645), (-30, 190, 'x', -900, -645), (335, 400, 'x', -760, -645),
+         (-1090, -850, 'x', -590, -315), (-850, -640, 'n', -590, -315), (-640, -390, 'x', -590, -315), (-390, -120, 'n', -590, -315), (-120, 235, 'x', -590, -315), (385, 560, 'x', -590, -315), (560, 745, 'x', -590, -315),
+         (-1150, -900, 'n', -262, 26), (-900, -640, 'x', -262, 26), (-640, -400, 'v', -262, 26), (-400, -60, 'v', -262, -150), (-60, 235, 'v', -262, -170), (-190, 60, 'v', -30, 26), (60, 430, 'v', -46, 26), (430, 600, 'x', -262, 26), (600, 745, 'v', -262, 26),
+         (-1160, -960, 'x', 80, 356), (-960, -740, 'x', 80, 356), (-170, 80, 'n', 80, 356), (80, 330, 'n', 80, 356),
+         (-1150, -880, 'x', 410, 520), (-880, -640, 'x', 410, 520), (-640, -345, 'v', 410, 520), (-560, -380, 'n', 655, 735), (-125, 80, 'n', 410, 525), (80, 330, 'x', 410, 525), (330, 560, 'n', 410, 500), (560, 760, 'x', 410, 540),
+         (-190, 10, 'v', 790, 1050), (170, 420, 'v', 790, 1050), (420, 640, 'v', 790, 1050), (640, 750, 'n', 790, 1050)]
+DUONG = [([(180, -2400), (215, -1100), (245, -800), (262, -640), (290, -460), (310, -300), (312, -180), (250, -116), (60, -96), (-130, -80), (-250, -30), (-290, 60), (-300, 160)], 40),
+         ([(-350, 260), (-262, 330), (-240, 400), (-232, 590)], 42), ([(-232, 590), (-600, 588), (-1000, 596), (-2400, 590)], 40), ([(-232, 590), (60, 596), (420, 600), (900, 608), (2400, 612)], 42), ([(80, 610), (90, 770), (74, 1000), (20, 1300), (-10, 2600)], 44), ([(74, 930), (-120, 1090), (-330, 1050), (-420, 1010)], 28)]
+BAI = [(575, -795, 215, 160), (-470, 215, 235, 122), (430, 620, 215, 108), (-430, 985, 200, 90)]     # bãi trống lớn, bãi giữa, bãi dưới, sân chòi
+THANG = [(262, 0, 2, 26, 46), (311, 1, 5, 24, 56), (-288, 2, 2, 26, 46), (-242, 3, 5, 24, 56), (90, 4, 2, 24, 46)]       # u, mép, số bậc, sâu mỗi bậc, nửa rộng
+VUON = [(355, 95, 500, 150, 'tim', 'bong'), (520, 95, 660, 150, 'trang', 'cuc'), (355, 215, 540, 275, 'hong', 'bong')]       # luống thuốc: u0, w0, u1, w1
+def song_u(v): return 880 + 26 * np.sin(v / 230) + 12 * np.sin(v / 90 + 1)
+SONG_R, CAU_W, RIA = 84, 609, (-1190, 1150, -1010, 1150)      # nửa rộng sông, cầu, ranh khu (u0, u1, w0, w1)
 
-# ---- hình các mảng, đo trên ảnh mẫu
-XANH = [[(170, 82), (272, 86), (300, 160), (338, 205), (346, 276), (166, 270)], [(286, 86), (580, 90), (598, 170), (642, 262), (356, 276)], [(872, 82), (1148, 86), (1190, 150), (1240, 222), (946, 240)], [(1228, 172), (1410, 218), (1254, 226)],
-        [(1262, 74), (1470, 74), (1500, 140), (1546, 212), (1420, 172), (1300, 118)], [(1488, 72), (1775, 80), (1662, 150), (1640, 236), (1566, 240), (1530, 160)], [(552, 312), (896, 290), (836, 430), (502, 446)], [(1250, 270), (1476, 266), (1512, 332), (1524, 446), (1178, 434)],
-        [(1616, 326), (1700, 330), (1886, 352), (1856, 478), (1622, 466)], [(1894, 352), (2176, 330), (2186, 392), (2166, 492), (1870, 480)], [(480, 556), (850, 538), (862, 600), (848, 662), (762, 694), (458, 680)], [(1632, 572), (1992, 586), (1968, 692), (1592, 706)],
-        [(160, 722), (402, 718), (346, 760), (338, 806), (384, 852), (456, 880), (488, 926), (172, 932), (142, 830)], [(470, 880), (722, 888), (722, 920), (500, 926)], [(952, 770), (1014, 762), (1034, 820), (1060, 886), (842, 910), (828, 876), (920, 832)],
-        [(1122, 992), (1464, 976), (1400, 1126), (1250, 1116), (1078, 1086)], [(1796, 978), (2088, 1000), (2060, 1154), (1980, 1128), (1742, 1104)], [(2102, 1042), (2180, 1050), (2182, 1156), (2076, 1162)]]
-VANG = [[(592, 76), (858, 74), (880, 150), (934, 238), (654, 262), (606, 160)], [(852, 540), (1224, 545), (1236, 608), (1000, 640), (854, 664)], [(1236, 545), (1500, 552), (1530, 566), (1520, 602), (1252, 612)], [(934, 716), (1214, 676), (1182, 724)], [(1228, 680), (1584, 662), (1558, 716), (1198, 726)], [(2002, 590), (2180, 592), (2180, 680), (1980, 690)],
-        [(732, 1184), (1000, 1186), (1172, 1200), (1134, 1366), (762, 1366)], [(1186, 1210), (1206, 1218), (1226, 1366), (1142, 1366)], [(1322, 1214), (1478, 1220), (1514, 1294), (1512, 1360), (1350, 1360)], [(1512, 1224), (1560, 1254), (1760, 1270), (1900, 1262), (1884, 1366), (1528, 1360)]]
-AO = [[(208, 318), (540, 318), (490, 448), (168, 466), (172, 392)], [(908, 290), (1238, 270), (1168, 430), (852, 430)], [(206, 578), (468, 564), (480, 612), (448, 674), (200, 680)], [(1026, 768), (1312, 766), (1348, 872), (1070, 884)], [(1328, 766), (1614, 764), (1640, 870), (1366, 872)],
-      [(838, 1018), (1108, 998), (1058, 1086), (838, 1062)], [(1472, 984), (1784, 984), (1728, 1104), (1610, 1118), (1520, 1140), (1408, 1130)], [(2080, 1232), (2172, 1234), (2150, 1290), (2194, 1312), (2174, 1362), (1892, 1362), (1922, 1284)]]
-BOBAO = [[(272, 86), (302, 160), (338, 208), (350, 276)], [(582, 92), (602, 172), (650, 264)], [(866, 82), (884, 150), (944, 240)], [(1192, 152), (1246, 226)], [(1478, 72), (1512, 148), (1556, 216)], [(200, 314), (168, 392), (160, 466)], [(546, 312), (496, 446)], [(902, 290), (842, 430)], [(1244, 270), (1174, 432)],
-         [(1888, 350), (1860, 408), (1862, 478)], [(2178, 368), (2188, 396), (2150, 456)], [(474, 560), (488, 612), (454, 676)], [(856, 540), (862, 664)], [(1230, 542), (1244, 612)], [(1220, 676), (1188, 726)], [(1996, 586), (1974, 690)], [(142, 826), (174, 926)], [(460, 876), (490, 924)], [(1018, 762), (1038, 822), (1064, 886)], [(1320, 764), (1334, 820), (1358, 872)], [(1620, 764), (1628, 800)],
-         [(1116, 992), (1068, 1086)], [(1468, 978), (1438, 1050), (1400, 1128)], [(1790, 980), (1736, 1104)], [(2096, 1040), (2068, 1156)], [(706, 1186), (744, 1230)], [(1482, 1216), (1520, 1290), (1518, 1360)]]
-DUONG = [([(1296, 1470), (1290, 1370), (1256, 1270), (1234, 1190), (1236, 1160)], 50), ([(1240, 1146), (1000, 1106), (790, 1084), (400, 1080), (-20, 1080)], 30), ([(1226, 1140), (1500, 1166), (1800, 1190), (2100, 1196), (2620, 1196)], 33), ([(784, 1090), (778, 960), (774, 860)], 47), ([(800, 700), (1000, 664), (1220, 640), (1420, 628), (1590, 612)], 31), ([(1580, 630), (1580, 520), (1566, 380), (1540, 270)], 48), ([(1540, 280), (1440, 210), (1290, 146), (1190, 66), (1164, -20)], 47)]
-BAI = [((646, 796), 310, 94), ((1766, 1186), 276, 80), ((1950, 240), 308, 106), ((440, 1296), 268, 66), ((1950, 796), 118, 22), ((1910, 846), 34, 30)]     # ba bãi trống, sân chòi, lối vườn thuốc
-BODAT = [([(126, 288), (400, 298), (800, 264), (1180, 240), (1480, 256)], 27), ([(1572, 250), (1660, 246)], 27), ([(158, 684), (560, 702)], 24), ([(850, 716), (1000, 738), (1300, 748), (1640, 732), (1800, 716), (2140, 692)], 27), ([(156, 1160), (400, 1150), (700, 1148), (1000, 1156), (1184, 1174)], 27), ([(1282, 1176), (1490, 1196)], 25)]
-TUONG = [([(-10, 548), (100, 545), (180, 500), (230, 474), (450, 462), (700, 446), (960, 437), (1200, 446), (1528, 474)], 92), ([(1634, 480), (1900, 496), (2240, 505)], 88), ([(-10, 938), (300, 945), (560, 936), (724, 926)], 92), ([(832, 916), (1000, 906), (1350, 881), (1700, 886), (2060, 902), (2230, 918)], 92)]
-BAC = [(1528, 262, 46, 32, 2), (1581, 474, 57, 80, 5), (802, 704, 48, 46, 3), (778, 916, 57, 94, 6), (1232, 1164, 52, 48, 3)]       # giữa, trên, nửa rộng, cao, số bậc
-SONG = [(2415, -20, 82), (2392, 90, 82), (2366, 190, 78), (2366, 300, 70), (2362, 420, 84), (2392, 540, 60), (2420, 640, 78), (2424, 740, 80), (2398, 860, 74), (2366, 950, 58), (2346, 1050, 88), (2344, 1200, 84), (2350, 1320, 88), (2378, 1470, 86)]; THAC = [(2366, 250, 58, 56), (2392, 516, 56, 78), (2364, 914, 54, 72)]
-f = lambda P: [(a * F, b * F) for a, b in P]
 
-# ---- nhãn từng mảng: 0 cỏ, 1 đường, 2 lúa non, 3 lúa chín, 4 ruộng nước, 5 bờ ruộng, 8 sông, 9 bờ sông
-nh = Image.new('L', (W, H)); d = ImageDraw.Draw(nh); phang = lambda P, v, n=6: d.polygon([tuple(p) for p in curve(f(P), True, n)], fill=v)
-def dai(P, w, v):
-    q = [tuple(p) for p in curve(f(P), False, 14)]; d.line(q, fill=v, width=int(w), joint='curve')
-    for a, b in q[::3]: d.ellipse([a - w / 2, b - w / 2, a + w / 2, b + w / 2], fill=v)
-goc = lambda P: [(*p, 1) for p in P]
-for ds, v in ((XANH, 2), (VANG, 3), (AO, 4)):
-    for P in ds: d.polygon(f(P), fill=v)
-for P in BOBAO: dai(P, 15, 5)
-nh = np.asarray(nh)
-def lech(a, k, k2): i = np.clip((y + n3 * k + n4 * k2 + n2 * k * .5).astype(int), 0, H - 1); j = np.clip((x + np.roll(n3, 700, 1) * k + np.roll(n2, 400, 1) * k * .7).astype(int), 0, W - 1); return a[i, j]
-L = lech(nh, 26, 8).copy()
-def kc(P, dep=KK):
-    q = np.array(curve(f(P), False, 6)); o = np.full((H, W), 1e9, np.float32)
-    for a, b in zip(q, q[1:]):
-        x0, x1, y0, y1 = max(0, int(min(a[0], b[0]) - 150)), int(max(a[0], b[0]) + 150), max(0, int(min(a[1], b[1]) - 150)), int(max(a[1], b[1]) + 150)
-        if x1 <= 0 or y1 <= 0 or x0 >= W or y0 >= H: continue
-        s = np.s_[y0:y1, x0:x1]; e = (b - a) / (1, dep); l = max((e * e).sum(), 1e-6); X, Y = x[s] - a[0], (y[s] - a[1]) / dep; t = np.clip((X * e[0] + Y * e[1]) / l, 0, 1); o[s] = np.minimum(o[s], np.hypot(X - t * e[0], Y - t * e[1]))
-    return o
-wob = n2 * 34 + n3 * 30 + n4 * 10
-dd = np.minimum.reduce([kc(P, .9 if w > 40 else .62) - w * F for P, w in DUONG]) + wob
-for (a, b), p, q in BAI: dd = np.minimum(dd, (np.hypot((x - a * F) / (p * F), (y - b * F) / (q * F)) - 1) * q * F * 1.5 + wob)
-s0 = np.array(curve([(a * F, b * F) for a, b, _ in SONG], False, 12)); sx = np.interp(y[:, 0], s0[:, 1], s0[:, 0]); sw = np.interp(y[:, 0], [b * F for _, b, _ in SONG], [c * F for *_, c in SONG]); ds = np.abs(x - sx[:, None]) - sw[:, None] + n2 * 34 + n3 * 20
-L[dd < 0] = 1; L[ds < 22] = 9; L[ds < 0] = 8
-
-# ---- tô nền
-im = Q(.5 + n1 * .5 + n2 * .5 + n3 * .42 + n4 * .30, CO).astype(np.uint8)
-ria = (L == 0) & (blur(((L > 1) & (L < 5))[::4, ::4], 2).repeat(4, 0).repeat(4, 1)[:H, :W] > .08); im[ria] = Q(.62 + n3 * .7 + n4 * .4, CO)[ria]      # cỏ sáng quanh ruộng
-b = (dd < 11) & (L < 8); im[b] = Q(.12 + n3 * .5 + n4 * .4, CO)[b]
-m = L == 1; im[m] = Q(.62 + loang * .72 + n3 * .22 + loang2 * .5 - np.clip((dd + 16) / 16, 0, 1) * .16, DAT)[m]; im[m & (dd > -3)] = DAT[0]
-m = L == 2; im[m] = Q(.62 + n3 * .6 + loang * .5, NON)[m]
-m = L == 3; im[m] = Q(.22 + n3 * .5 + n4 * .4, CHIN)[m]
-def nuoc(m, v): im[m] = Q(v + loang * 1.15 + loang2 * .6 + n4 * .10, NUOC)[m]; g = m & (loang + n4 * .10 > .225); im[g] = NUOC[5]
-m = L == 4; nuoc(m, .47)
-tren = lambda m, k: m & ~shift(m, 0, k)          # dải k điểm sát mép trên của mảng
-t = tren(m, 14); im[t] = Q(.30 + n3 * .8 + n4 * .4, XAM)[t]; t = tren(m, 17) & ~t; im[t] = NUOC[0]; c = m & ~erode(erode(m)) & ~tren(m, 18); im[c] = NUOC[4]
-m = L == 5; im[m] = Q(.48 + n3 * .9 + n4 * .5, BO)[m]; t = m & ~shift(m, 2, 3); im[t] = BO[4]; t = m & ~shift(m, -2, -3); im[t] = BO[0]
-m = L == 9; e, val = o_voronoi(W, H, 20, 3, .8); im[m] = Q(.55 + (val - .5) * .5 - np.where(e < 1.4, .3, 0) - np.clip(-(ds - 14) / 20, 0, 1) * .2, NAU)[m]; im[(ds >= 20) & (ds < 26)] = CO[0]
-m = L == 8; nuoc(m, .44); im[m & (ds > -7) & (ds < -2)] = NUOC[5]; im[m & (ds >= -2)] = NAU[0]
-
-# ---- mặt đứng: bờ đất thấp, tường đá
-CAN = np.zeros((H, W), bool); mep = noise(W, 1, 9, 1, 5, 2)[0] - .5; mep2 = noise(W, 1, 70, 1, 6, 2)[0] - .5
-e, val = o_voronoi(W, H, 50, 21, .78); gy, gx = np.gradient(e); vat = np.clip(1 - e / 8, 0, 1) * (gx * -.5 + gy * .9) * .3
-ed, vd = o_voronoi(W, H, 19, 22, .7)
-def mat(P, cao, da):
-    P = np.array(f(P)); X = x[0]; tr = np.interp(X, P[:, 0], P[:, 1]) + mep2 * 16; thon = np.clip((X - P[0, 0]) / 70, .02, 1) * np.clip((P[-1, 0] - X) / 70, .02, 1); thon = np.ones(W) if len(P) == 2 and not da and P[1, 0] - P[0, 0] < 120 else np.maximum(thon ** .6, ((X < 40) | np.any([np.abs(X - c * F) < n * F + 80 for c, _, n, *_ in BAC], 0)) * 1.); cao = (cao * F + mep2 * 6) * thon; du = (X >= P[0, 0]) & (X <= P[-1, 0]) & (thon > .12); t = (y - tr) / cao; m = (t >= 0) & (t < 1) & du & (L < 8)
-    k = np.clip((y - tr - cao) / 24, 0, 1); b = (y >= tr + cao) & (k < 1) & du & (L < 8); im[b] = (im[b] * (.56 + .3 * (k[b] > .55))[:, None]).astype(np.uint8)      # bóng dưới chân tường
-    if da:
-        im[m] = Q(.56 + (val - .5) * .62 + vat + loang * .22 + n4 * .22 - t * .16, XAM)[m]; q = m & (e < 2.6); im[q] = XAM[0]; q = m & (e >= 2.6) & (n2 + n3 * .8 > .27) & (n4 > -.1); im[q] = (im[q] * .55 + np.array([84, 122, 62]) * .45).astype(np.uint8)
-    else: im[m] = Q(.55 + (vd - .5) * .45 - np.where(ed < 1.5, .24, 0) + n4 * .3 - t * .2, NAU)[m]
-    lip = tr + (9 if da else 6) * thon + mep * 16; q = (y < lip) & (y > tr - 13 * thon) & du & (L < 8) & (L != 1); im[q] = Q(.66 + n3 * .7 + n4 * .5, CO)[q]; q = (y >= lip) & (y < lip + 3) & du & (L < 8); im[q] = CO[0]
-    q = m & (t > .955); im[q] = XAM[0] if da else NAU[0]; CAN[m] = True
-for P, c in BODAT: mat(P, c, False)
-for P, c in TUONG: mat(P, c, True)
-anh = Image.fromarray(im).convert('RGBA')
-THEM = np.zeros((H, W), bool)
-def bac(cx, tr, nua, cao, n):
-    w, h = int(nua * F), int(cao * F); s = Sprite(w * 2 + 12, h + 14); p = h / n; vet = (noise(s.w, s.h, 30, 9, int(cx), 3) - .5) * .4
-    s.fill(s.poly([(0, 3), (s.w, 3), (s.w, h + 12), (0, h + 12)], False), '#2a2530')
-    for i in range(n):
-        a = 4 + i * p; s.part(s.poly([(4, a), (s.w - 4, a), (s.w - 4, a + p * .60), (4, a + p * .60)], False), XAM, None, base=.80 - i * .012, vol=.35, tex=vet); s.part(s.poly([(4, a + p * .64), (s.w - 4, a + p * .64), (s.w - 4, a + p * .93), (4, a + p * .93)], False), XAM, None, base=.42, vol=.2, tex=vet)
-        for q in range(3): k = int(10 + (q + .5 + (i % 2) * .4) * (s.w - 20) / 3.4); s.fill(s.poly([(k, a), (k + 2, a), (k + 2, a + p * .6), (k, a + p * .6)], False), XAM[2])
-    X, Y = int(cx * F - s.w / 2), int(tr * F); anh.alpha_composite(s.image(), (X, Y)); CAN[max(0, Y - 26):Y + s.h + 26, X + 8:X + s.w - 8] = False; THEM[max(0, Y - 4):Y + s.h + 14, max(0, X - 10):X + s.w + 10] = True
-for b in BAC: bac(*b)
-# thác: nền tối và bọt, phần chảy vẽ động trong game
-for cx, tr, nua, cao in THAC:
-    a, b0, b1 = nua * F, tr * F, (tr + cao) * F; m = (np.abs(x - cx * F + n3 * 8) < a + 6) & (y > b0 + n4 * 6) & (y < b1); soc = noise(W, H, 5, 90, int(cx), 2) - .5; A = np.array(anh); A[m, :3] = Q(.50 + soc * 1.5 + (y - b0) / (b1 - b0) * .12, NUOC)[m]; m = (np.abs(x - cx * F) < a + 6) & (np.abs(y - b0) < 4 + n3 * 5); A[m, :3] = NUOC[4]
-    k = np.hypot((x - cx * F) / (a + 14), (y - b1 - 6) / 26) + n3 * .9; m = (k < 1) & (L == 8); A[m, :3] = np.where((k < .62)[..., None], np.array([240, 250, 246]), NUOC[5])[m]
-    for q in (1.35, 1.75): m = (np.abs(np.hypot((x - cx * F) / (a + 14), (y - b1 - 14) / 34) + n3 * .3 - q) < .05) & (y > b1 + 10) & (L == 8); A[m, :3] = NUOC[4]
-    anh = Image.fromarray(A)
-
-# ---- cây lúa, cỏ, hoa, sỏi
 def khom(sd, rp, cao, rong, n, nen=None, soi=2):     # một khóm lá, gốc (18, 41)
     q = np.random.default_rng(sd); c = Image.new('RGBA', (36, 44)); D = ImageDraw.Draw(c); mau = lambda k: tuple(int(v) for v in rp[k]) + (255,)
     if nen: D.polygon([(18 - rong * .75, 42), (18 - rong * .62, 42 - cao * .5), (18 - 4, 42 - cao * .92), (18 + 5, 42 - cao * .86), (18 + rong * .66, 42 - cao * .46), (18 + rong * .75, 42)], fill=nen)
@@ -118,32 +46,105 @@ def bong_lua(sd):        # khóm lúa chín, bông trĩu, gốc (18, 41)
         a = 18 + q.uniform(-8, 8); l = q.uniform(26, 37); g = q.choice([-1, 1]) * q.uniform(4, 9); D.line([(a, 42), (a + g * .1, 42 - l * .7), (a + g * .5, 42 - l)], fill=mau(1 + i % 2), width=3); P = [(a + g * .4, 42 - l * .96), (a + g * .9, 42 - l * 1.02), (a + g * 1.5, 42 - l * .82)]; D.line(P, fill=mau(1), width=5); D.line(P, fill=mau(3 + (i > 1)), width=3); D.point([(P[1][0], P[1][1] - 1), (P[1][0] + 1, P[1][1] - 1)], fill=mau(5))
     return c
 KHOM = [khom(i, LAL, 30 + i % 3 * 2, 11, 9, (150, 200, 92, 255) if i % 2 else (165, 210, 100, 255)) for i in range(10)]; MA = [khom(20 + i, LAL, 20 + i % 3 * 2, 7, 6) for i in range(8)]; LUA = [bong_lua(i) for i in range(14)]
-COS = [co_bui(i, t) for t in (-1, 0, 1) for i in range(8)]; HOA = [hoa(i, c) for i, c in enumerate(('#fbf4ea', '#f7c4cf', '#b9a6ec', '#fbf4ea', '#f6d35c', '#8fc4ee'))]
-ra = []; trong_ = lambda a, b, v: 0 <= int(a) < W and 0 <= int(b) < H and L[int(b), int(a)] == v and not CAN[int(b), int(a)]
-def cay_hang(v, bx, by, KH, lx, ly, le):
-    for i, b in enumerate(np.arange(6, H, by)):
-        for a in np.arange((i % 2) * bx * .5, W, bx):
-            p, q = a + r.uniform(-lx, lx), b + r.uniform(-ly, ly)
-            if trong_(p, q, v) and trong_(p - le, q, v) and trong_(p + le, q, v) and trong_(p, min(q + 3, H - 1), v): ra.append((q, p, KH[int(r.integers(len(KH)))], 18, 41, v))
-cay_hang(2, 27, 25, KHOM, 2.5, 2, 7); cay_hang(4, 38, 33, MA, 5, 3, 11); cay_hang(3, 13, 11, LUA, 4, 3, 5)
-co = (L == 0) & (dd > 8) & (ds > 30) & ~CAN & ~THEM
-for a, b in [(r.uniform(0, W), r.uniform(0, H)) for _ in range(9000)]:
-    i, j = int(b), int(a)
-    if co[i, j] and r.uniform() < .30 + (n2[i, j] * .9 + n1[i, j] * .6) * 1.5: ra.append((b, a, COS[int(r.integers(4, 24))] if r.uniform() > .13 or n3[i, j] < .02 else HOA[int(np.clip((n2[i, j] + .5) * 6, 0, 5))], 15, 23, 0))
-v, u = np.nonzero((np.abs(dd - 5) < 3) & (L == 0) & ~CAN & ~THEM); k = r.permutation(len(v))[:1500]
-for i in k: ra.append((v[i] + 5, u[i], COS[int(r.integers(4, 24))], 15, 23, 0))
-A = np.array(anh); 
-for b, a, g, gx_, gy_, v in ra:
-    if v == 4: a, b = int(a), int(b); A[max(0, b - 2):b + 4, max(0, a - 8):a + 8, :3] = NUOC[0]; A[b + 4:b + 7, max(0, a - 5):a + 6, :3] = NUOC[1]
-anh = Image.fromarray(A)
-for b, a, g, gx_, gy_, v in sorted(ra, key=lambda t: t[0]):
-    X, Y = int(a - gx_), int(b - gy_); c = g.crop((max(0, -X), max(0, -Y), min(g.width, W - X), min(g.height, H - Y)))
-    if c.width > 0 and c.height > 0: anh.alpha_composite(c, (max(0, X), max(0, Y)))
-soi = [da_tang(int(q), i)[0] for i, q in enumerate((12, 15, 18, 22))]; v, u = np.nonzero((L == 1) & ~CAN & ~THEM | (np.abs(dd) < 8) & (L == 0)); k = r.permutation(len(v))[:170]
-for i in k: g = soi[int(r.integers(4) * r.uniform())]; anh.alpha_composite(g, (int(min(u[i], W - 24)), int(min(v[i], H - 20))))
-anh.convert('RGB').save('ra/nen0.png'); np.savez('ra/nhieu.npz', n3=n3.astype(np.float16), n4=n4.astype(np.float16), song=(L >= 8) & (np.abs(y - 1500) > 130))
+def cay_thuoc(loai, mau, sd):
+    """Một cây hoa thuốc, gốc (16, 58)."""
+    c = Image.new('RGBA', (32, 60)); d = ImageDraw.Draw(c); q = np.random.default_rng(sd); C = lambda k: tuple(int(v) for v in (rgb(k) if isinstance(k, str) else k)) + (255,); X, Y = 16, 58
+    M = dict(tim=('#5b3f9a', '#8461c8', '#b99aec'), hong=('#a83f74', '#dd6fa0', '#f7b0cc'), trang=('#a9a6b8', '#ece8ee', '#ffffff'))[mau]
+    for a in (-9, -5, -1, 4, 8): l = q.uniform(13, 22); d.line([(X, Y), (X + a * .6, Y - l * .7), (X + a, Y - l)], fill=C(LA['xanh'][1]), width=4); d.line([(X, Y), (X + a * .6, Y - l * .7), (X + a, Y - l)], fill=C(LA['xanh'][3 + (a > 0)]), width=2)
+    if loai == 'bong':
+        t = q.uniform(36, 52); d.line([(X, Y - 10), (X, Y - t)], fill=C(LA['xanh'][2]), width=2)
+        for b in np.arange(16, t, 4): e = max(1.6, 5 * (1 - (b - 16) / t)); d.ellipse([X - e - 1, Y - b - 3, X + e + 1, Y - b + 3], fill=C(M[0])); d.ellipse([X - e + 1, Y - b - 2, X + e, Y - b + 1], fill=C(M[1])); d.point([(X + 1, Y - b - 2), (X + 2, Y - b - 1)], fill=C(M[2]))
+    else:
+        for _ in range(3):
+            a, b = X + q.uniform(-7, 7), Y - q.uniform(14, 28)
+            for r_, m in ((3, M[0]), (2, M[1])): [d.ellipse([a + i * r_ - r_ * .8, b + j * r_ - r_ * .8, a + i * r_ + r_ * .8, b + j * r_ + r_ * .8], fill=C(m)) for i, j in ((-1, 0), (1, 0), (0, -1), (0, 1))]
+            d.ellipse([a - 1, b - 1, a + 1, b + 1], fill=C('#f2c04a'))
+    return c
+def bac_da(n, z, sau, nua):
+    """Bậc đá đi xuống theo +v, gốc ở mép bậc trên, tại chân tường."""
+    k = Khoi(int((nua + n * sau) * 2 + 120), int(z + nua + n * sau + 120)); k.oy = k.h - int((nua + n * sau) / 2 + 30); D_ = ramp('#3f434e', '#5a5f6a', '#787d85', '#989b9c', '#b8b9b2', '#d6d4c6'); p = z / (n + 1)
+    k.hop(-nua, -34, 0, nua, 0, z, vl('gach', D_, .46, h=p, l=44), vl('gach', D_, .64, h=60, l=38, nhieu=.26))
+    for i in range(n): k.hop(-nua, i * sau, 0, nua, (i + 1) * sau, z - (i + 1) * p, vl('gach', D_, .46, h=p, l=44), vl('gach', D_, .70, h=60, l=38, nhieu=.26))
+    return k
 
-# ---- ô 8x8 cho game: . đi được, # chặn, x lúa non, v lúa chín, n ruộng nước
-o = np.full((H // 8, W // 8), '.'); g = L[4::8, 4::8]; o[g == 2] = 'x'; o[g == 3] = 'v'; o[g == 4] = 'n'; o[(ds[4::8, 4::8] < 14) | CAN[4::8, 4::8]] = '#'
-cau = (x[4::8, 4::8] > 2246 * F) & (x[4::8, 4::8] < 2480 * F) & (np.abs(y[4::8, 4::8] - 1196 * F) < 46); o[cau] = '.'
-json.dump(dict(o=[''.join(h) for h in o], song=[[round(a * F), round(b * F), round(c * F)] for a, b, c in SONG], thac=[[round(a * F) for a in t] for t in THAC]), open('ra/o.json', 'w'))
+
+if __name__ == '__main__':
+    n = Nen(W, H, CX, CY, 31); r = np.random.default_rng(8); y, x = np.mgrid[:H, :W].astype(np.float32); dx, dy = x - CX, y - CY; mg = np.hypot
+    # ---- mỗi điểm ảnh thuộc mặt bậc nào, hay là vách nào
+    MAT = np.full((H, W), -1, np.int8); VACH = MAT.copy(); U = np.zeros((H, W), np.float32); V, WW, ZV = U.copy(), U.copy(), U.copy()
+    for k in range(6):
+        u, v = dy + Z[k] + dx / 2, dy + Z[k] - dx / 2; w = v - D(u); rg = sum((w >= mep(j, u)).astype(np.int8) for j in range(5)); trong = (MAT < 0) & (VACH < 0); m = trong & (rg == k); MAT[m] = k; c = trong & (rg < k); VACH[c] = k - 1
+        for a, b in ((U, u), (V, v), (WW, w)): a[m | c] = b[m | c]
+        if c.any():           # độ cao của điểm trên vách
+            lo, hi, a, b = np.full(c.sum(), Z[k], np.float32), np.full(c.sum(), Z[k - 1], np.float32), dx[c], dy[c]
+            for _ in range(7): z = (lo + hi) / 2; q = b + z + a / 2; ngoai = b + z - a / 2 - D(q) >= mep(k - 1, q); hi = np.where(ngoai, z, hi); lo = np.where(ngoai, lo, z)
+            ZV[c] = (lo + hi) / 2 - Z[k]; q = b + (lo + hi) / 2 + a / 2; U[c], V[c] = q, q - a
+    U = U.astype(np.float32); n.u, n.v = U, V; u, w = U, WW; tuong = VACH >= 0; mat = MAT >= 0; wob = n.n2 * 34 + n.n3 * 30 + n.n4 * 10
+    # ---- nhãn: 0 cỏ, 1 đường, 2 lúa non, 3 lúa chín, 4 ruộng nước, 5 bờ ruộng, 8 sông, 9 bờ sông
+    L = np.zeros((H, W), np.int8); du = u + n.n3 * 26 + n.n4 * 8 + n.n2 * 26; dw = w + np.roll(n.n3, 700, 1) * 22 + np.roll(n.n4, 300, 1) * 7 + np.roll(n.n2, 400, 1) * 14; SAU = np.full((H, W), 99., np.float32)
+    for a0, a1, t, b0, b1 in RUONG:
+        g = bac((a0 + a1) / 2, (b0 + b1) / 2); f = np.minimum(np.minimum(du - a0 - 7, a1 - 7 - du), np.minimum(dw - b0, b1 - dw)); m = mat & (MAT == g) & (f > 0); L[m] = dict(x=2, v=3, n=4)[t]; SAU[m] = np.minimum(du - a0 - 7, dw - b0)[m]
+        for e in (a0, a1): m = mat & (MAT == g) & (np.abs(du - e) < 7) & (dw > b0 + 4) & (dw < b1 - 2); L[m] = 5
+    def kc(pts):
+        q = np.array(curve(pts, False, 8), np.float32); d = np.full((H, W), 1e9, np.float32)
+        for a, b in zip(q, q[1:]): e = b - a; t = np.clip(((u - a[0]) * e[0] + (w - a[1]) * e[1]) / max((e * e).sum(), 1e-6), 0, 1); d = np.minimum(d, mg(u - a[0] - t * e[0], w - a[1] - t * e[1]))
+        return d
+    KD = [kc(p) for p, _ in DUONG]; d = np.minimum.reduce([a - k for a, (_, k) in zip(KD, DUONG)])
+    for a, b, ra_, rb in BAI: d = np.minimum(d, (mg((u - a) / ra_, (w - b) / rb) - 1) * min(ra_, rb))
+    d = d + wob; d[tuong] = 99; L[d < 0] = 1; vuon = np.zeros((H, W), bool); s = np.abs(U - song_u(V)) - SONG_R + n.n2 * 24 + n.n3 * 14; thac = tuong & (np.abs(U - song_u(V)) < SONG_R - 4); L[mat & (s < 20)] = 9; L[mat & (s < 0)] = 8; L[tuong] = 7
+    # ---- tô mặt bậc
+    n.co_day(); ria = (L == 0) & (blur(((L > 1) & (L < 5))[::4, ::4], 2).repeat(4, 0).repeat(4, 1)[:H, :W] > .08); n.to(CO, .62 + n.n3 * .7 + n.n4 * .4, ria); n.duong(np.where((L == 1) | (L == 0), d, 99))
+    loang = noise(W, H, 62, 17, 6, 3) - .5; loang2 = noise(W, H, 150, 40, 7, 3) - .5
+    n.to(NON, .62 + n.n3 * .6 + loang * .5, L == 2); n.to(CHIN, .22 + n.n3 * .5 + n.n4 * .4, L == 3); m = L == 5; n.to(BO, .52 + n.n3 * .8 + n.n4 * .5, m); n.px[m & ~shift(m, 2, 1)] = BO[4]; n.px[m & ~shift(m, -2, -2)] = BO[0]
+    def nuoc(m, k): n.to(NUOCR, k + loang * 1.15 + loang2 * .6 + n.n4 * .10, m); n.px[m & (loang + n.n4 * .1 > .225)] = NUOCR[5]
+    m = L == 4; nuoc(m, .47); q = m & (SAU < 13); n.to(NAU, .34 + n.n3 * .8 + n.n4 * .5, q); n.px[m & (SAU >= 13) & (SAU < 17)] = NUOCR[0]; n.px[m & ~erode(erode(m)) & (SAU > 17)] = NUOCR[4]
+    for a0, b0, a1, b1, *_ in VUON: c = np.maximum(np.maximum(a0 - u, u - a1), np.maximum(b0 - w, w - b1)) + n.n4 * 9; m = mat & (MAT == 3) & (c < 0); vuon |= c < 24; n.px[mat & (c < 5) & (c >= 0)] = CO[0]; n.to(LUONG, .42 + .4 * np.sin(np.mod(w - b0, 27) / 27 * math.pi) + n.n3 * .4 + n.n4 * .5, m); L[m] = 6
+    e, val = o_voronoi(W, H, 20, 3, .8); m = L == 9; n.to(NAU, .55 + (val - .5) * .5 - np.where(e < 1.4, .3, 0) - np.clip((14 - s) / 20, 0, 1) * .2, m); n.px[mat & (s >= 18) & (s < 23)] = CO[0]
+    m = L == 8; nuoc(m, .44); q = m & (U < song_u(V)) & (s > -17); n.to(NAU, .22 + (val - .5) * .5 - np.where(e < 1.4, .2, 0), q); n.px[m & (U < song_u(V)) & (s > -23) & (s <= -17)] = NUOCR[5]; n.px[m & (U > song_u(V)) & (s > -7) & (s < -2)] = NUOCR[5]
+    # bóng tường đổ xuống bậc dưới
+    for j in range(5): h = Z[j] - Z[j + 1]; q = (MAT == j + 1) & (w - mep(j, u) < h * .42 + 7 + n.n4 * 8); n.px[q] = (n.px[q] * np.array([.62, .64, .78])).astype(np.uint8)
+    # ---- vách: đá ghép và đất, cỏ rủ ở mép trên
+    ss = U - V; doc = -np.gradient(_D, _u); k = np.interp(U, _u, doc); sang = np.where(k > .4, .13, 0)
+    def ghep(a, b, co, sd):
+        iu, iv = np.floor(a / co), np.floor(b / co); d1 = np.full(a.shape, 9., np.float32); d2 = d1.copy(); id_ = np.zeros(a.shape, np.float32); hx, hy = id_.copy(), id_.copy()
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): cu, cv = iu + i, iv + j; px, py = a / co - cu - .15 - .7 * bam(cu, cv, sd), b / co - cv - .15 - .7 * bam(cu, cv, sd + 1); q = mg(px, py); t = q < d1; d2 = np.where(t, d1, np.minimum(d2, q)); id_ = np.where(t, bam(cu, cv, sd + 2), id_); hx = np.where(t, px, hx); hy = np.where(t, py, hy); d1 = np.where(t, q, d1)
+        return d2 - d1, id_, hx, hy
+    for j in range(5):
+        m = VACH == j; h = Z[j] - Z[j + 1]; a, b = ss[m] * (1.2 if h > 60 else 1), ZV[m]; t = b / h; co = 34 if h > 60 else 15; e_, id_, hx, hy = ghep(a, b * 1.12, co, 5 + j); rp = XAM if h > 60 else NAU
+        g = (.50 if h > 60 else .46) + (id_ - .5) * .42 + (hx * .16 + hy * .30) * (h > 60) + sang[m] + n.n4[m] * .22 + n.n2[m] * .2 + (t - .5) * .20; c = rp[np.clip((g * len(rp)).astype(int), 0, len(rp) - 1)].copy(); c[e_ < (.09 if h > 60 else .13)] = rp[0]
+        if h > 60: q = (e_ >= .09) & (n.n2[m] + n.n3[m] * .8 > .24) & (n.n4[m] > -.1); c[q] = (c[q] * .5 + np.array([84, 122, 62]) * .5).astype(np.uint8)
+        c[t < .05] = rp[0]; co_ = h - b < (13 if h > 60 else 7) + n.n3[m] * 18 + n.n4[m] * 12; c[co_] = CO[np.clip(((.56 + n.n3[m] * .7 + n.n4[m] * .5) * len(CO)).astype(int), 0, len(CO) - 1)][co_]; q = ~co_ & (h - b < (16 if h > 60 else 9) + n.n3[m] * 18 + n.n4[m] * 12); c[q] = CO[0]; n.px[m] = c
+    # thác: nền nước, bọt ở chân; phần chảy do game vẽ
+    soc = noise(W, H, 5, 90, 9, 2) - .5; n.to(NUOCR, .52 + soc * 1.5, thac); THAC = []; DAY = [round(float(v)) for v in np.arange(-1500, 1700, 20)]
+    for j in range(5):
+        h = Z[j] - Z[j + 1]; a = [t for t in np.arange(700, 1060, 2.) if abs(t - song_u(mep(j, t) + D(t))) < SONG_R - 6]; p = [(t, float(mep(j, t) + D(t))) for t in (a[0], a[-1])]; q = [(t - v + CX, (t + v) / 2 + CY - Z[j]) for t, v in p]; THAC.append([round(c) for c in (*q[0], *q[1], h)])
+        o_ = (w - mep(j, u)); f = (MAT == j + 1) & (L == 8); n.px[f & (o_ < (30 if h > 60 else 12) + n.n3 * 34)] = (240, 250, 246); n.px[f & (np.abs(o_ - (44 if h > 60 else 18) - n.n3 * 30) < 3)] = NUOCR[5]; n.px[f & (np.abs(o_ - 66 - n.n3 * 34) < 2) & (h > 60)] = NUOCR[4]; n.px[(MAT == j) & (L == 8) & (o_ > -5 + n.n4 * 6)] = NUOCR[4]
+    # ---- ô chặn: vách, sông, ngoài ranh; bậc đá và cầu mở lối
+    u0, u1, w0, w1 = RIA; bien = np.minimum(np.minimum(u - u0, u1 - u), np.minimum(w - w0, w1 - w)) + n.n2 * 60; hang = np.minimum.reduce([KD[0] + np.where(w > -900, 999, 0), KD[2], KD[3], KD[4]]); chan = tuong | (mat & (s < 12)) | (mat & (bien < 0) & (hang > 84)); lop = np.zeros((H, W), bool)
+    for j in range(5): chan |= (MAT == j) & (mep(j, u) - w < 9)
+    for tu, j, sb, sau, nua in THANG:
+        k = bac_da(sb, Z[j] - Z[j + 1], sau, nua); im = k.ve(); v0 = float(mep(j, tu) + D(tu)); X, Y = tu - v0 + CX, (tu + v0) / 2 + CY - Z[j + 1]; m = np.zeros((H, W), bool); a = np.array(im)[..., 3] > 0; X0, Y0 = int(X - k.ox), int(Y - k.oy); m[Y0:Y0 + a.shape[0], X0:X0 + a.shape[1]] = a; g = mat & dilate(dilate(m)) & ~m; n.px[g] = (n.px[g] * .7).astype(np.uint8); n.dan_(im, X0, Y0); chan |= m; lop |= dilate(m)
+        dai = sb * sau; z = Z[j] - Z[j + 1]; P = [(a - b + X, (a + b) / 2 - c + Y) for a, b, c in ((-nua + 5, -44, z), (nua - 5, -44, z), (nua - 5, 0, z), (nua - 5, dai + 16, 0), (-nua + 5, dai + 16, 0), (-nua + 5, 0, z))]; q = Image.new('1', (W, H)); ImageDraw.Draw(q).polygon(P, fill=1); chan &= ~np.array(q)
+    cx, cy = CX, CY; cau = mat & (np.abs(w - CAU_W) < 52) & (np.abs(u - song_u(V)) < SONG_R + 40); chan &= ~cau
+    # ---- cây lúa, cỏ, hoa, sỏi
+    ra = []; ok = lambda a, b, v: 0 <= int(a) < W and 0 <= int(b) < H and L[int(b), int(a)] == v and not lop[int(b), int(a)]
+    for (a0, a1, t, b0, b1) in RUONG:
+        nh, bu, bw, KH, lx, le = dict(x=(2, 27, 25, KHOM, 3, 7), v=(3, 12, 12, LUA, 4, 5), n=(4, 37, 34, MA, 5, 10))[t]
+        for i, b in enumerate(np.arange(b0 + bw * .7, b1, bw)):
+            for a in np.arange(a0 + (i % 2) * bu * .5, a1, bu):
+                p, q = UW(a, b); p += r.uniform(-lx, lx); q += r.uniform(-2, 2)
+                if ok(p, q, nh) and ok(p - le, q, nh) and ok(p + le, q, nh) and ok(p, q + 3, nh) and (nh != 4 or SAU[int(q), int(p)] > 24): ra.append((q, p, KH[int(r.integers(len(KH)))], 18, 41, nh))
+    for a0, b0, a1, b1, mau, loai in VUON:
+        for b in np.arange(b0 + 14, b1, 27):
+            for a in np.arange(a0 + 9, a1 - 4, 19): p, q = UW(a + r.uniform(-2, 2), b); ra.append((q, p, cay_thuoc(loai, mau, int(r.integers(9999))), 16, 58, 6))
+    for b, a, g, gx, gy, v in ra:
+        if v == 4: a, b = int(a), int(b); n.px[max(0, b - 2):b + 4, max(0, a - 8):a + 8] = NUOCR[0]; n.px[b + 4:b + 7, max(0, a - 5):a + 6] = NUOCR[1]
+    co = (L == 0) & (d > 8) & (s > 30) & ~lop & ~vuon; n.rai(r, co, ((L == 1) | ((np.abs(d) < 8) & (L == 0))) & ~lop, 12000, 200)
+    for a, b, c in ((330, -560, 0), (-1020, 250, 3), (700, 470, 4), (-620, 700, 3), (-120, 730, 1), (300, 730, 5), (-660, 900, 1), (150, 1100, 0), (-900, 730, 4), (1040, 450, 3), (1060, 800, 1), (440, -960, 5), (100, -960, 1)): n.khom_hoa(r, *UW(a, b), c, 13)
+    for b, a, g, gx, gy, v in sorted(ra, key=lambda t: t[0]): n.dan_(g, int(a - gx), int(b - gy))
+    # ---- ô 8x8 cho game: . đi được, # chặn, x lúa non, v lúa chín, n ruộng nước
+    n.luu(); np.savez('ra/nhieu.npz', n3=n.n3, n4=n.n4, song=(L == 8) | thac); g = L[4::8, 4::8]; o = np.full(g.shape, '.'); o[g == 2] = 'x'; o[g == 3] = 'v'; o[g == 4] = 'n'; o[chan[4::8, 4::8]] = '#'
+    duong = []
+    for v in np.arange(-1700, 1500, 12.): a = float(song_u(v)); X, Y = XY(a, v); duong.append([round(X), round(Y)])
+    json.dump(dict(o=[''.join(h) for h in o], song=duong, rong=SONG_R, thac=THAC), open('ra/o.json', 'w')); print(THAC, len(ra))

@@ -1,0 +1,353 @@
+{
+ "ghi_chu": "Hướng trái là lật của ngang. khung_phong: kim, bột rời tay; khung_lap: các khung lặp khi giữ thế; khung_trung: khung chạm đòn; diem_phong: chỗ phóng trong khung. Đổi mức tóc khuong-tre -> -1 -> -2 -> -3 sau mỗi đòn mạnh, khung hình khớp nhau.",
+ "khung": [
+  208,
+  176
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "dan": "kim-bay.png",
+ "nguoi": {
+  "khuong-gia": {
+   "ten": "Khương Bách Niên, chặng một",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true
+    },
+    "kim": {
+     "fps": 13,
+     "so_khung": 7,
+     "lap": false,
+     "khung_phong": 3,
+     "diem_phong": {
+      "xuong": [
+       98,
+       113
+      ],
+      "len": [
+       120,
+       52
+      ],
+      "ngang": [
+       140,
+       82
+      ]
+     }
+    },
+    "khoi": {
+     "fps": 12,
+     "so_khung": 7,
+     "lap": false,
+     "khung_phong": 4
+    },
+    "uong": {
+     "fps": 8,
+     "so_khung": 8,
+     "lap": false,
+     "khung_lap": [
+      3,
+      5
+     ]
+    },
+    "choang": {
+     "fps": 8,
+     "so_khung": 6,
+     "lap": true
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 4,
+     "lap": false
+    },
+    "ho": {
+     "fps": 9,
+     "so_khung": 8,
+     "lap": true
+    },
+    "doi": {
+     "fps": 9,
+     "so_khung": 14,
+     "lap": false
+    }
+   }
+  },
+  "khuong-cuoi": {
+   "ten": "Khương Bách Niên sau trận, tóc bạc trắng",
+   "dong_tac": {
+    "ngoi": {
+     "fps": 5,
+     "so_khung": 6,
+     "lap": true
+    },
+    "ho": {
+     "fps": 9,
+     "so_khung": 8,
+     "lap": true
+    }
+   }
+  },
+  "khuong-tre": {
+   "ten": "Khương Bách Niên trẻ lại",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 8,
+     "lap": true
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true
+    },
+    "luot": {
+     "fps": 15,
+     "so_khung": 8,
+     "lap": false,
+     "khung_lap": [
+      2,
+      3
+     ],
+     "khung_trung": 5
+    },
+    "vong": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": false,
+     "khung_phong": 4
+    },
+    "hut": {
+     "fps": 11,
+     "so_khung": 9,
+     "lap": false,
+     "khung_lap": [
+      3,
+      6
+     ],
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 4,
+     "lap": false
+    },
+    "ho": {
+     "fps": 9,
+     "so_khung": 8,
+     "lap": true
+    }
+   }
+  },
+  "khuong-tre-1": {
+   "ten": "Khương Bách Niên trẻ lại, tóc bạc mức 1",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 8,
+     "lap": true
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true
+    },
+    "luot": {
+     "fps": 15,
+     "so_khung": 8,
+     "lap": false,
+     "khung_lap": [
+      2,
+      3
+     ],
+     "khung_trung": 5
+    },
+    "vong": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": false,
+     "khung_phong": 4
+    },
+    "hut": {
+     "fps": 11,
+     "so_khung": 9,
+     "lap": false,
+     "khung_lap": [
+      3,
+      6
+     ],
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 4,
+     "lap": false
+    },
+    "ho": {
+     "fps": 9,
+     "so_khung": 8,
+     "lap": true
+    }
+   }
+  },
+  "khuong-tre-2": {
+   "ten": "Khương Bách Niên trẻ lại, tóc bạc mức 2",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 8,
+     "lap": true
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true
+    },
+    "luot": {
+     "fps": 15,
+     "so_khung": 8,
+     "lap": false,
+     "khung_lap": [
+      2,
+      3
+     ],
+     "khung_trung": 5
+    },
+    "vong": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": false,
+     "khung_phong": 4
+    },
+    "hut": {
+     "fps": 11,
+     "so_khung": 9,
+     "lap": false,
+     "khung_lap": [
+      3,
+      6
+     ],
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 4,
+     "lap": false
+    },
+    "ho": {
+     "fps": 9,
+     "so_khung": 8,
+     "lap": true
+    }
+   }
+  },
+  "khuong-tre-3": {
+   "ten": "Khương Bách Niên trẻ lại, tóc bạc mức 3",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 8,
+     "lap": true
+    },
+    "di": {
+     "fps": 10,
+     "so_khung": 8,
+     "lap": true
+    },
+    "chay": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true
+    },
+    "luot": {
+     "fps": 15,
+     "so_khung": 8,
+     "lap": false,
+     "khung_lap": [
+      2,
+      3
+     ],
+     "khung_trung": 5
+    },
+    "vong": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": false,
+     "khung_phong": 4
+    },
+    "hut": {
+     "fps": 11,
+     "so_khung": 9,
+     "lap": false,
+     "khung_lap": [
+      3,
+      6
+     ],
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false
+    },
+    "quy": {
+     "fps": 9,
+     "so_khung": 4,
+     "lap": false
+    },
+    "ho": {
+     "fps": 9,
+     "so_khung": 8,
+     "lap": true
+    },
+    "gia-lai": {
+     "fps": 9,
+     "so_khung": 9,
+     "lap": false
+    }
+   }
+  }
+ }
+}

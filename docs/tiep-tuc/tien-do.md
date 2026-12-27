@@ -1,0 +1,71 @@
+# Tiến độ
+
+Cập nhật lần cuối: 27/12/2026, 12:40. Giờ Việt Nam.
+
+**Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
+
+## Đang chờ Khang trả lời
+
+| Câu hỏi | Xem ở đâu |
+|---|---|
+| Ruộng bậc thang vẽ lại góc chéo, đúng ý chưa | trang đi thử, nút Thử |
+| Hang linh thạch, đúng ý chưa | trang đi thử |
+| Đánh thử quái đào đá, nhện hang | trang đi thử, trong hang |
+| Đánh thử trùm Đương Khang | trang đi thử, bãi trên cùng của Ruộng |
+| Đòn đánh hai chặng của Khương Bách Niên | `nhan-vat/khuong-bach-nien/`, clip `sao-luu/nhan-vat-tuy-bien/khuong-bach-nien-danh.mp4` |
+| Cảm giác đánh thường kiểu mới trên trang đi thử | sân tập ở Làng |
+| Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
+| Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
+| Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
+| Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
+| Truyện rẽ đường sớm, ở giữa hay muộn; ai là người đứng sau | [rẽ sớm](../cot-truyen/re-duong-som.md), [toàn truyện](../cot-truyen/toan-truyen.md) |
+| Cách trùm xuất hiện | [tài liệu](../cot-truyen/trum-xuat-hien.md) |
+
+Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi thử thấy sao.
+
+**Đang giữ lại theo lời Khang (27/12 09:31):** khoan làm phần chiêu thức, Khang sắp gửi thêm tài liệu. Có tài liệu thì đọc trước rồi hỏi hướng.
+
+## Từng phần
+
+### Map (`map/`)
+- **Đã duyệt:** sơ đồ 9 vùng, 69 khu; bố cục 9 khu Trung Châu; cả map cốt truyện góc chéo (ô thoi 2:1), trận 1v1 góc thẳng; cảnh vẽ bằng mã theo ảnh mẫu; bốn buổi trong ngày; khu Làng (Vãn Hòa thôn); Thành lớn (Thanh Hà thành); mini map và nút.
+- **Chờ:** Ruộng bậc thang, Hang linh thạch.
+- **Chưa làm:** 5 khu còn lại của Trung Châu là Kiếm tông, Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
+- **Việc kế:** Khang duyệt Ruộng và Hang thì phác khu tiếp theo, kèm prompt xin một ảnh ban ngày.
+
+### Nhân vật, NPC, quái (`nhan-vat/`)
+- **Đã duyệt:** ba nhân vật mẫu; 12 tộc, 21 kiểu tóc, 25 áo, chân dung vẽ bằng mã; NPC dùng tranh Gemini của Khang; người tự tạo đi trên map; 10 NPC, nhân vật chương 1; bốn quái; đòn đánh của hộ vệ, sư huynh, kiếm linh, Đương Khang; phi kiếm với ba kiểu gọi; danh sách vật bay 16 phái.
+- **Chờ:** đòn đánh Khương Bách Niên; hồ lô ngồi. Khang chưa nói riêng về cuộn tranh và đài sen.
+- **Chưa làm:** 12 vật bay còn lại; động tác đánh của 13 phái; bản huyễn ảnh của trùm; mũ, quần, giày rời; trâm xương lơ lửng khi tóc không búi.
+
+### Chiêu, quái tự đánh, trùm (`chieu/`)
+- **Đã duyệt:** kiểu hiệu ứng (clip `sao-luu/chieu-thu/ba-chieu.mp4`); đánh thường mượt; bộ nút; heo rừng, heo lớn.
+- **Có bản chạy, chờ chơi thử:** 12 chiêu của Kiếm tông, Đan tông, Nho môn; né, phản kích, đỡ; quái đào đá, nhện hang; Đương Khang. Số sát thương và hồi chiêu là số tạm. Bản chiêu đầu Khang nói "còn skill sẽ sửa sau", chưa nói sửa gì.
+- **Chưa làm:** 13 phái còn lại; hai nhánh cho mỗi chiêu; màu chiêu theo hành linh căn (hiện gắn cứng theo phái); chín đạo sét, vòng khí đột phá; Đốt Mạch dùng được trong Lịch Luyện; trận Khương Bách Niên; 12 chiêu, né, đỡ theo kiểu mượt.
+
+### Cốt truyện (`docs/cot-truyen/`)
+- **Đã duyệt:** chương 1 trọn vẹn, kể cả lời theo 12 tộc và 4 tuổi; tên Khương Bách Niên, Lục Tiểu Mãn, Tô Vân Nương, Chu Thủ Điền; giọng tu tiên, câu ngắn; trùm truyện hồi sinh thành huyễn ảnh để đánh lại.
+- **Chờ:** hướng toàn truyện, cách rẽ nhánh, cách trùm xuất hiện.
+- **Chưa làm:** đưa lời thoại và nhiệm vụ chương 1 chạy thật trên map; dàn ý chương 2.
+
+### Giao diện (`giao-dien/`)
+- **Đã duyệt:** Màn chính bản 5, Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
+- **Chờ:** Bản đồ.
+- **Chưa làm:** Túi đồ, Tông môn (theo thứ tự này); nối các màn thành một game. Khung 11 màn đầu tiên chỉ là bản vẽ.
+
+### Hệ thống tu luyện (`docs/he-thong-*.md`)
+- **Đã duyệt trên giấy:** PvP bằng chỉ số; ba loại kỹ năng; trang bị chung và trấn phái; linh căn tự chọn một hành ở đài thu đồ; học chiêu và thuần thục năm mức; quái và đồ rơi; đột phá Trúc Cơ ba mức; bí pháp, thiên kiếp có ở cả hai phần; bay ba mức tốn linh lực.
+- **Đã vào game:** bay ba mức, một phần quái và đồ rơi. Còn lại **chưa vào game**: linh căn, thuần thục, đột phá, trang bị, đan, phù, tâm pháp, luyện đan, trận pháp, thể chất, xuất thân, ngồi thiền.
+
+### Trận 1v1 (`game/`)
+Tạm dừng. Xem [game/README.md](../../game/README.md).
+
+## Chưa kiểm được
+Chưa trang nào thử trên điện thoại thật, mới giả lập trong trình duyệt máy tính. Khang từng báo giật hình khi đi (27/12 07:45), đã sửa; trong bảng Thử có dòng đo khung hình để chụp lại nếu còn giật.
+
+## Đã bỏ, đừng làm lại
+- Bản 1v1 đầu tiên, trận nhìn ngang, thiết kế thế giới bản 1, kịch bản đầu gồm hướng "Tỉnh dậy thành phản diện" (25/12).
+- Toàn bộ nhạc (25/12). Chỉ còn tiếng động tổng hợp trong trận 1v1.
+- Kiểu vẽ nhân vật đầu to hơn. Lấy sẵn ba nhân vật mẫu làm nhân vật chơi.
+- Trùm gấu Hắc Ngao: vẽ khi Khang chưa yêu cầu, gác lại.
+- Dán ảnh Gemini thẳng vào map. Cảnh Làng và Ruộng góc thẳng.

@@ -39,6 +39,24 @@ MAC = {  # tuỳ chọn riêng cho tuy_bien.ve
     'ban-yeu': dict(ao='dai', ta_lien=True, mau_tay=KEM, dai=ramp('#b5694a', '#d98f6a', '#f0b692', '#fbd3b6'), khong_that=True),
 }
 G2 = (-1, 1)
+# mã áo -> các hàm vẽ riêng của áo NPC, đăng ký ở npc*.py. Mặt trước: sau_chan, hoa_van, phu_kien, vai_ngoai, tren_dau.
+# Lưng: lung_sau, lung_vay, lung_phu, lung_vai, lung_dau. Ngang: ngang_sau, ngang_than, ngang_vai, ngang_dau (tham số như các hàm cùng tên bên dưới).
+RIENG = {}
+
+
+def rieng(viec, s, d, *a):
+    """Gọi hàm vẽ riêng của áo NPC; trả về True nếu áo này là của NPC."""
+    R = RIENG.get(d['phai'])
+    if R is None:
+        return False
+    if viec in R:
+        R[viec](s, d, *a)
+    return True
+
+
+def tren_dau(s, d):
+    """Đồ đội, trâm vẽ sau cùng trên đầu."""
+    rieng('tren_dau', s, d)
 
 
 def _q(g):
@@ -91,9 +109,17 @@ def long_ria(s, P, ln, C, g):
     s.part(m, C, OUT, base=.6, round_=1)
 
 
-def sau_chan(s, d):
-    """Tà áo sau lưng, vẽ trước chân."""
-    if d['phai'] == 'ngu-thu':
+def sau_chan(s, d, sau=False):
+    """Tà áo sau lưng: nhìn từ trước thì vẽ trước chân, nhìn từ lưng (sau) thì vẽ sau chân và liền hơn."""
+    if rieng('lung_sau' if sau else 'sau_chan', s, d):
+        return
+    if d['phai'] == 'ngu-thu' and sau:
+        for g in G2:
+            q = _q(g)
+            m = s.poly(q((.4, 78, 1), (12, 80), (15.8, 98), (17, 109, 1), (9, 113, 1), (1.4, 108, 1)))
+            s.part(m, XANH, OUT, base=.56, folds=[(s.stroke(q((8, 84), (11, 110)), 1.2), -.22, .5)])
+            net(s, q((1.8, 107), (9, 111.6), (17, 108)), '#5ba39a', 1.2, erode(m))
+    elif d['phai'] == 'ngu-thu':
         for g in G2:
             q = _q(g)
             s.part(s.poly(q((2, 78), (12, 80), (16.4, 98), (17.4, 108, 1), (11, 112, 1), (4, 106, 1))), XANH, OUT, base=.5, folds=[(s.stroke(q((9, 84), (12, 108)), 1.2), -.2, .5)])
@@ -101,7 +127,7 @@ def sau_chan(s, d):
 
 def hoa_van(s, d, ins, T):
     p = d['phai']
-    if p not in MAU:
+    if p not in MAU or rieng('hoa_van', s, d, ins, T):
         return
     C, T4, U, G = MAU[p]
     if p == 'tran-tong':  # tà giữa có bát quái, bùa vàng hai bên
@@ -166,7 +192,7 @@ def bo_canh(s, x, y):
 
 def phu_kien(s, d):
     p = d['phai']
-    if p not in MAU:
+    if p not in MAU or rieng('phu_kien', s, d):
         return
     C, T, U, G = MAU[p]
     if p == 'tran-tong':
@@ -286,8 +312,10 @@ def long_xep(s, g, P, ln, C, ngon=None):
             net(s, [(49 + g * x + c * ln * .6, y + e * ln * .6), (49 + g * x + c * ln, y + e * ln)], ngon, 2.4, None, 1.4)
 
 
-def vai_ngoai(s, d):
-    """Món phủ lên vai, đè cả ống tay."""
+def vai_ngoai(s, d, sau=False):
+    """Món phủ lên vai, đè cả ống tay; sau: nhìn từ lưng thì bỏ đồ đeo trước ngực."""
+    if rieng('lung_vai' if sau else 'vai_ngoai', s, d):
+        return
     p = d['phai']
     C, T, U, G = MAU[p]
     if p == 'tran-tong':  # giáp vai bạc hai tầng, khuy thoi có tua
@@ -312,6 +340,10 @@ def vai_ngoai(s, d):
             s.part(m, NAU, OUT, base=.64)
             net(s, q((8.6, 58), (13.6, 59), (17.8, 56.6)), '#c08c5e', 1, erode(m))
     elif p == 'quy-tong':  # cổ lông đen xù, tay ngắn cháy lửa xanh
+        if sau:  # cổ lông liền qua gáy
+            s.part(s.poly([(37, 52), (61, 52), (61, 60, 1), (57.4, 59, 1), (55.4, 64, 1), (52, 60.4, 1), (49, 66, 1), (46, 60.4, 1), (42.6, 64, 1), (40.6, 59, 1), (37, 60, 1)], False), LONG, OUT, base=.6, round_=2)
+            for x in (43, 48, 53, 57):
+                net(s, [(x, 54), (x + .6, 59)], '#716b7c', 1, None, .6)
         for g, m in zip(G2, tay_ngan(s, C, None, 1.6, 2, True)):
             lua(s, 49 + g * 15, 75, .95, erode(m), g)
             lua(s, 49 + g * 20, 74, .8, erode(m), g)
@@ -323,6 +355,10 @@ def vai_ngoai(s, d):
                 net(s, q(*a), '#716b7c', 1, erode(m), .6)
     elif p == 'ngu-doc':  # tay ngắn viền xanh, kiềng bạc đính ngọc, bọ cạp bạc
         tay_ngan(s, C, '#4f9450')
+        if sau:  # chỉ thấy vòng kiềng ôm gáy
+            for w, c in ((5, OUT), (3, '#b9bfca'), (1, '#dfe3ea')):
+                net(s, [(39.4, 53.4), (44, 56.4), (49, 57.4), (54, 56.4), (58.6, 53.4)], c, w)
+            return
         P = [(49 - math.cos(a) * 9, 53.6 + math.sin(a) * 8.6) for a in [math.pi * (.02 + .96 * i / 8) for i in range(9)]]
         for x, y in (P[2], P[3], P[5], P[6]):
             net(s, [(x, y + 1), (x, y + 5)], OUT, 2.4)
@@ -348,6 +384,10 @@ def vai_ngoai(s, d):
             net(s, q((9.4, 60), (16.4, 58.6)), '#5a3521', 1, erode(m))
             for x, y in ((10, 55), (14.4, 54.2), (11, 59), (15.4, 57.8)):
                 s.dots([(49 + g * x - (g < 0), y)], '#f0cf6e')
+        if sau:  # chuỗi hạt vòng qua gáy
+            for x, y in ((40.6, 53.4), (43, 55), (45.8, 56), (49, 56.4), (52.2, 56), (55, 55), (57.4, 53.4)):
+                s.part(s.ell(x, y, 1.5, 1.5), GO, OUT, base=.68, round_=.8)
+            return
         P = [(49 - 7.6 * math.cos(a), 52.4 + 15.4 * math.sin(a)) for a in [math.pi * i / 12 for i in range(13)]]
         for i, (x, y) in enumerate(P):
             if i != 6:
@@ -383,3 +423,119 @@ def vai_ngoai(s, d):
             pass
     elif p == 'ban-yeu':
         tay_ngan(s, C, '#f0b692')
+
+
+# ---------- lưng và ngang của Ngự thú tông, Vũ tộc; các áo khác ở ao_huong.py. Ảnh mẫu chỉ vẽ mặt trước, phần khuất suy ra từ đó ----------
+def lung_vay(s, d, ins, T):
+    """Thêu, may trên vạt áo nhìn từ lưng."""
+    p = d['phai']
+    if rieng('lung_vay', s, d, ins, T):
+        return
+    if p == 'ngu-thu':
+        net(s, [(49, 82), (49, 98)], '#3f2216', 1, ins)
+        for g in G2:
+            net(s, _q(g)((12, 97), (8.6, 92), (10, 88), (7, 90)), '#b98059', .9, ins)
+    elif p == 'vu-toc':
+        hoa_van(s, d, ins, T)
+        for g in G2:  # đường xẻ lộ váy lót
+            net(s, _q(g)((2, 80), (4, 96), (6, 113)), '#a3c0da', 1.1, ins)
+
+
+def lung_phu_kien(s, d):
+    """Đai và đồ đeo nhìn từ lưng. Gọi khi đang soi gương, nên toạ độ vẫn ghi theo mặt trước."""
+    p = d['phai']
+    if rieng('lung_phu', s, d):
+        return
+    if p == 'ngu-thu':
+        s.part(s.poly([(40, 71), (58, 71), (58, 74), (40, 74)], False), XANH, OUT, base=.6)
+        s.fill(s.stroke([(41, 56), (58.4, 74)], 4.6), OUT)
+        s.part(s.stroke([(41.4, 56.4), (58, 73.6)], 2.8), NAU, None, base=.72)
+        tui(s, 39.6, 84, 3.4)
+        s.part(s.poly([(56.6, 80), (60.4, 80), (61.2, 89), (57.6, 89)], False), KEM, OUT, base=.66)
+        net(s, [(57.4, 84), (60.8, 84)], '#357a76', 1.2)
+        net(s, [(59.4, 90), (60.4, 95)], '#5ba39a', 1.8, None, .8)
+    elif p == 'vu-toc':
+        ta_long(s, G2)
+        for g in G2:  # nơ thả sau lưng
+            s.part(s.stroke([(49, 77), (49 + g * 3, 92)], 2.4, 3), VU, '#5476a3', base=.72)
+        s.part(s.ell(46, 76, 3.2, 2.2) | s.ell(52, 76, 3.2, 2.2), VU, OUT, base=.78, round_=1)
+
+
+def ta_long(s, ben):
+    for g in ben:
+        q = _q(g)
+        for a, ln in ((9, 9), (6, 11), (3, 13)):
+            m = s.poly(q((a - 1.6, 78), (a + 1.8, 78), (a + 2.8, 78 + ln * .7), (a + 1.4, 78 + ln, 1), (a - 1, 78 + ln * .7)))
+            s.part(m, VU, '#5476a3', base=.68)
+            net(s, q((a + 1.2, 78 + ln * .7), (a + 1.4, 77.4 + ln)), '#7397bb', 1.6)
+
+
+def ngang_sau_chan(s, d, b, L, hem):
+    """Tà sau nhìn ngang (quay phải), vẽ trước chân."""
+    if rieng('ngang_sau', s, d, b, L, hem):
+        return
+    if d['phai'] == 'ngu-thu':
+        m = s.poly([(39 + L * .5, 76 + b, 1), (52 + L * .5, 76 + b, 1), (50, 94), (46 - hem * .4, 108, 1), (38 - hem * 1.1, 112, 1), (31 - hem * 1.5, 107, 1), (35 - hem * .6, 92)])
+        s.part(m, XANH, OUT, base=.54, folds=[(s.stroke([(43, 82 + b), (39 - hem, 108)], 1.2), -.22, .5)])
+        net(s, [(31 - hem * 1.5, 105.4), (38 - hem * 1.1, 110.4), (46 - hem * .4, 106.6)], '#5ba39a', 1.2, erode(m))
+
+
+def ngang_than(s, d, b, L, hem, ins):
+    """Vạt trước áo khoác, đai, đồ đeo nhìn ngang."""
+    p = d['phai']
+    if rieng('ngang_than', s, d, b, L, hem, ins):
+        return
+    M = lambda *P: [(x + L * .5, y + b, *r) for x, y, *r in P]
+    N = lambda *P: [(x + L, y + b, *r) for x, y, *r in P]
+    C, T, U, G = MAU[p]
+    if p == 'ngu-thu':
+        m = s.poly(N((41, 53.6, 1), (49, 54), (52, 61), (51.4, 73, 1), (40.8, 73, 1), (38.6, 64), (39, 57)))  # thân áo khoác, hở ngực phía trước
+        s.part(m, C, OUT, base=.6, folds=[(s.stroke(N((45, 60), (45, 72)), 1.2), -.2, .6)])
+        s.part(s.poly(M((40.6, 71), (59, 71), (59, 74), (40.4, 74)), False), XANH, OUT, base=.6)
+        s.part(s.poly(M((40.6, 74), (59, 74), (59, 78.6), (40.4, 78.6)), False), NAU, OUT, base=.6)
+        s.part(s.poly(M((53.6, 73.6), (57.4, 73.6), (57.4, 78.8), (53.6, 78.8)), False), DONG, OUT, base=.7)
+        tui(s, 46.4 + L * .5 - hem * .15, 84 + b, 4)
+        net(s, [(42 - hem * .3, 92), (45 - hem * .3, 88), (43, 85), (41, 88)], '#b98059', .9, ins)
+    elif p == 'vu-toc':
+        for x, ln in ((56, 9), (52, 11), (48, 12.4), (43.6, 11)):
+            x += L * .5
+            m = s.poly([(x - 2, 77.6 + b), (x + 2, 77.6 + b), (x + 1.4 - hem * .2, 78 + b + ln * .7), (x - .8 - hem * .3, 78 + b + ln, 1), (x - 2.6 - hem * .2, 78 + b + ln * .7)])
+            s.part(m, VU, '#5476a3', base=.68)
+            net(s, [(x - .6 - hem * .2, 78 + b + ln * .7), (x - .8 - hem * .3, 77.4 + b + ln)], '#7397bb', 1.6)
+        s.part(s.stroke(M((41.6, 75.4), (50, 76.4), (58, 75)), 2.4), VU, OUT, base=.78, round_=1)
+        for x, a in ((39, -1), (45, -.4), (52, .4)):
+            net(s, [(x - hem * .5, 109), (x + a, 101)], '#a3c0da', 1.6, ins, .6)
+
+
+def ngang_vai(s, d, b, L, el):
+    """Món phủ vai gần người xem, vẽ sau ống tay. el: khuỷu tay gần."""
+    p = d['phai']
+    if rieng('ngang_vai', s, d, b, L, el):
+        return
+    N = lambda *P: [(x + L, y + b, *r) for x, y, *r in P]
+    C = MAU[p][0]
+    ng = (el[0] - 40) * .35  # tay vung thì vạt vai đưa theo
+    if p == 'ngu-thu':
+        m = s.poly(N((38, 56, 1), (50, 56, 1), (50.6 + ng, 68), (49.4 + ng, 71.6, 1), (42.6 + ng, 73), (35.8 + ng, 71, 1), (36.4, 63)))
+        s.part(m, C, OUT, base=.62, folds=[(s.stroke(N((44, 60), (43 + ng, 71)), 1.2), -.22, .6)])
+        net(s, N((36 + ng, 69.4), (43 + ng, 71.2), (49.4 + ng, 70)), '#b98059', 1.5, erode(m))
+        for y, w, ln in ((66, 6.4, 4), (60.6, 7, 3.6)):
+            P = N(*((43.6 + w * (i / 3 - 1), y + 1.6 * math.sin(math.pi * i / 6) - .8) for i in range(7)))
+            m = s.stroke(P, 3)
+            for i, (x, yy) in enumerate(P):
+                m |= s.poly([(x - 1.7, yy - 1, 1), (x + 1.7, yy - 1, 1), (x + (i % 2) - .5, yy + ln, 1)], False)
+            s.part(m, XANH, OUT, base=.6, round_=1)
+            q = s.poly(N((43.6 - w, y - .6, 1), (43.6 - w * .8, y - 6), (43.6, y - 8.6), (43.6 + w * .8, y - 6), (43.6 + w, y - .6, 1), (43.6, y + 1)))
+            s.part(q, NAU, OUT, base=.6)
+            net(s, N((43.6 - w + 1.4, y - 1.8), (43.6, y - .6), (43.6 + w - 1.4, y - 1.8)), '#c08c5e', 1, erode(q))
+    elif p == 'vu-toc':
+        for hang, ln, ngon in ((((37.4, 64, 108), (41, 65.4, 98), (45, 65.4, 84), (48.6, 64, 74)), 8, '#7397bb'), (((38, 59.6, 112), (42, 60.6, 98), (46, 60.4, 82), (49.4, 59, 68)), 7, '#a3c0da')):
+            for x, y, a in hang:
+                c, e = math.cos(math.radians(a)), math.sin(math.radians(a))
+                (x0, y0), = N((x, y))
+                m = s.stroke([(x0, y0), (x0 + c * ln, y0 + e * ln)], 4.2, 2)
+                s.fill(dilate(m), OUT)
+                s.part(m, VU, None, base=.7, round_=1)
+                net(s, [(x0 + c * ln * .6, y0 + e * ln * .6), (x0 + c * ln, y0 + e * ln)], ngon, 2.4, None, 1.4)
+        s.part(s.poly(N((38, 58), (41, 53.6), (46, 53), (49.6, 57), (49.6, 61), (44, 62.6), (38, 61.4))), VU, OUT, base=.74)
+        net(s, N((40.6, 58.6), (44, 60), (47.4, 58.4)), '#a3c0da', 1)

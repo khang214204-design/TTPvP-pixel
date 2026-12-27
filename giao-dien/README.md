@@ -6,9 +6,11 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | --- | --- | --- |
 | Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
-| Hội thoại | `hoi-thoai/` | mới có prompt, chờ ảnh mẫu |
+| Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | ĐÃ DUYỆT 26/12 (bản thử 2, nét mặt đổi theo lời) |
+| Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
+| Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
-Hai màn đã làm có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
+Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
 
 ## Mở thử
 
@@ -16,7 +18,7 @@ Hai màn đã làm có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Pyt
 python3 -m http.server 8000 --directory giao-dien/man-chinh/trang
 ```
 
-Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang` để xem màn kia.
+Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang` hoặc `giao-dien/hoi-thoai/trang` để xem màn khác.
 
 ## Điều khiển màn chính
 
@@ -24,6 +26,26 @@ Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang`
 - Nút lớn (Enter) để vào. Chạm thêm lần nữa lúc máy quay đang bay thì tới luôn. Esc để về.
 - Trong bản đồ: kéo để xem, phím mũi tên trái phải để đổi vùng.
 - Nền màn chính dời nhẹ theo độ nghiêng của điện thoại, theo ngón tay kéo hoặc theo chuột. Cảm biến nghiêng chỉ có khi trang chạy qua https.
+
+## Màn Hội thoại
+
+- Chạm hoặc bấm chuột (Enter, phím cách) để hiện hết câu, lần nữa để sang câu kế. Khi có câu trả lời: chạm thẳng, hoặc phím 1 2 3, mũi tên lên xuống rồi Enter.
+- Ba nút tròn: xem lại lời đã nói (H), tự chạy (A), bỏ qua tới chỗ chọn (S).
+- Đổi lời hay nét mặt thì chỉ sửa `hoi-thoai/trang/loi-thoai.js`: `net` là nét mặt người nói (một dãy thì mỗi câu đổi một nét), `kia` là nét mặt người nghe. Lời lấy từ cảnh 5 của phần cốt truyện, hai câu đầu sửa nhẹ cho hợp cảnh hai người.
+- Nét mặt do `hoi-thoai/trang/net-mat.js` vẽ. Thêm NPC mới: chép tranh nửa người vào `mau/npc/`, thêm một mục chỉ chỗ mắt, mày, miệng trong `ma-ve/chan_dung_npc.py` rồi chạy lại. Nét mặt người chơi lấy từ bộ chân dung bằng `ma-ve/chan_dung_nguoi_choi.js`.
+- Cảnh giếng làng dùng chung mã và hình của khu Làng (`map/trung-chau/lang/choi`): `buoi.js`, `chung.js`, `canh-lang.js`, `ve/` là bản chép, sửa ở bên map rồi chép lại.
+- Chân dung thôn trưởng Chu Thủ Điền lấy từ bộ nhân vật cốt truyện đã duyệt (`nhan-vat/npc`). Ảnh mẫu `mau/anh-mau.webp` chỉ còn dùng cho bố cục. Hai người pixel vẽ bằng `ma-ve/nguoi.py`. Chân dung người chơi trong game thật vẽ theo lựa chọn ở màn Tạo nhân vật.
+
+## Màn Nhiệm vụ và nút lúc đi map
+
+Trang ở `nhiem-vu/trang/`, màn Nhiệm vụ, mini map và bộ nút đã duyệt ngày 26/12/2026.
+
+- Đổi việc, bước, manh mối, phần thưởng thì chỉ sửa `nhiem-vu.js`. Chữ lấy từ truyện đã duyệt (`docs/cot-truyen`). Phần thưởng của "Người mua không lộ mặt" là tạm, truyện chưa ghi.
+- Phím: 1 2 3 đổi loại việc, mũi tên lên xuống đổi việc, Esc đóng bảng. Trên map: WASD đi, J đánh, Cách né, K đỡ, Q E R chiêu, F tuyệt chiêu, 1 uống thuốc, T nói chuyện, L mở Nhiệm vụ.
+- `mini-map.js` dùng được cho mọi khu: đưa ảnh thu nhỏ cả khu, cỡ khu, chỗ người chơi, người trong khu, cổng, đích và đường đi. Cách gọi ghi ở đầu tệp.
+- `di-map.css` và phần nút trong `di-map.js` để ghép vào trang đi thử của phần map. Cảnh trong `di-map.js` là một tấm phẳng của Thanh Hà thành, chỉ để thử; nút đánh và chiêu mới hiện tên. Lưới trong `khu-thanh.js` chỉ ghi chỗ chân bị chặn, còn `hinh/sau-thanh.webp` ghi hàng chân của vật đứng trước ở từng điểm để cột, mái nhà che người đúng chỗ.
+- Vẽ lại hình, chạy trong `nhiem-vu/ma-ve/`: `python3 cat_mau.py` (cắt từ ảnh mẫu, ghép tranh nhân vật), `node chup_khu.js <map/trung-chau/choi> <mã khu>` (ảnh thu nhỏ và dữ liệu một khu; `sau-thanh` ra PNG, đổi sang WebP không mất nét rồi xoá PNG), `python3 lay_hinh_di.py <map/trung-chau/choi>` (người đi, ảnh đại diện, icon). Tranh nhân vật lấy từ thư mục chung của dự án, bản trong repo ở `nhan-vat/`.
+- Kiểm tra: `node thu/thu.js` (sáu cỡ màn, bấm đủ đường), `node thu/di.js` (đi dọc đường lớn, ra sau từng cột), `node thu/do.js` (máy chậm).
 
 ## Khung màn ngang dùng chung
 
@@ -53,3 +75,11 @@ python3 gon.py ra          # đổi sang WebP
 ```
 
 Các hình khác lấy từ phần khác của dự án: `map.webp` từ phần map, `san.webp` và `lua.webp` từ trận 1v1, các nhân vật cùng `ghep.js`, `kho.json`, `chan-dung.js` từ phần nhân vật.
+
+## Sửa màn Bản đồ
+
+Bản thử 1, chưa duyệt. Trang mở ra ở màn Bản đồ; thêm `#viec` vào địa chỉ thì mở ở màn Nhiệm vụ.
+
+- Tên, vị trí, nhãn, điều kiện mở, truyền tống trận của 9 khu và 9 vùng: `nhiem-vu/trang/ban-do-du-lieu.js`. Sương và ổ khoá là lớp riêng nằm trên hình, xoá `khoa` là hết sương.
+- Vẽ lại hai tấm Trung Châu và Thiên hạ: `python3 ban-do/ma-ve/ve_map.py`. Cắt lại khung, thẻ, nút vàng, ô đồ từ ảnh mẫu: `python3 ban-do/ma-ve/cat_mau.py`.
+- Thử tự động: `node nhiem-vu/thu/ban-do.js 0` và `1` (sáu cỡ máy), `node nhiem-vu/thu/ban-do.js di 0`, `1`, `2` (đi tới từng nơi, từng người, từng cổng trong thành).

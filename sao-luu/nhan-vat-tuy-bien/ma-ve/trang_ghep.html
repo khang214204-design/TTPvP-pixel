@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo nhân vật</title>
+<meta name="claude:search" content="Trang thử tạo nhân vật pixel tu tiên: chọn giới tính, tuổi, khuôn mặt, tóc, râu, dấu riêng">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root { --nen: #0c1020; --khung: #11172b; --o: #1a2240; --vien: #4a5a86; --chu: #f1e6cf; --mo: #a9b0c8; --vang: #f0c566; --ngoc: #6fd6ae; --do: #8f2f2c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--nen); color: var(--chu); font: 16px/1.4 "Be Vietnam Pro", system-ui, -apple-system, Roboto, sans-serif; color-scheme: dark; }
+button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--vang); outline-offset: 2px; }
+canvas { image-rendering: pixelated; display: block; }
+#trang { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(210px, 42%) 1fr; }
+#san { position: relative; overflow: hidden; min-width: 0; border-bottom: 2px solid var(--vien); }
+#hinh { width: 100%; height: 100%; }
+#ta { position: absolute; left: 12px; top: 8px; margin: 0; font-size: 14px; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+#ta b { display: block; font: 700 20px/1.3 "Noto Serif", Georgia, serif; color: var(--vang); }
+#nut { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+#nut button { min-height: 44px; padding: 0 14px; background: var(--o); border: 2px solid var(--vien); font-weight: 600; }
+#nut #lay-ma { background: var(--do); border-color: #e0a052; }
+#bang { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--khung); }
+#muc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px 8px 0; }
+#muc button { min-height: 44px; padding: 0 2px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--mo); font-weight: 600; }
+#muc button[aria-selected=true] { color: var(--chu); border-color: var(--ngoc); }
+#chon { flex: 1; overflow-y: auto; padding: 4px 12px 24px; overscroll-behavior: contain; }
+#chon h2 { margin: 16px 0 8px; font-size: 16px; color: var(--vang); }
+#chon p { margin: 8px 0; color: var(--mo); font-size: 14px; }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 8px; }
+.o { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 44px; padding: 4px 2px 6px; background: var(--o); border: 2px solid transparent; font-size: 14px; line-height: 1.25; overflow: hidden; }
+.o[aria-pressed=true] { border-color: var(--ngoc); background: #1d3b46; }
+.mau { display: flex; flex-wrap: wrap; gap: 10px; }
+.mau button { width: 48px; height: 48px; padding: 0; border: 3px solid var(--khung); outline: 2px solid var(--vien); outline-offset: 0; }
+.mau button[aria-pressed=true] { outline: 3px solid var(--ngoc); }
+#hop { position: fixed; inset: auto 12px 12px; margin: 0 auto; max-width: 440px; padding: 14px; background: var(--khung); border: 2px solid var(--vang); z-index: 5; }
+#hop[hidden] { display: none; }
+#hop p { margin: 0 0 10px; }
+#ma { width: 100%; min-height: 44px; padding: 8px; font: 600 16px/1.3 ui-monospace, monospace; color: var(--chu); background: var(--nen); border: 1px solid var(--vien); border-radius: 0; }
+#dong { margin-top: 10px; min-height: 44px; padding: 0 18px; background: var(--o); border: 2px solid var(--vien); }
+@media (min-width: 640px), (orientation: landscape) and (min-width: 520px) {
+  #trang { grid-template: 1fr / minmax(240px, 42%) 1fr; }
+  #san { border-bottom: 0; border-right: 2px solid var(--vien); }
+}
+</style>
+</head>
+<body>
+<main id="trang">
+  <section id="san" aria-label="Nhân vật đang ghép">
+    <canvas id="hinh" role="img" aria-label="Nhân vật"></canvas>
+    <p id="ta"></p>
+    <div id="nut"><button id="ngau" type="button">Ngẫu nhiên</button><button id="lay-ma" type="button">Lấy mã</button></div>
+  </section>
+  <section id="bang">
+    <div id="muc" role="tablist"></div>
+    <div id="chon" role="tabpanel" tabindex="-1"></div>
+  </section>
+</main>
+<div id="hop" role="status" hidden>
+  <p id="loi"></p>
+  <input id="ma" readonly aria-label="Mã nhân vật">
+  <button id="dong" type="button">Đóng</button>
+</div>
+<script>
+const KHO = /*KHO*/null;
+const NEN = "/*NEN*/";
+
+// Mỗi mục: khoá, tên, các lựa chọn [giá trị, tên]. Thứ tự này cũng là thứ tự trong mã nhân vật.
+const LUA = {
+  gioi: ['Giới tính', [['nam', 'Nam'], ['nu', 'Nữ']]],
+  tuoi: ['Tuổi', [['thieu', 'Thiếu niên'], ['thanh', 'Thanh niên'], ['trung', 'Trung niên'], ['lao', 'Lão niên']]],
+  da: ['Màu da', [['trang', 'Trắng'], ['hong', 'Hồng'], ['ngam', 'Ngăm'], ['nau', 'Nâu']]],
+  ao: ['Áo lúc chưa vào phái', [['vo', 'Áo ngắn'], ['dai', 'Áo dài']]],
+  mat: ['Dáng mặt', [['tron', 'Tròn'], ['trai-xoan', 'Trái xoan'], ['nhon', 'Cằm nhọn'], ['vuong', 'Vuông'], ['dai', 'Dài']]],
+  mat_kieu: ['Mắt', [['tron', 'Mắt tròn'], ['thuong', 'Mắt thường'], ['phuong', 'Mắt phượng'], ['dao-hoa', 'Mắt đào hoa'], ['hep', 'Mắt hẹp'], ['sup', 'Mắt sụp'], ['nham', 'Cười híp']]],
+  trong: ['Màu mắt', [['#6b4128', 'Nâu'], ['#2e2a3a', 'Đen'], ['#3f6fb0', 'Lam'], ['#3f8a5c', 'Lục'], ['#b4771e', 'Hổ phách']]],
+  may: ['Lông mày', [['ngang', 'Mày ngang'], ['lieu', 'Lá liễu'], ['kiem', 'Mày kiếm'], ['cau', 'Cau có'], ['ram', 'Mày rậm'], ['xuoi', 'Mày xuôi']]],
+  mieng: ['Miệng', [['cuoi', 'Cười'], ['mim', 'Mím'], ['nhech', 'Nhếch mép'], ['son', 'Tô son'], ['xe', 'Trễ môi'], ['ranh', 'Nhe răng']]],
+  rau: ['Râu', [['', 'Không râu'], ['ria', 'Ria mép'], ['de', 'Râu dê'], ['ba-chom', 'Ba chòm'], ['quai-non', 'Quai nón']]],
+  toc: ['Kiểu tóc', [['duoi-ngua', 'Đuôi ngựa'], ['xoa', 'Xoã dài'], ['nua-bui', 'Búi nửa đầu'], ['bui-cao', 'Búi cao'], ['bui-thap', 'Búi thấp'], ['hai-bui', 'Hai búi'], ['tet', 'Tết bím'], ['ngan', 'Tóc ngắn'], ['roi', 'Tóc rối'], ['troc', 'Cạo trọc']]],
+  mai: ['Mái', [['', 'Không mái'], ['hai-ben', 'Hai bên'], ['lech', 'Mái lệch'], ['roi', 'Mái rối'], ['ngang', 'Mái ngang']]],
+  toc_mau: ['Màu tóc', [['den', 'Đen xanh'], ['huyen', 'Đen'], ['nau', 'Nâu'], ['do', 'Nâu đỏ'], ['muoi', 'Muối tiêu'], ['bac', 'Bạc']]],
+};
+const DAU = [['ma-hong', 'Má hồng'], ['tan-nhang', 'Tàn nhang'], ['not-ruoi', 'Nốt ruồi'], ['le-ruoi', 'Ruồi khoé mắt'], ['van-tran', 'Vân trán'], ['seo-mat', 'Sẹo ở mắt'], ['seo-ma', 'Sẹo ở má'], ['bang-tran', 'Băng trán'], ['khan-che', 'Khăn che mặt']];
+const MUC = [['mau', 'Mẫu', []], ['nguoi', 'Người', ['gioi', 'tuoi', 'da', 'ao']], ['mat', 'Mặt', ['mat', 'mat_kieu', 'trong', 'may', 'mieng', 'rau']], ['toc', 'Tóc', ['toc', 'mai', 'toc_mau']], ['dau', 'Dấu', []]];
+const MAU = [
+  ['Thiếu nữ hai búi', { gioi: 'nu', tuoi: 'thieu', da: 'hong', ao: 'vo', mat: 'tron', mat_kieu: 'tron', trong: '#6b4128', may: 'lieu', mieng: 'cuoi', rau: '', toc: 'hai-bui', mai: 'ngang', toc_mau: 'nau', dau: ['ma-hong'] }],
+  ['Thiếu niên tóc rối', { gioi: 'nam', tuoi: 'thieu', da: 'ngam', ao: 'vo', mat: 'tron', mat_kieu: 'thuong', trong: '#2e2a3a', may: 'ngang', mieng: 'nhech', rau: '', toc: 'roi', mai: 'roi', toc_mau: 'huyen', dau: ['tan-nhang'] }],
+  ['Nữ tử tóc xoã', { gioi: 'nu', tuoi: 'thanh', da: 'trang', ao: 'dai', mat: 'trai-xoan', mat_kieu: 'dao-hoa', trong: '#3f6fb0', may: 'lieu', mieng: 'son', rau: '', toc: 'xoa', mai: 'hai-ben', toc_mau: 'den', dau: ['le-ruoi'] }],
+  ['Kẻ lãng du', { gioi: 'nam', tuoi: 'thanh', da: 'trang', ao: 'vo', mat: 'nhon', mat_kieu: 'phuong', trong: '#b4771e', may: 'kiem', mieng: 'mim', rau: '', toc: 'duoi-ngua', mai: '', toc_mau: 'den', dau: [] }],
+  ['Nữ thợ săn', { gioi: 'nu', tuoi: 'trung', da: 'nau', ao: 'vo', mat: 'dai', mat_kieu: 'hep', trong: '#3f8a5c', may: 'ngang', mieng: 'mim', rau: '', toc: 'tet', mai: 'lech', toc_mau: 'do', dau: ['bang-tran'] }],
+  ['Đại hán râu rậm', { gioi: 'nam', tuoi: 'trung', da: 'ngam', ao: 'vo', mat: 'vuong', mat_kieu: 'thuong', trong: '#6b4128', may: 'ram', mieng: 'ranh', rau: 'quai-non', toc: 'bui-cao', mai: '', toc_mau: 'huyen', dau: ['seo-mat'] }],
+  ['Bà lão hiền', { gioi: 'nu', tuoi: 'lao', da: 'hong', ao: 'dai', mat: 'tron', mat_kieu: 'nham', trong: '#6b4128', may: 'xuoi', mieng: 'cuoi', rau: '', toc: 'bui-thap', mai: 'hai-ben', toc_mau: 'bac', dau: [] }],
+  ['Lão nhân ẩn cư', { gioi: 'nam', tuoi: 'lao', da: 'trang', ao: 'dai', mat: 'dai', mat_kieu: 'sup', trong: '#2e2a3a', may: 'xuoi', mieng: 'mim', rau: 'ba-chom', toc: 'nua-bui', mai: 'hai-ben', toc_mau: 'bac', dau: [] }],
+];
+const [RONG, CAO] = KHO.cua, [CHAN_X, CHAN_Y] = KHO.chan;
+const $ = id => document.getElementById(id);
+const mau32 = h => (255 << 24 | parseInt(h.slice(5, 7), 16) << 16 | parseInt(h.slice(3, 5), 16) << 8 | parseInt(h.slice(1, 3), 16)) >>> 0;
+let diem, d, muc = 'mau', nen, nhay = false;
+
+const coRau = n => n.gioi === 'nam' && n.tuoi !== 'thieu';
+const cheMay = n => n.toc !== 'troc' && (n.mai === 'ngang' || n.mai === 'roi');
+
+// Ghép các lớp thành một hình RONG x CAO. n.an: bỏ mái để nhìn rõ mày.
+function ghep(n, nham) {
+  const ra = new Uint32Array(RONG * CAO), nguoi = `${n.gioi}-${n.tuoi}/`, sang = n.toc_mau === 'bac' || n.toc_mau === 'muoi' ? 1 : 0;
+  const doi = {};
+  KHO.dau_da.forEach((c, i) => doi[c] = KHO.da[n.da][i]);
+  KHO.dau_toc.forEach((c, i) => doi[c] = KHO.toc[n.toc_mau][i]);
+  doi[KHO.dau_mat] = n.trong;
+  doi[KHO.dau_may] = sang ? '#8d868c' : KHO.toc[n.toc_mau][0];
+  const thuong = KHO.mau.map(c => mau32(doi[c] || c));
+  const net = n.toc_mau === 'bac' ? KHO.mau.map((c, i) => c === KHO.vien ? mau32('#5b5058') : thuong[i]) : thuong;
+  const lop = (ten, bang = thuong) => {
+    const v = KHO.lop[nguoi + ten];
+    if (!v) return;
+    const [x, y, w, h, dx, dy] = v;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const c = diem[(y + j) * KHO.rong + x + i];
+      if (c) ra[(dy + j) * RONG + dx + i] = bang[c - 1];
+    }
+  };
+  const che = n.dau.includes('khan-che');
+  lop('sau-' + n.toc, net);
+  lop('ao-' + n.ao);
+  lop('mat-' + n.mat);
+  lop('mk-' + (nham ? 'nhay' : n.mat_kieu));
+  if (n.an || !cheMay(n)) lop('may-' + n.may);
+  lop(`mieng${n.mat === 'dai' ? 1 : 0}-${n.mieng}`);
+  if (coRau(n) && n.rau && !che) lop('rau-' + n.rau, net);
+  const duoi = ['ma-hong', 'tan-nhang', 'not-ruoi', 'le-ruoi', 'van-tran', 'seo-mat', 'seo-ma'];
+  n.dau.filter(k => duoi.includes(k)).forEach(k => lop('dau-' + k));
+  lop(`dinh${sang}-${n.toc}`, net);
+  if (n.toc !== 'troc') {
+    if (n.mai && !n.an) lop(`mai${sang}-${n.mai}`, net);
+    lop(`bui${sang}-${n.toc}`, net);
+  }
+  n.dau.filter(k => !duoi.includes(k)).forEach(k => lop('dau-' + k));
+  const vien = mau32(KHO.vien), co = ra.slice();
+  for (let y = 0; y < CAO; y++) for (let x = 0; x < RONG; x++) {
+    const i = y * RONG + x;
+    if (!co[i] && (x && co[i - 1] || x < RONG - 1 && co[i + 1] || y && co[i - RONG] || y < CAO - 1 && co[i + RONG])) ra[i] = vien;
+  }
+  return ra;
+}
+
+function tam(n) { // giữa khuôn mặt của thân người này
+  const [, , w, h, dx, dy] = KHO.lop[`${n.gioi}-${n.tuoi}/mat-tron`];
+  return [dx + (w >> 1), dy + (h >> 1)];
+}
+
+function anh(n, nham) {
+  const c = document.createElement('canvas');
+  c.width = RONG; c.height = CAO;
+  c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(ghep(n, nham).buffer), RONG, CAO), 0, 0);
+  return c;
+}
+
+// Hình nhỏ trên ô chọn. kieu: 'nguoi' cả người, 'dau' cái đầu, 'net' cận mặt.
+function hinhNho(n, kieu) {
+  const [w, h, k] = { nguoi: [80, 122, 1], dau: [44, 46, 2], mat: [30, 32, 3], net: [30, 23, 3] }[kieu], [tx, ty] = tam(n);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.style.width = w * k + 'px'; c.style.height = h * k + 'px';
+  const [x, y] = kieu === 'nguoi' ? [CHAN_X - w / 2, CHAN_Y - h + 4] : [tx - w / 2, ty - { dau: 25, mat: 15, net: 9 }[kieu]];
+  c.getContext('2d').drawImage(anh(n), -x, -y);
+  return c;
+}
+
+function veSan() {
+  const c = $('hinh'), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (!r.width) return;
+  const k = Math.max(1, Math.floor(Math.min(r.height / 142, r.width / 100) * dpr));
+  c.width = Math.ceil(r.width * dpr / k); c.height = Math.ceil(r.height * dpr / k);
+  const g = c.getContext('2d'), x = Math.round(c.width * (r.width < 1.1 * r.height && r.height < 480 ? .4 : .5)), y = c.height - Math.max(12, (c.height - 118) >> 1);
+  g.fillStyle = '#1b2038'; g.fillRect(0, 0, c.width, c.height);
+  if (nen) g.drawImage(nen, x - KHO.nen[0], y - KHO.nen[1]);
+  g.fillStyle = 'rgba(8,10,24,.3)'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = 'rgba(8,8,20,.5)'; g.beginPath(); g.ellipse(x, y - 1, 21, 7, 0, 0, 7); g.fill();
+  g.drawImage(anh(d, nhay), x - CHAN_X, y - CHAN_Y);
+}
+
+const ten = (khoa, v) => LUA[khoa][1].find(o => o[0] === v)[1];
+
+function veNguoi() {
+  veSan();
+  const b = document.createElement('b');
+  b.textContent = `${ten('gioi', d.gioi)}, ${ten('tuoi', d.tuoi).toLowerCase()}`;
+  $('ta').replaceChildren(b, 'Nhân tộc, chưa vào phái');
+  $('hinh').setAttribute('aria-label', `Nhân vật ${b.textContent}, ${ten('toc', d.toc).toLowerCase()}, tóc ${ten('toc_mau', d.toc_mau).toLowerCase()}`);
+  try { localStorage.setItem('nhan-vat', JSON.stringify({ d, muc })); } catch (e) { /* không lưu được thì thôi */ }
+}
+
+function oChon(id, nhan, bat, n, kieu, bam) {
+  const o = document.createElement('button');
+  o.type = 'button'; o.className = 'o'; o.id = id;
+  if (bat !== null) o.setAttribute('aria-pressed', bat);
+  o.append(hinhNho(n, kieu), nhan);
+  o.onclick = bam;
+  return o;
+}
+
+function veBang(giu) {
+  const cuon = giu ? $('chon').scrollTop : 0, dang = document.activeElement && document.activeElement.id;
+  for (const b of $('muc').children) b.setAttribute('aria-selected', b.dataset.muc === muc);
+  const ra = [], them = (the, chu) => { const e = document.createElement(the); e.textContent = chu; ra.push(e); };
+  const luoi = (cac, lop = 'luoi') => { const e = document.createElement('div'); e.className = lop; e.append(...cac); ra.push(e); };
+  const dat = moi => { d = { ...d, ...moi }; veNguoi(); veBang(true); };
+  if (muc === 'mau') {
+    them('p', 'Chọn một người gần ý bạn, rồi sang các mục bên cạnh để sửa.');
+    luoi(MAU.map(([t, n], i) => oChon('mau-' + i, t, JSON.stringify(n) === JSON.stringify(d), n, 'nguoi', () => dat(structuredClone(n)))));
+  } else if (muc === 'dau') {
+    them('p', 'Chọn được nhiều dấu cùng lúc. Bấm lần nữa để bỏ.');
+    luoi(DAU.map(([k, t]) => {
+      const co = d.dau.includes(k), khac = d.dau.filter(x => x !== k);
+      return oChon('dau-' + k, t, co, { ...d, dau: [k] }, k === 'bang-tran' || k === 'khan-che' ? 'dau' : 'mat', () => dat({ dau: co ? khac : [...khac, k] }));
+    }));
+  } else for (const khoa of MUC.find(m => m[0] === muc)[2]) {
+    if (khoa === 'rau' && !coRau(d) || khoa === 'mai' && d.toc === 'troc') continue;
+    const [t, cac] = LUA[khoa];
+    them('h2', t);
+    if (khoa === 'may' && cheMay(d)) them('p', 'Mái tóc đang che lông mày. Đổi mái ở mục Tóc thì mới thấy.');
+    if (khoa === 'da' || khoa === 'trong' || khoa === 'toc_mau') {
+      luoi(cac.map(([v, nhan]) => {
+        const o = document.createElement('button');
+        o.type = 'button'; o.id = `${khoa}-${v}`; o.title = nhan; o.setAttribute('aria-label', nhan); o.setAttribute('aria-pressed', d[khoa] === v);
+        const m = khoa === 'da' ? KHO.da[v].slice(0, 4) : khoa === 'toc_mau' ? KHO.toc[v] : [v];
+        o.style.background = m.length > 1 ? `linear-gradient(135deg, ${m[1]} 33%, ${m[2]} 33% 66%, ${m[3]} 66%)` : v;
+        o.onclick = () => dat({ [khoa]: v });
+        return o;
+      }), 'mau');
+      continue;
+    }
+    const kieu = khoa === 'gioi' || khoa === 'tuoi' || khoa === 'ao' ? 'nguoi' : khoa === 'mat_kieu' || khoa === 'may' || khoa === 'mieng' ? 'net' : khoa === 'mat' || khoa === 'rau' ? 'mat' : 'dau';
+    luoi(cac.map(([v, nhan]) => oChon(`${khoa}-${v || 'khong'}`, nhan, d[khoa] === v, { ...d, [khoa]: v, an: khoa === 'may' }, kieu, () => dat({ [khoa]: v }))));
+  }
+  $('chon').replaceChildren(...ra);
+  $('chon').scrollTop = cuon;
+  if (dang && $(dang)) $(dang).focus({ preventScroll: true });
+}
+
+function ngauNhien() {
+  const rut = a => a[Math.floor(Math.random() * a.length)], n = {};
+  for (const khoa in LUA) n[khoa] = rut(LUA[khoa][1])[0];
+  if (n.tuoi === 'lao') n.toc_mau = rut(['bac', 'bac', 'muoi']);
+  else if (n.tuoi === 'trung') n.toc_mau = rut(['den', 'huyen', 'nau', 'do', 'muoi']);
+  else n.toc_mau = rut(['den', 'huyen', 'nau', 'do']);
+  if (n.toc === 'troc' && Math.random() < .6) n.toc = 'duoi-ngua';
+  if (n.mieng === 'son' && n.gioi === 'nam') n.mieng = 'mim';
+  if (!coRau(n)) n.rau = '';
+  n.dau = Math.random() < .55 ? [rut(DAU)[0]] : [];
+  return n;
+}
+
+// Mã: mỗi mục một số theo thứ tự trong LUA, rồi các số của dấu riêng.
+const maHoa = n => 'NV1-' + Object.keys(LUA).map(k => LUA[k][1].findIndex(o => o[0] === n[k])).join('') + '-' + (n.dau.map(k => DAU.findIndex(o => o[0] === k)).sort().join('') || 'x');
+
+const hopLe = n => n && Array.isArray(n.dau) && n.dau.every(k => DAU.some(o => o[0] === k)) && Object.keys(LUA).every(k => LUA[k][1].some(o => o[0] === n[k]));
+
+async function moKho() {
+  const nhi = Uint8Array.from(atob(KHO.diem), c => c.charCodeAt(0));
+  diem = new Uint8Array(await new Response(new Blob([nhi]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+}
+
+async function start(cu) {
+  await moKho();
+  let luu = cu;
+  if (!luu || !luu.d) try { luu = JSON.parse(localStorage.getItem('nhan-vat')); } catch (e) { luu = null; }
+  d = luu && hopLe(luu.d) ? luu.d : structuredClone(MAU[3][1]);
+  if (luu && MUC.some(m => m[0] === luu.muc)) muc = luu.muc;
+  $('muc').append(...MUC.map(([k, t]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'muc-' + k; b.dataset.muc = k; b.textContent = t; b.setAttribute('role', 'tab');
+    b.onclick = () => { muc = k; veBang(); veNguoi(); };
+    return b;
+  }));
+  $('ngau').onclick = () => { d = ngauNhien(); veNguoi(); veBang(true); };
+  $('lay-ma').onclick = async () => {
+    const ma = maHoa(d);
+    $('ma').value = ma; $('hop').hidden = false;
+    $('loi').textContent = 'Gửi mã này trong khung chat để mình biết bạn thích nhân vật nào.';
+    try { await navigator.clipboard.writeText(ma); $('loi').textContent = 'Đã chép mã. Dán vào khung chat để mình biết bạn thích nhân vật nào.'; } catch (e) { $('ma').select(); }
+  };
+  $('dong').onclick = () => { $('hop').hidden = true; };
+  veNguoi(); veBang();
+  new ResizeObserver(veSan).observe($('san'));
+  const im = new Image();
+  im.onload = () => { nen = im; veSan(); };
+  im.src = NEN;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    nhay = true; veSan();
+    setTimeout(() => { nhay = false; veSan(); }, 130);
+  }, 3600);
+}
+window.nhanVat = { ghep, maHoa, ngauNhien };
+window.claude?.hot?.snapshot?.(() => ({ d, muc }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

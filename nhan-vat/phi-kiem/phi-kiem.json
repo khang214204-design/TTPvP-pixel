@@ -1,0 +1,47 @@
+{
+ "ghi_chu": "Vẽ theo thứ tự: bong ở mặt đất, kiem, người; kiem và người cùng nhấc lên. hien: kiếm hiện ra, chạy ngược là thu kiếm. Hướng trái là lật của ngang.",
+ "khung": [
+  208,
+  176
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "cao": 34,
+ "nhun": 2,
+ "fps": {
+  "kiem": 10,
+  "hien": 14,
+  "bay": 8
+ },
+ "so_khung": 8,
+ "nguoi": [
+  "tho-ngan",
+  "tho-dai",
+  "kiem-tong",
+  "dao-mon",
+  "phat-mon",
+  "nho-mon",
+  "dan-tong",
+  "khi-tong",
+  "am-luat",
+  "hop-hoan",
+  "huyet-sat",
+  "sat-thu",
+  "tran-tong",
+  "ngu-thu",
+  "quy-tong",
+  "ngu-doc",
+  "khoi-loi",
+  "thuong-hoi",
+  "long",
+  "yeu",
+  "vu-toc",
+  "quy",
+  "vu",
+  "cu",
+  "ban-yeu",
+  "chan-truyen"
+ ]
+}
