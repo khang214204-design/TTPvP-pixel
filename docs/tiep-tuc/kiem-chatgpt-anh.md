@@ -21,7 +21,7 @@ Kiểm ngày 27/12/2026. Ảnh ở `map/trung-chau/phuong-thi-bien/anh-goc/ngay.
 
 ## Bản vẽ lại Kiếm tông, Đạo môn, Nho môn: đạt
 Kiểm ngày 27/12/2026, thay ảnh cũ ở `anh-goc/ngay.webp`. Cả ba góc chéo, không người, không chữ, đường đi rộng.
-- **Kiếm tông:** có lò rèn, thác, vách có vết chém, kiếm trủng, khu đệ tử. Chính điện chuyển sang bên phải (ảnh cũ ở trên). Chưa có kiếm đá khổng lồ ở cổng.
+- **Kiếm tông:** có lò rèn, thác, vách có vết chém, kiếm trủng, khu đệ tử. Chính điện chuyển sang bên phải (ảnh cũ ở trên). Bản mới nhất đã thêm kiếm đá khổng lồ cạnh cổng.
 - **Đạo môn:** có bát quái giữa sân, chuông, lò đan, mỗi núi một nét riêng.
 - **Nho môn:** có bàn cờ, rừng mai, giá phơi sách, hành lang, tường bao. Chưa có đài bút nghiên.
 - Chi tiết dày, khi dựng map cần để ý độ nặng trên điện thoại.
