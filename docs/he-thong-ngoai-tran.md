@@ -92,9 +92,29 @@ Người chơi cần tu vi Luyện Khí đầy và linh nhũ, rồi độ kiếp
 
 - **Mức càng cao:** trong cốt truyện, máu và sát thương tăng nhiều hơn, vòng khí dưới chân đẹp hơn. PvP không cộng gì.
 - **Lỡ lên mức thấp:** nâng lại được trước khi lên Kim Đan.
-- **Lên Trúc Cơ thì cưỡi được phi kiếm** để đi nhanh ngoài thành.
+- **Lên Trúc Cơ thì cưỡi được vật bay của phái mình** để đi nhanh ngoài thành.
 
 Ba mức học từ [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_68.html): mức Thiên khó gom nhất và tăng nhiều nhất. Phi kiếm theo [Phàm Nhân Tu Tiên](https://www.bilibili.com/opus/1132882853682479104): Trúc Cơ muốn bay lâu phải có pháp khí.
+
+### Vật bay của từng phái
+
+*Danh sách và ba kiểu gọi kiếm đã duyệt ngày 27/12/2026.*
+
+| Phái | Vật bay | Phái | Vật bay |
+| --- | --- | --- | --- |
+| Kiếm tông | Phi kiếm | Âm luật môn | Cổ cầm |
+| Đạo môn | Hạc giấy gấp từ lá bùa | Huyết sát tông | Mây máu |
+| Phật môn | Đài sen vàng | Quỷ tông | Thuyền U Minh |
+| Nho môn | Cuộn tranh | Hợp Hoan tông | Dải lụa hồng |
+| Đan tông | Hồ lô | Ngũ độc môn | Cổ trùng có cánh |
+| Khí tông | Ấn đồng lớn | Khôi lỗi môn | Diều gỗ |
+| Trận tông | Trận bàn bát quái | Sát thủ lâu | Quạ bóng |
+| Ngự thú tông | Chim lớn | Thương hội | Đồng tiền có cánh |
+
+- **Dùng ở đâu:** chỉ ngoài thành, từ Trúc Cơ. Mọi vật bay nhanh bằng nhau.
+- **Chưa vào phái:** dùng phi kiếm thường.
+- **Gọi và thu phi kiếm:** có ba kiểu để người chơi đổi. Mới lên Trúc Cơ dùng kiểu 1, kiếm bay ra từ tay áo. Kiểu 2 là kiếm rơi từ trời, kiểu 3 là vạn kiếm hợp nhất, cả hai mở sau.
+- **Gợi ý, chưa duyệt:** kiểu 2 mở khi lên Kim Đan, kiểu 3 mở khi lên Nguyên Anh.
 
 ## Thành trì
 
