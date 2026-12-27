@@ -17,7 +17,8 @@ Cập nhật lần cuối: 27/12/2026, 17:30. Giờ Việt Nam.
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
 | Hội thoại: nét mặt giờ là hình đứng yên, đúng ý chưa | `giao-dien/hoi-thoai/trang/` |
-| Chơi online, bạn bè, xếp hạng, đồng hành: làm những gì, thứ tự nào | [đề xuất](de-xuat-cho-duyet.md#chơi-online-bạn-bè-xếp-hạng-đồng-hành) |
+| Màn Đồng hành bản thử 1: cách bày, năm mức tình nghĩa, ba người đầu tiên | `giao-dien/dong-hanh/trang/` |
+| Online là chỉ đấu 1v1 qua mạng hay nhiều người cùng đi trên map; bạn bè, xếp hạng | [đề xuất](de-xuat-cho-duyet.md#chơi-online-bạn-bè-xếp-hạng-đồng-hành) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
 | Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
 | Truyện rẽ đường sớm, ở giữa hay muộn; ai là người đứng sau | [rẽ sớm](../cot-truyen/re-duong-som.md), [toàn truyện](../cot-truyen/toan-truyen.md) |
@@ -32,7 +33,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 ### Map (`map/`)
 - **Đã duyệt:** sơ đồ 9 vùng, 69 khu; bố cục 9 khu Trung Châu; cả map cốt truyện góc chéo (ô thoi 2:1), trận 1v1 góc thẳng; cảnh vẽ bằng mã theo ảnh mẫu; bốn buổi trong ngày; khu Làng (Vãn Hòa thôn); Thành lớn (Thanh Hà thành); mini map và nút.
 - **Chờ:** Ruộng bậc thang, Hang linh thạch.
-- **Chưa làm:** 5 khu còn lại của Trung Châu là Kiếm tông, Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
+- **Chưa làm:** 5 khu còn lại của Trung Châu là Kiếm tông, Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
 - **Việc kế:** Khang duyệt Ruộng và Hang thì phác khu tiếp theo, kèm prompt xin một ảnh ban ngày.
 
 ### Nhân vật, NPC, quái (`nhan-vat/`)
@@ -52,8 +53,8 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 
 ### Giao diện (`giao-dien/`)
 - **Đã duyệt:** Màn chính bản 5, Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
-- **Chờ:** Bản đồ; Hội thoại sau khi đổi nét mặt sang hình đứng yên (27/12). Người chơi hiện dùng chung một hình cho nét lo và nét buồn.
-- **Chưa làm:** Túi đồ, Tông môn (theo thứ tự này); nối các màn thành một game. Khung 11 màn đầu tiên chỉ là bản vẽ.
+- **Chờ:** Đồng hành bản thử 1; Bản đồ; Hội thoại sau khi đổi nét mặt sang hình đứng yên (27/12). Người chơi hiện dùng chung một hình cho nét lo và nét buồn.
+- **Chưa làm:** đồng hành vào trận thật trên map; Túi đồ, Tông môn (theo thứ tự này); nối các màn thành một game. Khung 11 màn đầu tiên chỉ là bản vẽ.
 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)
 - **Đã duyệt trên giấy:** PvP bằng chỉ số; ba loại kỹ năng; trang bị chung và trấn phái; linh căn tự chọn một hành ở đài thu đồ; học chiêu và thuần thục năm mức; quái và đồ rơi; đột phá Trúc Cơ ba mức; bí pháp, thiên kiếp có ở cả hai phần; bay ba mức tốn linh lực.

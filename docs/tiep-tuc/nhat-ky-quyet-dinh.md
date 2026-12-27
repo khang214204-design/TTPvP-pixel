@@ -229,3 +229,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 12:16 **Khang:** Với có cách nào giúp giảm tiêu hao token không mình thấy bộ nhớ đệm của đoạn chat rất hao
 - 12:18 **Khang:** Có thể làm bản tóm tắt dự án hay tài liệu từ đầu để các ai hay dự án mới gì đó làm tiếp đọc vẫn hiểu nhanh và ko bị thiếu hay sai phần nào không
 - 17:20 **Khang:** Sửa chỗ khi trò truyện thay đổi nét mặt thì làm ảnh tĩnh thôi ko như ảnh động nữa, mình cũng định làm chơi kiểu online và mấy chức năng này cũng nên thêm không, kèm có cái bạn đồng hành có thể mở kháo nhờ làm nhiệm vụ hay nhiệm vụ ẩn nào đó cà có thể gọi hỗ trợ sau này (gửi kèm: 2015.jpg đến 2019.jpg, chụp game khác: hội thoại, đồng hành có độ thiện cảm, bạn bè, xếp hạng)
+- 17:24 **Khang:** Được (trả lời ba câu hỏi: nét mặt đứng yên, online kiểu nào, làm thử màn Đồng hành trước. AI hiểu là đồng ý làm thử màn Đồng hành; hai câu kia chưa trả lời riêng)
+- 17:25 **Khang:** Về sau tạo nhiêif npc trên map thêm nữa như 1 thới giới mở các game tu tiên khác

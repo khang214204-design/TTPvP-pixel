@@ -8,6 +8,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12, sửa theo ý Khang: nét mặt là hình đứng yên, chờ xem lại |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
+| Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 1, chờ duyệt |
 | Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
@@ -46,6 +47,14 @@ Trang ở `nhiem-vu/trang/`, màn Nhiệm vụ, mini map và bộ nút đã duy�
 - `di-map.css` và phần nút trong `di-map.js` để ghép vào trang đi thử của phần map. Cảnh trong `di-map.js` là một tấm phẳng của Thanh Hà thành, chỉ để thử; nút đánh và chiêu mới hiện tên. Lưới trong `khu-thanh.js` chỉ ghi chỗ chân bị chặn, còn `hinh/sau-thanh.webp` ghi hàng chân của vật đứng trước ở từng điểm để cột, mái nhà che người đúng chỗ.
 - Vẽ lại hình, chạy trong `nhiem-vu/ma-ve/`: `python3 cat_mau.py` (cắt từ ảnh mẫu, ghép tranh nhân vật), `node chup_khu.js <map/trung-chau/choi> <mã khu>` (ảnh thu nhỏ và dữ liệu một khu; `sau-thanh` ra PNG, đổi sang WebP không mất nét rồi xoá PNG), `python3 lay_hinh_di.py <map/trung-chau/choi>` (người đi, ảnh đại diện, icon). Tranh nhân vật lấy từ thư mục chung của dự án, bản trong repo ở `nhan-vat/`.
 - Kiểm tra: `node thu/thu.js` (sáu cỡ màn, bấm đủ đường), `node thu/di.js` (đi dọc đường lớn, ra sau từng cột), `node thu/do.js` (máy chậm).
+
+## Màn Đồng hành
+
+Bản thử 1. Khung, nút, nền chép từ `nhiem-vu/trang/hinh/`; chân dung chép từ `nhan-vat/npc/tranh/` và `nhan-vat/duong-khang/tranh.webp`, đổi tên thành `ng-<id>.webp`.
+
+- Thêm người: thêm một mục trong `dong-hanh/trang/dong-hanh.js` và một tranh, không phải sửa `man.js`. Mức tình nghĩa, điểm tặng quà, số lượt cũng ở file đó, đều là số thử.
+- Trang chưa nối với game: tải lại là về như đầu, nút quay lại chưa làm gì, trợ chiến mới là chọn người, chưa đánh. Nút viền đứt "Thử" ở Đương Khang chỉ có ở bản thử.
+- Kiểm tra: `node dong-hanh/thu/thu.js <thư mục ảnh>`.
 
 ## Khung màn ngang dùng chung
 

@@ -28,11 +28,23 @@ Khang đã nói (27/12 17:20): định làm chơi online; hỏi có nên thêm b
 - Ba người thử đầu tiên, đều có hình rồi: Lục Tiểu Mãn (nhiệm vụ chính), sư huynh nội môn (nhiệm vụ phụ), Đương Khang bản nhỏ (nhiệm vụ ẩn, nếu đã cứu nó).
 - Vướng truyện: Lục Tiểu Mãn, sư huynh và đệ tử chân truyền cũng là ba người đi cùng trong bản [rẽ đường sớm](../cot-truyen/re-duong-som.md), nên chốt chung một lần.
 
+Đã có [màn bản thử 1](../../giao-dien/dong-hanh/trang/dong-hanh.js): năm mức Sơ giao, Quen biết, Bằng hữu, Tri kỷ, Sinh tử chi giao; lần lượt mở lời riêng, việc riêng, trợ chiến, trợ chiến nhanh hồi hơn.
+
 **Bạn bè:** thêm, tìm, yêu cầu, chặn; thấy cảnh giới và phái; tặng quà mỗi ngày; mời đấu Luận Kiếm.
 
 **Xếp hạng:** theo điểm thắng thua Luận Kiếm, và theo cảnh giới hoặc tầng tháp của Lịch Luyện. Không xếp theo lực chiến, vì PvP đã chốt hai bên bằng máu, bằng sát thương.
 
 **Thứ tự:** (1) đồng hành, chưa cần mạng; (2) tài khoản và lưu trên máy chủ, bạn bè, xếp hạng; (3) đấu 1v1 qua mạng; (4) nhiều người cùng đi trên một map, xét sau. Từ bước 2 phải thuê máy chủ, có phí và phải giữ dữ liệu người chơi.
+
+## Map đông NPC như thế giới mở
+
+Khang đã nói (27/12 17:25): về sau thêm nhiều NPC trên map như các game tu tiên thế giới mở. Cách làm dưới đây là đề xuất của AI, **chưa duyệt**.
+
+- **Ba lớp người:** người trong truyện (vẽ riêng, có chân dung); người có việc và có thể kết giao; người qua đường, ghép từ 12 tộc, 21 kiểu tóc, 25 áo đã có nên không phải vẽ mới.
+- **Sống theo giờ:** sáng ra ruộng, trưa ngồi tửu quán, tối về nhà, theo đồng hồ bốn buổi đang chạy. Lời chào đổi theo giờ và theo việc bạn đã làm.
+- **Tự gặp nhau:** tu sĩ đi ngang, bán đồ, tỉ thí, nhờ việc; kỳ ngộ hiện ở dã ngoại.
+- **Nhẹ máy:** chỉ vẽ và tính người trong màn hình, mỗi khu có số người tối đa, đo trên điện thoại thật rồi mới chốt.
+- **Thử ở đâu:** Thanh Hà thành, khoảng 15 người qua đường.
 
 ## Học từ Phàm Nhân Tu Tiên và Quỷ Cốc Bát Hoang
 
