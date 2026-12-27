@@ -16,6 +16,24 @@ Khang đã nói: mặc áo, nón, quần, vũ khí nào thì hình nhân vật �
 
 Tham khảo: [Terraria, ô thời trang](https://terraria.wiki.gg/wiki/vanity_items), [Where Winds Meet, nâng theo ô](https://www.bluestacks.com/blog/game-guides/where-winds-meet/wwm-equipments-guide-en.html), [Mịch Trường Sinh, đan dược](https://wiki.biligame.com/mcs/%E4%B8%B9%E8%8D%AF), [phù bảo](https://www.bilibili.com/opus/1108308764528738328).
 
+## Chơi online, bạn bè, xếp hạng, đồng hành
+
+Khang đã nói (27/12 17:20): định làm chơi online; hỏi có nên thêm bạn bè, xếp hạng, đồng hành như ảnh gửi không; đồng hành mở khoá nhờ làm nhiệm vụ hoặc nhiệm vụ ẩn, sau này gọi hỗ trợ được. Phần dưới là đề xuất của AI, **chưa duyệt**.
+
+**Đồng hành** (nhân vật trong truyện, không cần mạng nên làm trước được):
+
+- Mở khoá bằng nhiệm vụ thường hoặc nhiệm vụ ẩn, không quay thưởng. Người chưa mở hiện bóng đen kèm một câu gợi ý.
+- Độ thiện cảm gọi là **tình nghĩa**, tăng khi làm việc giúp họ, tặng quà, chọn lời hợp ý. Các mức mở lần lượt: lời thoại riêng, việc riêng, gọi hỗ trợ.
+- Gọi hỗ trợ bằng truyền âm phù: họ vào trận đánh giúp một lúc rồi đi, có hồi chiêu. Chỉ dùng trong Lịch Luyện, cấm trong Luận Kiếm.
+- Ba người thử đầu tiên, đều có hình rồi: Lục Tiểu Mãn (nhiệm vụ chính), sư huynh nội môn (nhiệm vụ phụ), Đương Khang bản nhỏ (nhiệm vụ ẩn, nếu đã cứu nó).
+- Vướng truyện: Lục Tiểu Mãn, sư huynh và đệ tử chân truyền cũng là ba người đi cùng trong bản [rẽ đường sớm](../cot-truyen/re-duong-som.md), nên chốt chung một lần.
+
+**Bạn bè:** thêm, tìm, yêu cầu, chặn; thấy cảnh giới và phái; tặng quà mỗi ngày; mời đấu Luận Kiếm.
+
+**Xếp hạng:** theo điểm thắng thua Luận Kiếm, và theo cảnh giới hoặc tầng tháp của Lịch Luyện. Không xếp theo lực chiến, vì PvP đã chốt hai bên bằng máu, bằng sát thương.
+
+**Thứ tự:** (1) đồng hành, chưa cần mạng; (2) tài khoản và lưu trên máy chủ, bạn bè, xếp hạng; (3) đấu 1v1 qua mạng; (4) nhiều người cùng đi trên một map, xét sau. Từ bước 2 phải thuê máy chủ, có phí và phải giữ dữ liệu người chơi.
+
 ## Học từ Phàm Nhân Tu Tiên và Quỷ Cốc Bát Hoang
 
 Khang yêu cầu học hai tựa này ngày 26/12. Phần đột phá ba mức, bay và hai nhánh mỗi chiêu đã duyệt hoặc đã có trong tài liệu 1. Còn chờ:

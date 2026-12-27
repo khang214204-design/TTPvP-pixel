@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id), man = $('man'), g = man.getContext(
 const NHIP = { chu: 26, phay: 130, cham: 260, doi: 1100, moiChu: 34 }; // mili giây: mỗi chữ cái, nghỉ ở dấu phẩy, dấu chấm; tự chạy thì chờ thêm
 let VW = 0, VH = 0, z = 1, cx = 0, cy = 0, cu = 0, moVe = false;
 let hang = [], dong = null, dangHien = 0, dangGo = false, hen = 0, tuChay = false, daNoi = [], dangNoi = false, chiSo = 0; const [nen, ng] = Chung.vai();
-const MAT = {}, CD = { 'chu-thu-dien': 'cd-trai', 'nguoi-choi': 'cd-phai' }; let truocMat = 0;
+const MAT = {}, CD = { 'chu-thu-dien': 'cd-trai', 'nguoi-choi': 'cd-phai' };
 
 // ---- cảnh phía sau: khu Làng, máy quay đứng yên giữa hai người
 function doCo() {
@@ -19,20 +19,12 @@ function chup() {
   nen.width = VW; nen.height = VH; ng.drawImage(man, 0, 0); nguoi();
 }
 function nguoi() { const [x, y, w, h] = [1230 - cx, 868 - cy, 314, 158]; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(nen, x, y, w, h, x, y, w, h); g.setTransform(1, 0, 0, 1, -cx, -cy); Chung.veNguoi(g); }
-// Nét mặt, hơi thở và cử động đầu của hai chân dung. Người đang ẩn thì bỏ qua.
-function mat(t) {
-  const dt = Math.min(.05, (t - truocMat) / 1000); truocMat = t; if (!dangNoi) return;
-  Object.entries(CD).forEach(([ten, id], i) => {
-    const c = $(id), M = MAT[ten]; if (c.classList.contains('an')) return; M.buoc(dt); const [guc, nghieng] = M.dau(), k = c.offsetHeight / 860, n = dangGo && dong.ai === ten ? 1 : 0, s = t / 1000 + i * 1.7;
-    c.style.translate = `0 ${((guc + Math.sin(s * 1.5) * 1.6 + n * Math.sin(s * 5.2) * 1.5) * k).toFixed(2)}px`; c.style.rotate = (nghieng + Math.sin(s * .8) * .22 + n * Math.sin(s * 2.6) * .3).toFixed(3) + 'deg';
-  });
-}
-function vong(t) { requestAnimationFrame(vong); if (it || document.hidden) return; mat(t); if (t - cu < 160) return; cu = t; Chung.ng.t++; nguoi(); } // sáu khung thở, khoảng 6 khung một giây
+function vong(t) { requestAnimationFrame(vong); if (it || document.hidden) return; if (t - cu < 160) return; cu = t; Chung.ng.t++; nguoi(); } // sáu khung thở, khoảng 6 khung một giây
 
 // ---- lời nói
 const chan = v => { for (const [id, ben] of [['cd-trai', 'trai'], ['cd-phai', 'phai']]) { const c = $(id); c.classList.toggle('an', ben === 'phai' && v !== 'phai'); c.classList.toggle('nghe', ben !== v); } };
 // net của một lời có thể là một dãy: hết mỗi câu thì đổi sang nét kế
-function doiNet(cau) { const n = [].concat(dong.net || ''); for (const ten in MAT) MAT[ten].net(ten === dong.ai ? n[Math.min(cau, n.length - 1)] : dong.kia, it); }
+function doiNet(cau) { const n = [].concat(dong.net || ''); for (const ten in MAT) MAT[ten].net(ten === dong.ai ? n[Math.min(cau, n.length - 1)] : dong.kia); }
 const soCau = t => (t.match(/[.!?](?= )/g) || []).length;
 function noi(d) {
   dong = d; const n = NGUOI[d.ai], p = $('noi'); $('ten').textContent = n.ten; $('ten').className = 'serif ' + n.ben; chan(n.ben); doiNet(0); $('tiep').hidden = true; $('chon').hidden = true; $('n-qua').disabled = false;
@@ -40,10 +32,10 @@ function noi(d) {
 }
 function go() {
   const t = dong.noi, p = $('noi'); dangHien++; p.firstChild.data = t.slice(0, dangHien); p.lastChild.textContent = t.slice(dangHien); if (dangHien >= t.length) return xong();
-  const c = t[dangHien - 1]; MAT[dong.ai].noi(!/[.,!?]/.test(c)); if (c === ' ') doiNet(soCau(t.slice(0, dangHien))); hen = setTimeout(go, NHIP.chu + (/[.!?]/.test(c) ? NHIP.cham : c === ',' ? NHIP.phay : 0));
+  const c = t[dangHien - 1]; if (c === ' ') doiNet(soCau(t.slice(0, dangHien))); hen = setTimeout(go, NHIP.chu + (/[.!?]/.test(c) ? NHIP.cham : c === ',' ? NHIP.phay : 0));
 }
 function xong() {
-  clearTimeout(hen); dangGo = false; doiNet(soCau(dong.noi)); MAT[dong.ai].noi(false); const p = $('noi'); p.firstChild.data = dong.noi; p.lastChild.textContent = '';
+  clearTimeout(hen); dangGo = false; doiNet(soCau(dong.noi)); const p = $('noi'); p.firstChild.data = dong.noi; p.lastChild.textContent = '';
   if (hang[0]?.chon) return hoi(hang.shift().chon); $('tiep').hidden = false; if (tuChay) hen = setTimeout(tiep, NHIP.doi + dong.noi.length * NHIP.moiChu);
 }
 function tiep() { clearTimeout(hen); const d = hang.shift(); if (!d) return ket(); if (d.viec) return ket(d); noi(d); }
@@ -67,7 +59,7 @@ function cham() { if (!dangNoi || !$('so').hidden) return; if (dangGo) xong(); e
 
 // ---- xem lại
 const ds = $('so').querySelector('ol');
-function moSo() { clearTimeout(hen); for (const m in MAT) MAT[m].noi(false); ds.replaceChildren(...daNoi.map(([ten, t, toi]) => { const l = document.createElement('li'), b = document.createElement('b'); b.textContent = ten; l.className = toi ? 'toi' : ''; l.append(b, t); return l; })); $('so').hidden = false; ds.scrollTop = 1e6; $('n-dong').focus({ preventScroll: true }); }
+function moSo() { clearTimeout(hen); ds.replaceChildren(...daNoi.map(([ten, t, toi]) => { const l = document.createElement('li'), b = document.createElement('b'); b.textContent = ten; l.className = toi ? 'toi' : ''; l.append(b, t); return l; })); $('so').hidden = false; ds.scrollTop = 1e6; $('n-dong').focus({ preventScroll: true }); }
 function dongSo() { $('so').hidden = true; if (dangGo) go(); else if (tuChay && dangNoi && $('chon').hidden) hen = setTimeout(tiep, NHIP.doi); }
 let keo = null; ds.addEventListener('pointerdown', e => { keo = ngang.diem(e)[1] + ds.scrollTop; ds.setPointerCapture(e.pointerId); }); ds.addEventListener('pointermove', e => { if (keo !== null) ds.scrollTop = keo - ngang.diem(e)[1]; }); for (const t of ['pointerup', 'pointercancel']) ds.addEventListener(t, () => { keo = null; }); // tự cuộn vì khung có thể đang xoay
 

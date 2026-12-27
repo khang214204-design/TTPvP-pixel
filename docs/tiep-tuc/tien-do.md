@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 27/12/2026, 12:40. Giờ Việt Nam.
+Cập nhật lần cuối: 27/12/2026, 17:30. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -16,6 +16,8 @@ Cập nhật lần cuối: 27/12/2026, 12:40. Giờ Việt Nam.
 | Cảm giác đánh thường kiểu mới trên trang đi thử | sân tập ở Làng |
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
+| Hội thoại: nét mặt giờ là hình đứng yên, đúng ý chưa | `giao-dien/hoi-thoai/trang/` |
+| Chơi online, bạn bè, xếp hạng, đồng hành: làm những gì, thứ tự nào | [đề xuất](de-xuat-cho-duyet.md#chơi-online-bạn-bè-xếp-hạng-đồng-hành) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
 | Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
 | Truyện rẽ đường sớm, ở giữa hay muộn; ai là người đứng sau | [rẽ sớm](../cot-truyen/re-duong-som.md), [toàn truyện](../cot-truyen/toan-truyen.md) |
@@ -50,7 +52,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 
 ### Giao diện (`giao-dien/`)
 - **Đã duyệt:** Màn chính bản 5, Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
-- **Chờ:** Bản đồ.
+- **Chờ:** Bản đồ; Hội thoại sau khi đổi nét mặt sang hình đứng yên (27/12). Người chơi hiện dùng chung một hình cho nét lo và nét buồn.
 - **Chưa làm:** Túi đồ, Tông môn (theo thứ tự này); nối các màn thành một game. Khung 11 màn đầu tiên chỉ là bản vẽ.
 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)
