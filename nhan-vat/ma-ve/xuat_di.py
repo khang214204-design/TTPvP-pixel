@@ -1,10 +1,11 @@
 """Tách nhân vật thành lớp ba hướng để trình duyệt ghép người chơi tự tạo rồi cho đi trên map.
-python3 xuat_di.py <thư mục> [vóc,vóc] [áo,áo]      (áo là - thì chỉ xuất đầu, đuôi)
+python3 xuat_di.py <thư mục> [vóc,vóc] [áo,áo] [loại,loại]     (áo là - thì chỉ xuất đầu, đuôi; vóc, áo để trống "" là lấy hết; loại: ao, danh, bay, duoi, dau)
   chung.json          nhịp nhún, chồm của từng khung, bảng màu, chỗ đặt đầu
   dau-<vóc>.json      tóc, mặt, tai, sừng nhìn từ trước, từ lưng, từ bên
   duoi-<vóc>-<đuôi>.json  đuôi, cánh, từng khung hình
   ao-<vóc>-<áo>.json  thân áo, từng khung hình
   danh-<vóc>-<áo>.json  thân áo cầm vũ khí của Kiếm tông, Đan tông, Nho môn, đủ động tác đánh, bốn hướng (trai vẽ như quay phải, di.js lật lại)
+  bay-<vóc>-<áo>.json   thân áo lúc gọi vật bay, nhảy lên, đứng trên vật bay, đáp đất; khung ở bay_tren_vat.py
 Vóc là giới-tuổi, thêm -cu cho Cự nhân. Đầu chỉ vẽ một lần rồi dời theo người; tóc bay thì di.js đẩy lệch từng hàng điểm."""
 import base64
 import json
@@ -15,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import ao_huong
 import bang_chon as b
+import bay_tren_vat
 import di_map
 import dongtac_huong
 import toc_huong
@@ -58,7 +60,7 @@ def cat(px):
     return px.copy()
 
 
-def than_ao(a):
+def than_ao(a, loai='ao', khung=None):
     """Thân áo từng khung. Lớp 0 nằm dưới đầu tóc; lớp 1 là tay nằm đè lên đầu tóc."""
     voc, ao = a
     dat_mau()
@@ -77,14 +79,18 @@ def than_ao(a):
     for h in HUONG:
         tb.dau_day_du = moc if h == 'xuong' else TRONG  # nhìn từ trước, vài áo có tay nằm đè lên tóc
         tb.toc_ngang = (lambda s, d, sau: None if sau else moc(s)) if h == 'ngang' else TRONG
-        for k, i, q in KHUNG[h]:
+        for k, i, q in (khung or KHUNG)[h]:
             tach.clear()
             s = tb.ve_ngang(d, q) if h == 'ngang' else tb.ve(d, h == 'len', q)
             if tach:
                 o[f'{h}/{k}{i}/0'], o[f'{h}/{k}{i}/1'] = tach[0], cat(s.px)
             else:
                 o[f'{h}/{k}{i}/0'] = cat(s.px)
-    return f'ao-{voc}-{ao}', o
+    return f'{loai}-{voc}-{ao}', o
+
+
+def than_bay(a):
+    return than_ao(a, 'bay', {h: [(k, i, q) for k, qs in bay_tren_vat.bang(h, a[1]).items() for i, q in enumerate(qs)] for h in HUONG})
 
 
 def bang_danh(ao, h):
@@ -245,9 +251,9 @@ def viec(a):
     return ten, len(D), len(s) // 1024, 'KB', cham
 
 
-def bang_khung():
+def bang_khung(bang=di_map.bang):
     """Nhún, chồm, tóc bay của từng khung, chung cho mọi người."""
-    return {h: {k: [[q.get('bob', 0), round(q.get('lean', 0) * 1.2 * (1.1 if h == 'ngang' else 1), 3), round(q.get('sway', 0) * 1.2, 3), int(bool(q.get('blink')))] for q in qs] for k, qs in di_map.bang(h).items()} for h in HUONG}
+    return {h: {k: [[q.get('bob', 0), round(q.get('lean', 0) * 1.2 * (1.1 if h == 'ngang' else 1), 3), round(q.get('sway', 0) * 1.2, 3), int(bool(q.get('blink')))] for q in qs] for k, qs in bang(h).items()} for h in HUONG}
 
 
 def khung_danh():
@@ -261,13 +267,17 @@ def khung_danh():
 if __name__ == '__main__':
     R = Path(sys.argv[1])
     R.mkdir(parents=True, exist_ok=True)
-    VOC = sys.argv[2].split(',') if len(sys.argv) > 2 else [f'{g}-{t}{c}' for c in ('', '-cu') for g, _ in b.GIOI for t, _ in b.TUOI]
-    AO = [k for k in sys.argv[3].split(',') if k != '-'] if len(sys.argv) > 3 else [k for k, _ in b.AO]
+    VOC = sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] else [f'{g}-{t}{c}' for c in ('', '-cu') for g, _ in b.GIOI for t, _ in b.TUOI]
+    AO = [k for k in sys.argv[3].split(',') if k != '-'] if len(sys.argv) > 3 and sys.argv[3] else [k for k, _ in b.AO]
     hexm = lambda r: ['#%02x%02x%02x' % tuple(int(v) for v in c) for c in r]
     J = dict(khung_hinh=[tb.W, tb.H], chan=[104, 144], vien=tb.OUT, khong_mai=b.KHONG_MAI, da={k: hexm(tb.DA[k]) + [xg.VIEN_DA.get(k, tb.VIEN_DA)] for k, _ in b.DA}, toc={k: hexm(tb.TOC[k]) for k, _ in b.TOC_MAU},
              dau_da=[*xg.DA_DEM, xg.VIEN_DEM], dau_toc=xg.TOC_DEM, dau_mat=xg.DAU_MAT, dau_may=xg.DAU_MAY, fps=di_map.FPS, khung=bang_khung(), dau={v: [round(120 + (54 - 120) * nen(v)['dang'][2] + (46 - 54) * nen(v)['dang'][3] + nen(v)['dang'][4] + tb.OY, 2), round(nen(v)['dang'][3], 3)] for v in VOC})
     (R / 'chung.json').write_text(json.dumps(J, separators=(',', ':')))
     (R / 'chung-danh.json').write_text(json.dumps(khung_danh(), separators=(',', ':')))
+    (R / 'chung-bay.json').write_text(json.dumps(dict(cho=bay_tren_vat.CHO, khung=bang_khung(bay_tren_vat.bang)), separators=(',', ':')))
+    LOAI = sys.argv[4].split(',') if len(sys.argv) > 4 else ('danh', 'ao', 'bay', 'duoi', 'dau')
+    VIEC = dict(danh=[(than_danh, (v, a)) for v in VOC for a in AO if a in VU_KHI], ao=[(than_ao, (v, a)) for v in VOC for a in AO], bay=[(than_bay, (v, a)) for v in VOC for a in AO],
+                duoi=[(duoi_canh, (v, k)) for v in VOC for k, *_ in b.SAU_NGUOI[1:]], dau=[(dau, v) for v in VOC])
     with Pool(4) as p:
-        for r in p.imap_unordered(viec, [(than_danh, (v, a)) for v in VOC for a in AO if a in VU_KHI] + [(than_ao, (v, a)) for v in VOC for a in AO] + [(duoi_canh, (v, k)) for v in VOC for k, *_ in b.SAU_NGUOI[1:]] + [(dau, v) for v in VOC], chunksize=1):
+        for r in p.imap_unordered(viec, [x for k in LOAI for x in VIEC[k]], chunksize=1):
             print(*r, flush=True)
