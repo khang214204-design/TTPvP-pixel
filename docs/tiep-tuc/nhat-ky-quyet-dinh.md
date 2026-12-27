@@ -241,3 +241,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 19:47 **Khang:** Được hết, ghép Đạo môn và Đan tông trước đi. Phần 2 chưa hợp lý lắm cần tham khảo thêm game hoặc truyện tu tiên thường là gia nhập toogn môn rồi đến tàng kinh các của toogn môn đó để lựa skills học phải ko và còn nhiều cái khác nữa cần chunhr lại cho hợp lý (duyệt 15 phái, Thương hội làm NPC; chưa duyệt luật vào phái, học chiêu, đổi phái)
 - 19:47 **Khang:** Nên để miêu tả chiêu ở trong phần thông tin nhân vật - công pháp
 - 20:24 **Khang:** 1. Đan tông tầm đánh hơi gần, 2. Luật cần tham khảo thêm ,3. Ok, 4 chiêu thức cần bổ sung nhiều lắm chắc để làm sao mình định moiix phái cái vài chục skills từ đơn mục tiêu tới skills diện rộng để người chơi tự do phối (3 là chuyển phái không bắt chờ một ngày; Đạo môn chưa nói gì)
+- 20:43 **Khang:** Duyệt hết, tạm thời có vài skills test trước vậy đc rồi (28 cuốn mỗi phái, luật tông môn lần 3, làm Đan tông trước; đợt đầu 6 chiêu)

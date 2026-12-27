@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 27/12/2026, 20:24. Giờ Việt Nam.
+Cập nhật lần cuối: 27/12/2026, 20:43. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -16,9 +16,7 @@ Cập nhật lần cuối: 27/12/2026, 20:24. Giờ Việt Nam.
 | Cảm giác đánh thường kiểu mới trên trang đi thử | sân tập ở Làng |
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
-| Luật tông môn lần 3 (chức việc, bổng lộc, bốn bậc); màn thử còn theo lần 2 | [đề xuất](phai-choi-va-phai-npc.md), [trang thử](https://claude.ai/artifact/BXQk9BXaYtT2Sa4bNYNGYH) |
-| Mỗi phái 28 cuốn, làm bằng khuôn chung; bắt đầu từ Đan tông | [bộ sách](bo-sach-moi-phai.md) |
-| Đan tông đã nới tầm (đánh thường 3,5 lên 5,5 ô; vùng 5 lên 7 ô), vừa chưa | trang đi thử, sân tập ở Làng |
+| Đan tông: 6 chiêu mới, dấu độc, tự phối chiêu; đánh thấy sao, tầm mới vừa chưa | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
 | Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
@@ -43,7 +41,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chưa làm:** 12 vật bay còn lại; động tác đánh của 12 phái; bản huyễn ảnh của trùm; mũ, quần, giày rời; trâm xương lơ lửng khi tóc không búi.
 
 ### Chiêu, quái tự đánh, trùm (`chieu/`)
-- **Gói kỹ năng v2, xong bước 1 và 2 của [kế hoạch](ke-hoach-ky-nang-v2.md):** số liệu đọc từ `tu-tien-skills/data/`; ba chiêu Kiếm tông đánh được. Sửa gói xong chạy `node chieu/ma-ve/xuat_ky_nang.mjs`, thử bằng `map/trung-chau/bo-ve/thu_ky_nang.js`. Khang nói "Đúng ý" 27/12 và báo lỗi không ra chiêu được nữa: do bấm tiếp Xuyên Vân Kiếm hơi trễ, đã sửa, thử bấm ngẫu nhiên bằng `bo-ve/thu_ket.js` không còn kẹt. Đạo môn, Đan tông đã ghép (mỗi phái bốn chiêu, thử bằng `bo-ve/thu_phai_moi.js`; hình người đánh Đạo môn làm bằng `nhan-vat/ma-ve/xuat_phai_moi.py`, chưa có bản đánh thường mượt). Việc kế: duyệt [bộ sách](bo-sach-moi-phai.md) thì làm khuôn chung và 20 cuốn còn thiếu của Đan tông. Prompt gửi bên làm gói tạm dừng, sẽ viết lại theo bộ sách.
+- **Gói kỹ năng v2, xong bước 1 và 2 của [kế hoạch](ke-hoach-ky-nang-v2.md):** số liệu đọc từ `tu-tien-skills/data/`; ba chiêu Kiếm tông đánh được. Sửa gói xong chạy `node chieu/ma-ve/xuat_ky_nang.mjs`, thử bằng `map/trung-chau/bo-ve/thu_ky_nang.js`. Khang nói "Đúng ý" 27/12 và báo lỗi không ra chiêu được nữa: do bấm tiếp Xuyên Vân Kiếm hơi trễ, đã sửa, thử bấm ngẫu nhiên bằng `bo-ve/thu_ket.js` không còn kẹt. Đạo môn, Đan tông đã ghép (mỗi phái bốn chiêu, thử bằng `bo-ve/thu_phai_moi.js`; hình người đánh Đạo môn làm bằng `nhan-vat/ma-ve/xuat_phai_moi.py`, chưa có bản đánh thường mượt). Việc kế: [bộ sách](bo-sach-moi-phai.md) đã duyệt; Đan tông có 14 trên 28 cuốn, tự phối được (thử `bo-ve/thu_tu_phoi.js`). Chờ Khang chơi thử rồi làm 14 cuốn còn lại. Prompt gửi bên làm gói tạm dừng, sẽ viết lại theo bộ sách.
 - **Đã duyệt:** kiểu hiệu ứng (clip `sao-luu/chieu-thu/ba-chieu.mp4`); đánh thường mượt; bộ nút; heo rừng, heo lớn.
 - **Có bản chạy, chờ chơi thử:** 12 chiêu của Kiếm tông, Đan tông, Nho môn; né, phản kích, đỡ; quái đào đá, nhện hang; Đương Khang. Số sát thương và hồi chiêu là số tạm. Bản chiêu đầu Khang nói "còn skill sẽ sửa sau", chưa nói sửa gì.
 - **Chưa làm:** 12 phái còn lại; hai nhánh cho mỗi chiêu; màu chiêu theo hành linh căn (hiện gắn cứng theo phái); chín đạo sét, vòng khí đột phá; Đốt Mạch dùng được trong Lịch Luyện; trận Khương Bách Niên; 12 chiêu, né, đỡ theo kiểu mượt.
@@ -57,7 +55,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Đã duyệt:** Màn chính bản 5, Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
 - **Đã duyệt 27/12:** Hội thoại với nét mặt đứng yên.
 - **Chờ:** Đồng hành bản thử 2 (thêm việc riêng, dấu hỏi nhờ giúp, quà đáp lễ); Bản đồ. Người chơi hiện dùng chung một hình cho nét lo và nét buồn.
-- **Có bản thử:** Tông môn bản 2 (`tong-mon/`), chưa nối với map và bộ chiêu thật; Thông tin nhân vật mục Công pháp, đã nằm trên map (`map/trung-chau/choi/nhan-vat.js`, thử `bo-ve/thu_nhan_vat.js`).
+- **Có bản thử:** Tông môn bản 2 (`tong-mon/`), chưa nối với map và bộ chiêu thật, cần sửa theo [luật lần 3](phai-choi-va-phai-npc.md) đã duyệt 27/12; Thông tin nhân vật mục Công pháp, đã nằm trên map (`map/trung-chau/choi/nhan-vat.js`, thử `bo-ve/thu_nhan_vat.js`).
 - **Chưa làm:** đồng hành vào trận thật trên map; Túi đồ; nối các màn thành một game. Khung 11 màn đầu tiên chỉ là bản vẽ.
 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)

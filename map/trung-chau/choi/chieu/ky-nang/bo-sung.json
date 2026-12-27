@@ -16,8 +16,25 @@
     "sect_doc_bach_doc_bao_phat": { "kieu": "docBao", "nhan": "Vùng", "tam": 7, "r": 2.1, "layDa": 0.6, "ta": "Bào tử độc mọc lên rồi nổ dây chuyền. Tốn 3 Dược Khí" },
     "sect_doc_than_nong_duoc_dinh": { "kieu": "duocDinh", "nhan": "Thân", "r": 2.9, "layDa": 0.4, "lau": 3.4, "hoiMau": 30, "ta": "Đỉnh thuốc rơi xuống, đẩy hai đợt lửa; đứng gần thì hồi máu dần" },
     "sect_doc_dan_doc_cong_tam": { "kieu": "danThe", "nhan": "Thân", "r": 2.7, "layDa": 0.45, "keTiep": 3, "hanKe": 6, "mau": 10, "ta": "Mất 10 máu, độc toả quanh mình, thêm 5 Dược Khí. Trong 6 giây, chiêu độc kế tiếp mạnh gấp ba" },
-    "sect_doc_van_doc_phe_thien": { "kieu": "damDoc", "nhan": "Vùng", "tam": 7, "r": 2.7, "layDa": 0.8, "lau": 4.2, "khoa": 1.2, "ta": "Rễ cây trói 1,2 giây, đất thành đầm độc 4 giây. Cần 5 Dược Khí" }
+    "sect_doc_van_doc_phe_thien": { "kieu": "damDoc", "nhan": "Vùng", "tam": 7, "r": 2.7, "layDa": 0.8, "lau": 4.2, "khoa": 1.2, "ta": "Rễ cây trói 1,2 giây, đất thành đầm độc 4 giây. Cần 5 Dược Khí" },
+    "dan_doc_cham": { "kieu": "docCham", "nhan": "Đạn", "tam": 7, "layDa": 0.2, "ta": "Kim độc bay nhanh, trúng một kẻ, gieo 2 dấu độc" },
+    "dan_phe_tam_co": { "kieu": "coTrung", "nhan": "Đạn", "tam": 7, "layDa": 0.35, "ta": "Cổ trùng đuổi theo một kẻ, bám vào cắn bốn lần, mỗi lần gieo 1 dấu độc" },
+    "dan_thoi_doc": { "kieu": "thoiDoc", "nhan": "Phá đỡ", "tam": 7, "r": 1.2, "layDa": 0.4, "moiDau": 55, "ta": "Nổ hết dấu độc trên một kẻ, càng nhiều dấu càng đau" },
+    "dan_hoa_xa": { "kieu": "hoaXa", "nhan": "Đạn", "tam": 7, "layDa": 0.35, "ta": "Rắn lửa trườn thẳng, xuyên qua mọi kẻ trên đường và làm cháy" },
+    "dan_chuong_khi": { "kieu": "chuongKhi", "nhan": "Vùng", "tam": 6, "r": 2, "layDa": 0.55, "lau": 4.6, "ta": "Ném hồ lô vỡ thành khí độc, kẻ đứng trong bị chậm và dính dấu độc dần" },
+    "dan_dan_vu": { "kieu": "danVu", "nhan": "Vùng", "tam": 6, "r": 2.3, "layDa": 0.6, "ta": "Năm viên đan rơi rải rác, viên cuối to nhất rơi giữa. Mỗi viên gieo 1 dấu độc" }
   },
+  "loai": { "sect_doc_bach_doc_bao_phat": "Vùng", "sect_doc_than_nong_duoc_dinh": "Quanh mình", "sect_doc_dan_doc_cong_tam": "Quanh mình", "sect_doc_van_doc_phe_thien": "Tuyệt kỹ",
+    "dan_doc_cham": "Một mục tiêu", "dan_phe_tam_co": "Một mục tiêu", "dan_thoi_doc": "Một mục tiêu", "dan_hoa_xa": "Đường thẳng", "dan_chuong_khi": "Vùng", "dan_dan_vu": "Vùng",
+    "Đan Hỏa": "Quạt", "Phục Đan": "Hộ thân", "Trấn Lô": "Bẫy", "Liên Hỏa": "Tuyệt kỹ" },
+  "sach": [
+    { "id": "dan_doc_cham", "ten": "Độc Châm Dẫn Mạch", "phai": "dan-tong", "he": "moc", "hoi": 3, "qi": 20, "them": 1, "tieu": 0, "nhan": 1.1, "so": 1 },
+    { "id": "dan_phe_tam_co", "ten": "Phệ Tâm Cổ", "phai": "dan-tong", "he": "moc", "hoi": 8, "qi": 30, "them": 0, "tieu": 0, "nhan": 1.6, "so": 4 },
+    { "id": "dan_thoi_doc", "ten": "Thôi Độc Quyết", "phai": "dan-tong", "he": "moc", "hoi": 6, "qi": 30, "them": 0, "tieu": 2, "nhan": 0.5, "so": 1 },
+    { "id": "dan_hoa_xa", "ten": "Xích Luyện Hỏa Xà", "phai": "dan-tong", "he": "hoa", "hoi": 5, "qi": 30, "them": 1, "tieu": 0, "nhan": 1.2, "so": 1 },
+    { "id": "dan_chuong_khi", "ten": "Chướng Khí Đàm", "phai": "dan-tong", "he": "moc", "hoi": 9, "qi": 40, "them": 0, "tieu": 2, "nhan": 1.5, "so": 6 },
+    { "id": "dan_dan_vu", "ten": "Đan Vũ", "phai": "dan-tong", "he": "moc", "hoi": 8, "qi": 40, "them": 0, "tieu": 3, "nhan": 3, "so": 5 }
+  ],
   "ve": {
     "tran-kiem": {
       "fx": "src/fx-xianxia/van-kiem-quy-tong.js", "bang": "thanh_nguyen", "hinh": 18, "tam": [114, 0], "khung": [70, 134, 70, 32],

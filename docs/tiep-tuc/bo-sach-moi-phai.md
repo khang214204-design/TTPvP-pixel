@@ -1,6 +1,6 @@
 # Mỗi phái vài chục chiêu, tự phối
 
-**Chờ Khang duyệt.** Khang nói 27/12/2026: mỗi phái vài chục chiêu, từ đơn mục tiêu tới diện rộng, để người chơi tự do phối. Số lượng và cách làm bên dưới là đề xuất. Mọi con số là số thử.
+**Khang đã duyệt 27/12/2026.** Đợt đầu làm vài chiêu chơi thử trước. Khang nói 27/12/2026: mỗi phái vài chục chiêu, từ đơn mục tiêu tới diện rộng, để người chơi tự do phối. Mọi con số là số thử.
 
 ## Mỗi phái 28 cuốn: 24 chiêu và 4 tuyệt kỹ
 
@@ -27,25 +27,27 @@ Vào trận mang ba chiêu và một tuyệt kỹ. Chỉ tính trong phái đã 
 
 ## Ví dụ: đủ 28 cuốn của Đan tông
 
-**Đậm** là đã đánh được trong game (8 cuốn). Còn lại là tên mình đặt thử, đổi được.
+**Đậm** là đã đánh được trong game (14 cuốn). Còn lại là tên đặt thử, đổi được. Đổi chiêu ở Thông tin nhân vật, mục Công pháp.
+
+**Dấu độc:** hình thoi xanh dưới chân kẻ địch, tối đa 5 dấu, mất sau 8 giây. Độc Châm, Phệ Tâm Cổ, Chướng Khí Đàm, Đan Vũ, Bách Độc Bạo Phát và Vạn Độc Phệ Thiên Trận gieo dấu; Thôi Độc Quyết nổ dấu.
 
 | Kiểu | Chiêu | Làm gì |
 |---|---|---|
-| Đơn mục tiêu | Độc Châm Dẫn Mạch | Kim bay nhanh 7 ô, gieo độc |
+| Đơn mục tiêu | **Độc Châm Dẫn Mạch** | Kim bay nhanh 7 ô, gieo độc |
 | | Hỏa Đan Chỉ | Búng viên đan lửa, nổ vào một kẻ |
-| | Phệ Tâm Cổ | Cổ trùng đuổi theo rồi bám, cắn 4 giây |
+| | **Phệ Tâm Cổ** | Cổ trùng đuổi theo rồi bám, cắn 4 giây |
 | | Đoạn Tràng Tán | Ném gói thuốc bột, kẻ trúng hồi máu kém đi |
 | | Dược Đằng Tỏa | Dây leo khoá chân 0,8 giây |
-| | Thôi Độc Quyết | Nổ hết độc trên một kẻ |
-| Đường thẳng | Xích Luyện Hỏa Xà | Rắn lửa bò 7 ô, xuyên qua người |
+| | **Thôi Độc Quyết** | Nổ hết độc trên một kẻ |
+| Đường thẳng | **Xích Luyện Hỏa Xà** | Rắn lửa bò 7 ô, xuyên qua người |
 | | Độc Tuyền Trào | Dòng độc chảy dài, để lại vệt |
 | | Phi Lô | Lò nhỏ lăn thẳng, đụng thì nổ |
 | Quạt | **Đan Hỏa** | Thổi lửa, để lại vệt cháy |
 | | Bách Hoa Phấn | Phấn hoa làm chậm |
 | | Hồ Lô Phún Vụ | Phun sương đẩy lùi |
 | Vùng | **Bách Độc Bạo Phát** | Bào tử nổ dây chuyền |
-| | Đan Vũ | Năm viên đan rơi rải rác |
-| | Chướng Khí Đàm | Vũng khí độc, đứng trong thì bị gieo độc dần |
+| | **Đan Vũ** | Năm viên đan rơi rải rác |
+| | **Chướng Khí Đàm** | Vũng khí độc, đứng trong thì bị gieo độc dần |
 | | Địa Hỏa Liên | Ba đoá sen lửa mọc lần lượt |
 | Quanh mình | **Thần Nông Dược Đỉnh** | Đỉnh thuốc đẩy lửa, hồi máu |
 | | **Dĩ Độc Công Tâm** | Mất máu, chiêu độc sau mạnh hơn |
@@ -75,7 +77,7 @@ Vài bộ phối thử:
 
 Bốn tuyệt kỹ và vài chiêu mang chất phái nhất thì vẫn vẽ riêng.
 
-**Thứ tự:** làm khuôn cùng 20 cuốn còn thiếu của Đan tông → Khang chơi thử → chỉnh → Kiếm tông, Đạo môn → các phái còn lại.
+**Thứ tự:** làm khuôn và 6 cuốn mới của Đan tông (đã xong) → Khang chơi thử → chỉnh → 14 cuốn còn lại → Kiếm tông, Đạo môn → các phái còn lại.
 
 **Bên làm gói:** prompt cũ (`prompt-bo-sung-goi-ky-nang.txt`) chỉ xin 6 chiêu mỗi phái, nên **tạm dừng, đừng gửi**. Duyệt cách này xong thì viết prompt mới xin tên, miêu tả, biểu tượng và hình tuyệt kỹ; phần đánh do bên này làm để đúng góc nhìn chéo.
 

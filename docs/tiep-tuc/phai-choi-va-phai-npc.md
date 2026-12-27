@@ -29,9 +29,9 @@ Chỗ ở theo sơ đồ 9 vùng đã duyệt, không đổi vùng nào.
 
 Đạo môn, Đan tông đã ghép. Thứ tự tiếp: Phật môn, Huyết sát tông → Trận tông, Âm luật môn → các phái chờ gói bổ sung. Phái chưa ghép thì vẫn hiện trên bản đồ, chưa cho gia nhập.
 
-## Luật đề xuất, lần 3
+## Luật tông môn, lần 3
 
-**Chờ Khang duyệt.** Lần 2 Khang nói cần tham khảo thêm. Khang đã đồng ý: chuyển phái không bắt chờ. Màn Tông môn trên trang thử vẫn theo lần 2. Mọi con số là số thử. **Mới** là chỗ thêm so với lần 2.
+**Khang đã duyệt 27/12/2026.** Màn Tông môn trên trang thử vẫn theo lần 2. Mọi con số là số thử. **Mới** là chỗ thêm so với lần 2.
 
 **Vào phái**
 1. Bái nhập ở Đài thu đồ hoặc sơn môn. Phái ở vùng chưa mở có người đại diện ở thành.

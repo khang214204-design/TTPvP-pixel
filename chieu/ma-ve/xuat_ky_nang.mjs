@@ -18,6 +18,10 @@ for (const k of kn) {
   if (k.element && heCo.size && !heCo.has(k.element)) loi('không có hệ ' + k.element); if (k.vfx?.paletteId && !bangCo[k.vfx.paletteId]) loi('không có bảng màu ' + k.vfx.paletteId);
 }
 for (const p of phai) for (const [o, id] of Object.entries(p.slotSkillIds)) if (!co.has(id)) sai.push(`phái ${p.id}, ô ${o}: không có kỹ năng ${id}`);
+for (const k of bs.sach) { // chiêu làm thêm ngoài gói
+  const loi = s => sai.push(`bo-sung.json, sách ${k.id}: ${s}`); if (!k.id || co.has(k.id)) loi('thiếu hoặc trùng id'); co.add(k.id); if (!k.ten) loi('thiếu tên'); if (!bs.chieu[k.id]) loi('chưa có kiểu đánh'); if (!bs.loai[k.id]) loi('chưa ghi loại'); if (!Object.values(bs.phai).includes(k.phai)) loi('không có phái ' + k.phai);
+  if (!la(k.hoi, 0, 600) || !la(k.nhan, 0, 20) || !la(k.so, 1, 40) || !la(k.tieu, 0, 1000) || !la(k.them, 0, 1000)) loi('số liệu sai');
+}
 for (const id of [...Object.keys(bs.chieu), ...Object.values(bs.bo).flat().filter(Boolean)]) if (!co.has(id)) sai.push(`bo-sung.json: không có kỹ năng ${id}`);
 for (const id of Object.values(bs.bo).flat().filter(Boolean)) if (!bs.chieu[id]) sai.push(`bo-sung.json: ${id} chưa có kiểu đánh`);
 for (const [id, c] of Object.entries(bs.chieu)) if (c.ve && !bs.ve[c.ve]) sai.push(`bo-sung.json: ${id} gọi hình ${c.ve} chưa khai`);
@@ -54,5 +58,5 @@ async function ve() {
 // ---- ghi: chỉ giữ phần trận đánh cần
 const gon = kn.map(k => ({ id: k.id, ten: k.name, ta: k.desc, o: k.slot, he: k.element, phai: bs.phai[k.sect], hoi: k.cost.cooldown, qi: k.cost.qi || 0, them: k.cost.resourceGain || 0, tieu: k.cost.resourceConsume || 0, nhan: k.combat.dmgMult, so: k.combat.hits, vung: k.combat.aoeRadius, tt: k.combat.status || undefined }));
 const tang = Object.fromEntries(phai.filter(p => bs.phai[p.id]).map(p => [bs.phai[p.id], { ten: p.resource.name, max: p.resource.max, thuong: kn.find(k => k.id === p.slotSkillIds.lmb)?.cost.resourceGain || 0, soThuong: kn.find(k => k.id === p.slotSkillIds.lmb)?.combat.hits || 1 }]));
-fs.writeFileSync(path.join(RA, 'goi.json'), JSON.stringify({ quyDoi: bs.quyDoi, bo: bs.bo, chieu: bs.chieu, tang, hinh, kyNang: gon }));
-const BAN = path.join(KHO, 'map/trung-chau/choi/chieu'); fs.cpSync(CHIEU, BAN, { recursive: true }); console.log(`Đủ ${gon.length} kỹ năng, dữ liệu đúng, đã chép sang map.`);
+fs.writeFileSync(path.join(RA, 'goi.json'), JSON.stringify({ quyDoi: bs.quyDoi, bo: bs.bo, chieu: bs.chieu, tang, hinh, loai: bs.loai, kyNang: [...gon, ...bs.sach] }));
+const BAN = path.join(KHO, 'map/trung-chau/choi/chieu'); fs.cpSync(CHIEU, BAN, { recursive: true }); console.log(`Đủ ${gon.length} kỹ năng trong gói và ${bs.sach.length} sách làm thêm, dữ liệu đúng, đã chép sang map.`);

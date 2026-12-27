@@ -543,7 +543,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
   // ---------------------------------------------------------------- vòng đời một lượt tung
   let loiThieu = ''; const GOC = Object.fromEntries(Object.entries(PHAI).map(([p, v]) => [p, v.chieu]));
   function datBo(phai, bo) { if (!bo && PHAI[phai].chiMoi) return; PHAI[phai].chieu = [0, 1, 2, 3].map(k => bo?.[k] || GOC[phai][k]).filter(Boolean); PHAI[phai].tang = bo?.tang; for (let k = 0; k < 4; k++) hoi.delete(phai + k); } // thay ô chiêu; không đưa bo thì về bộ cũ
-  const cong = { get g() { return g; }, O, K, rand, ez, zz, xa, doc, LOC, dich: () => dich(), danh, at, elip, vung, D, bui, buiVong, da, toe, nut, hut, lac, tuyen: (x0, y0, x1, y1, w, mau, a, buoc) => tuyen(x0, y0, x1, y1, w, w, mau, a, buoc), get gio() { return gio; }, quang: (...a) => quang(g, ...a), cau, them, khoi, lua, cuon, lo, bao: (...a) => bao(...a) }; // đồ nghề cho ky-nang.js
+  const cong = { get g() { return g; }, O, K, rand, ez, zz, xa, doc, LOC, dich: () => dich(), danh, at, elip, vung, D, bui, buiVong, da, toe, nut, hut, lac, tuyen: (x0, y0, x1, y1, w, mau, a, buoc) => tuyen(x0, y0, x1, y1, w, w, mau, a, buoc), get gio() { return gio; }, quang: (...a) => quang(g, ...a), cau, them, khoi, lua, cuon, lo, chan: (x, y) => chan(x, y), bao: (...a) => bao(...a) }; // đồ nghề cho ky-nang.js
   function tung(phai, k, n, goc, diem) {
     let m0 = k < 4 ? PHAI[phai].chieu[k] : null;
     if (k < 4) for (const s of CH) if (s.m0 === m0 && m0.lai?.(s)) { tay = s.tayT > s.t || m0.ten === 'Xuyên Vân Kiếm' ? (s.tayT = Math.max(s.tayT, s.dt || 0), s.het = Math.max(s.het, s.tayT + .05), s) : tay; return true; }

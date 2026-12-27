@@ -104,5 +104,7 @@ Ba nhát đánh thường của Kiếm tông, Đan tông, Nho môn, đủ bốn 
 ## Chiêu lấy từ gói kỹ năng
 
 - `ky-nang/goi.json` và hình trong `ky-nang/` do `ma-ve/xuat_ky_nang.mjs` làm ra từ `tu-tien-skills/`, đừng sửa tay. Số cân bằng sửa ở `tu-tien-skills/data/*.json`; kiểu đánh, nhãn, tầm sửa ở `ky-nang/bo-sung.json`. Lệnh này cũng chép `chieu/` sang map.
-- `ky-nang.js` có ba kiểu đánh dùng chung: `kiemDuoi`, `kiemHap`, `tranKiem`. Thêm chiêu cùng kiểu thì chỉ thêm dòng trong `bo-sung.json`.
+- Chiêu làm thêm ngoài gói: số liệu ở mục `sach`, kiểu đánh ở `chieu`, loại (một mục tiêu, vùng...) ở `loai`, đều trong `bo-sung.json`. Phái có `sach` thì tự phối được: `Chieu.sach(ô)`, `Chieu.doiO(ô, mã)`, nhớ trong máy người chơi.
+- Dấu độc nằm ở `docAn` của mục tiêu; `gieo`, `soDau` trong `ky-nang.js`.
+- Các kiểu đánh trong `ky-nang.js` liệt kê ở đầu tệp. Thêm chiêu cùng kiểu thì chỉ thêm dòng trong `bo-sung.json`.
 - `BC.datBo(phái, bộ)` thay ô chiêu, `Chieu.doiBo(true hoặc false)` đổi giữa bộ mới và bộ cũ. Không nạp được `goi.json` thì tự dùng bộ cũ.
