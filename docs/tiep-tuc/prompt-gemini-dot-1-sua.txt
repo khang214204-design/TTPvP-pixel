@@ -1,0 +1,31 @@
+SỬA NHỎ CHO ĐỢT 1
+
+Gói đợt 1 đã nhận: đủ 84 cuốn, đủ biểu tượng, số liệu đúng luật. Còn vài chỗ cần sửa. Không gửi lại cả gói, không sửa tệp nào trong dot-1/. Chỉ giao thư mục mới dot-1-sua/ rồi dừng. Giữ nguyên mọi id.
+
+1. BA BIỂU TƯỢNG VẼ SAI CHỮ
+Vẽ lại ba cuốn Chữ Phá, Chữ Định, Chữ Cấm của Nho môn. Chữ phải đọc ra đúng 破, 定, 禁 khi thu còn 32 px. Chữ nhiều nét thì cho chữ chiếm gần hết ô, bỏ vòng tròn quanh chữ. Kiểu khung, màu và cỡ 48 x 48 giữ như cũ. Tên tệp đúng bằng id.
+
+2. ĐỔI TÊN SANG HÁN VIỆT
+Các tên dưới đây lẫn chữ thuần Việt. Đặt lại tên Hán Việt 3 đến 5 chữ, đọc xuôi, đúng với cách đánh, không trùng nhau và không trùng chiêu nào đang có.
+- Ngự thú tông: Roi Quyết Truy, Song Nha Cắn, Khiên Trảo Phá, Lôi Roi Kéo, Tuyệt Mệnh Vồ, Roi Quăng Sóng, Linh Tiễn Bắn, Trảo Phong Quạt, Gầm Rung Sơn, Song Hướng Quét, Mộc Viên Bão, Thiên La Săn, Roi Xoay Hoàn, Thú Vương Xoay, Bẫy Dây Rừng, Gọi Linh Thú.
+- Khí tông: Kim Chùy Bổ, Thu Hồi Truy, Đồng Thước Phóng, Hỏa Lô Phun Sa, Đồng Chung Chụp, Bát Quái Lô Nổ, Kim Dây Vòng, Định Khí Cọc, Cấm Thằng Bẫy, Kim Thuẫn Khai, Triệu Hồi Nhanh.
+- Tên dấu "Dấu Săn" của Ngự thú tông cũng đổi sang Hán Việt, rồi sửa mọi câu miêu tả có nhắc tới dấu này.
+
+3. MIÊU TẢ DÙNG LUẬT GAME KHÔNG CÓ
+Game không có chí mạng, phá giáp, sát thương chuẩn. Viết lại câu miêu tả của Tuyệt Mệnh Vồ, Kim Chùy Bổ, Tử Kim Tỏa: chỉ nói ăn dấu thì đánh đau hơn. Dưới 90 chữ cái.
+
+4. THÊM SỐ CÒN THIẾU
+- Văn Tâm Hộ Thể, Linh Thú Hộ Chủ, Kim Thuẫn Khai: thêm "khien", số máu đỡ được, từ 20 đến 35 (người chơi có 100 máu).
+- Dưỡng Thú Quyết: thêm "hoiMau", số máu hồi cho thú.
+- Mọi cuốn có đẩy, hất, văng hoặc kéo: thêm "dayO", số ô bị đẩy, tối đa 1,5; kéo lại thì ghi số âm.
+
+5. GIAO GÌ
+- dot-1-sua/sua.json, chỉ ghi các trường thay đổi:
+{
+  "dau": { "ngu-thu-tong": "tên dấu mới" },
+  "sach": {
+    "<id cũ>": { "ten": "...", "ta": "...", "khien": 0, "hoiMau": 0, "dayO": 0 }
+  }
+}
+- dot-1-sua/icons/ gồm đúng ba biểu tượng ở mục 1.
+- Một bảng tên cũ và tên mới để mình duyệt.

@@ -8,10 +8,32 @@
 | **Gemini** | Nội dung chiêu của các phái mới: tên, miêu tả, số liệu, biểu tượng | Một thư mục mới `dot-1/`, theo [prompt](prompt-gemini-dot-1.txt) | Mã trong `chieu/`, `map/`, `giao-dien/`; 118 kỹ năng cũ |
 | **ChatGPT** | Tiếng động; ảnh mẫu cho 5 khu map còn thiếu; lời người qua đường | Tệp WAV theo [prompt âm thanh](prompt-chatgpt-am-thanh.txt); ảnh và một tệp chữ theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
 
+## Hai phiên Claude
+Khang chia ngày 27/12/2026.
+
+| Phiên | Làm gì | Tệp riêng của phiên đó |
+|---|---|---|
+| **Code**, nhánh `claude/relaxed-mayer-8igmtb` | Mã game, ghép gói, thử, cập nhật trang đi thử | Mọi tệp còn lại, kể cả `tien-do.md` và `nhat-ky-quyet-dinh.md` |
+| **Giao việc**, nhánh `claude/beautiful-davinci-ycsn9u` | Viết việc cho Gemini và ChatGPT, kiểm hàng họ gửi về | Tệp này, `prompt-*.txt`, `kiem-*.md` trong `docs/tiep-tuc/` |
+
+Phiên này cần đổi tệp của phiên kia thì nhắn, không tự sửa.
+
+## Đang giao
+Cập nhật 27/12/2026.
+
+| AI | Việc | Tình trạng |
+|---|---|---|
+| Gemini | Đợt 1: Nho môn, Ngự thú tông, Khí tông | Đã nhận, [kiểm xong](kiem-gemini-dot-1.md) |
+| Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã viết, chờ Khang gửi |
+| Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Đã viết, chờ Khang cho gửi |
+| ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
+| ChatGPT | Ảnh Đạo môn; 5 tiếng động nghe thử | Phiên code đã đưa Khang, chờ hàng về |
+| ChatGPT | Ảnh Nho môn, Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm sau ảnh Đạo môn |
+
 ## Cách giao nhận
 1. Mỗi lần một đợt nhỏ. Xong đợt này, Claude ghép và Khang chơi thử rồi mới giao đợt sau.
-2. Khang gửi tệp cho Claude, ghi rõ của ai, đợt mấy.
-3. Claude kiểm rồi mới ghép; sai chỗ nào thì viết lại lời nhắn để Khang chuyển.
+2. Khang gửi tệp cho phiên giao việc, ghi rõ của ai, đợt mấy. Gemini tự đẩy lên GitHub thì chỉ được thêm thư mục mới.
+3. Phiên giao việc kiểm, đạt thì báo phiên code ghép; sai chỗ nào thì viết lại lời nhắn để Khang chuyển.
 4. Muốn đổi thiết kế thì Khang quyết, Claude ghi vào nhật ký, rồi mới báo hai bên kia.
 
 ## Thứ tự
