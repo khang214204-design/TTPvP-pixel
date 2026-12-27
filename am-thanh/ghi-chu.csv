@@ -1,0 +1,16 @@
+﻿Tên tệp,Thời lượng (giây),Đỉnh dBFS,Lặp được,Cách tạo
+trung-nhe-1.wav,0.15,-10.0,Không,Ghép cú gõ hạ cao độ với nhiễu lọc và cộng hưởng thân gỗ 310 Hz.
+trung-nhe-2.wav,0.15,-10.0,Không,Ghép cú gõ hạ cao độ với nhiễu lọc và cộng hưởng thân gỗ 282 Hz.
+trung-nhe-3.wav,0.15,-10.0,Không,Ghép cú gõ hạ cao độ với nhiễu lọc và cộng hưởng thân gỗ 335 Hz.
+trung-manh.wav,0.35,-4.0,Không,Ghép cú gõ hạ cao độ với nhiễu lọc và cộng hưởng thân gỗ 195 Hz.
+bam.wav,0.08,-12.0,Không,Tổng hợp hai cộng hưởng mõ gỗ với đầu gõ ngắn.
+phan-don.wav,0.6,-6.0,Không,Chồng các âm riêng của chuông đồng và tiếng kim loại chạm nhanh.
+lua-phut.wav,0.6,-5.0,Không,Trộn hai dải gió bùng với các đốm lửa nổ lách tách.
+nhac-man-chinh.ogg,72.0,-12.02,Có,"Soạn giai điệu ngũ cung với dây gảy tổng hợp, sáo hơi và chuông, cuộn đuôi vang về đầu vòng ở 60 BPM."
+nhac-lang.ogg,72.0,-12.15,Có,"Soạn giai điệu ngũ cung với dây gảy tổng hợp, sáo hơi và chuông, cuộn đuôi vang về đầu vòng ở 80 BPM."
+nhac-thanh.ogg,64,-10.22,Có,Tỳ bà gảy nhịp đảo xen sáo và tiếng gõ gỗ ở phố đông.
+nhac-da-ngoai.ogg,72,-10.57,Có,Dây trầm lặp lệch phách dưới những câu sáo ngắt quãng trên đường núi.
+nhac-hang.ogg,80,-10.46,Có,Chuông cao rơi thưa trên dây trầm với đuôi vang dài trong hang.
+nhac-son-mon.ogg,80,-10.57,Có,"Sáo ngân theo nhịp trống lễ chậm, đàn tranh đáp bằng quãng năm."
+nhac-chien.ogg,72,-10.28,Có,"Trống nhỏ và tỳ bà đối đáp theo nhịp nhanh, sáo dẫn đoạn giữa."
+nhac-trum.ogg,80,-10.35,Có,Hai cỡ trống đánh dồn xen dây gảy trầm và sáo cao ở đoạn cao trào.

@@ -28,7 +28,7 @@ Cập nhật 27/12/2026.
 | Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Khang bảo chờ: gửi sau khi đợt 1 ghép và chơi thử xong |
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
 | ChatGPT | Ảnh Đạo môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
-| ChatGPT | [5 tiếng động và 2 bài nhạc nghe thử](prompt-chatgpt-am-thanh.txt) | Đã viết lại, chờ Khang gửi |
+| ChatGPT | [Tiếng động nghe thử và 8 bài nhạc](prompt-chatgpt-am-thanh.txt) | Đã nhận, [đo đạt](kiem-chatgpt-am-thanh.md), chờ Khang nghe |
 | ChatGPT | Ảnh Nho môn, Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Nho môn trước |
 
 ## Cách giao nhận
