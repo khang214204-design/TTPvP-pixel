@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sinh Tử Đài: đấu 1v1 tu tiên</title>
+<meta name="claude:search" content="Game đối kháng pixel 1v1 chủ đề tu tiên, nhìn từ trên chếch xuống, đấu với máy trên lôi đài sinh tử dưới trăng máu. Người chơi chọn phái, dùng liên kích, đỡ, né, hư chiêu, chiêu thức và tuyệt kỹ. Chơi được bằng nút cảm ứng màn ngang hoặc bàn phím. Pixel xianxia fighting game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="kieu.css">
+</head>
+<body>
+<div id="san">
+  <canvas id="man"></canvas>
+
+  <div id="cham" hidden>
+    <div id="can"><i></i></div>
+    <div id="nut"></div>
+    <div id="huy" hidden>X</div>
+  </div>
+  <button id="dung" class="nho" hidden aria-label="Tạm dừng">II</button>
+  <button id="bunhin" class="nho" hidden></button>
+
+  <section id="tai" class="lop"><p>Đang mở lôi đài…</p><div class="thanh"><b></b></div></section>
+
+  <section id="tua" class="lop" hidden>
+    <img src="hinh/chieu/tua.png" alt="Sinh Tử Đài" class="px">
+    <p>Đã bước lên đài, chỉ một người bước xuống.</p>
+    <div class="hang">
+      <button data-di="chon" class="chinh">Lên đài</button>
+      <button data-di="tap">Tập chiêu</button>
+      <button data-di="cach">Cách đánh</button>
+      <button data-di="dat">Cài đặt</button>
+    </div>
+  </section>
+
+  <section id="chon" class="lop" hidden>
+    <div class="hai">
+      <button class="nguoi ban" data-ai="a"><i>Bạn</i><canvas width="60" height="124"></canvas><b></b></button>
+      <div class="phai">
+        <div class="nhom" id="dsphai" role="group" aria-label="Phái"></div>
+        <p id="phaita"></p>
+        <div id="dschieu"></div>
+      </div>
+      <button class="nguoi dich" data-ai="b"><i>Địch</i><canvas width="60" height="124"></canvas><b></b></button>
+    </div>
+    <div class="duoi">
+      <div class="nhom" id="bac" role="group" aria-label="Độ khó"></div>
+      <div class="hang"><button data-di="tua">Quay lại</button><button id="vao" class="chinh">Vào trận</button></div>
+    </div>
+  </section>
+
+  <section id="cach" class="lop" hidden>
+    <div class="bang" id="bangcach"></div>
+    <div class="hang"><button data-di="truoc" class="chinh">Đã hiểu</button></div>
+  </section>
+
+  <section id="dat" class="lop" hidden>
+    <h2>Cài đặt</h2>
+    <div class="hang"><span>Tầm nhìn</span><div class="nhom" id="tamnhin" role="group" aria-label="Tầm nhìn"></div></div>
+    <div class="hang"><button data-bat="tieng"></button><button data-bat="rung"></button><button data-bat="chop"></button><button data-bat="xoay"></button></div>
+    <div class="hang"><button data-di="truoc" class="chinh">Xong</button></div>
+  </section>
+
+  <section id="nghi" class="lop" hidden>
+    <h2>Tạm dừng</h2>
+    <div class="hang"><button data-di="tiep" class="chinh">Đấu tiếp</button><button data-di="lai">Đấu lại</button><button data-di="chon">Đổi người</button></div>
+    <div class="hang"><button data-di="cach">Cách đánh</button><button data-di="dat">Cài đặt</button></div>
+  </section>
+
+  <section id="ket" class="lop" hidden>
+    <img id="ketchu" class="px" alt="">
+    <p id="ketloi"></p>
+    <div id="ketso"></div>
+    <div class="hang"><button data-di="lai" class="chinh">Đấu lại</button><button data-di="chon">Đổi người</button></div>
+  </section>
+</div>
+<script src="js/nhan-vat.js"></script>
+<script src="js/am-thanh.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/phai.js"></script>
+<script src="js/dau.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
