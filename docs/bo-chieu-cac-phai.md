@@ -319,6 +319,106 @@ Mẫu tốt nhất là [Carl Clover trong BlazBlue](https://www.dustloop.com/w/B
 - **Combo mẫu:** Kim Tiền Tiêu ba lần, Thuê Hộ Vệ chặn đầu, đánh thường để nhặt xu.
 - **Cách gỡ:** áp sát để họ không nhặt được xu. Sau tuyệt kỹ là lúc phản công.
 
+## Cách né riêng của từng phái
+
+**Bản đề xuất ngày 26/12/2026, chờ Khang duyệt, chưa đưa vào game.** Khang đã chọn hướng này và muốn né hoàn hảo thì được phản kích. Kiếm tông, Đan tông và Nho môn viết kỹ trước vì đang được làm thử. 13 phái còn lại mới ở mức ý tưởng.
+
+### Phần giống nhau
+
+- **Vẫn một nút Né,** đi theo hướng cần điều khiển, dùng chung 3 vạch thể lực như bản chơi thử hiện tại.
+- **Thời gian không trúng đòn bằng nhau: 0,15 giây,** đúng như chiêu Đạp Tuyết trong Sổ tay ý tưởng. Các phái khác nhau ở đường đi, dấu vết để lại, đòn phản kích và điểm yếu.
+- **Né hoàn hảo thì phản kích.** Né đúng lúc đòn sắp chạm thì nút Đánh sáng lên 0,5 giây. Bấm Đánh trong lúc đó là ra đòn phản kích riêng của phái, trúng thì cơ chế riêng được cộng thêm.
+- **Né thường không có phản kích,** nên bấm né liên tục không có lợi.
+- **Phản kích đau bằng nhát đánh thường cuối chuỗi,** mỗi lần né chỉ ra một lần. Đối thủ vẫn né được nếu còn thể lực.
+- **Cách chống:** dùng hư chiêu để dụ đối thủ né sớm. Không có đòn thật chạm tới thì không tính là né hoàn hảo.
+
+Hai game Khang chọn làm mẫu cũng đi hướng này. [Where Winds Meet](https://news.17173.com/z/yy16s/content/12262024/145610967.shtml) để lại tàn ảnh và cho một khoảng không trúng đòn khi né sát lúc bị đánh. [The Hidden Ones](https://thegameswiki.com/the-hidden-ones/wiki/combat-system) xem lúc vừa né hoàn hảo là thời điểm để đánh trả.
+
+Giữ 0,15 giây cho mọi phái là để tránh lỗi của Elden Ring. Bước lướt [Bloodhound’s Step](https://eldenring.wiki.gg/wiki/Bloodhound's_Step) ở đó né quá lâu, sau phải giảm hai lần, lần sau giảm riêng cho đấu người với người.
+
+### Ba phái làm trước
+
+|  | Kiếm tông: Yến Ảnh Bộ | Đan tông: Đan Yên Bộ | Nho môn: Chữ Di |
+| --- | --- | --- | --- |
+| Cách né | Lướt thẳng, rất nhanh | Lùi ngắn, bỏ lại một đám khói đan | Viết một chữ lên đất, tan thành mực rồi hiện ra ở chữ đó |
+| Quãng đường | 2,5 ô | 1,8 ô | 3 ô |
+| Nét riêng | Bấm Đánh khi đang lướt thì đâm tới một nhát nhẹ | Khói rộng 1 ô, còn 1,5 giây, ai bước vào thì chậm | Đi xuyên qua đối thủ và cột đá |
+| **Phản kích** | Lướt xuyên người đối thủ, chém một nhát rồi đứng sau lưng họ | Búng lửa vào khói, khói nổ rộng 1,5 ô, đẩy lùi 1,5 ô và gây cháy | Vung bút từ chỗ vừa hiện ra, nét mực quét quạt 120°, xa 2,5 ô |
+| Trúng thì được | Thêm 1 tầng kiếm ý | Đối thủ cháy 2 giây, có khoảng trống để uống đan | Thêm 1 điểm chính khí |
+| Điểm yếu | Lướt xong mà không đâm thì khựng 0,2 giây | Phản kích chỉ trúng người đứng gần khói, đòn bắn từ xa thì không trả được | Chậm hơn 0,1 giây, chữ hiện trước nên đối thủ biết điểm đến |
+| Hợp với | Người thích áp sát | Người thích giữ khoảng cách, đặt bẫy | Người đoán trước được đòn |
+| Học từ | [For Honor](https://twinfinite.net/guides/for-honor-how-to-deflect-attacks/): né vào đúng đòn thì được phản công ngay | [V Rising: Veil of Chaos](https://primagames.com/tips/v-rising-secrets-of-gloomrot-all-spells-listed): lướt đi, bóng để lại phát nổ | [Đại Phụng Đả Canh Nhân](https://game.xiaomi.com/viewpoint/1594160806_1782210325435_16): lời nói thành phép. [Battlerite: Ruh Kaan](https://www.tvtropes.org/pmwiki/pmwiki.php/Characters/Battlerite) né bằng dịch chuyển |
+
+Tên Yến Ảnh Bộ có sẵn trong tài liệu Hệ thống tu tiên. Đan Yên Bộ và Chữ Di là tên mình tự đặt.
+
+### Mười ba phái còn lại
+
+| Phái | Cách né | Phản kích khi né hoàn hảo | Điểm yếu | Học từ |
+| --- | --- | --- | --- | --- |
+| Đạo môn | Hoá tia sét, lướt xuyên người đối thủ | Sét giáng ngược xuống đối thủ, gắn dấu sét | Vệt sét chỉ rõ hướng đi | [V Rising: Veil of Storm](https://primagames.com/tips/v-rising-secrets-of-gloomrot-all-spells-listed) |
+| Phật môn | Gần như đứng yên, thân hoá vàng | Tung một chưởng vàng đẩy lùi 2 ô, thêm 1 điểm Phật quang | Không thoát được chiêu Vùng | [Nioh 2: Phantom](https://www.gamesradar.com/nioh-2-anima-soul-cores-yokai-burst-counters) dựng khiên thay vì tránh |
+| Khí tông | Đạp pháp bảo trượt dài 3,5 ô | Một món đang ở ngoài bay về, đập vào lưng đối thủ | Trượt quá đà, khó dừng | Đề xuất, dựa trên Phong Hỏa Luân của Na Tra |
+| Trận tông | Lướt ngắn, chỗ cũ hiện vòng trận cản đường | Chỗ cũ mọc một lá cờ, giữ chân đối thủ 0,5 giây | Ngắn, đi ít | [Kiếm Võng 3 mobile: Ngũ Phương Hành Tận](https://news.17173.com/z/jx3m/content/12232019/224300213.shtml) |
+| Ngự thú tông | Thú chạy tới cõng đi | Thú quay lại vồ một cái, hồi ít máu cho thú | Thú gục thì chỉ còn bước ngắn | Đề xuất |
+| Âm luật môn | Hai bước ngắn liền nhau, bước hai bấm đúng nhịp thì không tốn sức | Gảy một vòng sóng âm quanh mình, chiêu kế tiếp tính là đúng nhịp | Lỡ nhịp thì khựng | [V Rising: Veil of Chaos](https://primagames.com/tips/v-rising-secrets-of-gloomrot-all-spells-listed) lướt được hai lần |
+| Huyết sát tông | Hết thể lực vẫn né được, trả bằng 3% máu | Chém một nhát hút lại 3% máu | Né nhiều thì tự cạn máu | [Thục Sơn: Huyết Quang Độn](https://www.sohu.com/a/256916111_648199) đổi máu lấy đường thoát |
+| Quỷ tông | Không lướt, tan thành sương và đi nhanh hơn | Tay quỷ thò ra từ sương túm lấy đối thủ, rơi một đốm hồn | Không rời xa được ngay | [Guild Wars 2: Mirage Cloak](https://wiki.guildwars2.com/wiki/Mirage_Cloak) thay cú lăn bằng tăng tốc |
+| Hợp Hoan tông | Để bóng lại chỗ cũ, bấm lần nữa để quay về | Bóng ở chỗ cũ chém thay, trăng đầy thêm một phần | Đối thủ có thể đứng chờ ở bóng | [V Rising: Veil of Illusion](https://primagames.com/tips/v-rising-secrets-of-gloomrot-all-spells-listed) |
+| Ngũ độc môn | Lướt và rải vệt độc phía sau trong 1 giây | Rắn chui lên từ vệt độc cắn đối thủ, gắn 1 tầng độc | Chỉ phạt người đuổi theo | [Guild Wars 2: Lotus Training](https://guildwars2.com/en/news/meet-the-daredevil-thiefs-elite-specialization) vừa né vừa ném dao gây chảy máu |
+| Khôi lỗi môn | Dây tơ kéo người về phía con rối, tối đa 3 ô | Rối lao tới đấm một cú, hồi ít bền | Đối thủ chờ sẵn cạnh rối | [Thiên Đao: Đường Môn](https://m.18183.com/tymyd/201903/1877047.html) đổi chỗ với con rối |
+| Sát thủ lâu | Ở gần thì lướt vòng cung ra sau lưng đối thủ | Đâm lưng một nhát | Ở xa thì chỉ lướt ngắn | [Blade & Soul: Shadow Dance](https://bladeandsoul.fandom.com/wiki/Assassin) |
+| Thương hội | Ném lại 1 xu để lướt 3 ô | Búng ngược một xu trúng đối thủ rồi thu về 2 xu | Hết xu thì chỉ còn 2 ô | Đề xuất |
+
+## Học từ clip: vật lý và cách làm chiêu
+
+**Bản đề xuất ngày 26/12/2026, chờ Khang duyệt, chưa đưa vào trận.** Mình xem từng khung hình phần chiến đấu trong các clip Khang gửi tối 26/12, chủ yếu là 1962, 1964 và 1965. Mình chỉ xem được hình, không nghe được tiếng. Thời gian bên dưới đếm theo khung hình nên là số gần đúng. Chỉ học cách làm, hình thì tự vẽ.
+
+### Vì sao chiêu của họ nhìn đã mắt
+
+Mỗi chiêu mạnh đều đi đủ bốn bước, và **bước đánh xuống rất ngắn so với bước gom lực và bước dư âm**.
+
+| Bước | Kiếm vàng khổng lồ (1962, giây 4 đến 6) | Loạt chém tụ một điểm (1962, giây 9 đến 10) | Lửa nổ (1965, giây 2 và giây 7) |
+| --- | --- | --- | --- |
+| Gom lực | Lưỡi kiếm sáng dài dần trên đầu, chân có khí đỏ, ngả ra sau khoảng 0,5 giây | Các nét chém xanh trắng hiện từng nét, chồng lên một điểm trong 0,3 giây | Quả cầu lửa bay tới, có đuôi |
+| Đánh xuống | Quét xuống trong khoảng 0,1 giây, để lại vệt hình quạt | Tất cả nét vỡ cùng lúc | Chớp vàng tròn, chỉ vài khung hình |
+| Va chạm | Chớp vàng hình sao, đất nứt, đá văng | Mảnh vỡ như kính bắn ra | Vòng lửa lan ra trên đất, hình dẹt theo mặt sàn |
+| Dư âm | Khói tối bốc lên rồi tan trong 0,5 giây, vết nứt còn lại | Mảnh rơi xuống, nằm lại khoảng 0,4 giây | Khói cuộn lên, vòng lửa tàn thành đốm nhỏ |
+
+### Vật lý học được
+
+| Họ làm gì | Xem ở đâu | Đưa vào game mình thế nào |
+| --- | --- | --- |
+| Đòn nặng đẩy người đi xa, máy quay đuổi theo chậm một nhịp | 1965, giây 24 đến 26 | Lực đẩy có ba mức: nhẹ 0,3 ô, nặng 1 ô, hất 2 ô. Văng nhanh lúc đầu rồi trượt chậm dần, chân kéo theo bụi |
+| Búa đập đất tạo vòng sóng dẹt, sau đó bụi bò sát mặt đất | 1965, giây 30 đến 31 | Đòn nặng có hai lớp: vòng sóng lan nhanh 0,2 giây, rồi lớp bụi thấp tan trong 0,4 giây |
+| Đá, mảnh vỡ văng lên, rơi xuống và nằm lại | 1962, giây 5 và giây 10 | Mảnh có trọng lượng: đá rơi nhanh và nảy một lần, tro và cánh hoa rơi chậm |
+| Cây, khúc gỗ, vách đá che được người đứng sau | 1965, cả clip | Người, cột đá và hiệu ứng xếp trước sau theo vị trí chân. Bị che thì hiện viền mờ để không mất dấu nhân vật |
+| Xoáy nước có nửa sau nằm sau lưng, nửa trước nằm trước người | 1964, cả clip | Chiêu bao quanh người vẽ thành hai nửa, nửa sau tối hơn, nửa trước sáng hơn |
+| Kẻ gục hoá trắng cả người, bay lên rồi tan | 1965, giây 27 và giây 40 | Dùng cho lúc kết liễu, tan thành hạt màu của phái |
+
+Bản chơi thử đã có sẵn đẩy lùi, dội lại ở kết giới, mảnh văng và vết trên sàn. Phần thêm mới là **lớp bụi sát đất, mảnh nặng nhẹ khác nhau, hiệu ứng hai nửa trước sau và viền khi bị che**.
+
+### Áp dụng cho từng chiêu
+
+| Chiêu | Gom lực | Đánh xuống và va chạm | Dư âm |
+| --- | --- | --- | --- |
+| **Kiếm tông:** Khiêu Nguyệt Kiếm (bản chơi thử là Trảm Nguyệt) | Lưỡi kiếm sáng dài dần, ánh sáng chạy lên mũi | Quét 2 đến 3 khung hình, lõi trắng, viền màu hệ | Vết rạch cong trên sàn, bụi bay theo hướng chém |
+| **Kiếm tông:** Vạn Kiếm Quy Tông | Phi kiếm hiện từng thanh một, đếm được 3, 6 hay 10 | Bay ra cùng lúc, thanh cuối chạm mạnh nhất | Kiếm cắm xuống đất rồi vỡ thành mảnh sáng |
+| **Đan tông:** Đan Hỏa | Lửa tụ ở miệng lò, sáng dần | Luồng lửa quét theo hình quạt | Vệt cháy trên đất 2 giây, viền rõ vì còn gây sát thương |
+| **Đan tông:** Liên Hỏa | Sen lửa mở từng cánh | Chớp tròn, vòng lửa dẹt lan ra đúng 2,5 ô | Khói cuộn lên, cánh sen thành tro rơi chậm |
+| **Đan tông:** Trấn Lô | Bóng lò hiện dưới đất, đậm dần | Lò rơi xuống, đất nứt, vòng sóng và bụi thấp | Lò đứng lại 3 giây, che được người đứng sau |
+| **Nho môn:** Chữ Trảm | Từng nét bút hiện ra theo thứ tự viết | Nét cuối xong thì cả chữ phóng đi | Mực bắn thành giọt, thấm xuống sàn rồi nhạt |
+| **Nho môn:** Chữ Cấm | Chữ viết dần trên đất | Viền ô vuông sáng lên khi có hiệu lực | Mực khô dần để biết sắp hết 5 giây |
+| **Đạo môn:** chiêu sét | Vài đốm sét nhỏ trên đất, vẫn thấy sàn | Tia sét giáng, người trúng có viền sáng xanh | Tia nhỏ chạy quanh người đúng bằng thời gian dính dấu sét |
+
+Thời gian gom lực vẫn theo bảng ở mục Nhịp ra đòn. Đánh thường chỉ lấy đà 5 đến 8 khung hình nên không có bước gom lực dài.
+
+### Chỗ không nên học theo
+
+- **Số và chữ chồng lên nhau.** Trong 1962 và 1963, nhiều số sát thương và câu thoại che mất nhân vật. Đề xuất: mỗi người tối đa 3 số cùng lúc, các nhát liên tiếp thì cộng dồn vào một số.
+- **Đòn nhỏ nào cũng nổ to.** Trong 1965, quả cầu lửa thường cũng ra chớp, vòng lửa và khói che cả người. Đề xuất: đánh thường chỉ có vệt và tia lửa nhỏ, đủ bốn bước chỉ dành cho chiêu và tuyệt kỹ.
+- **Khó biết chỗ nào còn nguy hiểm.** Đề xuất: vùng còn gây sát thương thì sáng và có viền. Vết nứt, khói, mực chỉ để trang trí thì tối, không viền.
+- **Hiệu ứng che chân.** Trận 1v1 phải nhìn được chân để né, nên khói bốc lên trên và bụi giữ thật thấp.
+
 ## Nên làm phái nào trước
 
 Làm trước **sáu phái đã có mẫu nhân vật**, vì chỉ phải vẽ thêm hướng nhìn và hiệu ứng. Cách ghép nhân vật với phái là đề xuất.

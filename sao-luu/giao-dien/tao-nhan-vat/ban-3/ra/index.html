@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tạo nhân vật, bản thử 3</title>
+<meta name="claude:search" content="Bản thử thứ ba, chạy màn hình ngang, của màn Tạo nhân vật trong một game tu tiên pixel. Nhân vật đứng trên đồng cỏ giữa biển mây, bên phải là bốn thẻ Tổng, Tóc, Mặt, Đặc điểm với các ô hình để chọn, có 12 tộc, 21 kiểu tóc, hàng mặc thử áo và chọn màu tùy ý, rồi đặt đạo hiệu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--giay:#eef0e6;--giay2:#dfe4d9;--o:#cfd8d2;--muc:#22282e;--phu:#525d62;--ke:#b3beb6;--vang:#f3d184;--vien:#d9992b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:#8cc0d8;color:var(--muc);font:15px/1.45 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #1d6f8c;outline-offset:2px}
+#khung{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;container:khung/size}
+#man{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,46fr) minmax(0,54fr)}
+/* cảnh */
+#canh{position:relative;overflow:hidden}
+#hinh{position:absolute;inset:0;width:100%;height:100%}
+#dau{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);text-align:center;pointer-events:none}
+h1{margin:0 auto;font:700 21px/1.2 'Noto Serif',Georgia,serif;display:flex;align-items:center;justify-content:center;gap:12px;color:#17313f}
+h1::before,h1::after{content:"";width:min(8cqw,84px);height:2px;background:linear-gradient(90deg,transparent,#17313f)}
+h1::after{transform:scaleX(-1)}
+#ten{display:inline-block;margin:6px 0 0;padding:3px 22px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(90deg,transparent,rgba(20,40,52,.78) 18%,rgba(20,40,52,.78) 82%,transparent)}
+#tron{position:absolute;right:24px;bottom:12px;display:grid;gap:8px}
+.tron{width:46px;height:46px;border-radius:50%;background:rgba(28,36,42,.84);color:var(--vang);display:grid;place-items:center;border:2px solid rgba(243,209,132,.55)}
+.tron svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tron:active{filter:brightness(1.35)}
+.tron:disabled{color:#8b979c;border-color:rgba(139,151,156,.4);cursor:default}
+#mac{position:absolute;left:10px;right:80px;bottom:12px}
+#mac span{display:block;width:max-content;font-weight:600;font-size:13px;color:#fff;background:rgba(28,36,42,.84);border-radius:9px 9px 0 0;padding:2px 12px;margin-left:16px}
+#ao{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;background:rgba(28,36,42,.84);border-radius:28px;padding:5px}
+#ao::-webkit-scrollbar{display:none}
+#ao button{flex:none;width:46px;height:46px;border-radius:50%;background:#dfe6df;overflow:hidden;display:grid;place-items:center;border:3px solid transparent}
+#ao button[aria-pressed=true]{border-color:#ffc94d}
+canvas.nho{image-rendering:pixelated;display:block}
+/* bảng */
+#bang{position:relative;z-index:1;margin-left:-14px;border-radius:18px 0 0 18px;padding-right:env(safe-area-inset-right);background:var(--giay);box-shadow:0 -2px 0 #22282e22,0 -8px 22px #17313f40;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#the{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 12px 0;padding:3px;background:var(--giay2);border-radius:24px}
+#the button{min-height:44px;border-radius:22px;font-weight:600;color:#3a444a;white-space:nowrap}
+#the button[aria-selected=true]{background:var(--muc);color:var(--vang)}
+#con{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 12px;border-bottom:1px solid var(--ke);margin-top:2px}
+#con::-webkit-scrollbar{display:none}
+#con button{flex:1 0 auto;min-height:44px;padding:0 10px;color:var(--phu);font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+#con button[aria-selected=true]{color:var(--muc);font-weight:700;border-color:var(--vien)}
+#noi{overflow-y:auto;padding:12px;scrollbar-width:thin;scrollbar-color:#9fada6 transparent}
+.luoi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.luoi.to{grid-template-columns:repeat(4,minmax(0,1fr))}
+.o{aspect-ratio:1;border-radius:10px;background:var(--o);display:grid;place-items:center;overflow:hidden;border:3px solid transparent;position:relative}
+.to .o{aspect-ratio:4/5}
+.o[aria-pressed=true],.m[aria-pressed=true]{border-color:#e8a52e;box-shadow:0 0 0 2px #ffe3a0,0 0 12px 2px #f0b13e}
+.o svg{width:46%;fill:none;stroke:#7a8982;stroke-width:2;stroke-linecap:round}
+.mau{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:12px 8px;justify-items:center;padding:4px 0}
+.m{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #8e9b95}
+.cau{background:conic-gradient(#e0524a,#e8b13e,#7dbb4e,#46a9a4,#4a72c4,#9a57b5,#e0524a)}
+.keo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 14px;align-items:center;margin-top:8px;font-size:14px}
+.keo input{width:100%;height:44px;margin:0;accent-color:#22282e}
+.y{margin:12px 0 0;color:var(--phu);font-size:14px}
+.bao{margin:0 0 10px;color:var(--muc);font-weight:600}
+#chan{display:flex;gap:10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ke)}
+#lui{flex:none;width:58px;min-height:50px;border-radius:25px;background:var(--giay2);display:grid;place-items:center}
+#lui svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#tiep{flex:1;min-height:50px;border-radius:25px;background:var(--muc);color:var(--vang);font:700 18px 'Noto Serif',Georgia,serif}
+#tiep:active{filter:brightness(1.4)}
+/* bước đạo hiệu */
+.buoc2 #the,.buoc2 #con,.buoc2 #mac,.buoc2 #tron{display:none}
+.buoc2 #noi{grid-row:1/4;padding:18px 16px 12px}
+h2{margin:0 0 10px;font:700 19px/1.2 'Noto Serif',Georgia,serif}
+.dat{display:flex;gap:8px}
+.dat input{flex:1;height:50px;padding:0 16px;font-size:17px;border:2px solid #8e9b95;border-radius:25px;background:#fbfcf7}
+.dat button{min-height:50px;padding:0 18px;border-radius:25px;background:var(--giay2);font-weight:600;white-space:nowrap}
+#loi{color:#a22d20;font-weight:600;margin:8px 4px 0;min-height:22px;font-size:14px}
+dl{margin:6px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 16px}
+dt{color:var(--phu)}dd{margin:0}
+#xong{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(18,32,42,.62);padding:18px}
+#xong>div{max-width:400px;background:var(--giay);border-radius:18px;padding:22px}
+#xong p{margin:0 0 18px}
+#xong button{width:100%;min-height:50px;border-radius:25px;background:var(--muc);color:var(--vang);font-weight:700}
+#tai{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#17313f;font-weight:600}
+@container khung (max-height:480px){
+ h1{font-size:18px}#ten{margin-top:3px;font-size:13px}#dau{top:7px}
+ #the{margin-top:6px}#the button{min-height:40px}#con button{min-height:40px}#noi{padding:9px 12px}
+ #chan{padding:6px 12px}#lui,#tiep{min-height:44px}
+ .tron,#ao button{width:44px;height:44px}#tron{gap:6px}
+ .luoi{grid-template-columns:repeat(6,minmax(0,1fr))}.luoi.to{grid-template-columns:repeat(4,minmax(0,1fr))}.to .o{aspect-ratio:1}
+ .buoc2 #noi{padding-top:14px}
+}
+@container khung (min-width:1000px) and (min-height:600px){
+ h1{font-size:28px;gap:18px}#ten{font-size:16px}#the{margin:18px 24px 0}#con{padding:0 24px}#noi{padding:18px 24px}#chan{padding:14px 24px 18px}
+ #tron{bottom:20px}#mac{left:20px;bottom:20px}
+}
+#xoay{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#17262fe6;color:#fff;font-size:16px;text-align:center;padding:24px}
+#xoay svg{width:74px;height:74px;fill:none;stroke:var(--vang);stroke-width:1.3;stroke-linecap:round;animation:xoay 1.400s .3s ease-in-out both}
+@keyframes xoay{to{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#xoay svg{animation:none;transform:rotate(-90deg)}}
+</style></head><body>
+<div id="khung">
+<main id="man">
+ <section id="canh" aria-label="Nhân vật đang tạo">
+  <canvas id="hinh" role="img"></canvas><p id="tai">Đang vẽ nhân vật…</p>
+  <div id="dau"><h1>Tạo nhân vật</h1><div id="ten" aria-live="polite" hidden></div></div>
+  <div id="mac"><span>Mặc thử</span><div id="ao"></div></div>
+  <div id="tron">
+   <button class="tron" id="gan" aria-label="Xem gần" title="Xem gần"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.8 10.5h5.4"/><path id="cong" d="M10.5 7.8v5.4"/></svg></button>
+   <button class="tron" id="hoan" aria-label="Hoàn tác" title="Hoàn tác" disabled><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+   <button class="tron" id="ngau" aria-label="Ngẫu nhiên" title="Ngẫu nhiên"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.5 10c1-1.7 2.200-3 4-3H21M18.500 4 21.500 7l-3 3M18.500 14l3 3-3 3"/></svg></button>
+   <button class="tron" id="dau-lai" aria-label="Làm lại từ đầu" title="Làm lại từ đầu"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.600-5.900M20.500 3v4.500H16"/></svg></button>
+  </div>
+ </section>
+ <section id="bang" aria-label="Lựa chọn">
+  <div id="the" role="tablist" aria-label="Nhóm"></div>
+  <div id="con" role="tablist" aria-label="Mục"></div>
+  <div id="noi"></div>
+  <div id="chan"><button id="lui" aria-label="Quay lại" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tiep">Tiếp theo</button></div>
+ </section>
+</main>
+<div id="xong" hidden role="dialog" aria-modal="true" aria-labelledby="xong-t"><div><h2 id="xong-t"></h2><p id="xong-p"></p><button id="dong">Quay lại chỉnh tiếp</button></div></div>
+</div>
+<div id="xoay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M10.500 18.500h3"/></svg>Xoay ngang điện thoại để chơi</div>
+<script src="ngang.js"></script>
+<script src="ghep.js"></script>
+<script src="cau.js"></script>
+<script src="man.js"></script>
+</body></html>

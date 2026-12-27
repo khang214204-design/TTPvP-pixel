@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Màn chính, bản thử 2</title>
+<meta name="claude:search" content="Bản thử 2 màn chính của một game tu tiên pixel. Một cảnh lớn đầy màn: con đường đá có trận pháp, người tu tiên đi qua trong nắng xiên. Góc dưới bên phải chọn Cốt truyện để mở bản đồ thế giới theo cảnh giới, hoặc Đấu PvP để vào Sinh Tử Đài với các chiêu đã học.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--kem:#f4eddd;--mo:#c9c2b4;--vang:#f0cd8c;--do:#e0573c;--toi:#0c0d15;--le:22px;--chan:env(safe-area-inset-bottom);--tren:env(safe-area-inset-top)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--toi);color:var(--kem);font:14px/1.45 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;text-align:left;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--vang);outline-offset:4px}
+h1,h2,.serif{margin:0;font-family:'Noto Serif',Georgia,serif;font-weight:700;line-height:1.2}
+canvas{image-rendering:pixelated;display:block}
+i{display:block;width:24px;height:24px;background:url(icon.png) calc(var(--i)*-24px) 0;image-rendering:pixelated;flex:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.man{position:fixed;inset:0;transition:opacity .22s}
+.man.mo{opacity:0}
+.man>canvas{position:absolute;left:0;top:0}
+.man::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0c0d15e6,#0c0d1500 130px),linear-gradient(#0c0d1500 calc(100% - var(--day)),#0c0d15e0 calc(100% - var(--day)*.42),#0c0d15f2)}
+.goc{position:absolute;z-index:2}
+.tl{left:var(--le);top:calc(var(--tren) + 14px)}.tr{right:14px;top:calc(var(--tren) + 8px)}
+.icon{width:46px;height:46px;display:grid;place-items:center}
+.icon:hover{color:var(--vang)}
+/* đường kẻ mảnh có hình thoi ở đầu, đặt trên mỗi mục */
+.ke{position:relative;border-top:1px solid #f4eddd66;padding-top:9px}
+.ke::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;transform:rotate(45deg);background:var(--kem)}
+/* màn chính */
+#chinh{--day:300px}
+#ten{font-size:21px;padding-right:22px;display:flex;align-items:baseline;gap:9px;white-space:nowrap;text-shadow:0 1px 5px #000}
+#ten small{font:600 14px 'Be Vietnam Pro',sans-serif;color:var(--vang)}
+#chinh .tl span{display:block;border-top:1px solid #f4eddd66;margin-top:5px;padding-top:5px;font-size:13px;color:var(--mo)}
+#duoi{left:var(--le);right:var(--le);bottom:calc(var(--chan) + 14px);display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+#duoi>button:not(#toi){min-height:44px;font:600 16px 'Noto Serif',Georgia,serif;color:var(--kem)}
+.chon{padding-bottom:20px}
+.chon span{display:block;font:400 13px/1.35 'Be Vietnam Pro',sans-serif;color:var(--mo);text-shadow:0 1px 3px #000}
+.chon b{display:block;font:700 27px/1.25 'Noto Serif',Georgia,serif;white-space:nowrap;text-shadow:0 1px 6px #000}
+.chon.ke::before{background:var(--do)}
+button.ke:hover b,button.ke:hover,button.ke:active b{color:var(--vang)!important}
+.ke:hover::before{background:var(--vang)}
+#toi{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:12px;margin-bottom:22px;padding-right:26px;background:linear-gradient(90deg,#0c0d15e6 55%,#0c0d1500);min-height:46px}
+#toi canvas{width:92px;height:46px}
+#toi b{display:block;font:700 16px/1.25 'Noto Serif',serif}#toi small{font-size:13px;color:var(--mo)}
+/* hai màn bên trong */
+.dau{left:6px;top:calc(var(--tren) + 6px);display:flex;align-items:center}
+.dau h1{font-size:20px;text-shadow:0 1px 5px #000}
+.duoi{left:var(--le);right:var(--le);bottom:calc(var(--chan) + 16px)}
+.duoi h2{font-size:25px}
+.duoi p{margin:3px 0 12px;color:var(--mo)}
+.viec{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0;padding:0;list-style:none}
+.viec li{display:flex;align-items:center;gap:9px;min-height:50px;border-top:1px solid #f4eddd2b;white-space:nowrap;line-height:1.3}
+.viec small{display:block;font-size:13px;color:var(--mo)}
+.duoi h2 small{font:600 14px 'Be Vietnam Pro',sans-serif;color:var(--vang);margin-left:12px}
+.viec i{opacity:.9}
+.vao{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:14px;font:700 21px 'Noto Serif',Georgia,serif;color:#fff6e4;background:linear-gradient(90deg,#a8291f00,#a8291f 24%,#a8291f 76%,#a8291f00);white-space:nowrap}
+.vao:hover{filter:brightness(1.2)}.vao:disabled{background:linear-gradient(90deg,#3a3c4a00,#3a3c4acc 24%,#3a3c4acc 76%,#3a3c4a00);color:var(--mo);font-size:16px;cursor:default;filter:none}
+#bac{right:var(--le);top:calc(var(--tren) + 10px);text-align:right;display:flex;align-items:center;gap:12px}
+#bac b{font:700 17px 'Noto Serif',serif;text-shadow:0 1px 5px #000}
+#dot{min-height:44px;padding:0 14px;border:1px solid var(--vang);color:var(--vang);background:#0c0d15b8;font-weight:600}
+#dot:hover{background:var(--vang);color:#1c1810}
+#ke-tiep{border-left:2px solid var(--vang);padding-left:10px;margin:0 0 12px!important;color:var(--kem)!important}
+#truyen{--day:460px}
+#c-ban{touch-action:none;cursor:grab}
+.the{position:absolute;z-index:1;left:0;top:0;min-height:44px;display:grid;place-items:center;will-change:transform}
+.the span{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 10px;background:#0c0d15d9;font:600 14px 'Noto Serif',serif;border-bottom:2px solid #f4eddd80}
+.the svg{width:13px;height:13px}
+.the.dong span{color:#a9a8b2;border-color:#f4eddd26}
+.the[aria-pressed=true] span{border-color:var(--do);color:var(--vang)}
+#pvp{--day:400px}
+.loai{display:flex;gap:22px;margin-bottom:6px}
+.loai button{min-height:44px;font:600 16px 'Noto Serif',serif;color:#aaa5a0;border-bottom:2px solid transparent;white-space:nowrap}
+.loai button[aria-selected=true]{color:var(--kem);border-color:var(--do)}
+.chieu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chieu div{display:grid;justify-items:center;align-content:start;gap:5px;font-size:13px;line-height:1.25;text-align:center}
+.chieu i{width:56px;height:56px;background:#1a1d2b url(chieu.png) calc(var(--i)*-56px) 0/616px 56px;border:1px solid #f4eddd80;border-radius:50%}
+.chieu .dong{color:#aaa5a0}.chieu .dong i{background:#0c0d1599;border-style:dashed;border-color:#f4eddd55;display:grid;place-items:center}
+#hang{display:flex;align-items:center;gap:10px;font-size:14px}
+#bao{position:fixed;z-index:9;left:50%;top:calc(var(--tren) + 74px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#0c0d15f2;border:1px solid var(--vang);padding:11px 20px;text-align:center}
+#tai{position:fixed;inset:0;display:grid;place-items:center;margin:0;background:var(--toi);z-index:10}
+@media (orientation:landscape){
+ :root{--le:34px}
+ #chinh{--day:210px}#truyen{--day:250px}#pvp{--day:210px}
+ #duoi{grid-template-columns:auto auto 1fr auto auto;column-gap:0;align-items:end}
+ #toi{margin-bottom:26px;margin-right:0}
+ #duoi>button:not(#toi):not(.chon){order:1;min-width:124px;font-size:18px;height:52px}
+ #duoi .cach{order:2}.chon{order:3;min-width:186px;padding-bottom:0}.chon b{font-size:31px}
+ .duoi{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:end}
+ .vao{width:auto;min-width:280px;margin:0}
+ .viec{grid-template-columns:repeat(4,max-content);justify-content:start;gap:0 26px}
+ #truyen .duoi p{margin-bottom:8px}#ke-tiep{margin-bottom:8px!important}
+ .chieu{grid-template-columns:repeat(4,96px)}.loai{gap:30px}
+ .duoi h2{font-size:24px}
+}
+@media (orientation:portrait){.cach{display:none}.chon{order:-1}#toi{order:-2}}
+@media (min-width:1000px) and (min-height:600px){:root{--le:56px}#ten{font-size:28px}.tl{top:26px}#duoi{bottom:34px}.duoi{bottom:34px}.chon{min-width:260px}.chon b{font-size:44px}.chon span{font-size:16px}#duoi>button:not(#toi):not(.chon){min-width:170px;font-size:23px;height:66px}.dau{left:36px;top:20px}.dau h1{font-size:26px}#bac,.tr{top:20px}.duoi h2{font-size:34px}.duoi p,.viec{font-size:16px}.vao{min-width:380px;min-height:66px;font-size:27px}#chinh,#truyen,#pvp{--day:320px}}
+@media (orientation:landscape) and (max-width:999px){.viec i{display:none}.viec{gap:0 20px}.vao{min-width:226px}#truyen .duoi{column-gap:20px}}
+@media (max-width:379px){:root{--le:17px}.viec{gap:0 8px}.viec li{gap:6px}.dau h1{font-size:18px}#bac{gap:8px}#bac b{font-size:15px}#dot{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.man{transition:none}}
+</style></head><body>
+<main id="chinh" class="man">
+ <canvas id="c-pho" role="img" aria-label="Con đường đá trước tông môn, người tu tiên đi qua trong nắng xiên"></canvas>
+ <h1 style="position:absolute;opacity:0;pointer-events:none">Màn chính</h1>
+ <div class="goc tl"><div id="ten" class="serif">Đạo hiệu<small class="ten-bac"></small></div><span id="noi-o"></span></div>
+ <div class="goc tr"><button class="icon" data-sau="Cài đặt" aria-label="Cài đặt" title="Cài đặt"><i style="--i:8"></i></button></div>
+ <div class="goc" id="duoi">
+  <button id="toi" data-sau="Nhân vật"><canvas id="mat" width="92" height="46" aria-hidden="true"></canvas><span><b>Kiếm tông</b><small>Phái của bạn</small></span></button>
+  <button class="ke" data-sau="Nhân vật">Nhân vật</button><button class="ke" data-sau="Công pháp">Công pháp</button><div class="cach"></div>
+  <button class="ke chon" id="n-truyen"><span id="p-truyen"></span><b>Cốt truyện</b></button><button class="ke chon" id="n-pvp"><span id="p-pvp"></span><b>Đấu PvP</b></button>
+ </div>
+</main>
+<main id="truyen" class="man" hidden>
+ <canvas id="c-ban" aria-label="Bản đồ thế giới, kéo để xem"></canvas><div id="nhan"></div>
+ <div class="goc dau"><button class="icon" data-ve aria-label="Về màn chính" title="Về màn chính"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cốt truyện</h1></div>
+ <div class="goc" id="bac"><b class="ten-bac"></b><button id="dot"></button></div>
+ <div class="goc duoi"><div id="noi-truyen"></div><button class="vao" id="vao"></button></div>
+</main>
+<main id="pvp" class="man" hidden>
+ <canvas id="c-dai" role="img" aria-label="Nhân vật của bạn và một đối thủ còn giấu mặt trên Sinh Tử Đài"></canvas>
+ <div class="goc dau"><button class="icon" data-ve aria-label="Về màn chính" title="Về màn chính"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Đấu PvP</h1></div>
+ <div class="goc duoi"><div id="noi-pvp"></div><button class="vao" id="tim"></button></div>
+</main>
+<div id="bao" role="status" hidden></div><p id="tai">Đang mở màn chính…</p>
+<script src="man.js"></script>
+</body></html>

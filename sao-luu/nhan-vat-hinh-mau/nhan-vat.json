@@ -1,0 +1,203 @@
+{
+ "thieu-nien": {
+  "khung": [
+   96,
+   128
+  ],
+  "chan": [
+   49,
+   120
+  ],
+  "quay": "phai",
+  "dong_tac": {
+   "dung": {
+    "file": "thieu-nien/dung.png",
+    "so_khung": 6,
+    "fps": 6,
+    "lap": true
+   },
+   "di": {
+    "file": "thieu-nien/di.png",
+    "so_khung": 8,
+    "fps": 10,
+    "lap": true
+   },
+   "phep": {
+    "file": "thieu-nien/phep.png",
+    "so_khung": 8,
+    "fps": 10,
+    "lap": false
+   }
+  }
+ },
+ "lao-gia": {
+  "khung": [
+   96,
+   128
+  ],
+  "chan": [
+   49,
+   120
+  ],
+  "quay": "phai",
+  "dong_tac": {
+   "dung": {
+    "file": "lao-gia/dung.png",
+    "so_khung": 6,
+    "fps": 6,
+    "lap": true,
+    "dau_duoc": [
+     [
+      70.4,
+      52
+     ],
+     [
+      70.4,
+      52
+     ],
+     [
+      70.4,
+      53
+     ],
+     [
+      70.4,
+      53
+     ],
+     [
+      70.4,
+      53
+     ],
+     [
+      70.4,
+      52
+     ]
+    ]
+   },
+   "di": {
+    "file": "lao-gia/di.png",
+    "so_khung": 8,
+    "fps": 10,
+    "lap": true,
+    "dau_duoc": [
+     [
+      70.4,
+      52
+     ],
+     [
+      70.4,
+      51
+     ],
+     [
+      70.4,
+      51
+     ],
+     [
+      70.4,
+      51
+     ],
+     [
+      70.4,
+      52
+     ],
+     [
+      70.4,
+      51
+     ],
+     [
+      70.4,
+      51
+     ],
+     [
+      70.4,
+      51
+     ]
+    ]
+   },
+   "phep": {
+    "file": "lao-gia/phep.png",
+    "so_khung": 8,
+    "fps": 10,
+    "lap": false,
+    "dau_duoc": [
+     [
+      70.4,
+      52
+     ],
+     [
+      72.5,
+      44.7
+     ],
+     [
+      74.6,
+      37.3
+     ],
+     [
+      76.4,
+      31
+     ],
+     [
+      76.4,
+      31
+     ],
+     [
+      76.4,
+      31
+     ],
+     [
+      75.2,
+      35.2
+     ],
+     [
+      72.2,
+      45.7
+     ]
+    ]
+   }
+  },
+  "lua": {
+   "file": "lao-gia/lua-duoc.png",
+   "khung": [
+    24,
+    36
+   ],
+   "goc": [
+    12,
+    32
+   ],
+   "so_khung": 8,
+   "fps": 12
+  }
+ },
+ "kiem-khach": {
+  "khung": [
+   176,
+   128
+  ],
+  "chan": [
+   89,
+   120
+  ],
+  "quay": "phai",
+  "dong_tac": {
+   "dung": {
+    "file": "kiem-khach/dung.png",
+    "so_khung": 6,
+    "fps": 6,
+    "lap": true
+   },
+   "di": {
+    "file": "kiem-khach/di.png",
+    "so_khung": 8,
+    "fps": 10,
+    "lap": true
+   },
+   "chem": {
+    "file": "kiem-khach/chem.png",
+    "so_khung": 8,
+    "fps": 14,
+    "lap": false,
+    "vet_kiem": "kiem-khach/chem-vet-kiem.png"
+   }
+  }
+ }
+}
