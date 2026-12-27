@@ -5,6 +5,9 @@
 //   b.goi(x, y, huong, lat)   b.thu(x, y)                    huong: xuong, ngang, len; lat: đang quay trái. Trả về false nếu chưa làm được
 //   b.buoc(dt, x, y, huong, lat, dangDi)                     gọi mỗi khung hình, sau khi tính xong chỗ đứng
 //   b.pha: 'dat' (dưới đất), 'goi', 'bay', 'thu'.  b.khoa: đang gọi hoặc vừa nhảy xuống, chưa cho đi.  b.cao: chân cách đất bao nhiêu điểm
+//   b.doiMuc(1) lên một mức, b.doiMuc(-1) xuống một mức       ba mức cao: 0 thấp, 1 vừa, 2 cao; b.mucMax: mức cao nhất được lên. Trả về false nếu không đổi được
+//   b.muc: mức đang chọn.  b.leo: đang ở đâu giữa các mức (0 đến 2, trôi êm), dùng để tính linh lực và nâng máy quay
+//   b.thu lúc đang ở cao thì vật bay tự hạ xuống trước rồi mới thu
 // Vẽ theo thứ tự, khi g đã dời về toạ độ map:
 //   b.veDat(g)                ngay sau nền, thay cho bóng người (khi b.pha khác 'dat')
 //   b.veNguoi(g, veThuong)    đúng lượt của người trong hàng trước sau; veThuong() vẽ người đi bộ như cũ, chỉ được gọi khi cần
@@ -16,6 +19,7 @@ async function taoPhiHanh(nguon) {
   const VAT = { kiem: { cao: 34, bong: .86, fps: 10, mau: LAM } };
   const tai = typeof nguon === 'function' ? nguon : async (vat, ten) => { const i = new Image(); i.src = `${nguon[vat]}${ten}.png`; await i.decode(); return await window.createImageBitmap?.(i).catch(() => null) || i; };
   const vai = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const MUC = [0, 56, 116]; // mỗi mức cao thêm bao nhiêu điểm so với lúc bay thấp
   const HINH = {};
   await Promise.all(HUONG.map(async h => { HINH[h] = await tai('kiem', `kiem-${h}`); }));
   // kiếm nằm ngang tách riêng để xoay; một bản trắng sáng để loá
@@ -156,8 +160,8 @@ async function taoPhiHanh(nguon) {
   };
 
   function moi() {
-    let hinh, CHO, x = 0, y = 0, h = 'xuong', lat = false, di = false, t = 0, tb = 0, H0 = [], goc = [0, 0], K, chuyen = 0;
-    const b = { pha: 'dat', khoa: false, cao: 0, toi: 0, kieu: 'kiem-1', KIEU: Object.keys(KIEU) };
+    let hinh, CHO, x = 0, y = 0, h = 'xuong', lat = false, di = false, t = 0, tb = 0, H0 = [], goc = [0, 0], K, chuyen = 0, choThu = false;
+    const b = { pha: 'dat', khoa: false, cao: 0, toi: 0, kieu: 'kiem-1', muc: 0, mucMax: 2, leo: 0, KIEU: Object.keys(KIEU) };
     const doanNay = () => b.pha === 'goi' ? K.goi : b.pha === 'thu' ? K.thu : null;
     const nho = (g, f) => { g.save(); f(g); g.restore(); };
     const tai_ = (g, X, Y, l = lat) => { g.translate(Math.round(X), Math.round(Y)); if (l) g.scale(-1, 1); };
@@ -167,27 +171,39 @@ async function taoPhiHanh(nguon) {
       if (loa > .02) nho(g, () => { g.globalAlpha = min(1, loa); g.drawImage(LOA_H[h], -CX, -CY - Math.round(cao) + 2); });
     };
     b.mac = (im, cho) => { hinh = im; CHO = cho; };
-    b.goi = (X, Y, hg, l) => { if (b.pha !== 'dat' || !hinh) return false; K = KIEU[b.kieu]; [x, y, h, lat, t, tb] = [X, Y, hg, l && hg === 'ngang', 0, 0]; goc = [X, Y, lat]; H0 = K.goi.hat(); b.pha = 'goi'; b.khoa = true; return true; };
-    b.thu = (X, Y) => { if (b.pha !== 'bay') return false; [x, y, t] = [X, Y, 0]; goc = [X, Y, lat]; H0 = K.thu.hat(); b.pha = 'thu'; b.khoa = true; return true; };
-    b.boNgang = () => { b.pha = 'dat'; b.khoa = false; b.cao = b.toi = 0; H0 = []; }; // bỏ ngay, không diễn: chuyển khu, bị đánh rơi
+    const them = () => { const i = min(1, Math.floor(b.leo)); return tron(MUC[i], MUC[i + 1], b.leo - i); };
+    b.doiMuc = d => { const m = min(b.mucMax, max(0, b.muc + d)); if (b.pha !== 'bay' || choThu || m === b.muc) return false; b.muc = m; return true; };
+    b.goi = (X, Y, hg, l) => { if (b.pha !== 'dat' || !hinh) return false; K = KIEU[b.kieu]; [x, y, h, lat, t, tb] = [X, Y, hg, l && hg === 'ngang', 0, 0]; b.muc = b.leo = 0; choThu = false; goc = [X, Y, lat]; H0 = K.goi.hat(); b.pha = 'goi'; b.khoa = true; return true; };
+    b.thu = (X, Y) => { if (b.pha !== 'bay') return false; if (b.leo > .02) { b.muc = 0; choThu = true; return true; } choThu = false; b.leo = 0; [x, y, t] = [X, Y, 0]; goc = [X, Y, lat]; H0 = K.thu.hat(); b.pha = 'thu'; b.khoa = true; return true; };
+    b.boNgang = () => { b.pha = 'dat'; b.khoa = false; b.cao = b.toi = b.muc = b.leo = 0; choThu = false; H0 = []; }; // bỏ ngay, không diễn: chuyển khu, bị đánh rơi
     b.buoc = (dt, X, Y, hg, l, dangDi) => {
       if (b.pha === 'dat') return; x = X; y = Y; di = dangDi; t += dt; tb += dt;
       if (b.pha !== 'goi') { if (hg !== h || l !== lat) chuyen = .12; h = hg; lat = l && hg === 'ngang'; } chuyen = max(0, chuyen - dt);
       const D = doanNay();
       if (D && t >= D.dai) { if (b.pha === 'goi') { b.pha = 'bay'; t = 0; } else { b.boNgang(); return; } } else if (D) b.khoa = t < (D.tha ?? D.dai);
-      if (b.pha === 'bay') b.khoa = false;
+      if (b.pha === 'bay') { // lên xuống giữa các mức: nhanh lúc đầu, êm dần; thu lúc ở cao thì hạ nhanh gấp rưỡi
+        b.khoa = false; const c = b.muc - b.leo, v = (choThu ? 2.6 : 1.7) * min(1, .16 + Math.abs(c) * 1.8) * dt;
+        b.leo = Math.abs(c) <= v ? b.muc : b.leo + Math.sign(c) * v;
+        if (choThu && b.leo <= .02) b.thu(x, y);
+      }
       b.toi = doanNay()?.toi?.(t) || (b.pha === 'bay' ? (K.goi.toi?.(K.goi.dai) || 0) * (1 - doan(t, 0, .35)) : 0);
-      b.cao = b.pha === 'bay' ? tron(22, VAT[K.vat].cao + 2 * sin(tb * 3.2), muot(doan(t, .12, .45))) - nay(t) : doanNay()?.nguoi(t)?.[2] || 0;
+      b.cao = b.pha === 'bay' ? tron(22, VAT[K.vat].cao + 2 * sin(tb * 3.2), muot(doan(t, .12, .45))) - nay(t) + them() : doanNay()?.nguoi(t)?.[2] || 0;
     };
     b.rung = () => { const r = doanNay()?.rung?.(t) || 0; return r > .3 ? [Math.round(sin(t * 95) * r), Math.round(cos(t * 80) * r * .8)] : [0, 0]; };
     b.veDat = g => {
-      if (b.pha === 'dat') return; const k = b.pha === 'bay' ? VAT[K.vat].bong : 1 - b.cao / 160;
-      nho(g, () => { g.fillStyle = 'rgba(20,24,34,.3)'; for (const q of [30, 21]) { g.beginPath(); g.ellipse(Math.round(x), Math.round(y), q * k, q * k * .3, 0, 0, TAU); g.fill(); } });
+      if (b.pha === 'dat') return; const k = b.pha === 'bay' ? VAT[K.vat].bong * (1 - .2 * b.leo) : 1 - b.cao / 160;
+      nho(g, () => { g.fillStyle = `rgba(20,24,34,${(.3 + .07 * b.leo).toFixed(2)})`; for (const q of [30, 21]) { g.beginPath(); g.ellipse(Math.round(x), Math.round(y), q * k, q * k * .3, 0, 0, TAU); g.fill(); } });
       const D = doanNay(); if (D) nho(g, () => { tai_(g, ...goc); D.ve('dat', g, t, b); }); nho(g, () => { tai_(g, ...goc); hat(g, H0, b.pha === 'bay' ? t + K.goi.dai : t, false); });
+    };
+    const may = g => { // mây mỏng trôi dưới chân khi bay cao
+      const d = min(1, max(0, b.leo - 1)) * .5; if (d <= 0) return;
+      g.fillStyle = `rgba(240,246,250,${d.toFixed(3)})`;
+      for (let i = 0; i < 5; i++) { const w = [150, 118, 170, 104, 136][i], X = x + 300 - ((tb * [62, 84, 50, 96, 72][i] + i * 131) % 600), Y = y - b.cao * [.2, .42, .56, .3, .1][i], m = min(1, (300 - Math.abs(X - x)) / 90); g.globalAlpha = m; g.beginPath(); for (let j = 0; j < 5; j++) { const r = w * [.16, .24, .28, .22, .15][j]; g.moveTo(X + w * (j - 2) * .2 + r, Y); g.ellipse(X + w * (j - 2) * .2, Y + [2, -2, -4, -1, 2][j], r, r * .42, 0, 0, TAU); } g.fill(); }
+      g.globalAlpha = 1;
     };
     b.veNguoi = (g, veThuong) => {
       if (b.pha === 'dat') { veThuong(); return; }
-      if (b.pha === 'bay') { nho(g, () => { tai_(g, x, y); b.vatHuong(g, b.cao, max(0, .7 - t * 2)); }); if (t < .2) veDang(g, 'dap', min(2, Math.floor(t * 14)), b.cao, h, lat); else veDang(g, 'bay', Math.floor(tb * 8) % 8, b.cao, h, lat); return; }
+      if (b.pha === 'bay') { nho(g, may); nho(g, () => { tai_(g, x, y); b.vatHuong(g, b.cao, max(0, .7 - t * 2)); }); if (t < .2) veDang(g, 'dap', min(2, Math.floor(t * 14)), b.cao, h, lat); else veDang(g, 'bay', Math.floor(tb * 8) % 8, b.cao, h, lat); return; }
       const D = doanNay(), [dang, i, cao, hg = h, l] = D.nguoi(t) || [];
       nho(g, () => { tai_(g, x, y); D.ve('sau', g, t, b); g.globalCompositeOperation = 'lighter'; D.ve('sangSau', g, t, b); });
       if (!dang || (di && !b.khoa)) veThuong(); else veDang(g, dang, i, cao, hg, hg === 'ngang' ? lat !== !!l : false);
