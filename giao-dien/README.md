@@ -6,7 +6,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | --- | --- | --- |
 | Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
-| Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12, sửa theo ý Khang: nét mặt là hình đứng yên, chờ xem lại |
+| Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12: nét mặt là hình đứng yên, đã duyệt |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
 | Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 1, chờ duyệt |
 | Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |

@@ -34,7 +34,23 @@ Khang đã nói (27/12 17:20): định làm chơi online; hỏi có nên thêm b
 
 **Xếp hạng:** theo điểm thắng thua Luận Kiếm, và theo cảnh giới hoặc tầng tháp của Lịch Luyện. Không xếp theo lực chiến, vì PvP đã chốt hai bên bằng máu, bằng sát thương.
 
-**Thứ tự:** (1) đồng hành, chưa cần mạng; (2) tài khoản và lưu trên máy chủ, bạn bè, xếp hạng; (3) đấu 1v1 qua mạng; (4) nhiều người cùng đi trên một map, xét sau. Từ bước 2 phải thuê máy chủ, có phí và phải giữ dữ liệu người chơi.
+**Khang chốt 27/12 17:38:** online làm cả hai kiểu, đấu 1v1 qua mạng và nhiều người cùng đi trên map; NPC làm trước trợ chiến.
+
+**Thứ tự (đề xuất):** (1) đồng hành, chưa cần mạng; (2) tài khoản và lưu trên máy chủ, bạn bè, xếp hạng; (3) đấu 1v1 qua mạng; (4) nhiều người cùng đi trên một map. Từ bước 2 phải thuê máy chủ, có phí và phải giữ dữ liệu người chơi.
+
+## Đồng hành, bổ sung từ game khác
+
+Khang nói màn Đồng hành "tạm", cần tham khảo thêm (27/12 17:38). **Chưa duyệt**, chọn ý nào làm ý đó:
+
+| Ý | Học từ |
+|---|---|
+| **Nỗi lòng riêng:** mỗi người có một chuyện khó; giúp xong thì nhảy hẳn lên một mức, tặng quà không thay được | [Where Winds Meet](https://allthings.how/where-winds-meet-and-ai-how-the-mmos-chatbot-npcs-work/): giải được chuyện riêng thì từ người lạ thành bạn cũ |
+| **Dấu hỏi trên đầu:** lâu lâu họ cần giúp, hiện dấu trên map, giúp thì được nhiều tình nghĩa | [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_16.html): thiên kiêu hiện dấu hỏi |
+| **Luận đạo, tỉ thí:** nói chuyện đạo pháp hoặc đấu thử để được cảm ngộ, không chỉ tặng quà | [Quỷ Cốc Bát Hoang](https://www.gamersky.com/handbook/202103/1366489.shtml) |
+| **Dò sở thích:** người khác kể họ thích, ghét gì; có ngày sinh nhật, tặng đúng ngày được nhiều hơn | [Stardew Valley](https://stardewvalleywiki.com/Friendship) |
+| **Quà đáp lễ:** thân rồi thì mỗi tuần gửi lại nguyên liệu | [Where Winds Meet](https://widgets.sportskeeda.com/esports/where-winds-meet-friendship-system-guide) |
+
+Không lấy: tình nghĩa tự tụt khi lâu không nói chuyện (Stardew có), vì dễ thành gánh nặng mỗi ngày. Các nguồn mới đọc qua bản tóm tắt tìm kiếm, chưa đọc trọn trang.
 
 ## Map đông NPC như thế giới mở
 

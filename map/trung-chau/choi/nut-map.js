@@ -37,7 +37,7 @@ window.NutMap = (() => {
   $('#theo').onclick = () => { if (tuDi) return dung(); tuDi = true; duong = tim(); if (!duong.length || dai(duong) < 12) { tuDi = false; duong = []; } theoDoi(); };
   $('#mini').onclick = () => document.getElementById('toan').click();
   $('#m-viec').onclick = () => bao('Màn Nhiệm vụ đã có bản thử riêng, sẽ ghép vào sau'); $('#m-tui').onclick = () => bao('Màn Túi đồ sẽ làm sau'); $('#m-nguoi').onclick = () => bao('Bảng nhân vật sẽ làm sau');
-  $('#noi-chuyen').onclick = () => bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
+  $('#noi-chuyen').onclick = () => gan.dan ? DanCu.noi(gan) : bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
   const uong = () => { if (hoi > 0 || !thuoc) return; if (mau.v >= 100) return bao('Máu đang đầy'); thuoc--; mau.v = Math.min(100, mau.v + 22); hoi = 6; bao('Uống thuốc trị thương, hồi máu'); }; $('#n-thuoc').onclick = uong;
   const thu = document.getElementById('nut'), moThu = v => { thu.hidden = !v; $('#mo-thu').setAttribute('aria-expanded', v); }; $('#mo-thu').onclick = () => moThu(thu.hidden); moThu(false);
   addEventListener('keydown', e => { if (e.repeat) return; if (e.code === 'Digit1') uong(); else if (e.code === 'KeyT' && gan) $('#noi-chuyen').click(); else if (e.code === 'KeyL') $('#m-viec').click(); });
@@ -46,7 +46,7 @@ window.NutMap = (() => {
     const dt = Math.min(.1, Math.max(0, tg - tgCu)); tgCu = tg; if (!S) return; if (hoi > 0) { hoi = Math.max(0, hoi - dt); $('#n-thuoc .cho').style.setProperty('--p', hoi / 6 * 360 + 'deg'); }
     $('#n-thuoc em').textContent !== '' + thuoc && ($('#n-thuoc em').textContent = thuoc); $('.thanh.mau i').style.setProperty('--p', Math.round(mau.v) + '%'); $('.thanh.linh i').style.setProperty('--p', Math.round(window.Chieu?.n?.linh ?? 100) + '%'); const b = Buoi.buoi().ten + ', ' + Buoi.canh(), p = $('#bang-nut span'); if (p.textContent !== b) p.textContent = b; theoDoi();
     if (tuDi && window.Chieu?.n?.yen < .2) { dung(); bao('Có quái đánh, dừng tự đi'); } // yen: số giây từ lần trúng đòn gần nhất
-    const q = toan || tuDi ? null : (S.nguoiDung || []).filter(q => !q[4]).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.4), q]).sort((a, b) => a[0] - b[0])[0], g = q?.[0] < 120 ? q[1] : null, n = $('#noi-chuyen'); if (g !== gan) { gan = g; n.hidden = !g; if (g) n.lastElementChild.textContent = g[1]; }
+    const q = toan || tuDi ? null : (S.nguoiDung || []).filter(q => !q[4]).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.4), q]).sort((a, b) => a[0] - b[0])[0], g = q?.[0] < 120 ? q[1] : !toan && !tuDi && window.DanCu?.gan() || null, n = $('#noi-chuyen'); if (g !== gan) { gan = g; n.hidden = !g; if (g) n.lastElementChild.textContent = g[1]; }
     if (gan) { const px = (gan[2] - may.x) * may.z / VW * ngang.w, Y = y => (y - may.y) * may.z / VH * ngang.h, r = n.offsetWidth / 2, dau = Y(gan[3] - 116), duoi = dau < 100; n.style.left = (duoi ? px : Math.max($('#goc-trai').offsetWidth + 22 + r, px)) + 'px'; n.style.top = (duoi ? Y(Math.max(gan[3], ng.y) + 16) + n.offsetHeight : dau) + 'px'; }
     const d = dich(); mini?.ve({ x: ng.x, y: ng.y, goc: { ngang: ng.lat ? Math.PI : 0, len: -Math.PI / 2, xuong: Math.PI / 2 }[ng.h], nguoi: (S.nguoiDung || []).map(q => [q[1], q[2], q[3]]), cong: S.loiRa.map(q => [q[3], q[0], q[1]]), dich: d && [d.x, d.y], duong, t: tg });
   }
