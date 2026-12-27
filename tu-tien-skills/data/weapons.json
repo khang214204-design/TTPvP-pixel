@@ -1,0 +1,152 @@
+[
+  {
+    "id": "sword",
+    "name": "Kiếm (Trường Kiếm / Phi Kiếm)",
+    "shortName": "Kiếm",
+    "style": "Nhanh, chuẩn, biến hóa linh hoạt cả cận chiến lẫn ngự kiếm tầm xa.",
+    "resource": { "id": "kiem_y", "name": "Kiếm Ý", "max": 10 },
+    "rigWeapon": "sword",
+    "defaultPalette": "thanh_nguyen",
+    "tierSkillIds": [
+      "wpn_sword_b1_thanh_phong_tam_thuc",
+      "wpn_sword_b2_ngu_kiem_phi_thu",
+      "wpn_sword_b3_kiem_khi_hoa_long",
+      "wpn_sword_b4_van_kiem_quy_tong"
+    ]
+  },
+  {
+    "id": "blade",
+    "name": "Đao (Trọng Đao / Huyết Đao)",
+    "shortName": "Đao",
+    "style": "Chém vòng rộng đầy bá khí, gây chảy máu và càng ít máu càng cuồng bạo.",
+    "resource": { "id": "dao_the", "name": "Đao Thế", "max": 10 },
+    "rigWeapon": "greatsword",
+    "defaultPalette": "huyet_ma",
+    "tierSkillIds": [
+      "wpn_blade_b1_pha_phong_tram",
+      "wpn_blade_b2_huyet_nguyet_lien_tram",
+      "wpn_blade_b3_liet_dia_ba_dao",
+      "wpn_blade_b4_khai_thien_tich_dia"
+    ]
+  },
+  {
+    "id": "spear",
+    "name": "Thương / Kích",
+    "shortName": "Thương",
+    "style": "Tầm cận chiến xa nhất, đâm xuyên nhiều mục tiêu và áp sát phá trận.",
+    "resource": { "id": "thuong_mang", "name": "Thương Mang", "max": 10 },
+    "rigWeapon": "spear",
+    "defaultPalette": "tu_tieu_loi",
+    "tierSkillIds": [
+      "wpn_spear_b1_hoi_ma_thuong",
+      "wpn_spear_b2_toan_phong_tao_diep",
+      "wpn_spear_b3_du_long_xuat_hai",
+      "wpn_spear_b4_ba_vuong_pha_quan"
+    ]
+  },
+  {
+    "id": "fist",
+    "name": "Quyền / Chưởng",
+    "shortName": "Quyền",
+    "style": "Cận chiến dồn sát thương cực nhanh, phá khiên và khống chế áp chế.",
+    "resource": { "id": "cuong_kinh", "name": "Cương Kình", "max": 100 },
+    "rigWeapon": null,
+    "defaultPalette": "tam_muoi_hoa",
+    "tierSkillIds": [
+      "wpn_fist_b1_thong_boi_quyen",
+      "wpn_fist_b2_bat_cuc_bang_son",
+      "wpn_fist_b3_thien_canh_chan_dia",
+      "wpn_fist_b4_dai_hoang_tu_thien"
+    ]
+  },
+  {
+    "id": "claw",
+    "name": "Chỉ / Trảo / Đoản Đao",
+    "shortName": "Trảo",
+    "style": "Sát thủ đơn mục tiêu, bạo kích liên hoàn, đốt Linh Lực và chồng độc huyết.",
+    "resource": { "id": "am_an", "name": "Ám Ấn", "max": 6 },
+    "rigWeapon": "claw",
+    "defaultPalette": "u_minh",
+    "tierSkillIds": [
+      "wpn_claw_b1_linh_te_nhat_chi",
+      "wpn_claw_b2_toai_hon_lien_trao",
+      "wpn_claw_b3_doat_menh_tan_anh",
+      "wpn_claw_b4_nhat_chi_pha_thuong_khung"
+    ]
+  },
+  {
+    "id": "bow",
+    "name": "Cung / Nỏ Linh Lực",
+    "shortName": "Cung",
+    "style": "Tầm bắn cực xa, tụ lực bắn tỉa chí mạng và mưa tên thả diều.",
+    "resource": { "id": "ung_nhan", "name": "Ưng Nhãn", "max": 5 },
+    "rigWeapon": "bow",
+    "defaultPalette": "han_bang",
+    "tierSkillIds": [
+      "wpn_bow_b1_xuyen_van_tien",
+      "wpn_bow_b2_lien_chau_tam_tien",
+      "wpn_bow_b3_luu_tinh_vu",
+      "wpn_bow_b4_hau_nghe_xa_nhat"
+    ]
+  },
+  {
+    "id": "staff",
+    "name": "Pháp Trượng / Phất Trần",
+    "shortName": "Pháp Trượng",
+    "style": "Chuyên phép Ngũ Hành tầm xa, gọi dị tượng thời tiết và khuếch tán nguyên tố.",
+    "resource": { "id": "linh_van", "name": "Linh Vận", "max": 8 },
+    "rigWeapon": "spear",
+    "defaultPalette": "tam_muoi_hoa",
+    "tierSkillIds": [
+      "wpn_staff_b1_ngu_hanh_linh_cau",
+      "wpn_staff_b2_tu_tuong_toan_qua",
+      "wpn_staff_b3_ho_phong_hoan_vu",
+      "wpn_staff_b4_thien_dia_dong_luc"
+    ]
+  },
+  {
+    "id": "instrument",
+    "name": "Cổ Cầm / Tiêu / Phiến",
+    "shortName": "Cầm / Phiến",
+    "style": "Sóng âm xuyên vật cản, buff đồng đội, mê hoặc và đánh trực diện Thần Thức.",
+    "resource": { "id": "am_van", "name": "Âm Vận", "max": 5 },
+    "rigWeapon": "handle",
+    "defaultPalette": "thanh_lien_hoa",
+    "tierSkillIds": [
+      "wpn_inst_b1_thanh_phong_phien_nhan",
+      "wpn_inst_b2_pha_tran_khuc",
+      "wpn_inst_b3_huyen_hai_trieu_sinh",
+      "wpn_inst_b4_quang_lang_tuyet_huong"
+    ]
+  },
+  {
+    "id": "talisman",
+    "name": "Phù Bút / Trận Bàn",
+    "shortName": "Phù / Trận",
+    "style": "Vẽ bùa đặt bẫy, dựng tường linh quang, giam cầm và phong ấn không gian.",
+    "resource": { "id": "tran_van", "name": "Trận Văn", "max": 4 },
+    "rigWeapon": "handle",
+    "defaultPalette": "thai_cuc",
+    "tierSkillIds": [
+      "wpn_tali_b1_hoa_loi_phu_tien",
+      "wpn_tali_b2_kim_quang_ho_tran",
+      "wpn_tali_b3_cuu_cung_khon_long",
+      "wpn_tali_b4_chu_thien_phong_than"
+    ]
+  },
+  {
+    "id": "vessel",
+    "name": "Phiên / Đỉnh / Chung",
+    "shortName": "Pháp Bảo Trọng",
+    "style": "Pháp bảo trọng hình chuyên hút, trấn áp, triệu hồi vong hồn và phòng ngự tuyệt đối.",
+    "resource": { "id": "phap_an", "name": "Pháp Ấn", "max": 6 },
+    "rigWeapon": "hammer",
+    "defaultPalette": "phat_quang",
+    "tierSkillIds": [
+      "wpn_ves_b1_tran_hon_chung_minh",
+      "wpn_ves_b2_luyen_yeu_dinh_hap",
+      "wpn_ves_b3_van_hon_phien_trieu",
+      "wpn_ves_b4_hon_don_chung_tran_thien"
+    ]
+  }
+]

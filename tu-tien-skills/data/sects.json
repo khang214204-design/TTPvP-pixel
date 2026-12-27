@@ -1,0 +1,250 @@
+[
+  {
+    "id": "thai_huyen_kiem_tong",
+    "name": "Thái Huyền Kiếm Tông",
+    "shortName": "Kiếm Tông",
+    "archetype": "Kiếm Tu — DPS tốc độ cao, bạo kích, phi kiếm truy đuổi",
+    "primaryElements": ["kim", "phong", "loi"],
+    "weapons": ["sword"],
+    "resource": {
+      "id": "kiem_y",
+      "name": "Kiếm Ý",
+      "max": 10,
+      "desc": "Tích tầng từ kiếm chiêu cơ bản; tiêu hao để phóng Kiếm Ảnh Phân Quang và mở khóa Vạn Kiếm Quy Tông."
+    },
+    "mindLaw": {
+      "name": "Thanh Nguyên Kiếm Quyết",
+      "desc": "Tăng tốc độ xuất kiếm, xuyên giáp và giúp mỗi nhát chém mang theo kiếm khí ngọc bích.",
+      "affixes": [
+        "+15% tốc độ ra chiêu & +12% xuyên giáp với mọi chiêu Kiếm",
+        "Đủ 5 tầng Kiếm Ý giúp đòn kế tiếp chắc chắn chí mạng"
+      ]
+    },
+    "defaultPalette": "thanh_nguyen",
+    "slotSkillIds": {
+      "lmb": "sect_kiem_thanh_nguyen_kiem_khi",
+      "rmb": "sect_kiem_kiem_anh_phan_quang",
+      "movement": "sect_kiem_ngu_kiem_don",
+      "ultimate": "sect_kiem_van_kiem_quy_tong",
+      "artifact": "sect_kiem_thanh_truc_kiem_hap",
+      "secret": "sect_kiem_hien_te_kiem_tam"
+    }
+  },
+  {
+    "id": "cuu_tieu_phap_cac",
+    "name": "Cửu Tiêu Pháp Các",
+    "shortName": "Pháp Các",
+    "archetype": "Pháp Tu — Khống chế tầm xa, phản ứng Ngũ Hành & Thiên Lôi",
+    "primaryElements": ["loi", "hoa", "bang"],
+    "weapons": ["staff"],
+    "resource": {
+      "id": "linh_an",
+      "name": "Linh Ấn Ngũ Hành",
+      "max": 5,
+      "desc": "Tích tối đa 5 Linh Ấn khi thi triển pháp thuật; kích nổ tạo chuỗi phản ứng nguyên tố."
+    },
+    "mindLaw": {
+      "name": "Thái Cực Huyền Thanh Đạo",
+      "desc": "Vận chuyển Ngũ Hành tương sinh hồi Linh Lực liên tục và khuếch đại uy lực Thần Lôi.",
+      "affixes": [
+        "Kích hoạt Ngũ Hành Tương Sinh hồi thêm +25% Linh Lực",
+        "Sát thương Phản Ứng Nguyên Tố tăng thêm +20%"
+      ]
+    },
+    "defaultPalette": "tu_tieu_loi",
+    "slotSkillIds": {
+      "lmb": "sect_phap_linh_dan_ngu_hanh",
+      "rmb": "sect_phap_ngu_hanh_bao_pha",
+      "movement": "sect_phap_loi_quang_thiem",
+      "ultimate": "sect_phap_than_kiem_ngu_loi",
+      "artifact": "sect_phap_ngu_hanh_luan",
+      "secret": "sect_phap_dan_loi_nhap_the"
+    }
+  },
+  {
+    "id": "co_than_the_dien",
+    "name": "Cổ Thần Thể Điện",
+    "shortName": "Thể Điện",
+    "archetype": "Thể Tu / Bá Võ — Cận chiến siêu chống chịu, phá giáp, chấn địa",
+    "primaryElements": ["tho", "hoa", "kim"],
+    "weapons": ["fist", "blade", "spear"],
+    "resource": {
+      "id": "chien_y",
+      "name": "Khí Huyết / Chiến Ý",
+      "max": 100,
+      "desc": "Mỗi đòn cận chiến hoặc chịu đòn đều tăng Chiến Ý, mở khóa Chấn Nhạc và Pháp Thiên Tượng Địa."
+    },
+    "mindLaw": {
+      "name": "Cửu Chuyển Huyền Công",
+      "desc": "Tôi luyện nhục thân như thần thiết — HP tối đa càng cao, sức công phá càng khủng khiếp.",
+      "affixes": [
+        "Mỗi 1000 HP tối đa cộng thêm +8% sát thương cận chiến",
+        "Hồi 3% Khiên Khí Huyết sau mỗi đòn LMB trúng đích"
+      ]
+    },
+    "defaultPalette": "tam_muoi_hoa",
+    "slotSkillIds": {
+      "lmb": "sect_the_ba_vuong_khai_son",
+      "rmb": "sect_the_chan_nhac_bang_son",
+      "movement": "sect_the_long_tuong_bon_tap",
+      "ultimate": "sect_the_phap_thien_tuong_dia",
+      "artifact": "sect_the_huyen_trong_xich",
+      "secret": "sect_the_nhien_huyet_ba_the"
+    }
+  },
+  {
+    "id": "u_minh_huyet_ma_giao",
+    "name": "U Minh Huyết Ma Giáo",
+    "shortName": "Huyết Ma",
+    "archetype": "Ma Tu / Quỷ Tu — Hút máu, nguyền rủa, triệu hồi vong hồn",
+    "primaryElements": ["am_huyet", "hoa"],
+    "weapons": ["claw", "blade", "vessel"],
+    "resource": {
+      "id": "oan_hon",
+      "name": "Sát Khí / Oán Hồn",
+      "max": 12,
+      "desc": "Thu thập tối đa 12 Oán Hồn từ đòn hút huyết để nuôi Vạn Quỷ Phệ Tâm và Huyết Hải Tu La."
+    },
+    "mindLaw": {
+      "name": "Huyết Hải Ma Kinh",
+      "desc": "Chuyển hóa sát thương gây ra thành Huyết Khiên và tăng mạnh uy lực khi HP thấp.",
+      "affixes": [
+        "12% sát thương Ám/Huyết chuyển hóa trực tiếp thành hồi HP",
+        "Khi HP dưới 50%, sát thương toàn chiêu tăng +25%"
+      ]
+    },
+    "defaultPalette": "huyet_ma",
+    "slotSkillIds": {
+      "lmb": "sect_ma_huyet_sat_trao",
+      "rmb": "sect_ma_van_quy_phe_tam",
+      "movement": "sect_ma_huyet_anh_don",
+      "ultimate": "sect_ma_huyet_hai_tu_la",
+      "artifact": "sect_ma_van_hon_phien",
+      "secret": "sect_ma_thien_ma_giai_the"
+    }
+  },
+  {
+    "id": "van_duoc_doc_coc",
+    "name": "Vạn Dược Độc Cốc",
+    "shortName": "Độc Cốc",
+    "archetype": "Đan Tu / Độc Tu — DoT tích tầng độc cổ, hồi phục & đan đỉnh",
+    "primaryElements": ["moc", "hoa"],
+    "weapons": ["vessel", "staff"],
+    "resource": {
+      "id": "doc_co",
+      "name": "Độc Cổ / Dược Khí",
+      "max": 10,
+      "desc": "Tích tụ Dược Khí và Độc Cổ để kích nổ Bách Độc Bạo Phát hoặc luyện đan cứu thương."
+    },
+    "mindLaw": {
+      "name": "Trường Xuân Ngũ Độc Kinh",
+      "desc": "Kháng độc tuyệt đối, tăng thọ nguyên và kéo dài thời gian sát thương độc theo thời gian.",
+      "affixes": [
+        "Kéo dài +50% thời gian hiệu ứng Trúng Độc trên mục tiêu",
+        "Mỗi tầng Độc Cổ trên địch giảm 5% công kích của chúng"
+      ]
+    },
+    "defaultPalette": "van_doc",
+    "slotSkillIds": {
+      "lmb": "sect_doc_thanh_dang_tien",
+      "rmb": "sect_doc_bach_doc_bao_phat",
+      "movement": "sect_doc_hoa_diep_tan_huong",
+      "ultimate": "sect_doc_van_doc_phe_thien",
+      "artifact": "sect_doc_than_nong_duoc_dinh",
+      "secret": "sect_doc_dan_doc_cong_tam"
+    }
+  },
+  {
+    "id": "thien_co_tran_cac",
+    "name": "Thiên Cơ Trận Các",
+    "shortName": "Trận Các",
+    "archetype": "Trận Tu / Phù Tu — Kiểm soát chiến trường, đặt trận nhãn, khóa thời không",
+    "primaryElements": ["quang_phat", "kim", "loi"],
+    "weapons": ["talisman"],
+    "resource": {
+      "id": "tran_nhan",
+      "name": "Phù Lực / Trận Nhãn",
+      "max": 4,
+      "desc": "Triển khai tối đa 4 Trận Nhãn; càng nhiều Trận Nhãn, Chu Thiên Đại Trận càng bá đạo."
+    },
+    "mindLaw": {
+      "name": "Đại Diễn Thần Quyết",
+      "desc": "Khai mở Thần Thức cực hạn giúp điều phối đa trận pháp và giảm mạnh hồi chiêu Phù Lục.",
+      "affixes": [
+        "Giảm 15% hồi chiêu mọi kỹ năng Phù & Trận Pháp",
+        "Khi có từ 2 Trận Nhãn trở lên, đòn đánh kèm thêm tia linh quang phụ"
+      ]
+    },
+    "defaultPalette": "thai_cuc",
+    "slotSkillIds": {
+      "lmb": "sect_tran_phong_linh_phu",
+      "rmb": "sect_tran_bat_quai_toa_linh",
+      "movement": "sect_tran_di_hinh_hoan_vi",
+      "ultimate": "sect_tran_chu_thien_tinh_dau",
+      "artifact": "sect_tran_thien_co_tran_ban",
+      "secret": "sect_tran_ngu_phu_bao_pha"
+    }
+  },
+  {
+    "id": "dai_loi_am_co_tu",
+    "name": "Đại Lôi Âm Cổ Tự",
+    "shortName": "Cổ Tự",
+    "archetype": "Phật Tu / Thánh Quang — Khiên hộ thể cực dày, thanh tẩy & khắc Ma",
+    "primaryElements": ["quang_phat", "kim"],
+    "weapons": ["fist", "vessel"],
+    "resource": {
+      "id": "phat_quang",
+      "name": "Phật Quang / Công Đức",
+      "max": 100,
+      "desc": "Tích tụ Phật Quang từ chưởng pháp và hộ thể để giáng Như Lai Thần Chưởng."
+    },
+    "mindLaw": {
+      "name": "Đại Phạm Bát Nhã Kim Cang Kinh",
+      "desc": "Kim Cang bất hoại giảm sát thương chí mạng nhận vào và khắc chế tuyệt đối Ma/Quỷ.",
+      "affixes": [
+        "+30% sát thương Quang/Phật lên mục tiêu mang ấn Ám/Huyết",
+        "Mọi kỹ năng tạo Khiên được tăng thêm +25% giá trị hấp thụ"
+      ]
+    },
+    "defaultPalette": "phat_quang",
+    "slotSkillIds": {
+      "lmb": "sect_phat_kim_cang_chuong",
+      "rmb": "sect_phat_su_tu_hong",
+      "movement": "sect_phat_bach_lien_bo",
+      "ultimate": "sect_phat_nhu_lai_than_chuong",
+      "artifact": "sect_phat_tu_kim_bat",
+      "secret": "sect_phat_xa_loi_niet_ban"
+    }
+  },
+  {
+    "id": "tien_am_van_yeu_dien",
+    "name": "Tiên Âm Vạn Yêu Điện",
+    "shortName": "Tiên Âm",
+    "archetype": "Âm Luật / Huyễn & Yêu Tu — Cấu rỉa sóng âm, mê hoặc & biến thân Yêu Thần",
+    "primaryElements": ["phong", "thuy"],
+    "weapons": ["instrument", "claw"],
+    "resource": {
+      "id": "am_luat",
+      "name": "Âm Luật / Yêu Lực",
+      "max": 5,
+      "desc": "Tích đủ 5 nốt Ngũ Âm (Cung–Thương–Giác–Chủy–Vũ) để kích hoạt Tứ Hải Triều Âm."
+    },
+    "mindLaw": {
+      "name": "Thái Âm Huyễn Hải Tổ Yêu Quyết",
+      "desc": "Hòa âm luật cùng huyết mạch thượng cổ, tăng mạnh tỷ lệ Mê Hoặc và tốc độ di chuyển.",
+      "affixes": [
+        "Mỗi nốt Âm Luật tích lũy cộng +4% tốc độ ra chiêu",
+        "Địch bị Mê Hoặc hoặc Hỗn Loạn chịu thêm +20% sát thương"
+      ]
+    },
+    "defaultPalette": "thanh_lien_hoa",
+    "slotSkillIds": {
+      "lmb": "sect_am_phuong_cau_hoang",
+      "rmb": "sect_am_thap_dien_mai_phuc",
+      "movement": "sect_am_lang_ba_huyen_bo",
+      "ultimate": "sect_am_tu_hai_trieu_am",
+      "artifact": "sect_am_phuc_hi_co_cam",
+      "secret": "sect_am_doan_huyen_tuyet_khuc"
+    }
+  }
+]

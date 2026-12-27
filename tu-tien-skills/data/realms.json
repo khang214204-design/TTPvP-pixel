@@ -1,0 +1,196 @@
+[
+  {
+    "id": "pham_nhan",
+    "order": 0,
+    "name": "Phàm Nhân",
+    "shortName": "Phàm Nhân",
+    "english": "Mortal",
+    "maxTier": 1,
+    "statMult": 1.0,
+    "hpBase": 420,
+    "qiBase": 100,
+    "unlocks": [
+      "Quyền cước & binh khí phàm tục",
+      "Chưa khai mở Đan Điền, chủ yếu dùng Thể Lực",
+      "Mở khóa chiêu thức Phàm Phẩm cơ bản"
+    ],
+    "breakthroughVfx": {
+      "fxId": "melee/sword-slash",
+      "paletteId": "thai_cuc"
+    }
+  },
+  {
+    "id": "luyen_khi",
+    "order": 1,
+    "name": "Luyện Khí",
+    "shortName": "Luyện Khí",
+    "english": "Qi Condensation",
+    "maxTier": 2,
+    "statMult": 1.5,
+    "hpBase": 780,
+    "qiBase": 240,
+    "unlocks": [
+      "Khai mở Đan Điền — sở hữu Linh Lực",
+      "Học Ô 1 Võ Kỹ / Linh Kỹ & Tâm Pháp nhập môn",
+      "Khinh công sơ cấp, Phù Lục hạ phẩm & Ngự Vật tầm gần"
+    ],
+    "breakthroughVfx": {
+      "fxId": "holy/heal",
+      "chain": [
+        { "fx": "holy/heal", "t": 0.0, "until": 1.9 },
+        { "fx": "arcane/mana-burst", "t": 0.35, "until": 1.8 }
+      ],
+      "paletteId": "thanh_nguyen"
+    }
+  },
+  {
+    "id": "truc_co",
+    "order": 2,
+    "name": "Trúc Cơ",
+    "shortName": "Trúc Cơ",
+    "english": "Foundation Establishment",
+    "maxTier": 3,
+    "statMult": 2.4,
+    "hpBase": 1450,
+    "qiBase": 480,
+    "unlocks": [
+      "Hóa khí thành dịch — mở Ô 2 Tuyệt Kỹ",
+      "Ngự Kiếm Phi Hành & Độn Thuật thực chiến",
+      "Hộ Thể Linh Quang, Pháp Khí trung phẩm & Bí Pháp cấp 1"
+    ],
+    "breakthroughVfx": {
+      "fxId": "ui/level-up",
+      "chain": [
+        { "fx": "arcane/rune-circle", "t": 0.0, "until": 2.6 },
+        { "fx": "holy/divine-shield", "t": 0.25, "until": 2.2 },
+        { "fx": "ui/level-up", "t": 0.15, "until": 3.0 }
+      ],
+      "paletteId": "thanh_nguyen"
+    }
+  },
+  {
+    "id": "kim_dan",
+    "order": 3,
+    "name": "Kim Đan",
+    "shortName": "Kim Đan",
+    "english": "Golden Core",
+    "maxTier": 4,
+    "statMult": 3.8,
+    "hpBase": 2700,
+    "qiBase": 900,
+    "unlocks": [
+      "Ngưng tụ Kim Đan — mở Ô 4 Thần Thông sơ cấp",
+      "Tế luyện Ô 5 Bản Mệnh Pháp Bảo độc lập",
+      "Ngộ ra Kiếm Ý / Đao Ý và mở cấm thuật Bạo Đan"
+    ],
+    "breakthroughVfx": {
+      "fxId": "holy/sunburst",
+      "chain": [
+        { "fx": "lightning/charge-up", "t": 0.0, "until": 2.0 },
+        { "fx": "fire/fire-ring", "t": 0.45, "until": 2.8 },
+        { "fx": "holy/sunburst", "t": 0.6, "until": 2.6 }
+      ],
+      "paletteId": "phat_quang"
+    }
+  },
+  {
+    "id": "nguyen_anh",
+    "order": 4,
+    "name": "Nguyên Anh",
+    "shortName": "Nguyên Anh",
+    "english": "Nascent Soul",
+    "maxTier": 5,
+    "statMult": 6.0,
+    "hpBase": 4800,
+    "qiBase": 1600,
+    "unlocks": [
+      "Phá Đan thành Anh — mở Thuấn Di (Độn Không)",
+      "Thần Thức hóa thực thể & Sơ cấp Lĩnh Vực",
+      "Nguyên Anh Xuất Khiếu giúp bảo mệnh 1 lần khi thân xác hủy"
+    ],
+    "breakthroughVfx": {
+      "fxId": "spawn/soul-rise",
+      "chain": [
+        { "fx": "spawn/soul-rise", "t": 0.0, "until": 2.8 },
+        { "fx": "arcane/blink-out", "t": 0.8, "until": 1.8 },
+        { "fx": "arcane/blink-in", "t": 1.35, "until": 2.7 }
+      ],
+      "paletteId": "tu_tieu_loi"
+    }
+  },
+  {
+    "id": "hoa_than",
+    "order": 5,
+    "name": "Hóa Thần",
+    "shortName": "Hóa Thần",
+    "english": "Soul Formation",
+    "maxTier": 5,
+    "statMult": 9.2,
+    "hpBase": 8000,
+    "qiBase": 2650,
+    "unlocks": [
+      "Dung hợp Thiên Địa Linh Khí — mở Đạo Vực (Domain)",
+      "Triệu hồi Pháp Tướng sơ hình áp chế toàn chiến trường",
+      "Miễn nhiễm khống chế cấp thấp từ tu sĩ dưới cảnh giới"
+    ],
+    "breakthroughVfx": {
+      "fxId": "holy/holy-pillar",
+      "chain": [
+        { "fx": "weather/aurora", "t": 0.0, "until": 3.0 },
+        { "fx": "holy/holy-pillar", "t": 0.35, "until": 2.9 }
+      ],
+      "paletteId": "thai_cuc"
+    }
+  },
+  {
+    "id": "luyen_hu",
+    "order": 6,
+    "name": "Luyện Hư",
+    "shortName": "Luyện Hư",
+    "english": "Void Refining",
+    "maxTier": 6,
+    "statMult": 14.0,
+    "hpBase": 13200,
+    "qiBase": 4200,
+    "unlocks": [
+      "Pháp Thiên Tượng Địa hóa thân cự nhân",
+      "Không Gian Liệt Phùng xé rách hư không",
+      "Điều khiển đồng thời nhiều Pháp Bảo (Vạn Kiếm Quy Tông thực thụ)"
+    ],
+    "breakthroughVfx": {
+      "fxId": "shadow/black-hole",
+      "chain": [
+        { "fx": "arcane/portal", "t": 0.0, "until": 2.8 },
+        { "fx": "shadow/black-hole", "t": 0.3, "until": 2.8 },
+        { "fx": "transitions/slash-wipe", "t": 1.2, "until": 2.6 }
+      ],
+      "paletteId": "u_minh"
+    }
+  },
+  {
+    "id": "dai_thua",
+    "order": 7,
+    "name": "Đại Thừa / Độ Kiếp",
+    "shortName": "Độ Kiếp",
+    "english": "Mahayana / Tribulation",
+    "maxTier": 6,
+    "statMult": 21.0,
+    "hpBase": 21500,
+    "qiBase": 6800,
+    "unlocks": [
+      "Chưởng khống Pháp Tắc Thời Gian, Nhân Quả, Sinh Tử",
+      "Nghênh đón Cửu Trọng Thiên Kiếp để Phi Thăng Tiên Giới",
+      "Mở khóa toàn bộ Tiên Giai & Hồng Mông Tuyệt Học"
+    ],
+    "breakthroughVfx": {
+      "fxId": "moves/lightning-call",
+      "chain": [
+        { "fx": "lightning/storm-cloud", "t": 0.0, "until": 3.4, "atTarget": true, "y": -95 },
+        { "fx": "arcane/time-stop", "t": 0.25, "until": 2.2 },
+        { "fx": "lightning/lightning-strike", "t": 0.65, "until": 2.4, "atTarget": true },
+        { "fx": "holy/resurrection", "t": 1.4, "until": 3.8 }
+      ],
+      "paletteId": "tu_tieu_loi"
+    }
+  }
+]
