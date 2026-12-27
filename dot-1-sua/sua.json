@@ -1,0 +1,133 @@
+{
+  "dau": {
+    "ngu-thu-tong": "Liệp Ấn"
+  },
+  "sach": {
+    "nho_ngoc_gian_kich": {
+      "dayO": 0.4
+    },
+    "nho_phan_but_trung_kich": {
+      "dayO": 1
+    },
+    "nho_quat_phien_phong": {
+      "dayO": 1.5
+    },
+    "nho_van_quyen_tuong_van": {
+      "dayO": 0.8
+    },
+    "nho_hao_nhien_chan": {
+      "dayO": 1
+    },
+    "nho_van_tam_ho_the": {
+      "khien": 25
+    },
+    "thu_roi_quyet_truy": {
+      "ten": "Linh Tiên Truy Ấn",
+      "ta": "Quất mũi roi dài 4.5 ô đánh dấu mục tiêu bằng Liệp Ấn và tích thêm Thú Hồn."
+    },
+    "thu_song_nha_can": {
+      "ten": "Song Nha Phệ Địch",
+      "ta": "Linh thú cắn kẹp hai nhịp liên tiếp vào mục tiêu, ăn Liệp Ấn để gây sát thương nặng."
+    },
+    "thu_khien_trao_pha": {
+      "ten": "Phá Thuẫn Linh Trảo"
+    },
+    "thu_loi_roi_keo": {
+      "ten": "Lôi Tiên Nhiếp Địch",
+      "dayO": -1.5
+    },
+    "thu_tuyet_menh_vo": {
+      "ten": "Tuyệt Mệnh Phốc Kích",
+      "ta": "Chủ đánh dấu, thú vọt từ bên hông bổ xuống mục tiêu; ăn Liệp Ấn để đánh đau hơn."
+    },
+    "thu_roi_quang_song": {
+      "ten": "Liệt Địa Tiên Ba",
+      "ta": "Vung roi dài đập thẳng xuống đất tạo đường sóng đất đá chạy xa 5.5 ô, gieo Liệp Ấn."
+    },
+    "thu_ma_thu_xung": {
+      "dayO": 0.8
+    },
+    "thu_linh_ti_ban": {
+      "ten": "Thanh Mộc Linh Thứ"
+    },
+    "thu_trao_phong_quat": {
+      "ten": "Trảo Phong Liệt Phiến"
+    },
+    "thu_gam_rung_son": {
+      "ten": "Chấn Sơn Thú Hống"
+    },
+    "thu_song_huong_quet": {
+      "ten": "Song Hướng Hiệp Tảo"
+    },
+    "thu_moc_vien_bao": {
+      "ten": "Mộc Diệp Cuồng Phong"
+    },
+    "thu_thien_la_san": {
+      "ten": "Thiên La Liệp Vực"
+    },
+    "thu_roi_xoay_hoan": {
+      "ten": "Hoàn Tiên Hộ Vũ",
+      "dayO": 0.8
+    },
+    "thu_thu_vuong_xoay": {
+      "ten": "Thú Vương Toàn Vĩ"
+    },
+    "thu_bay_day_rung": {
+      "ten": "Mộc Đằng Phục Trận"
+    },
+    "thu_goi_linh_thu": {
+      "ten": "Hoán Linh Thú Quyết"
+    },
+    "thu_linh_thu_ho_chu": {
+      "khien": 30
+    },
+    "thu_duong_thu_quyet": {
+      "hoiMau": 25
+    },
+    "thu_son_lam_chi_no": {
+      "ta": "Linh thú hóa lớn gầm vang giáng cú cào toàn lực xuống mục tiêu, ăn Liệp Ấn kết liễu."
+    },
+    "khi_khon_tien_thang": {
+      "dayO": -1.5
+    },
+    "khi_kim_chuy_bo": {
+      "ten": "Toàn Kim Trọng Chùy",
+      "ta": "Ném chùy đồng xoay tròn đập mạnh vào một kẻ địch, ăn Khí Ấn để đánh đau hơn."
+    },
+    "khi_thu_hoi_truy": {
+      "ten": "Nhiếp Khí Quy Nguyên"
+    },
+    "khi_tu_kim_toa": {
+      "ta": "Ném khóa đồng tử kim kẹp chặt mục tiêu, ăn Khí Ấn để đánh đau hơn hẳn."
+    },
+    "khi_dong_thuoc_phong": {
+      "ten": "Linh Đồng Phi Xích"
+    },
+    "khi_hoa_lo_phun_sa": {
+      "ten": "Hỏa Lô Phún Sa"
+    },
+    "khi_dong_chung_chup": {
+      "ten": "Trấn Hồn Đồng Chung"
+    },
+    "khi_bat_quai_lo_no": {
+      "ten": "Bát Quái Lô Bạo"
+    },
+    "khi_kim_day_vong": {
+      "ten": "Kim Thằng Toàn Chùy",
+      "dayO": 0.8
+    },
+    "khi_dinh_khi_coc": {
+      "ten": "Định Khí Đồng Trụ"
+    },
+    "khi_cam_thang_bay": {
+      "ten": "Cấm Thằng Phục Trận"
+    },
+    "khi_kim_thuan_khai": {
+      "ten": "Kim Quang Hộ Thuẫn",
+      "khien": 35
+    },
+    "khi_trieu_hoi_nhanh": {
+      "ten": "Tức Thời Quy Khí"
+    }
+  }
+}
