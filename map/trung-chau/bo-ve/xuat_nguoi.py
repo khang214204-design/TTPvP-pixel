@@ -17,4 +17,10 @@ for ma, q in bang['quai'].items():
     os.makedirs(f'../choi/nguoi/quai/{ma}', exist_ok=True); q.pop('tranh', None)
     for d in q['dong_tac'].values():
         for h, f in d['huong'].items(): d['huong'][h] = f.replace('.png', '.webp'); Image.open(f'{Q}/{f}').convert('RGBA').save(f"../choi/nguoi/quai/{d['huong'][h]}", lossless=True, method=5)
+# Đương Khang bản to: nhan-vat/duong-khang vào chung bảng quái, khung riêng 320x288 nên ghi khung và chân ngay trong mục của nó
+K = f'{N}/../duong-khang'; dk = json.load(open(f'{K}/duong-khang.json')); to = dk['ban']['to']; os.makedirs('../choi/nguoi/quai/duong-khang', exist_ok=True)
+def sang_webp(f, ra): Image.open(f'{K}/{f}').convert('RGBA').save(f'../choi/nguoi/quai/duong-khang/{ra}', lossless=True, method=5); return f'duong-khang/{ra}'
+for d in to['dong_tac'].values():
+    for h, f in d['huong'].items(): d['huong'][h] = sang_webp(f, f.replace('to-', '').replace('.png', '.webp'))
+bang['quai']['duong-khang'] = {'ten': dk['ten'], 'khung': to['khung'], 'chan': to['chan'], 'dong_tac': to['dong_tac'], 'khoi_den': {**dk['khoi_den'], 'file': sang_webp('khoi-den.png', 'khoi-den.webp')}}
 json.dump(bang, open('../choi/nguoi/quai/quai.json', 'w'), ensure_ascii=False, indent=1)

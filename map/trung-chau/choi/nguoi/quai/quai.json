@@ -248,6 +248,166 @@
      }
     }
    }
+  },
+  "duong-khang": {
+   "ten": "Đương Khang",
+   "khung": [
+    320,
+    288
+   ],
+   "chan": [
+    160,
+    240
+   ],
+   "dong_tac": {
+    "dung": {
+     "so_khung": 6,
+     "fps": 5,
+     "lap": true,
+     "huong": {
+      "xuong": "duong-khang/dung-xuong.webp",
+      "len": "duong-khang/dung-len.webp",
+      "ngang": "duong-khang/dung-ngang.webp"
+     }
+    },
+    "di": {
+     "so_khung": 8,
+     "fps": 9,
+     "lap": true,
+     "huong": {
+      "xuong": "duong-khang/di-xuong.webp",
+      "len": "duong-khang/di-len.webp",
+      "ngang": "duong-khang/di-ngang.webp"
+     }
+    },
+    "huc": {
+     "so_khung": 6,
+     "fps": 14,
+     "lap": true,
+     "huong": {
+      "xuong": "duong-khang/huc-xuong.webp",
+      "len": "duong-khang/huc-len.webp",
+      "ngang": "duong-khang/huc-ngang.webp"
+     }
+    },
+    "choang": {
+     "so_khung": 6,
+     "fps": 7,
+     "lap": true,
+     "huong": {
+      "xuong": "duong-khang/choang-xuong.webp",
+      "len": "duong-khang/choang-len.webp",
+      "ngang": "duong-khang/choang-ngang.webp"
+     }
+    },
+    "guc": {
+     "so_khung": 7,
+     "fps": 9,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/guc-xuong.webp",
+      "len": "duong-khang/guc-len.webp",
+      "ngang": "duong-khang/guc-ngang.webp"
+     }
+    },
+    "nam": {
+     "so_khung": 6,
+     "fps": 4,
+     "lap": true,
+     "huong": {
+      "xuong": "duong-khang/nam-xuong.webp",
+      "len": "duong-khang/nam-len.webp",
+      "ngang": "duong-khang/nam-ngang.webp"
+     }
+    },
+    "lay-da": {
+     "so_khung": 6,
+     "fps": 9,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/lay-da-xuong.webp",
+      "len": "duong-khang/lay-da-len.webp",
+      "ngang": "duong-khang/lay-da-ngang.webp"
+     }
+    },
+    "hat1": {
+     "so_khung": 6,
+     "fps": 11,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/hat1-xuong.webp",
+      "len": "duong-khang/hat1-len.webp",
+      "ngang": "duong-khang/hat1-ngang.webp"
+     },
+     "khung_trung": 3
+    },
+    "hat2": {
+     "so_khung": 7,
+     "fps": 11,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/hat2-xuong.webp",
+      "len": "duong-khang/hat2-len.webp",
+      "ngang": "duong-khang/hat2-ngang.webp"
+     },
+     "khung_trung": 3
+    },
+    "giam": {
+     "so_khung": 8,
+     "fps": 11,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/giam-xuong.webp",
+      "len": "duong-khang/giam-len.webp",
+      "ngang": "duong-khang/giam-ngang.webp"
+     },
+     "khung_trung": 5
+    },
+    "keu": {
+     "so_khung": 8,
+     "fps": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/keu-xuong.webp",
+      "len": "duong-khang/keu-len.webp",
+      "ngang": "duong-khang/keu-ngang.webp"
+     }
+    },
+    "ho": {
+     "so_khung": 7,
+     "fps": 8,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/ho-xuong.webp",
+      "len": "duong-khang/ho-len.webp",
+      "ngang": "duong-khang/ho-ngang.webp"
+     }
+    },
+    "trung": {
+     "so_khung": 4,
+     "fps": 11,
+     "lap": false,
+     "huong": {
+      "xuong": "duong-khang/trung-xuong.webp",
+      "len": "duong-khang/trung-len.webp",
+      "ngang": "duong-khang/trung-ngang.webp"
+     }
+    }
+   },
+   "khoi_den": {
+    "file": "duong-khang/khoi-den.webp",
+    "khung": [
+     128,
+     128
+    ],
+    "tam": [
+     64,
+     84
+    ],
+    "so_khung": 8,
+    "fps": 12,
+    "ghi_chu": "đặt ở miệng tại khung 2 và 4 của ho"
+   }
   }
  }
 }
