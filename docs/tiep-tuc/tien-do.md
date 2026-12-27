@@ -16,7 +16,7 @@ Cập nhật lần cuối: 27/12/2026, 18:48. Giờ Việt Nam.
 | Cảm giác đánh thường kiểu mới trên trang đi thử | sân tập ở Làng |
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
-| Gói kỹ năng v2 `tu-tien-skills/` (118 kỹ năng): chờ duyệt kế hoạch tích hợp, duyệt rồi mới code | |
+| Gói kỹ năng v2 `tu-tien-skills/` (118 kỹ năng): 4 câu hỏi trong kế hoạch, duyệt rồi mới code | [kế hoạch](ke-hoach-ky-nang-v2.md) |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
 | Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
