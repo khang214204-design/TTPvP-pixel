@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 27/12/2026, 23:34. Giờ Việt Nam.
+Cập nhật lần cuối: 27/12/2026, 23:48. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -22,7 +22,8 @@ Cập nhật lần cuối: 27/12/2026, 23:34. Giờ Việt Nam.
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Khiên và né theo cảnh giới: đánh thấy sao | trang đi thử, nút Thử, ba nút Phàm nhân, Luyện Khí, Trúc Cơ |
 | Nho môn đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
-| 7 tiếng động và 8 bài nhạc của ChatGPT: nghe được không, bài nào đổi (chưa gắn vào game) | `am-thanh/`, [bản kiểm](kiem-chatgpt-am-thanh.md) |
+| 7 tiếng động và 8 bài nhạc của ChatGPT: nghe được không, bài nào đổi | trang đi thử, nút Thử, Nghe từng bài |
+| Tự nhắm khi ở gần: đúng ý chưa | trang đi thử, sân tập ở Làng |
 | Màn Tông môn bản thử 3, theo luật lần 3 | [trang thử](https://claude.ai/artifact/BXQk9BXaYtT2Sa4bNYNGYH) |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
@@ -55,6 +56,8 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Gói kỹ năng v2, xong bước 1 và 2 của [kế hoạch](ke-hoach-ky-nang-v2.md):** số liệu đọc từ `tu-tien-skills/data/`; ba chiêu Kiếm tông đánh được. Sửa gói xong chạy `node chieu/ma-ve/xuat_ky_nang.mjs`, thử bằng `map/trung-chau/bo-ve/thu_ky_nang.js`. Khang nói "Đúng ý" 27/12 và báo lỗi không ra chiêu được nữa: do bấm tiếp Xuyên Vân Kiếm hơi trễ, đã sửa, thử bấm ngẫu nhiên bằng `bo-ve/thu_ket.js` không còn kẹt. Đạo môn, Đan tông đã ghép (mỗi phái bốn chiêu, thử bằng `bo-ve/thu_phai_moi.js`; hình người đánh Đạo môn làm bằng `nhan-vat/ma-ve/xuat_phai_moi.py`, chưa có bản đánh thường mượt). Việc kế: [bộ sách](bo-sach-moi-phai.md) đã duyệt; Đan tông đủ 28 cuốn, tự phối được (thử `bo-ve/thu_tu_phoi.js`). Kế tiếp: Kiếm tông, Đạo môn đủ sách. Gemini làm 3 phái đợt 1 theo prompt mới.
 - **Đã duyệt:** kiểu hiệu ứng (clip `sao-luu/chieu-thu/ba-chieu.mp4`); đánh thường mượt; bộ nút; heo rừng, heo lớn.
 - **Bấm lần hai (Xuyên Vân Kiếm, Liên Hỏa):** nút sáng kèm vòng vàng cạn dần; Xuyên Vân chờ 2,5 giây (trước 0,65), trong lúc chờ vẫn đánh, né được. Thử `bo-ve/thu_bam_tiep.js`.
+- **Tự nhắm:** chạm là chiêu bay tới kẻ có vòng vàng dưới chân; có địch trong 4 ô thì ngón tay trượt tới 34 px vẫn tính là chạm; kéo gần đúng thì hút vào địch. Thử `bo-ve/thu_nham.js`.
+- **Âm thanh** (`map/trung-chau/choi/am-thanh.js`, tệp gốc ở `am-thanh/`): nhạc theo khu, nhạc đánh quái, đánh trùm; 5 loại tiếng động. Còn thiếu tiếng né, vung hụt, bước chân, chiêu các phái khác, tiếng nền: chờ Khang nghe đợt đầu rồi ChatGPT làm tiếp. Thử `bo-ve/thu_am.js`.
 - **Đủ 28 cuốn:** Đan tông, Kiếm tông, Nho môn ([danh sách](bo-sach-moi-phai.md)); thử `bo-ve/thu_tu_phoi.js`, `bo-ve/thu_kiem_tong.js`, `bo-ve/thu_nho_mon.js`.
 - **Cảnh giới khoá né và khiên:** Phàm nhân bước tránh, Luyện Khí thân pháp và Linh Khí Tráo, Trúc Cơ độn thuật và Hộ Thể Linh Quang. Kiếm tông có kiếm khí bay khỏi lưỡi. Đã gỡ hư chiêu và các tên võ hiệp trên giấy.
 - **Có bản chạy, chờ chơi thử:** 12 chiêu của Kiếm tông, Đan tông, Nho môn; né, phản kích, đỡ; quái đào đá, nhện hang; Đương Khang. Số sát thương và hồi chiêu là số tạm. Bản chiêu đầu Khang nói "còn skill sẽ sửa sau", chưa nói sửa gì.
@@ -84,7 +87,7 @@ Chưa trang nào thử trên điện thoại thật, mới giả lập trong tr�
 
 ## Đã bỏ, đừng làm lại
 - Bản 1v1 đầu tiên, trận nhìn ngang, thiết kế thế giới bản 1, kịch bản đầu gồm hướng "Tỉnh dậy thành phản diện" (25/12).
-- Toàn bộ nhạc cũ (25/12). Nhạc nền mới giao ChatGPT làm (Khang đổi ý 27/12, 22:58). Hiện chỉ còn tiếng động tổng hợp trong trận 1v1.
+- Toàn bộ nhạc cũ (25/12). Nhạc nền mới giao ChatGPT làm (Khang đổi ý 27/12, 22:58). Đã gắn vào trang đi thử; trận 1v1 cũ vẫn dùng tiếng tổng hợp.
 - Kiểu vẽ nhân vật đầu to hơn. Lấy sẵn ba nhân vật mẫu làm nhân vật chơi.
 - Trùm gấu Hắc Ngao: vẽ khi Khang chưa yêu cầu, gác lại.
 - Dán ảnh Gemini thẳng vào map. Cảnh Làng và Ruộng góc thẳng.

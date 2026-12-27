@@ -259,3 +259,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 22:48 (phiên giao việc chuyển) **Khang:** Nhớ nói với phiên kia
 - 22:58 (phiên giao việc chuyển) **Khang:** 1. 4s , 2 chờ đi em, và gửi a prompt để giao lại việc cho chatgpt nha giờ sẳn làm nhạc nền luôn (1: Ngôn Xuất Pháp Tùy khoá 4 giây, ngoại lệ riêng cuốn này; 2: đợt 2 của Gemini)
 - 23:13 **Khang:** Duyệt cả hai, ghép Nho môn luôn đi (duyệt bảng gỡ phần võ hiệp; duyệt thân pháp, khiên linh lực theo cảnh giới)
+- 23:48 **Khang:** Ok, gắn âm thanh vào trang đi thử trước đi
+- 23:48 **Khang:** Làm phần tự aim mục tiêu khi ở gần để khỏi kép skills nhắm khi ở gần
