@@ -9,10 +9,13 @@
   144
  ],
  "cao": {
-  "ho-lo": 60,
+  "ho-lo": 44,
   "cuon-tranh": 48,
   "dai-sen": 50
  },
+ "ngoi": [
+  "ho-lo"
+ ],
  "nhun": 2,
  "fps": 9,
  "so_khung": 8

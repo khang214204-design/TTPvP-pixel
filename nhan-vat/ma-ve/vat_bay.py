@@ -32,9 +32,12 @@ def khoi(s, m, r, base=.6, tron=5., vien=True):
 
 
 # ---------- hồ lô ----------
+NGOI_HO_LO = dict(ngang=(12, -32), xuong=(0, -36), len=(0, -30))  # dời hồ lô để lưng nó vừa chỗ ngồi
+
+
 def ho_lo(h, i):
-    """Miệng hồ lô quay về sau để phun khói thuốc đẩy đi."""
-    s, t = tam(), i / SO * math.tau
+    """Miệng hồ lô quay về sau để phun khói thuốc đẩy đi. Người ngồi cưỡi nên thân hồ lô nâng cao hơn chỗ bàn chân."""
+    s, t = Sprite(W, H, *NGOI_HO_LO[h]), i / SO * math.tau
     w = math.sin(t)
     if h == 'ngang':
         khoi(s, s.poly([(40, 158, 1), (50, 160), (50, 170), (40, 172, 1)]), GO, .6, 2)
@@ -50,17 +53,17 @@ def ho_lo(h, i):
         khoi(s, s.stroke([(81, 155), (84.6, 165), (81, 176)], 5), DO, .66, 1.6)
         khoi(s, s.ell(83.6, 166, 4, 4.4), VANG, .66, 1.6)
         # ấn chữ thập tròn của phái đan: vòng xanh, lá ở giữa
-        khoi(s, s.ell(117, 168, 10, 10), NGOC, .7, 3)
-        s.fill(s.ell(117, 168, 7, 7), '#f4edd6')
-        s.fill(s.poly([(117, 162, 1), (121, 167), (117, 174, 1), (113, 167)]), '#4a9c80')
+        khoi(s, s.ell(130, 168, 9.4, 9.4), NGOC, .7, 3)
+        s.fill(s.ell(130, 168, 6.4, 6.4), '#f4edd6')
+        s.fill(s.poly([(130, 162.6, 1), (133.6, 167), (130, 173.4, 1), (126.4, 167)]), '#4a9c80')
     elif h == 'xuong':  # đáy hồ lô hướng về người xem
         khoi(s, s.ell(104, 128, 16, 13), CAM, .5, 5)
         khoi(s, s.ell(104, 138, 13, 6), DO, .55, 2)
         khoi(s, s.ell(104, 164, 31, 23), CAM, .62, 7)
         s.fill(s.poly([(84, 149), (96, 145), (92, 149), (82, 156)]), '#fdeab4')
-        khoi(s, s.ell(104, 168, 11, 11), NGOC, .7, 3)
-        s.fill(s.ell(104, 168, 8, 8), '#f4edd6')
-        s.fill(s.poly([(104, 161.6, 1), (108.4, 167.4), (104, 175, 1), (99.6, 167.4)]), '#4a9c80')
+        khoi(s, s.ell(104, 175.4, 9.4, 8), NGOC, .7, 3)
+        s.fill(s.ell(104, 175.4, 6.4, 5.2), '#f4edd6')
+        s.fill(s.poly([(104, 171, 1), (107.4, 175), (104, 180, 1), (100.6, 175)]), '#4a9c80')
         for k in (-1, 1):
             P = [(104 + k * 12, 138), (104 + k * 26, 134 + w * k), (104 + k * 37, 137 + math.sin(t - 1) * 3 * k)]
             khoi(s, s.stroke(P, 4, 2.4), DO, .64, 1.6)
@@ -240,7 +243,8 @@ def dai_sen(h, i):
 
 
 SEN = {1.0: sen(1.0)}
-CAO = {'ho-lo': 60, 'cuon-tranh': 48, 'dai-sen': 50}  # độ cao bàn chân khi bay, để đáy vật vẫn cách mặt đất
+CAO = {'ho-lo': 44, 'cuon-tranh': 48, 'dai-sen': 50}  # độ cao điểm (104,144) khi bay thấp, để đáy vật vẫn cách mặt đất
+NGOI = ('ho-lo',)  # vật người ngồi cưỡi, vật còn lại thì đứng
 VAT = {'ho-lo': ho_lo, 'cuon-tranh': cuon, 'dai-sen': dai_sen}
 
 if __name__ == '__main__':
@@ -258,4 +262,4 @@ if __name__ == '__main__':
         sheet([cuon(h, i, .06 + .94 * i / 7)[0] for i in range(8)]).save(R / 'cuon-tranh' / f'trai-{h}.png')
         sheet([cuon(h, i, 1, .94 * i / 7)[0] for i in range(8)]).save(R / 'cuon-tranh' / f'cuon-{h}.png')
     cuon_nho().save(R / 'cuon-tranh' / 'nho.png')
-    (R / 'vat-bay.json').write_text(json.dumps(dict(ghi_chu='Vẽ theo thứ tự: bóng ở mặt đất, sau, người, truoc (nếu có); vật và người cùng nhấc lên. cao: bàn chân cách mặt đất bao nhiêu điểm ảnh.', khung=[W, H], chan=[CX, CY], cao=CAO, nhun=2, fps=9, so_khung=SO), ensure_ascii=False, indent=1))
+    (R / 'vat-bay.json').write_text(json.dumps(dict(ghi_chu='Vẽ theo thứ tự: bóng ở mặt đất, sau, người, truoc (nếu có); vật và người cùng nhấc lên. cao: bàn chân cách mặt đất bao nhiêu điểm ảnh.', khung=[W, H], chan=[CX, CY], cao=CAO, ngoi=NGOI, nhun=2, fps=9, so_khung=SO), ensure_ascii=False, indent=1))

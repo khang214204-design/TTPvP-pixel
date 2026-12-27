@@ -34,6 +34,35 @@ THAN = {('nam', 'thieu'): (.88, .86, .84, .97, 0), ('nu', 'thieu'): (.86, .8, .8
 VIEN_DA = '#8a5846'
 
 
+def _duong_dui():
+    """Đường giữa của chân khi ngồi nhìn ngang, từ hông (49, 79) xuống bàn chân: đùi đưa ra trước, cẳng chân thõng xuống."""
+    x, y, o = 49., 79., []
+    for u in range(50):
+        g = math.radians(np.interp(u, (0, 4, 15, 22), (20, 74, 74, 8)))
+        o.append((x, y, g))
+        x, y = x + math.sin(g), y + math.cos(g)
+    return o
+
+
+DUI = _duong_dui()
+
+
+def gap_chan(x, y, kieu):
+    """Gập phần từ hông trở xuống thành dáng ngồi cưỡi."""
+    u = y - 79
+    if u <= 0:
+        return x, y
+    if kieu == 'ngang':
+        i = min(int(u), 48)
+        a, b = DUI[i], DUI[i + 1]
+        cx, cy, g = (p + (q - p) * (u - i) for p, q in zip(a, b))
+        n = (x - 49) * np.interp(u, (0, 5, 16, 24, 40), (1, .8, .62, .66, .9))
+        return cx + n * math.cos(g), cy - n * math.sin(g)
+    if kieu == 'xuong':  # đùi hướng về người xem nên ngắn lại, đầu gối dạng ra hai bên
+        return 49 + (x - 49) * np.interp(u, (0, 14, 30, 41), (1, 1.3, 1.16, 1.3)), 79 + np.interp(u, (0, 18, 60), (0, 8, 50))
+    return 49 + (x - 49) * np.interp(u, (0, 12, 34), (1, 1.3, 1.2)), 79 + min(u, 32) * .5  # nhìn từ lưng: chân khuất phía trước
+
+
 class Hinh(Sprite):
     """Sprite co giãn riêng cho thân (theo tuổi, giới) và đầu, kèm nhún, chồm, tóc bay, vạt áo xoè."""
     dau = toc = vay = False
@@ -44,6 +73,7 @@ class Hinh(Sprite):
     quy = False  # đang quỳ: đồ gắn ở ống chân không vẽ
     chan = (0, 0, 0, 0)  # bước chân ở mặt trước, lưng
     vay_canh = 0  # góc vẫy cánh, độ
+    ngoi = None  # đang ngồi: 'ngang', 'xuong', 'len'; mọi nét từ hông trở xuống tự gập theo chân
     bob = lean = sway = hem = 0.
 
     def _than(self, x, y):
@@ -54,6 +84,8 @@ class Hinh(Sprite):
             if self.toc:
                 x -= self.sway * kep((y - 46) / 24) * 1.2
             return 49 + (x - 49) * kh + self.lean * 1.2, g(54) + (y - 54) * kh + dn + self.bob
+        if self.ngoi:
+            x, y = gap_chan(x, y, self.ngoi)
         if self.vay:
             q = kep((y - 80) / 32)
             x = 49 + (x - 49) * (1 + self.hem * .026 * q) - self.sway * .25 * q
@@ -604,8 +636,9 @@ def duoi(s, d, lung=False, goc=0., dx=0., dy=0.):
     if goc:
         s.xf = (goc, 0, 0, 98 - 52 if s.guong else 52, s._than(49, 90)[1])
     s.ox, s.oy = s.ox + dx, s.oy + dy
+    ngoi, s.ngoi = s.ngoi, None  # đuôi không gập theo chân
     sau_nguoi(s, d['sau_nguoi'], TOC[d['toc_mau']], lung)
-    (s.xf, s.ox, s.oy), s.guong = giu, False
+    (s.xf, s.ox, s.oy), s.guong, s.ngoi = giu, False, ngoi
 
 
 def dac_diem(s, ten, rp, da, vien_da=None, lung=False):
@@ -821,7 +854,7 @@ def ve(d, sau=False, q=None):
     s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]  # dang: tỉ lệ người riêng của NPC
     p = q or {}
     s.xf, s.bob, s.lean, s.sway, s.hem = p.get('xf', nv.NO), p.get('bob', 0), p.get('lean', 0), p.get('sway', 0), p.get('hem', 0)
-    s.vay_canh, s.quy = p.get('canh', 0), p.get('quy')
+    s.vay_canh, s.quy, s.ngoi = p.get('canh', 0), p.get('quy'), p.get('ngoi')
     if p.get('cui'):  # cúi đầu
         s.co = (*s.co[:4], s.co[4] + p['cui'])
     feet, ben = p.get('feet', (0, 0, 0, 0)), 1 if sau else -1
@@ -975,6 +1008,9 @@ def ve(d, sau=False, q=None):
     s.vay = False
     if p.get('quy') and not sau:
         quy_goi(s, C, G, False)
+    if s.ngoi == 'xuong':  # hai đầu gối nhô về phía người xem
+        for x in (41, 57):
+            s.part(s.ell(x, 96, 6.6, 4.8), C if kieu != 'vo' else d.get('quan', U), OUT, base=.68, round_=2.4)
     # thân
     if nu:
         th = s.poly([(43, 53), (49, 52.4), (55, 53), (60.4, 56.4), (60.6, 64), (56.4, 76, 1), (41.6, 76, 1), (37.4, 64), (37.6, 56.4)])
@@ -1423,7 +1459,7 @@ def ve_ngang(d, q, trai=False):
     s = Hinh(W, H, OX, OY)
     s.co = d.get('dang') or THAN[d['gioi'], d['tuoi']]
     p = dict(bob=0, lean=0, sway=0, hem=0, nel=None, fel=None, feet=(0, 0, 0, 0), ang=0, xf=nv.NO) | q
-    s.xf, s.sway, s.quy = p['xf'], p['sway'], p.get('quy')
+    s.xf, s.sway, s.quy, s.ngoi = p['xf'], p['sway'], p.get('quy'), p.get('ngoi')
     if p.get('cui'):
         s.co = (*s.co[:4], s.co[4] + p['cui'])
     b, L, near, far, feet, hem = p['bob'], p['lean'], p['near'], p['far'], p['feet'], p['hem']

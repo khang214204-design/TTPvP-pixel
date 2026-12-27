@@ -9,6 +9,20 @@ CHO = dict(xuong=dict(bay=[0, 0, 8], an=[3, 0, 2], chi=[3, 2, 2], hai=[3, 4, 2],
 BEP = (7, 4, 1)  # gối chùng xuống lúc đáp rồi đứng thẳng dần
 
 
+def ngoi(h):
+    """Ngồi cưỡi trên vật bay: tay gần đặt trên đùi, tay kia bắt quyết trước ngực; 8 khung như lúc đứng."""
+    A = []
+    for q in pk.the(h):
+        q = dict(q, ngoi=h, feet=(0, 0, 0, 0))
+        b = q['bob']
+        if h == 'ngang':
+            q.update(near=(57, 77 + b), nel=(43, 71 + b), far=(68, 65 + b), fel=(61, 71 + b), lean=.6)
+        else:
+            q.update(tay=(11, 6, 5), phu=(5.4, 13, 20) if h == 'xuong' else (11, 6, 5))
+        A.append(q)
+    return A
+
+
 def bang(h, ao=''):
     """{dáng: [khung]}. an: bắt quyết; chi: chỉ tay lên trời; hai: hai tay chắp trước ngực; tung: vung tay ném ra."""
     bay = [dict(q) for q in pk.the(h)]

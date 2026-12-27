@@ -584,6 +584,7 @@ def ve_dong(d, sau, q):
     from nhanvat_huong import loe
     q = q or dict(tay=(15, 0, 0), phu=(15, 0, 0))
     s = nguoi(d.get('dang') or tb.THAN[d['gioi'], d['tuoi']])
+    s.ngoi = q.get('ngoi')
     s.bob, s.lean, s.sway, s.hem = (q.get(k, 0) for k in ('bob', 'lean', 'sway', 'hem'))
     if q.get('blink'):
         d = d | dict(mat_kieu='nhay')

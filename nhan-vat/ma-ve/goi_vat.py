@@ -6,6 +6,7 @@ import subprocess
 import sys
 import numpy as np
 from PIL import Image, ImageDraw
+import bay_tren_vat
 import di_map
 import phi_kiem as pk
 import tuy_bien as tb
@@ -84,10 +85,10 @@ class ManVat(Man):
         s.dan(q, 0, 0)
 
 
-def dang_vat(ten):
+def dang_vat(ten, ngoi=False):
     d = dict(toc_mau='huyen', mieng='') | di_map.NGUOI[ten]
     D = dang(ten)
-    T = [pk.the(h) for h in ('ngang', 'xuong', 'len')]
+    T = [(bay_tren_vat.ngoi if ngoi else pk.the)(h) for h in ('ngang', 'xuong', 'len')]
     if ten == 'phat-mon':  # hai tay chắp trước ngực
         for q in T[0]:
             q.update(near=(61, 64 + q['bob']), nel=(49, 72 + q['bob']), far=(63, 63 + q['bob']), fel=(60, 72 + q['bob']))
@@ -128,10 +129,10 @@ def ho_lo(D, rd):
     K, hat = [], no(rd, .2, *HONG, 12, 80, (190, 255, 200), dai=.35) + no(rd, .74, DAT, CY + 22, 18, 150, BUI, 60, .5, sang=False, co=4, len_=50) + no(rd, 1.34, CX, CY - 10, 22, 160, (200, 255, 206))
     x = lambda t: CX + 90 * muot(doan(t, 1.55, 2.75))
     for i in range(20):  # phụt mạnh lúc cất cánh
-        K.append((1.3 + i * .012, rd.uniform(.6, 1.1), CX - 66, CY + rd.uniform(-8, 4), rd.uniform(-130, -30), rd.uniform(-30, 22), 5, rd.uniform(12, 20), KHOI[i % 3], i % 3 == 0))
+        K.append((1.3 + i * .012, rd.uniform(.6, 1.1), CX - 58, CY + rd.uniform(-24, -8), rd.uniform(-130, -30), rd.uniform(-30, 22), 5, rd.uniform(12, 20), KHOI[i % 3], i % 3 == 0))
     for i in range(60):  # khói theo sau lúc bay
         t0 = 1.56 + i * .026
-        K.append((t0, .7, x(t0) - 70, CY - bay(t0, 'ho-lo') + 22 + rd.uniform(-3, 3), rd.uniform(-46, -10), rd.uniform(-10, 8), 4, rd.uniform(8, 13), KHOI[i % 3], False))
+        K.append((t0, .7, x(t0) - 60, CY - bay(t0, 'ho-lo') - 8 + rd.uniform(-3, 3), rd.uniform(-46, -10), rd.uniform(-10, 8), 4, rd.uniform(8, 13), KHOI[i % 3], False))
     HUT = [(3.3 + rd.random() * .55, rd.uniform(0, math.tau), rd.uniform(70, 130), KHOI[i % 3]) for i in range(46)]
     hat += no(rd, 4.36, X2 + 12, CY - 38, 18, 100, (200, 255, 206), dai=.4) + no(rd, 3.34, X2, CY, 10, 70, BUI, 0, .45, sang=False, co=3)
 
@@ -147,10 +148,10 @@ def ho_lo(D, rd):
                     M.bong(DAT, CY + 12, .3 + .8 * u, u)
                     sau = u > .35
                     if sau:  # đang lớn thì ở sau người, khỏi che mặt
-                        M.vat(HL[0], px, py, tron(.2, 1, muot(u)), 720 * u, 1, .5 * (1 - u), (100, 166))
+                        M.vat(HL[0], px, py, tron(.2, 1, muot(u)), 720 * u, 1, .5 * (1 - u), (112, 134))
                     M.nguoi(f, CX, CY - nh)
                     if not sau:
-                        M.vat(HL[0], px, py, tron(.2, 1, muot(u)), 720 * u, 1, .5 * (1 - u), (100, 166))
+                        M.vat(HL[0], px, py, tron(.2, 1, muot(u)), 720 * u, 1, .5 * (1 - u), (112, 134))
                     M.vet([(tron(HONG[0], DAT, muot(max(0, u - .2 + i * .02))), HONG[1] - math.sin(min(1, max(0, u - .2 + i * .02) * 1.08) * math.pi) * 96) for i in range(11)], (150, 230, 160), 5, .8)
                 else:
                     M.nguoi(f, CX, CY)
@@ -158,28 +159,28 @@ def ho_lo(D, rd):
             else:  # chạm đất, bẹp xuống rồi nảy; hạ thấp hơn chân người để người nhảy lên
                 v = t - .74
                 bep = 1 - .26 * math.exp(-v * 9) * math.cos(v * 26)
-                x0 = tron(DAT, CX, muot(doan(t, .9, 1.2)))
-                M.bong(x0, CY + 14, 1.25)
-                M.vat(HL[int(t * 9) % 8], x0, CY + 20 + (1 - bep) * 20, 1, 0, bep, 0, (100, 188))
+                x0 = tron(DAT, CX + 8, muot(doan(t, .9, 1.2)))
+                M.bong(x0, CY + 9, 1.25)
+                M.vat(HL[int(t * 9) % 8], x0, CY + 12, 1, 0, bep, 0, (112, 156))
                 M.nguoi(f, CX, CY - nh)
                 M.vong(DAT, CY + 16, 110 * doan(t, .74, 1.05), .8 - doan(t, .74, 1.05), 3, (210, 230, 190))
         elif t < 3.:
             M.khoi(K, t, False)
             v = t - 1.3
-            cao = tron(24, bay(t, 'ho-lo'), muot(doan(t, 1.4, 1.75))) - 10 * math.exp(-v * 7) * math.cos(v * 22)
+            cao = tron(8, bay(t, 'ho-lo'), muot(doan(t, 1.42, 1.8))) - 8 * math.exp(-v * 7) * math.cos(v * 22)
             M.bong(x(t), CY, 1.15)
-            M.vat(HL[int(t * 9) % 8], x(t), CY - cao, day=1 - .16 * math.exp(-v * 9) * math.cos(v * 24))
-            M.nguoi(D['dap'][min(2, int(v * 14))] if v < .2 else D['bay'][int(t * 8) % 8], x(t), CY - cao)
+            M.vat(HL[int(t * 9) % 8], x(t), CY - cao, day=1 - .12 * math.exp(-v * 9) * math.cos(v * 24))
+            M.nguoi(D['bay'][int(t * 8) % 8], x(t), CY - cao)
             M.khoi(K, t, True)
             M.vong(CX, CY - 8, 150 * doan(t, 1.3, 1.62), .8 * (1 - doan(t, 1.3, 1.62)), 3, (214, 255, 214))
         else:
             v = doan(t, 3., 3.34)
-            f, lat, nh = nhay_xuong(D, t, v, 60)
+            f, lat, nh = nhay_xuong(D, t, v, 70)
             if t > 3.6:
                 f = D['chi'][int(t * 10) % 2] if t < 4.34 else D['dung'][int(t * 6) % 6]
             M.bong(X2, CY, 1 - nh / 160)
             u, vao = muot(doan(t, 3.04, 3.34)), doan(t, 3.92, 4.36)
-            hx, hy = tron(X2, X2 + 62, u), tron(CY - 60 + 22, CY - 62, u)
+            hx, hy = tron(X2 + 8, X2 + 62, u), tron(CY - 54, CY - 62, u)
             if vao > 0:  # nhỏ lại, xoay về hông
                 e = muot(vao)
                 hx, hy = tron(X2 + 62, X2 + 12, e), tron(CY - 62, CY - 38, e) - math.sin(e * math.pi) * 34
@@ -191,7 +192,7 @@ def ho_lo(D, rd):
             rung = math.sin(t * 60) * 3 if 3.4 < t < 3.92 else 0
             M.nguoi(f, X2, CY - nh, lat)
             if vao < 1:
-                M.vat(HL[int(t * 9) % 8], hx, hy, tron(1, .18, muot(vao)), 90 * u + rung + 540 * vao, 1 + (.06 * math.sin(t * 40) if 3.4 < t < 3.92 else 0), .5 * vao, (100, 166))
+                M.vat(HL[int(t * 9) % 8], hx, hy, tron(1, .18, muot(vao)), 90 * u + rung + 540 * vao, 1 + (.06 * math.sin(t * 40) if 3.4 < t < 3.92 else 0), .5 * vao, (112, 134))
             M.loe(X2 + 12, CY - 38, 8, max(0, 1 - abs(t - 4.38) / .16), (210, 255, 214))
             if 3.36 < t < 3.95:
                 M.vong(X2 + 62, CY - 112, 34 * (1 - (t * 4 % 1)), .7, 2, (190, 255, 200))
@@ -405,20 +406,69 @@ def ba_huong(D, ten):
     return ve, 2.4
 
 
+def cao_thap(D, ten, nen):
+    """Bay thấp rồi bay cao: bóng dưới đất nhỏ và nhạt dần, mây mỏng trôi ngang dưới chân, linh lực vơi nhanh hơn."""
+    rd = random.Random(3)
+    MAY = [(rd.uniform(0, 900), rd.uniform(150, 262), rd.uniform(.8, 1.5), [(rd.uniform(-40, 40), rd.uniform(-5, 5), rd.uniform(8, 17)) for _ in range(8)]) for _ in range(7)]
+    lc = [1.]  # linh lực còn lại theo từng khung
+    muc = lambda t: muot(doan(t, 2., 3.)) * (1 - muot(doan(t, 5.4, 6.4)))
+    for i in range(int(7 * FP) + 2):
+        lc.append(lc[-1] - (.03 + .17 * muc(i / FP)) / FP)
+
+    def nen_t(t):
+        x, y = 560 + 150 * t, 800 - 36 * muc(t)
+        return nen.crop((round(x), round(y), round(x) + W, round(y) + H))
+
+    def ve(t, M):
+        u = muc(t)
+        y, dat = tron(182, 140, u), tron(226, 256, u)
+        M.bong(240, dat, tron(1.15, .7, u))
+        if u > .05:
+            q = Image.new('RGBA', (W, H))
+            d = ImageDraw.Draw(q)
+            for mx, my, k, ds in MAY:
+                px = (mx - t * 230 * k) % 900 - 160
+                for a, b, r in ds:
+                    d.ellipse((px + (a - r) * k, my + b - r * .5 * k, px + (a + r) * k, my + b + r * .5 * k), fill=(240, 246, 250, int(120 * u)))
+            M.dan(q, 0, 0)
+        y += 2 * math.sin(t * 3.2)
+        for j in range(14):
+            v = (t * 2.2 + j / 14) % 1
+            M.cum(180 - v * 90, y - 10 + math.sin(j * 2.4 + t) * 9 * v, 4 + 8 * v, KHOI[j % 3], 1 - v)
+        a, b = vb.VAT[ten]('ngang', int(t * 9) % 8)
+        M.vat(a, 240, y)
+        M.nguoi(D['bay'][int(t * 8) % 8], 240, y)
+        if b:
+            M.vat(b, 240, y)
+        c = lc[int(t * FP)]
+        M.d.rectangle((179, 27, 301, 35), fill=(34, 28, 32))
+        M.d.rectangle((180, 28, 300, 34), fill=(62, 58, 74))
+        M.d.rectangle((180, 28, 180 + 120 * c, 34), fill=(96, 190, 236))
+        M.d.line((180, 29, 180 + 120 * c, 29), fill=(190, 234, 255))
+        return 0
+    return nen_t, ve, 7.
+
+
 if __name__ == '__main__':
     ten, ra, nen = sys.argv[1:4]
     ham, ai, chu = VAT[ten]
-    NEN = Image.open(nen).convert('RGB').crop((1010, 790, 1010 + W, 790 + H))
-    D = dang_vat(ai)
+    TO = Image.open(nen).convert('RGB')
+    NEN = TO.crop((1010, 790, 1010 + W, 790 + H))
+    D = dang_vat(ai, ten in vb.NGOI)
     ve, dai = ham(D, random.Random(7))
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W * S}x{H * S}', '-r', str(FP), '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-pix_fmt', 'yuv420p', ra], stdin=subprocess.PIPE)
     anh = []
-    for ham_, dai_, cham, duoi in ((ve, dai, 1, ''), (ve, dai, 2, ' (chậm)'), (*ba_huong(D, ten), 1, ', nhìn ba hướng')):
+    for ham_, dai_, cham, duoi in ((ve, dai, 1, ''), (ve, dai, 2, ' (chậm)'), (*ba_huong(D, ten), 1, ', nhìn ba hướng'), *([(cao_thap(D, ten, TO), 7., 1, '')] if ten in vb.NGOI else [])):
         for i in range(int(dai_ * FP * cham)):
             t = i / FP / cham
-            M = ManVat(NEN)
-            im = M.xong(ham_(t, M)).resize((W * S, H * S), 0)
-            ImageDraw.Draw(im).text((W * S // 2, 44), chu + duoi + (', lúc thu' if t >= 3 else ''), font=F, fill='#fff', anchor='mm', stroke_width=5, stroke_fill='#2b2320')
+            if isinstance(ham_, tuple):  # đoạn bay thấp, bay cao: máy quay chạy theo người
+                M = ManVat(ham_[0](t))
+                im, loi = M.xong(ham_[1](t, M)), 'Bay cao: tốn nhiều linh lực' if 2.5 < t < 5.9 else 'Bay thấp: tốn ít linh lực'
+            else:
+                M = ManVat(NEN)
+                im, loi = M.xong(ham_(t, M)), chu + duoi + (', lúc thu' if t >= 3 else '')
+            im = im.resize((W * S, H * S), 0)
+            ImageDraw.Draw(im).text((W * S // 2, 44), loi, font=F, fill='#fff', anchor='mm', stroke_width=5, stroke_fill='#2b2320')
             if cham == 1 and i % 5 == 0:
                 anh.append(im.resize((W, H), Image.BOX))
             p.stdin.write(im.tobytes())
