@@ -58,3 +58,7 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - Chờ xem: áo 6 phái (Trận tông, Ngự thú tông, Quỷ tông, Ngũ độc môn, Khôi lỗi môn, Thương hội) và 4 tộc (Yêu, Vũ, Quỷ, Bán yêu), vẽ lại theo ảnh trong `mau/`.
 - Áo mới chỉ có mặt trước. Lưng, ngang và động tác làm sau khi chốt mẫu.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.
+
+## Hướng quay trái khi cầm vũ khí
+
+Lật hình `ngang` thì vũ khí nhảy sang tay trái. Ba phái có động tác đánh dùng thêm `dong-tac/<phái>/<động tác>-trai.png`, đã quay trái sẵn, vũ khí ở tay phải nằm sau thân. Xuất lại: `python3 ma-ve/xuat_trai.py dong-tac`. Phái khác làm động tác đánh thì gọi `ve_ngang(d, q, True)` rồi lật hình.
