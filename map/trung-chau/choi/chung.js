@@ -3,6 +3,7 @@ window.CANH = {}; // mỗi khu tự ghi tên vào đây: { mo(), chan(x, y), buo
 window.Chung = (() => {
   const vai = (w = 1, h = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   function dom(r, mau) { const [c, q] = vai(r * 2, r * 2), d = q.createRadialGradient(r, r, 0, r, r, r); for (const [k, a] of [[0, 1], [.25, .72], [.5, .34], [.75, .1], [1, 0]]) d.addColorStop(k, `rgba(${mau},${a})`); q.fillStyle = d; q.fillRect(0, 0, r * 2, r * 2); return c; }
+  const MAU_DEN = { lam: dom(64, '44,122,255'), luc: dom(64, '40,176,84'), trang: dom(64, '176,206,214'), nang: dom(64, '255,206,128'), vang: dom(64, '214,160,70') }; // đèn màu trong hang: linh thạch, lửa xanh, linh nhũ, nắng cửa hang, vàng
   const VUNG = dom(64, '200,98,22'), QUANG = dom(32, '255,176,80'), SUONG = dom(64, '226,232,240');
   const it = matchMedia('(prefers-reduced-motion: reduce)').matches, HINH = {}, KHOI = [];
   const DOM = Array.from({ length: 40 }, (_, i) => ({ x: (i * 911 % 1000) / 1000, y: .16 + (i * 577 % 1000) / 1250, p: i * 1.7 })), MAY = Array.from({ length: 9 }, (_, i) => ({ x: i * 390, y: .16 + (i * 487 % 1000) / 1250, r: 360 + (i % 3) * 120 }));
@@ -21,5 +22,5 @@ window.Chung = (() => {
   function veSuong(g, muc, L, tg) { if (muc < .02) return; const cu = g.imageSmoothingEnabled; g.imageSmoothingEnabled = true; g.globalAlpha = muc * .34; for (const m of MAY) g.drawImage(SUONG, (m.x + tg * 9) % (L.w + 900) - 450 - m.r, m.y * L.h - m.r * .3, m.r * 2, m.r * .6); g.globalAlpha = 1; g.imageSmoothingEnabled = cu; }
   function veDom(g, muc, L, tg, trong) { if (muc < .5) return; for (const d of DOM) { const x = d.x * L.w + Math.sin(tg * .5 + d.p) * 34, y = d.y * L.h + Math.sin(tg * .8 + d.p * 2) * 16, a = Math.max(0, Math.sin(tg * 1.4 + d.p * 3)); if (a > .05 && trong(x, y, 12)) { g.globalAlpha = a * .5 * muc; g.drawImage(QUANG, x - 11, y - 11, 22, 22); g.globalAlpha = a * muc; g.fillStyle = '#f2ff9a'; g.fillRect(Math.round(x) - 1, Math.round(y) - 1, 3, 3); } } g.globalAlpha = 1; }
   function bong(g) { g.globalCompositeOperation = 'multiply'; g.globalAlpha = .5; g.fillStyle = '#3a3450'; g.beginPath(); g.ellipse(ng.x - 3, ng.y, 24, 8, 0, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
-  return { vai, dom, VUNG, QUANG, SUONG, it, ng, anh, quen, AO, mac, veNguoi, nhay, KHOI, buocKhoi, veKhoi, veSuong, veDom, bong };
+  return { vai, dom, MAU_DEN, VUNG, QUANG, SUONG, it, ng, anh, quen, AO, mac, veNguoi, nhay, KHOI, buocKhoi, veKhoi, veSuong, veDom, bong };
 })();

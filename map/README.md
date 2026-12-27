@@ -6,10 +6,11 @@ Phần cốt truyện là một bản đồ lớn chứa nhiều khu nhỏ, đ�
 | --- | --- | --- |
 | `the-gioi/` | Sơ đồ 9 vùng, 69 khu (`so-do-vung-5.png`), cách ra vào map lớn, bản vẽ map lớn đầu tiên | Sơ đồ vùng đã duyệt 26/12/2026. Map lớn đã duyệt kiểu vẽ, vị trí các vùng còn theo sơ đồ cũ |
 | `trung-chau/` | Vùng đầu tiên: bản đồ vùng và mặt bằng 9 khu | Bố cục đã duyệt 26/12/2026 |
-| `trung-chau/choi/` | Bản đi thử chạy trên trình duyệt, nối các khu đã vẽ | Làng, Ruộng bậc thang và Thành lớn, cả ba góc chéo |
+| `trung-chau/choi/` | Bản đi thử chạy trên trình duyệt, nối các khu đã vẽ | Làng, Ruộng bậc thang, Thành lớn và Hang linh thạch, đều góc chéo |
 | `trung-chau/lang/` | Khu 1, Làng (Vãn Hòa thôn): mã vẽ góc chéo, ảnh mẫu | Góc chéo đã duyệt 26/12/2026 |
 | `trung-chau/ruong-bac-thang/` | Khu 2, Ruộng bậc thang: mã vẽ, ảnh mẫu, bản phác và prompt | Vẽ lại góc chéo, chờ duyệt |
 | `trung-chau/thanh-lon/` | Khu 3, Thành lớn (Thanh Hà thành): ảnh mẫu, bản phác, mã vẽ góc chéo | Đã duyệt 26/12/2026 |
+| `trung-chau/hang-linh-thach/` | Hang linh thạch: ảnh mẫu, bản phác và prompt, mã vẽ góc chéo | Vẽ xong 27/12/2026, chờ duyệt |
 | `trung-chau/bo-ve/` | Bộ vẽ dùng chung: nhà, cây, đồ vật, đóng gói khu, thử tự động | |
 
 ## Đi thử
@@ -22,7 +23,7 @@ python3 -m http.server 8000
 Mở `http://localhost:8000`. Chạm kéo để đi, máy tính dùng mũi tên hoặc WASD. Màn luôn nằm ngang, cầm máy dọc thì khung tự xoay. Đi hết đường dưới của Ruộng bậc thang thì về Làng, đi hết đường sau cổng làng thì lên lại.
 
 - `buoi.js`: đồng hồ trong game. Một ngày dài 24 phút thật, một canh giờ 2 phút: sáng sớm 3 phút, ban ngày 9, chiều 4, đêm 8 (đề xuất).
-- `canh.js`: khung cảnh dùng chung, xếp trước sau, đèn và cửa sổ thắp riêng, lội ruộng. Mỗi khu khai báo trong một file nhỏ: `canh-lang.js`, `canh-ruong.js`, `canh-thanh.js`.
+- `canh.js`: khung cảnh dùng chung, xếp trước sau, đèn và cửa sổ thắp riêng, lội ruộng. Mỗi khu khai báo trong một file nhỏ: `canh-lang.js`, `canh-ruong.js`, `canh-thanh.js`, `canh-hang.js`. Khu có `troi` thì ánh sáng cố định, không theo ngày đêm; đèn màu của khu ghi ở `denMau` trong `khu.json`.
 - `chieu/`: bộ chiêu Kiếm tông, Đan tông, Nho môn, chép từ thư mục `chieu/` của luồng bộ chiêu (đọc `DOC-TRUOC.md` trong đó); ở đây có thêm hàm `tat` và sự kiện `doiphai` để áo với bộ chiêu luôn khớp. Nút Sân tập đưa thẳng tới hình nộm ở Làng.
 - `di.js`, `chung.js`: đi lại, máy quay, nút bấm, chuyển khu, khói, sương, đom đóm.
 
@@ -36,6 +37,7 @@ Cần Python với `numpy`, `Pillow`.
 cd trung-chau/lang/ma-ve && python3 nen_lang.py && python3 lang.py && cp ra/web/* ../../choi/ve/lang/
 cd trung-chau/ruong-bac-thang/ma-ve && python3 nen_ruong.py && python3 ruong.py && cp ra/web/* ../../choi/ve/ruong/
 cd trung-chau/thanh-lon/ma-ve && python3 nen_thanh.py && python3 thanh.py && cp ra/web/* ../../choi/ve/thanh/
+cd trung-chau/hang-linh-thach/ma-ve && python3 nen_hang.py && python3 hang.py && cp ra/web/* ../../choi/ve/hang/
 cd trung-chau/bo-ve && node thu.js   # thử tự động, cần playwright và trang đang chạy ở cổng 8123
 cd trung-chau/bo-ve && node thu_cot.js   # đi thẳng vào từng cột đèn, cột cờ, biển, phải lách qua được
 ```
