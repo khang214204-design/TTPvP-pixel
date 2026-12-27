@@ -37,7 +37,7 @@ window.NutMap = (() => {
   $('#theo').onclick = () => { if (tuDi) return dung(); tuDi = true; duong = tim(); if (!duong.length || dai(duong) < 12) { tuDi = false; duong = []; } theoDoi(); };
   $('#mini').onclick = () => document.getElementById('toan').click();
   $('#m-viec').onclick = () => bao('Màn Nhiệm vụ đã có bản thử riêng, sẽ ghép vào sau'); $('#m-tui').onclick = () => bao('Màn Túi đồ sẽ làm sau'); $('#m-nguoi').onclick = () => bao('Bảng nhân vật sẽ làm sau');
-  $('#noi-chuyen').onclick = () => gan.dan ? DanCu.noi(gan) : bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
+  $('#noi-chuyen').onclick = () => !gan ? 0 : gan.dan ? DanCu.noi(gan) : bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
   const uong = () => { if (hoi > 0 || !thuoc) return; if (mau.v >= 100) return bao('Máu đang đầy'); thuoc--; mau.v = Math.min(100, mau.v + 22); hoi = 6; bao('Uống thuốc trị thương, hồi máu'); }; $('#n-thuoc').onclick = uong;
   const thu = document.getElementById('nut'), moThu = v => { thu.hidden = !v; $('#mo-thu').setAttribute('aria-expanded', v); }; $('#mo-thu').onclick = () => moThu(thu.hidden); moThu(false);
   addEventListener('keydown', e => { if (e.repeat) return; if (e.code === 'Digit1') uong(); else if (e.code === 'KeyT' && gan) $('#noi-chuyen').click(); else if (e.code === 'KeyL') $('#m-viec').click(); });
