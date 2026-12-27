@@ -227,7 +227,7 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Các
 
 *Mở khi tu vi Luyện Khí đã đầy. Đệ tử chân truyền ngồi chờ trên bờ ruộng.*
 
-- **Đệ tử chân truyền:** Trúc Cơ có ba mức. Chỉ linh nhũ thì thành Nhân. Thêm ba viên yêu đan cùng hành thì thành Địa. Đủ yêu đan năm hành mới thành Thiên.
+- **Đệ tử chân truyền:** Trúc Cơ có ba mức. Chỉ linh nhũ thì thành Nhân. Thêm ba viên yêu đan cùng hành với ngươi thì thành Địa. Đủ yêu đan năm hành mới thành Thiên.
 - **Đệ tử chân truyền:** Muốn cao thì sét cũng nhanh hơn. Liệu sức mà chọn.
 
 *Bãi đất trên cùng của Ruộng bậc thang, nửa đêm. Bạn uống linh nhũ. Mây đen kéo tới.*
