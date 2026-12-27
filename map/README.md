@@ -60,4 +60,6 @@ Hình ở `trung-chau/choi/nguoi/quai/` (xuất từ `nhan-vat/quai/` bằng `bo
 
 ## Người tự tạo trên trang đi thử
 
-`choi/tao/` chép từ `nhan-vat/tren-map/` và `nhan-vat/du-lieu/ghep-day-du.js`; riêng `nguon.js` là của trang này, và `tao.js` gọi `taoDi(window.nguonDi)`. Khi cập nhật trang, chạy `cd bo-ve && python3 dong_goi.py <thư mục ra>` rồi đưa `nguon.js` và `goi/` của thư mục đó lên `tao/`, thay cho 546 file trong `tao/di/`.
+`choi/tao/` chép từ `nhan-vat/tren-map/` và `nhan-vat/du-lieu/ghep-day-du.js`; riêng `nguon.js` là của trang này, và `tao.js` gọi `taoDi(window.nguonDi)`. Khi cập nhật trang, chạy `cd bo-ve && python3 dong_goi.py <thư mục ra>` rồi đưa `nguon.js` và `goi/` của thư mục đó lên `tao/`, thay cho 947 file trong `tao/di/`.
+
+`choi/phi-hanh/` (cưỡi phi kiếm) chép từ `nhan-vat/phi-hanh/` và `nhan-vat/phi-kiem/`, `bay.js` nối vào trang; hình tư thế bay là các file `bay-*.json` trong `tao/di/`, chỉ tải khi bấm Bay lần đầu. Khu không cho bay thì ghi `camBay: true` ở file `canh-*.js`. Lúc đang bay `ng.bay` là true, nút chiêu ẩn, vật cản vẫn chặn.

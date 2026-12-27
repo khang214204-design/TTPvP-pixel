@@ -5,6 +5,8 @@
 // lật để đi trái), lên. Đúng cách xếp của tấm áo trong trang đi thử trên map, nên thay thẳng vào chỗ đó được.
 //   const h = await D.tamDanh(n)           chỉ cho áo Kiếm tông, Đan tông, Nho môn (D.DANH.has(n.ao)); h là { xuong, ngang, len, trai }
 // Mỗi canvas 10 cột, 11 hàng, đúng cách xếp của chieu/nguoi/<phái>-<hướng>.webp; trai đã quay trái sẵn, vũ khí vẫn ở tay phải.
+//   const b = await D.tamBay(n)            tư thế gọi vật bay, nhảy lên, đứng bay, đáp đất: tấm 8 cột, 6 hàng; D.CHO_BAY cho biết
+// { hướng: { dáng: [hàng, cột, số khung] } }. Chỉ cần nạp khi người chơi đã lên Trúc Cơ. phi-hanh.js dùng tấm này.
 async function taoDi(nguon) {
   const tai = typeof nguon === 'function' ? nguon : ten => fetch(`${nguon}${ten}.json`).then(r => { if (!r.ok) throw new Error(`Thiếu file ${ten}`); return r.json(); });
   const C = await tai('chung'), [W, H] = C.khung_hinh, nho = new Map(), DANG = ['dung', 'di', 'chay'], HUONG = ['xuong', 'ngang', 'len'], DANH = new Set(['kiem-tong', 'dan-tong', 'nho-mon']);
@@ -194,5 +196,22 @@ async function taoDi(nguon) {
     }
     return o;
   }
-  return { tam, tamDanh, DANH, yDau: n => C.dau[`${n.gioi}-${n.tuoi}${n.toc_nguoi === 'cu' ? '-cu' : ''}`][0],  KHUNG: C.khung_hinh, CHAN: C.chan };
+  const CHO_BAY = {};
+  async function tamBay(n) {
+    const nap = nho.get('#bay') || tai('chung-bay').catch(e => { nho.delete('#bay'); throw e; });
+    nho.set('#bay', nap);
+    const [B, { dau, ao, duoi, sg, co: cd }] = await Promise.all([nap, mang(n, 'bay')]), c = vai(8, 6), q = c.getContext('2d');
+    Object.assign(CHO_BAY, B.cho);
+    for (const h of HUONG) {
+      const L = xepLop(n, h, dau, ao, duoi, sg, h); // đuôi, cánh mượn khung của dáng đứng
+      for (const [k, [hang, cot]] of Object.entries(B.cho[h])) B.khung[h][k].forEach((f, i, F) => {
+        ve(ra, L, k + i, i, f, ao, duoi, cd, C.chan);
+        vien(ra, co);
+        if (n.toc_nguoi === 'quy') hoaQuy(ra, i / F.length * Math.PI * 2);
+        q.putImageData(hinh, (cot + i) * W, hang * H);
+      });
+    }
+    return c;
+  }
+  return { tam, tamDanh, tamBay, CHO_BAY, DANH, yDau: n => C.dau[`${n.gioi}-${n.tuoi}${n.toc_nguoi === 'cu' ? '-cu' : ''}`][0],  KHUNG: C.khung_hinh, CHAN: C.chan };
 }

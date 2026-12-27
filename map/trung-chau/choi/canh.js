@@ -40,12 +40,12 @@ window.taoCanh = khu => {
     if (sangC.width !== VW || sangC.height !== VH) { sangC.width = VW; sangC.height = VH; denC.width = Math.ceil(VW / 4) + 1; denC.height = Math.ceil(VH / 4) + 1; }
     const T = khu.troi || Buoi.troi(Buoi.h), dat = q => q.setTransform(z, 0, 0, z, -cx * z, -cy * z), trong = (x, y, r) => x + r > cx && x - r < cx + W && y + r > cy && y - r < cy + H;
     g.imageSmoothingEnabled = sg.imageSmoothingEnabled = z !== 1; dat(g); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    g.drawImage(HINH.nen, cx, cy, W, H, cx, cy, W, H); g.globalCompositeOperation = 'multiply'; g.globalAlpha = T.bong; const tb = HINH.bong.width / L.w; g.drawImage(HINH.bong, cx * tb, cy * tb, W * tb, H * tb, cx, cy, W, H); if (ngap < 4) Chung.bong(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; khu.matNuoc?.({ g, tg, trong, cy, H }, L); window.Chieu?.veDat(g);
+    g.drawImage(HINH.nen, cx, cy, W, H, cx, cy, W, H); g.globalCompositeOperation = 'multiply'; g.globalAlpha = T.bong; const tb = HINH.bong.width / L.w; g.drawImage(HINH.bong, cx * tb, cy * tb, W * tb, H * tb, cx, cy, W, H); if (window.Bay && Bay.pha !== 'dat') { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; Bay.veDat(g); } else if (ngap < 4) Chung.bong(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; khu.matNuoc?.({ g, tg, trong, cy, H }, L); window.Chieu?.veDat(g);
     const thap = T.den > .02; if (thap) { sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, VW, VH); dat(sg); }
     const thay = L.vat.filter(q => q.x < cx + W && q.x + q.rong > cx && q.y < cy + H && q.y + q.cao > cy).concat(window.Chieu?.vatDung() || []).sort((a, b) => a.c - b.c), oSang = []; let daVe = false; // oSang: khung các phần tự sáng đã vẽ, để vật đứng trước che lại
     const che = (x, y, w, h, veLai) => { if (thap && oSang.some(s => x < s[0] + s[2] && x + w > s[0] && y < s[1] + s[3] && y + h > s[1])) { sg.globalCompositeOperation = 'destination-out'; veLai(sg); sg.globalCompositeOperation = 'source-over'; } };
     for (const n of L.nhom) { const khuat = !toan && n.cao > 150 && n.manh.some(q => q.x < ng.x + 14 && q.x + q.rong > ng.x - 14 && q.c > ng.y && ng.y - 70 > q.y && ng.y - 30 < q.y + q.cao); n.mo += ((khuat ? .42 : 1) - n.mo) * Math.min(1, dt * 8); for (const q of n.manh) q.mo = n.mo; }
-    const nguoi = () => { daVe = true; veNguoi(g); cheChan(g, tg); che(ng.x - 60, ng.y - 125, 120, 130, veNguoi); };
+    const veBay = q => window.Bay ? Bay.veNguoi(q, () => veNguoi(q)) : veNguoi(q), nguoi = () => { daVe = true; veBay(g); if (!ng.bay) cheChan(g, tg); che(ng.x - 80, ng.y - 175, 160, 190, veBay); };
     for (const q of thay) {
       if (!daVe && q.c > ng.y) nguoi();
       const khuat = q.n === undefined && q.lon && q.c > ng.y && ng.x > q.x + q.rong * .1 && ng.x < q.x + q.rong * .9 && ng.y - 70 > q.y && ng.y - 40 < q.y + q.cao * (q.t === 'cay' ? .72 : .9); if (q.n === undefined) q.mo += ((khuat && !toan ? .42 : 1) - q.mo) * Math.min(1, dt * 8);
@@ -55,17 +55,18 @@ window.taoCanh = khu => {
       if (q.lua && T.den > .25) { const i = Math.floor(tg * 10 + q.x) % 8, b = [q.lua[0] - 13, q.lua[1] - 34, ...LUA]; for (const c of [g, sg]) c.drawImage(HINH.lua, i * 26, 0, ...LUA, ...b); oSang.push(b); }
     }
     if (!daVe) nguoi(); Chung.veKhoi(g); Chung.veSuong(g, T.suong, L, tg);
-    const toi = T.mau.some(v => v < .998) || window.Chieu?.BC?.toi() > 0; // tuyệt kỹ làm tối trời cả lúc giữa ngày; giữa ngày trời trắng, nhân vào không đổi gì nên bỏ cả lớp phủ cho nhẹ máy
+    const toi = T.mau.some(v => v < .998) || window.Chieu?.BC?.toi() > 0 || window.Bay?.toi > 0; // tuyệt kỹ làm tối trời cả lúc giữa ngày; giữa ngày trời trắng, nhân vào không đổi gì nên bỏ cả lớp phủ cho nhẹ máy
     if (toi) {
       dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = 1; dg.fillStyle = `rgb(${T.mau.map(v => Math.round(v * 255))})`; dg.fillRect(0, 0, denC.width, denC.height); // bản đồ sáng: màu trời cộng các vũng đèn
       if (thap) { dg.setTransform(z / 4, 0, 0, z / 4, -cx * z / 4, -cy * z / 4); dg.globalCompositeOperation = 'lighter'; for (const [x, y, r, a, lua, p, , mau] of L.den) if (trong(x, y, r)) { dg.globalAlpha = Math.min(1, T.den * a * nhay(tg, lua, p)); dg.drawImage(mau || VUNG, x - r, y + 26 - r * .72, r * 2, r * 1.44); } }
       window.Chieu?.veDen(dg, z, cx, cy);
+      if (window.Bay?.toi > 0) { dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = Bay.toi; dg.fillStyle = '#0a1028'; dg.fillRect(0, 0, denC.width, denC.height); dg.globalAlpha = 1; }
       g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.globalCompositeOperation = 'multiply'; g.drawImage(denC, 0, 0, denC.width * 4, denC.height * 4);
     }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (T.nang.some(v => v >= 1)) { g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgb(${T.nang.map(Math.round)})`; g.fillRect(0, 0, VW, VH); } g.globalCompositeOperation = 'source-over';
     if (thap) { g.globalAlpha = T.den; g.drawImage(sangC, 0, 0); dat(g); g.globalCompositeOperation = 'lighter'; for (const [x, y, , a, , , nho] of L.den) if (!nho && trong(x, y, 60)) { g.globalAlpha = T.den * a * .34; g.drawImage(QUANG, x - 46, y - 46, 92, 92); } if (khu.troi) for (const [x, y, r, a, , p, , mau] of L.den) if (mau && trong(x, y, r)) { g.globalAlpha = a * .24 * (it ? 1 : .88 + .12 * Math.sin(tg * 1.3 + p)); g.drawImage(mau, x - r * .6, y - r * .45, r * 1.2, r * .9); } if (!khu.troi) Chung.veDom(g, T.den, L, tg, trong); }
-    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = z !== 1; dat(g); khu.veSang?.({ g, tg, trong }, L); window.Chieu?.veSang(g);
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = z !== 1; dat(g); khu.veSang?.({ g, tg, trong }, L); window.Chieu?.veSang(g); window.Bay?.veSang(g);
     const quen = !toan && (khu.nguoi || []).filter(q => q[4] || !window.NutMap).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.6), q]).sort((a, b) => a[0] - b[0])[0]; // lại gần thì hiện tên; tên người thì nút nói chuyện đã ghi
     const gan = quen?.[1]?.[4] ? 220 : 120; if (quen?.[0] < gan) { const [, [, ten, X, y0, co]] = quen, Y = y0 - (co ? 70 : 0); g.globalAlpha = Math.min(1, (gan - quen[0]) / 30); g.font = '26px VT323, monospace'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#131c33'; g.strokeText(ten, Math.round(X), Math.round(Y - 116)); g.fillStyle = '#ffe9b0'; g.fillText(ten, Math.round(X), Math.round(Y - 116)); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
