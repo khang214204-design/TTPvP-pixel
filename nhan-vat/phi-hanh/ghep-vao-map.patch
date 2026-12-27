@@ -122,22 +122,3 @@ index debe064..7013b86 100644
  <script src="chieu/bo-chieu.js"></script>
  <script src="chieu/quai.js"></script>
  <script src="chieu/trum.js"></script>
-diff --git a/map/trung-chau/choi/tao/tao.js b/map/trung-chau/choi/tao/tao.js
-index b98cf6f..222bd13 100644
---- a/map/trung-chau/choi/tao/tao.js
-+++ b/map/trung-chau/choi/tao/tao.js
-@@ -15,6 +15,7 @@ window.Tao = (() => {
-     return nho[loai].c;
-   }
-   const hinhDanh = ao => hinh('danh', m => D.tamDanh(m), ao);
-+  const hinhBay = async ao => { const c = await hinh('bay', m => D.tamBay(m), ao); return { c, cho: D.CHO_BAY }; }; // tư thế gọi vật bay và đứng bay
-   async function hinhDi(ao) {
-     const c = await hinh('di', m => D.tam(m), ao); tam = c; n = G.sua({ ...n, ao });
-     try { localStorage.setItem(NHO, JSON.stringify(n)); } catch { /* máy chặn lưu thì thôi */ }
-@@ -48,5 +49,5 @@ window.Tao = (() => {
-       const q = $('xem').getContext('2d'), k = khungXem++; q.clearRect(0, 0, 128, 150); q.drawImage(tam, (k % 8) * 208 + 40, (3 + Math.floor(k / 16) % 3) * 176, 128, 150, 0, 0, 128, 150);
-     }, 110);
-   }
--  return { mo, doi, hinhDi, hinhDanh, lay: () => n, dat: m => san.then(() => { n = G.sua({ ...n, ...m }); }) };
-+  return { mo, doi, hinhDi, hinhDanh, hinhBay, lay: () => n, dat: m => san.then(() => { n = G.sua({ ...n, ...m }); }) };
- })();

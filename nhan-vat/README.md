@@ -87,3 +87,4 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - Chờ duyệt: Khương Bách Niên đánh hai chặng (`anh/khuong-bach-nien-danh.jpg`). Khói thuốc, luồng hút thọ nguyên là hiệu ứng, chưa vẽ.
 - Đứng trên phi kiếm lúc đang bay: Khang duyệt 27/12 10:24 (`anh/phi-kiem.jpg`). Lúc gọi và thu: Khang chọn dùng cả ba kiểu, mã chạy ở `phi-hanh/`.
 - Danh sách vật bay 16 phái đã duyệt 27/12. Ba món đầu (`ma-ve/vat_bay.py`, clip `ma-ve/goi_vat.py`) chờ duyệt. Người chơi tự tạo có tư thế bay ở `tren-map/di/bay-*.json`, ghép bằng `D.tamBay(n)`.
+- Ba nhát đánh thường mượt của Kiếm tông, Đan tông, Nho môn cho người tự tạo ở `tren-map/di/muot-*.json`, ghép bằng `D.tamMuot(n)`. Mã vẽ là `chieu/ma-ve/danh_muot.py` (PR 22). Khang duyệt kiểu đánh này 27/12.
