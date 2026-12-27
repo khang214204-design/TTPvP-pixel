@@ -7,6 +7,7 @@ import tuy_bien as tb
 from ao_phai import G2, GO, _q, net
 from nhanvat import OUT
 from npc import XA_CAP, va, xa_cap
+from npc_thanh_son import hai_chan
 from npc_truyen import DAT, KAKI, KEM_VAI, REU, REU_DAM, sang, that_dai
 from pix import dilate, erode, ramp
 
@@ -65,8 +66,8 @@ def kt_hv(s, d, ins, T):
 
 
 def kt_pk(s, d):
-    for x in (43, 55):
-        for y in (112.6, 115):
+    for x, e in hai_chan(s) if not s.quy else ():
+        for y in (112.6 + e, 115 + e):
             net(s, [(x - 4, y), (x + 4, y + .8)], '#8a8069', .8)
     for y in (74, 76.6):
         net(s, [(40.4, y), (49, y + .8), (57.6, y)], sang(REU_DAM, 0), .8)
