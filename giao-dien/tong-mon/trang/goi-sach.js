@@ -153,13 +153,13 @@ window.GOI_SACH = {
   ],
   [
    "Nhất Kiếm Khai Thiên",
-   "Kiếm quang dựng lên trời rồi bổ xuống cả đường dài 8 ô, để 2 dấu kiếm.",
+   "Kiếm quang từ trời bổ xuống đường dài 8 ô, để 2 dấu kiếm.",
    "Tuyệt kỹ",
    3
   ],
   [
    "Vô Lượng Kiếm Vực",
-   "Mở vùng kiếm quanh chỗ đứng, kẻ bên trong bị chậm và bị cắt, cuối cùng muôn kiếm hội tụ, để 4 dấu kiếm.",
+   "Vùng kiếm cắt và làm chậm kẻ bên trong, rồi muôn kiếm hội tụ, để 4 dấu kiếm.",
    "Tuyệt kỹ",
    3
   ],

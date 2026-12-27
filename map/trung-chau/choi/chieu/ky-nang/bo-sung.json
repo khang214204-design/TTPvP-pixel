@@ -56,8 +56,8 @@
     "kiem_kiem_thuan": {"kieu": "kiemThuan", "nhan": "Thân", "layDa": 0.35, "lau": 6, "khien": 35, "ta": "Sáu thanh kiếm dựng quanh mình, đỡ được 35 máu trong 6 giây"},
     "kiem_thong_minh": {"kieu": "kiemMinh", "nhan": "Thân", "layDa": 0.3, "lau": 4, "ta": "Gỡ trạng thái xấu, thêm một vạch sức, 4 giây trúng đòn không bị khựng"},
     "kiem_duong_kiem": {"kieu": "kiemMinh", "nhan": "Thân", "layDa": 0.35, "lau": 4, "hoiMau": 25, "ta": "Kiếm nuôi lại chủ: hồi 25 máu trong 4 giây"},
-    "kiem_khai_thien": {"kieu": "khaiThien", "nhan": "Phá đỡ", "tam": 8, "layDa": 1.05, "ta": "Kiếm quang dựng lên trời rồi bổ xuống cả đường dài 8 ô, để 2 dấu kiếm"},
-    "kiem_kiem_vuc": {"kieu": "kiemVuc", "nhan": "Vùng", "r": 3.3, "layDa": 0.7, "lau": 3.6, "ta": "Mở vùng kiếm quanh chỗ đứng, kẻ bên trong bị chậm và bị cắt, cuối cùng muôn kiếm hội tụ, để 4 dấu kiếm"}
+    "kiem_khai_thien": {"kieu": "khaiThien", "nhan": "Phá đỡ", "tam": 8, "layDa": 1.05, "ta": "Kiếm quang từ trời bổ xuống đường dài 8 ô, để 2 dấu kiếm"},
+    "kiem_kiem_vuc": {"kieu": "kiemVuc", "nhan": "Vùng", "r": 3.3, "layDa": 0.7, "lau": 3.6, "ta": "Vùng kiếm cắt và làm chậm kẻ bên trong, rồi muôn kiếm hội tụ, để 4 dấu kiếm"}
   },
   "loai": { "Xuyên Vân Kiếm": "Đường thẳng", "Khiêu Nguyệt Kiếm": "Quạt", "Hồi Phong Phi Kiếm": "Đường thẳng", "Thập Kiếm Tề Phi": "Tuyệt kỹ", "sect_kiem_kiem_anh_phan_quang": "Một mục tiêu", "sect_kiem_thanh_truc_kiem_hap": "Quanh mình", "sect_kiem_van_kiem_quy_tong": "Tuyệt kỹ",
     "kiem_thanh_quang": "Một mục tiêu", "kiem_truy_hon": "Một mục tiêu", "kiem_lac_tinh": "Một mục tiêu", "kiem_dinh_anh": "Một mục tiêu", "kiem_quy_kiem": "Một mục tiêu", "kiem_truong_hong": "Đường thẳng", "kiem_van_diep": "Quạt", "kiem_suong_hoa": "Quạt", "kiem_kiem_vu": "Vùng", "kiem_dia_kiem": "Vùng", "kiem_tu_tuong": "Vùng", "kiem_cu_kiem": "Vùng", "kiem_kiem_luan": "Quanh mình", "kiem_hien_te": "Quanh mình", "kiem_phuc_kiem": "Bẫy", "kiem_kiem_linh": "Bẫy", "kiem_kiem_thuan": "Hộ thân", "kiem_thong_minh": "Hộ thân", "kiem_duong_kiem": "Hộ thân", "kiem_khai_thien": "Tuyệt kỹ", "kiem_kiem_vuc": "Tuyệt kỹ",
