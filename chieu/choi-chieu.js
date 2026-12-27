@@ -117,7 +117,7 @@ window.Chieu = (() => {
     NUT.forEach(([ma, x, y, d, phim], k) => {
       const b = $('button', 'nutchieu ' + ma, bang); b.style.cssText = `--x:${x};--y:${y};--d:${d}`; b.hinh = $('span', 'hinh', b); b.cho = $('i', 'cho', b); b.so = $('b', '', b); $('kbd', '', b).textContent = phim; nut.push(b); let lap = 0; if (k > 4) { b.hinh.append(Object.assign(new Image(), { src: `${goc}icon/${ma}.webp`, alt: '', draggable: false })); if (k === 5) { suc = $('span', 'suc', b); for (let i = 0; i < 3; i++) $('i', 'day', suc); } }
       b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (cam && k < 5) return; try { b.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } b.classList.add('giu'); if (k === 5) return ne(); if (k === 6) return doDon(true);
-        if (k === 4) { tung(4); lap = setInterval(() => tung(4), 60); return; } const [px, py] = ngang.diem(e); cam = { k, id: e.pointerId, px, py, dx: 0, dy: 0, keo: false, huy: false }; const m = cuaPhai()[k]; noi(`${m.ten}: ${m.ta}`, 99); });
+        if (k === 4) { tung(4); lap = setInterval(() => tung(4), 60); return; } const [px, py] = ngang.diem(e); cam = { k, id: e.pointerId, px, py, dx: 0, dy: 0, keo: false, huy: false }; const m = cuaPhai()[k]; noi(m.ten, 99); });
       b.addEventListener('pointermove', e => { if (cam?.id !== e.pointerId) return; const [x1, y1] = ngang.diem(e); cam.dx = x1 - cam.px; cam.dy = y1 - cam.py; if (!cam.keo && Math.hypot(cam.dx, cam.dy) > 12) { cam.keo = true; huy.hidden = false; } const hx = ngang.w - 46 * co, hy = ngang.h - 202 * co; cam.huy = cam.keo && Math.hypot(x1 - hx, y1 - hy) < 34 * co; huy.classList.toggle('vao', cam.huy); });
       const tha = ra => e => { clearInterval(lap); b.classList.remove('giu'); if (k === 6) doDon(false); if (cam?.id === e.pointerId) thaCam(ra); }; b.addEventListener('pointerup', tha(true)); b.addEventListener('pointercancel', tha(false)); b.addEventListener('contextmenu', e => e.preventDefault());
     });
@@ -125,6 +125,9 @@ window.Chieu = (() => {
     if (matchMedia('(pointer: coarse)').matches) bang.classList.add('cham');
     const PHIM = { KeyQ: 0, KeyE: 1, KeyR: 2, KeyF: 3, KeyJ: 4, Space: 5, KeyK: 6 }; addEventListener('keydown', e => { const k = PHIM[e.code]; if (k === undefined) { if (e.code === 'KeyC' && !e.repeat) nPhai.click(); return; } e.preventDefault(); if (k !== 4 && e.repeat) return; if (k === 5) ne(); else if (k === 6) doDon(true); else tung(k); }); addEventListener('keyup', e => { if (PHIM[e.code] === 6) doDon(false); }); addEventListener('blur', () => { doDon(false); thaCam(false); });
   }
+  // bảng Công pháp trong Thông tin nhân vật đọc ở đây; miêu tả chiêu chỉ hiện ở bảng đó
+  const congPhap = () => { const P = BC.PHAI[phai], t = P.tang?.ten.split(' / ').at(-1), ds = P.chieu.map((m, i) => ({ ten: m.ten, nhan: m.nhan, ta: m.ta, phu: [i === 3 && 'Tuyệt kỹ', `${i === 3 ? 'hồi' : 'Hồi'} ${String(m.hoi).replace('.', ',')} giây`, m.tieu && `tốn ${m.tieu} ${t}`, m.themTang && `thêm ${m.themTang} ${t}`].filter(Boolean).join(', '), hinh: bieuTuong(i) }));
+    const d = BC.NE[phai], icon = m => Object.assign(new Image(), { src: `${goc}icon/${m}.webp`, alt: '' }); ds.push({ ten: 'Đánh thường', ta: 'Giữ nút để đánh liền ba nhát, nhát thứ ba mạnh nhất.', phu: P.tang ? `Trúng thì tích ${t}` : '', hinh: bieuTuong(4) }, { ten: d.ten, ta: d.ta, phu: 'Né, tốn một vạch sức', hinh: icon('ne') }, { ten: 'Đỡ', ta: 'Giữ để đỡ, bấm đúng nhịp để phản đòn.', phu: '', hinh: icon('do') }); return { phai: P.ten, mau: P.mau, ds }; };
   let nhip = 0; const cuGhi = [];
   function doCo() { const c = Math.max(.85, Math.min(1.45, ngang.h / 400, ngang.w / 700)); if (c !== co) { co = c; bang.style.setProperty('--s', c.toFixed(3)); } }
   function ghiNut(dt) { // nút chỉ đổi khi con số đổi
@@ -137,7 +140,7 @@ window.Chieu = (() => {
   // ---------------------------------------------------------------- các chỗ trang gọi vào
   let tg = 0, px = 0, py = 0;
   return {
-    n, tung, ne, do: doDon, doi, doiBo, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
+    congPhap, n, tung, ne, do: doDon, doi, doiBo, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
     napHinh: moPhai, // đổi nét mặt, tóc mà vẫn phái cũ thì gọi lại
     async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, muot: () => muot && MUOT[phai] ? soMuot[phai] : null, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); await window.KyNang?.mo(goc).then(() => { for (const p of Object.keys(BC.PHAI)) { const b = KyNang.bo(p, BC); if (b) { boMoi[p] = b; BC.datBo(p, b); } } }).catch(e => console.error('Dùng bộ chiêu cũ:', e)); for (const p of Object.keys(BC.PHAI)) if (BC.PHAI[p].chieu.length < 4) delete BC.PHAI[p]; dungNut(cha); doiNut(); san = true; },
     batMuot(co) { BC.xoa(); n.dt = n.vien = null; n.khoa = false; muot = !!co; }, // tắt thì đánh bằng hình cũ, để so hoặc khi máy yếu

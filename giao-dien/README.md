@@ -9,7 +9,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12: nét mặt là hình đứng yên, đã duyệt |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
 | Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 2, chờ duyệt |
-| Tông môn: bản đồ sơn môn, gia nhập, học chiêu, đổi phái | `tong-mon/` | bản thử 1, chờ duyệt |
+| Tông môn: bản đồ sơn môn, Tàng Kinh Các, lên bậc, chuyển phái | `tong-mon/` | bản thử 2, chờ duyệt |
 | Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).

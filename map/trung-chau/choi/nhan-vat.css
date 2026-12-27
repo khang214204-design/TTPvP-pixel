@@ -1,0 +1,10 @@
+/* Thông tin nhân vật, mục Công pháp */
+#nhan-vat{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#060a18a8;color:#f4eddd;font:15px/1.45 'Be Vietnam Pro',system-ui,sans-serif}#nhan-vat[hidden]{display:none}
+#nhan-vat .hop{width:min(94%,860px);max-height:96%;padding:14px 18px 16px;box-sizing:border-box;background:linear-gradient(#13263a,#0b1626);border:1px solid #d6aa5c;box-shadow:0 0 0 3px #06090f}
+#nhan-vat .dau{display:flex;align-items:center;gap:14px;margin-bottom:8px}#nhan-vat h2{margin:0;font:700 21px/1.2 'Noto Serif',Georgia,serif;color:#f0cd8c}#nhan-vat .dau span{flex:1;color:#c9c2b4}
+#nhan-vat h3{margin:0 0 6px;font-size:15px;font-weight:600;color:#f0cd8c}
+#nhan-vat button{font:600 14px/1.25 'Be Vietnam Pro',system-ui,sans-serif;color:inherit;min-height:46px;padding:3px 10px;background:#0f1a2a;border:1px solid #d6aa5c66;border-radius:0;cursor:pointer;touch-action:manipulation}
+#nhan-vat .than{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}#nhan-vat .ds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#nhan-vat .ds button{display:flex;align-items:center;gap:8px;text-align:left}#nhan-vat .ds canvas,#nhan-vat .ds img{flex:none;width:36px;height:36px;object-fit:contain;image-rendering:pixelated}#nhan-vat .ds [aria-pressed=true]{background:#2b4a63;border-color:#f0cd8c}
+#nhan-vat .ct{display:grid;gap:10px;align-content:start}#nhan-vat .ten{display:flex;align-items:center;gap:12px}#nhan-vat .ten canvas,#nhan-vat .ten img{flex:none;width:60px;height:60px;object-fit:contain;image-rendering:pixelated}
+#nhan-vat .ten b{display:block;font-size:17px;line-height:1.25}#nhan-vat small{font-size:14px;color:#c9c2b4}#nhan-vat p{margin:0;font-size:16px;text-wrap:pretty}#nhan-vat :focus-visible{outline:2px solid #fff3d0;outline-offset:2px}

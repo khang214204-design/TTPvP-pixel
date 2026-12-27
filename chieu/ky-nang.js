@@ -222,7 +222,7 @@ window.KyNang = (() => {
 
   function bo(phai, BC) { // làm bốn ô từ dữ liệu; ô nào chưa có cách đánh thì null
     const ds = D?.bo[phai]; if (!ds) return null; C = BC.cong;
-    const ra = ds.map(id => { const k = D.theo[id], b = D.chieu[id]; return k && KIEU[b?.kieu] ? { id, ten: k.ten.split(' · ')[0], nhan: b.nhan, ta: b.ta, linh: k.qi * D.quyDoi.linh, ...KIEU[b.kieu](k, b) } : null; });
+    const ra = ds.map(id => { const k = D.theo[id], b = D.chieu[id]; return k && KIEU[b?.kieu] ? { id, ten: k.ten.split(' · ')[0], nhan: b.nhan, ta: b.ta, tieu: k.tieu || 0, themTang: k.them || 0, linh: k.qi * D.quyDoi.linh, ...KIEU[b.kieu](k, b) } : null; });
     return Object.assign(ra, { tang: D.tang[phai] });
   }
   return { mo, bo, get du() { return D; } };
