@@ -1,0 +1,623 @@
+{
+  "phai": "ngu-doc-mon",
+  "taiNguyen": null,
+  "dau": {
+    "ten": "Cổ Độc Ấn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#0c0a12",
+    "#1e142b",
+    "#3a2252",
+    "#4b6b32",
+    "#78a846",
+    "#b87ce8",
+    "#e6d8ff"
+  ],
+  "danhThuong": {
+    "ten": "Độc Chưởng Tam Thức",
+    "ta": "Vung chưởng độc 3 nhịp liên tiếp tầm gần, nhịp cuối gieo thêm 1 tầng Cổ Độc Ấn."
+  },
+  "luot": {
+    "ten": "Độc Vụ Bộ",
+    "ta": "Lướt nhanh theo hướng chỉ định và để lại vệt sương độc phía sau tồn tại 1 giây."
+  },
+  "sach": [
+    {
+      "id": "ngudoc_linh_xa_co",
+      "ten": "Linh Xà Cổ",
+      "loai": "Một mục tiêu",
+      "ta": "Thả linh xà trườn uốn lượn 7 ô trên đất cắn địch, bị đánh một cái là chết.",
+      "tamO": 7,
+      "rongO": 0.8,
+      "layDa": 0.45,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.05,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một con rắn lục ánh tím dài mảnh bò ra từ ống tay áo, trườn hình chữ S sát mặt đất tiến thẳng 7 ô. Khi táp trúng mục tiêu, răng nanh lóe tia lục sẫm rồi nổ thành đốm khói tím. Mặt đất dọc đường bò chỉ còn vệt vảy độc mờ tan dần."
+    },
+    {
+      "id": "ngudoc_bich_hat_cham",
+      "ten": "Bích Hạt Châm",
+      "loai": "Một mục tiêu",
+      "ta": "Phóng 2 mũi châm đuôi bọ cạp xa 6 ô xuyên một mục tiêu, gieo Cổ Độc Ấn.",
+      "tamO": 6,
+      "rongO": 0.6,
+      "layDa": 0.35,
+      "hoi": 3.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.98,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai mũi kim cong màu rêu sẫm tách ra từ đầu ngón tay, rít nhẹ bay song song 6 ô. Mũi châm ghim thẳng vào đích làm tóe hai tia dịch độc tím xanh. Tại điểm trúng hiện đốm dấu bọ cạp nhấp nháy trong chốc lát."
+    },
+    {
+      "id": "ngudoc_phe_cot_co",
+      "ten": "Phệ Cốt Cổ Trùng",
+      "loai": "Một mục tiêu",
+      "ta": "Cấy cổ trùng vào một mục tiêu tầm 5 ô, ăn Cổ Độc Ấn để đánh đau hơn.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.48,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.12,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một con bọ cánh cứng ánh tím đen bay xoáy thẳng tới mục tiêu tầm 5 ô. Khi chạm thân, nó tỏa vòng ký tự cổ trùng đen lục rồi kích nổ toàn bộ tầng độc tích sẵn. Khói độc tím đặc bốc lên rồi tản nhanh trong không khí."
+    },
+    {
+      "id": "ngudoc_kim_tam_thien_ty",
+      "ten": "Kim Tàm Thiên Ty",
+      "loai": "Một mục tiêu",
+      "ta": "Bắn sợi tơ tằm độc xa 5.5 ô trói chân một kẻ địch trong 1 giây.",
+      "tamO": 5.5,
+      "rongO": 0.7,
+      "layDa": 0.42,
+      "hoi": 7.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.92,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói chân",
+        "giay": 1
+      },
+      "hinh": "Sợi tơ xanh nhạt lấp lánh phóng vút từ cổ tay quấn chặt quanh chân mục tiêu ở tầm 5.5 ô. Tơ siết lại thành kén mỏng phát sáng lục tím giữ chân đối thủ đúng 1 giây. Khi đứt, các mảnh tơ vụn hóa thành phấn độc rơi xuống đất."
+    },
+    {
+      "id": "ngudoc_thiem_thu_thiet_kich",
+      "ten": "Thiềm Thừ Thiệt Kích",
+      "loai": "Một mục tiêu",
+      "ta": "Triệu ảnh cóc độc bắn lưỡi xa 5 ô quất một mục tiêu và kéo lại 1.2 ô.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.45,
+      "hoi": 7,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.96,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": -1.2,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bóng cóc tím rêu hiện thoáng sau lưng rồi phóng dải lưỡi khí xanh dài 5 ô dính lấy mục tiêu. Lưỡi khí giật mạnh kéo đối thủ lùi về phía mình 1.2 ô kèm tia nước độc bắn tung. Mặt đất còn vệt kéo màu rêu mờ."
+    },
+    {
+      "id": "ngudoc_huyen_ngo_doc_trao",
+      "ten": "Huyền Ngô Độc Trảo",
+      "loai": "Một mục tiêu",
+      "ta": "Vung móng độc rết đen cào 3 nhịp sát thân tầm 2.5 ô, đẩy lùi 0.6 ô.",
+      "tamO": 2.5,
+      "rongO": 1,
+      "layDa": 0.32,
+      "hoi": 4.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.04,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "dayO": 0.6,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bóng chân rết tím đen bao lấy bàn tay rồi cào liên hoàn ba đường sắc lẹm trong tầm 2.5 ô. Mỗi nhát để lại vết xước phát sáng xanh rêu và đẩy đối thủ lùi 0.6 ô. Khí độc đen nhỏ giọt xuống đất rồi tan."
+    },
+    {
+      "id": "ngudoc_doc_sa_chuong",
+      "ten": "Độc Sa Chưởng",
+      "loai": "Đường thẳng",
+      "ta": "Đẩy chưởng khí tím bay thẳng 6 ô xuyên qua mục tiêu và gieo Cổ Độc Ấn.",
+      "tamO": 6,
+      "rongO": 1.3,
+      "layDa": 0.42,
+      "hoi": 4.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Lòng bàn tay tụ đám cát độc tím đậm rồi ấn mạnh tạo ấn chưởng bay thẳng 6 ô. Dọc đường bay cát tím cuộn xoáy như dải lụa khói đen rêu. Khi trúng địch, ấn chưởng vỡ tan phủ một lớp bụi độc mịn lên mặt đất."
+    },
+    {
+      "id": "ngudoc_thien_ngo_xuyen_dia",
+      "ten": "Thiên Ngô Xuyên Địa",
+      "loai": "Đường thẳng",
+      "ta": "Triệu rết độc chui sát đất lao thẳng 6.5 ô đâm 2 nhịp dọc đường đi.",
+      "tamO": 6.5,
+      "rongO": 1.2,
+      "layDa": 0.5,
+      "hoi": 6,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.84,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Mặt đất nứt dọc một vệt đen tím khi bóng rết cổ dài lao vọt 6.5 ô. Hai đốt gai độc bật trồi lên cắn xuyên mọi kẻ đứng trên đường thẳng. Khi bóng rết lặn mất, đường nứt tỏa khói rêu nhạt rồi khép lại."
+    },
+    {
+      "id": "ngudoc_u_xa_phi_tiem",
+      "ten": "U Xà Phi Tiêm",
+      "loai": "Đường thẳng",
+      "ta": "Phóng luồng nọc rắn xanh bay thẳng 7 ô, ăn Cổ Độc Ấn để đánh đau hơn.",
+      "tamO": 7,
+      "rongO": 1,
+      "layDa": 0.45,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.86,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai ngón tay vạch ngang tạo mũi tên nọc lỏng xanh rêu phóng đi sắc ngọt suốt 7 ô. Tia nọc kéo theo đuôi bọt tím đậm phát tiếng xèo nhẹ. Chạm mục tiêu có sẵn Cổ Độc Ấn sẽ kích nổ tia độc sáng rực."
+    },
+    {
+      "id": "ngudoc_huyen_vu_doc_phien",
+      "ten": "Huyền Vụ Độc Phiến",
+      "loai": "Quạt",
+      "ta": "Phất tay tung làn sương độc hình quạt xa 4 ô, gieo Cổ Độc Ấn cho mọi kẻ trúng.",
+      "tamO": 4,
+      "rongO": 2.4,
+      "layDa": 0.42,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.78,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ống tay áo phất rộng tung luồng sương tím pha rêu lan nhanh hình quạt xa 4 ô. Đám sương lấp lánh hạt phấn độc li ti quét ngang mọi mục tiêu trước mặt. Làn khói mỏng còn lảng vảng sát đất nửa giây trước khi tan."
+    },
+    {
+      "id": "ngudoc_ngan_diep_doc_phan",
+      "ten": "Ngân Điệp Độc Phấn",
+      "loai": "Quạt",
+      "ta": "Thả đàn bướm độc bay rẽ quạt 4.5 ô rắc 2 nhịp phấn độc làm chậm 1 giây.",
+      "tamO": 4.5,
+      "rongO": 2.5,
+      "layDa": 0.48,
+      "hoi": 7.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.76,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1
+      },
+      "hinh": "Từng cánh bướm tím viền bạc vỗ cánh tỏa hình quạt xa 4.5 ô phía trước. Phấn độc rắc xuống hai đợt phủ ánh tím mờ làm đối thủ nặng bước trong 1 giây. Đàn bướm tan thành bụi sao xanh rêu ở cuối tầm."
+    },
+    {
+      "id": "ngudoc_doc_phong_thoi_tan",
+      "ten": "Độc Phong Thôi Tán",
+      "loai": "Quạt",
+      "ta": "Quạt luồng gió chướng khí xa 3.5 ô đẩy lùi kẻ địch 1.2 ô về phía sau.",
+      "tamO": 3.5,
+      "rongO": 2.2,
+      "layDa": 0.4,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.74,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1.2,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai tay khép mở đẩy luồng gió tím đen cuộn sóng hình quạt xa 3.5 ô. Luồng chướng khí ép mạnh khiến các mục tiêu trước mặt bị đẩy lùi 1.2 ô. Mặt đất còn những vệt cỏ héo màu rêu tối theo hướng gió."
+    },
+    {
+      "id": "ngudoc_thien_thu_vong",
+      "ten": "Thiên Thù Võng",
+      "loai": "Vùng",
+      "ta": "Trải mạng nhện bán kính 2 ô nằm 4 giây, làm chậm kẻ đứng trong tối đa 1.2 giây.",
+      "tamO": 5.5,
+      "rongO": 2,
+      "layDa": 0.5,
+      "hoi": 9,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1.2
+      },
+      "hinh": "Một quả cầu tơ tím ném tới điểm ngắm rồi bung rộng thành mạng nhện bát giác bán kính 2 ô. Mạng tơ bám sát mặt đất 4 giây, phát sáng xanh rêu mỗi khi có kẻ bước lên và làm chậm tối đa 1.2 giây. Hết thời gian, mạng nhện co rút hóa tro đen."
+    },
+    {
+      "id": "ngudoc_doc_trach_lam_tri",
+      "ten": "Độc Trạch Lâm Trì",
+      "loai": "Vùng",
+      "ta": "Tạo đầm nước độc bán kính 2.2 ô tại điểm ngắm, bào mòn 3 nhịp liên tiếp.",
+      "tamO": 5,
+      "rongO": 2.2,
+      "layDa": 0.52,
+      "hoi": 7.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Mặt đất tại điểm ngắm hóa thành vũng nước đặc màu rêu tím bán kính 2.2 ô. Từng bong bóng độc nổi lên vỡ bụp ba nhịp tỏa hơi chướng khí nồng. Vũng độc khô dần để lại vòng viền tối nhạt trên đất."
+    },
+    {
+      "id": "ngudoc_bach_trung_o_huyet",
+      "ten": "Bách Trùng Ổ Huyệt",
+      "loai": "Vùng",
+      "ta": "Mở ổ cổ trùng bán kính 2 ô tại điểm ngắm, đàn trùng rỉa 4 nhịp sát thương.",
+      "tamO": 5.5,
+      "rongO": 2,
+      "layDa": 0.55,
+      "hoi": 8,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.66,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hố đất đen tím trũng nhẹ tại tâm điểm rồi hàng chục đốm cổ trùng xanh lục bò túa ra trong vòng 2 ô. Đàn trùng vây cắn bốn nhịp nhanh làm lóe những tia tím nhỏ quanh mục tiêu. Xong đợt, ổ trùng sụp xuống biến mất."
+    },
+    {
+      "id": "ngudoc_u_khuan_doc_bao",
+      "ten": "U Khuẩn Độc Bào",
+      "loai": "Vùng",
+      "ta": "Gọi nấm độc nở rồi nổ tung bán kính 2.4 ô sau 0.6 giây, đẩy lùi địch 0.8 ô.",
+      "tamO": 5,
+      "rongO": 2.4,
+      "layDa": 0.6,
+      "hoi": 8.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.68,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 0.8,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba cây nấm tím có đốm phát sáng xanh rêu mọc vọt tại điểm ngắm rồi phồng căng trong 0.6 giây. Nấm vỡ bung thành đám mây bào tử bán kính 2.4 ô đẩy giật kẻ địch 0.8 ô. Vòng bào tử lắng xuống thành lớp bụi tím."
+    },
+    {
+      "id": "ngudoc_doc_vu_hoan_than",
+      "ten": "Độc Vụ Hoàn Thân",
+      "loai": "Quanh mình",
+      "ta": "Xả vòng sương độc bán kính 2 ô quanh thân, bào mòn 2 nhịp kẻ áp sát.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.35,
+      "hoi": 5.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Khí độc tím đen trào ra từ tay áo xoay tròn tạo vành sương bán kính 2 ô quanh người. Hai đợt sóng độc nối tiếp quét sạch mọi mục tiêu đứng gần. Vành sương mỏng kéo đuôi rồi tan theo bước chân."
+    },
+    {
+      "id": "ngudoc_xa_anh_toan_hoan",
+      "ten": "Xà Ảnh Toàn Hoàn",
+      "loai": "Quanh mình",
+      "ta": "Triệu đôi rắn lục cuộn vòng bán kính 2.2 ô quanh mình, đẩy lùi địch 1 ô.",
+      "tamO": 2.2,
+      "rongO": 2.2,
+      "layDa": 0.38,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai bóng rắn xanh rêu quấn vòng quanh thân rồi vung đuôi quét rộng bán kính 2.2 ô. Đuôi rắn va mạnh đẩy kẻ cận chiến văng lùi 1 ô kèm tia sáng tím. Vệt vảy lục xoay tròn một nhịp rồi tan."
+    },
+    {
+      "id": "ngudoc_co_trung_ho_tuyen",
+      "ten": "Cổ Trùng Hộ Tuyền",
+      "loai": "Quanh mình",
+      "ta": "Bung đàn bọ độc bay vòng 1.8 ô quanh thân 3 nhịp, giữ khoảng cách cận chiến.",
+      "tamO": 1.8,
+      "rongO": 1.8,
+      "layDa": 0.4,
+      "hoi": 6,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đàn bọ cổ phát sáng tím nhạt túa ra bay xoáy theo quỹ đạo tròn bán kính 1.8 ô. Chúng cắn rỉa ba nhịp đều lên bất kỳ kẻ nào áp sát. Hết vòng, đàn bọ chui ngược vào ống tay áo."
+    },
+    {
+      "id": "ngudoc_hoa_phu_doc_tran",
+      "ten": "Họa Phù Độc Trận",
+      "loai": "Bẫy",
+      "ta": "Đặt ấn bẫy độc bán kính 1.6 ô trên đất; địch giẫm vào bị choáng 1 giây.",
+      "tamO": 4,
+      "rongO": 1.6,
+      "layDa": 0.45,
+      "hoi": 9.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng",
+        "giay": 1
+      },
+      "hinh": "Một lá phù vẽ rắn tím áp xuống mặt đất rồi chìm mờ chỉ còn viền rêu mỏng bán kính 1.6 ô. Kẻ địch bước vào sẽ kích hoạt luồng khí độc dựng cột làm choáng 1 giây. Mặt đất còn dấu phù cháy đen nhạt."
+    },
+    {
+      "id": "ngudoc_thanh_xa_co_tru",
+      "ten": "Thanh Xà Cổ Trụ",
+      "loai": "Bẫy",
+      "ta": "Gọi trụ đá đầu rắn đứng 5 giây, tự phun nọc tầm 4 ô về kẻ địch gần nhất.",
+      "tamO": 4.5,
+      "rongO": 1.2,
+      "layDa": 0.55,
+      "hoi": 11,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.75,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Trụ đá rêu phong khắc đầu rắn mọc lên từ đất tại điểm chọn, đôi mắt lóe sáng tím. Mỗi nhịp miệng rắn phun tia nọc xanh xa 4 ô về phía địch gần nhất rồi nứt vỡ sau 5 giây. Mảnh đá tan thành bụi rêu."
+    },
+    {
+      "id": "ngudoc_huyen_xac_ho_the",
+      "ten": "Huyền Xác Hộ Thể",
+      "loai": "Hộ thân",
+      "ta": "Kết lớp vỏ giáp cổ trùng tím đen quanh thân tạo khiên đỡ 25 máu trong 3 giây.",
+      "tamO": 1,
+      "rongO": 1.2,
+      "layDa": 0.3,
+      "hoi": 10,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khien": 25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Từng mảnh giáp bóng loáng ánh tím đen như vỏ bọ cổ ghép khít thành lớp hộ thuẫn quanh người. Khi đỡ đòn, mặt giáp lóe vân lục rêu giảm lực va chạm. Sau 3 giây hoặc vỡ khiên, vỏ giáp tan thành phấn tím."
+    },
+    {
+      "id": "ngudoc_kim_thien_thoat_xac",
+      "ten": "Kim Thiền Thoát Xác",
+      "loai": "Hộ thân",
+      "ta": "Bỏ lại vỏ ve giả tại chỗ rồi lùi nhanh 2.5 ô, vỏ giả vỡ ra khói độc che thân.",
+      "tamO": 2.5,
+      "rongO": 1.5,
+      "layDa": 0.25,
+      "hoi": 11,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.45,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thân hình hóa thành lớp vỏ ve sầu tím mờ đứng yên tại chỗ trong khi bản thể lùi gấp 2.5 ô. Vỏ ve vỡ tan thành cụm sương rêu đậm gây sát thương nhẹ quanh vị trí cũ. Không khí đọng vài đốm sáng xanh."
+    },
+    {
+      "id": "ngudoc_doc_giap_phan_tam",
+      "ten": "Độc Giáp Phản Tâm",
+      "loai": "Hộ thân",
+      "ta": "Phủ màn sương độc quanh mình 2 giây tạo khiên 20 máu, kẻ đánh trúng bị nhiễm độc.",
+      "tamO": 1.5,
+      "rongO": 1.5,
+      "layDa": 0.3,
+      "hoi": 10.5,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 0.35,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khien": 20,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Lớp màng sương tím lơ lửng bao lấy thân hình tạo lá chắn 20 máu trong 2 giây. Mỗi khi địch tấn công vào màng, gai độc xanh rêu bật ngược làm lóe ánh tím. Hết thời gian, lớp sương cuốn nhẹ xuống đất."
+    },
+    {
+      "id": "ngudoc_van_co_phe_than",
+      "ten": "Vạn Cổ Phệ Thân",
+      "loai": "Tuyệt kỹ",
+      "ta": "Tung đàn cổ trùng tỏa quạt 90 độ xa 4 ô, ăn Cổ Độc Ấn làm mọi tầng độc nổ cùng lúc.",
+      "tamO": 4,
+      "rongO": 3.5,
+      "layDa": 0.72,
+      "hoi": 17,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.25,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bầu cổ trùng mở nắp tung cơn sóng hàng trăm cổ trùng tím lục tràn ngập hình quạt 90 độ xa 4 ô. Đàn trùng bám kín mục tiêu rồi đồng loạt kích nổ toàn bộ tầng Cổ Độc Ấn thành chuỗi chớp tím xanh rực rỡ. Mặt đất còn vệt sương độc đặc cuộn chậm."
+    },
+    {
+      "id": "ngudoc_thien_doc_giang_lam",
+      "ten": "Thiên Độc Giáng Lâm",
+      "loai": "Tuyệt kỹ",
+      "ta": "Gọi mưa nọc độc rơi xuống vòng bán kính 3 ô trong 4 nhịp, phủ kín khu vực.",
+      "tamO": 6,
+      "rongO": 3,
+      "layDa": 0.75,
+      "hoi": 18,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.18,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Mây độc tím đen tụ nhanh trên cao rồi trút mưa giọt nọc xanh rêu dày đặc xuống vòng bán kính 3 ô. Bốn đợt mưa xối xả làm mặt đất bốc khói tím nghi ngút. Sau cơn mưa, vòng đất tối màu còn lấm tấm hạt sáng lục."
+    },
+    {
+      "id": "ngudoc_huyen_xa_thon_nhat",
+      "ten": "Huyền Xà Thôn Nhật",
+      "loai": "Tuyệt kỹ",
+      "ta": "Triệu cự xà tím đen lao thẳng 7 ô rộng 2.2 ô càn quét mọi kẻ trên đường.",
+      "tamO": 7,
+      "rongO": 2.2,
+      "layDa": 0.78,
+      "hoi": 18,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.2,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đầu cự xà khổng lồ kết từ sương độc tím đen há rộng miệng lao thẳng suốt 7 ô. Thân rắn uốn lượn để lại luồng khí rêu sáng rực càn quét hai nhịp nặng. Khi cự xà tan biến, đường đi còn lại làn khói độc cuộn dài."
+    },
+    {
+      "id": "ngudoc_ngu_co_hop_tran",
+      "ten": "Ngũ Cổ Hợp Trận",
+      "loai": "Tuyệt kỹ",
+      "ta": "Mở ngũ giác trận rắn, rết, nhện, cóc, bọ cạp bán kính 2.8 ô tấn công 3 nhịp.",
+      "tamO": 5.5,
+      "rongO": 2.8,
+      "layDa": 0.76,
+      "hoi": 19,
+      "tieu": 0,
+      "them": 0,
+      "nhan": 1.22,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ngũ giác trận đồ tím lục khắc sáng trên đất bán kính 2.8 ô với năm bóng độc vật ở năm đỉnh. Năm luồng độc khí phóng đồng loạt vào tâm trận ba nhịp liên hoàn. Khi trận đồ tắt, hoa văn ngũ độc mờ dần vào mặt đất."
+    }
+  ]
+}
