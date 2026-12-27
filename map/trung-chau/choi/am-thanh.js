@@ -23,7 +23,8 @@ window.Am = (() => {
     const ds = tieng[k]; if (!ds || !coTieng || ac.state !== 'running' || ac.currentTime - (luc[k] ?? -9) < .05) return; luc[k] = ac.currentTime; dem[k] = (dem[k] || 0) + 1; // chiêu trúng cả đám thì chỉ kêu một tiếng
     const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = ds[Math.floor(Math.random() * ds.length)]; s.playbackRate.value = cao * (.96 + Math.random() * .08); g.gain.value = to; s.connect(g).connect(busTieng); s.start();
   }
-  function nap(k) { return cho[k] ||= doc(k + '.ogg').then(b => { bai[k] = b; xet(); }).catch(e => console.warn('Không mở được nhạc', e)); } // hỏng thì im, không tải lại mãi
+  const docNhac = async f => { const r = await fetch('am-thanh/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return new OfflineAudioContext(2, 1, 24000).decodeAudioData(await r.arrayBuffer()); }; // nhạc mở ra ở 24 kHz: nhẹ bộ nhớ bằng nửa, loa điện thoại nghe không khác
+  function nap(k) { return cho[k] ||= docNhac(k + '.ogg').then(b => { bai[k] = b; xet(); }).catch(e => console.warn('Không mở được nhạc', e)); } // hỏng thì im, không tải lại mãi
   function tatBai(lau) { const { s, g, k, t0, tu } = dang; g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(0, ac.currentTime, lau / 3); s.stop(ac.currentTime + lau * 2); luc[k] = (tu + ac.currentTime - t0) % s.buffer.duration; dang = null; }
   function chon() { // bài đang cần và các bài nên giữ sẵn
     const ma = window.Di?.canh()?.ma, t = ac.currentTime, ds = window.Chieu?.nom || [];

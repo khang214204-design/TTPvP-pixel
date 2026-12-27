@@ -221,8 +221,8 @@ def dai_da():
     k.sat = [[(152 * math.cos(a), 152 * math.sin(a)) for a in np.linspace(0, math.tau, 25)[:-1]]]; return k
 
 
-def ren():
-    """Tiệm rèn: mái ván trên sáu cột, lò đá có lửa và ống khói."""
+def ren(mau=None):
+    """Tiệm rèn: mái ván (hoặc mái ngói màu mau) trên sáu cột, lò đá có lửa và ống khói."""
     k = Khoi(700, 660, 350, 440); a, b = 130, 80; g = g_go; k.hop(-a - 12, -b - 12, 0, a + 12, b + 12, 7, vl('gach', TUONG_DA, .48, h=7, l=30), vl('gach', TUONG_DA, .54, h=36, l=50))
     L = -a + 104; k.hop(L, -b, 7, a, -b + 8, 128, vl('van', GO, .42, p=13, doc=1))
     for u in (L + 6, (L + a) / 2, a - 6):
@@ -234,7 +234,7 @@ def ren():
     k.lua = [(c, v + 1, 20)]; k.khoi = [(-a + 50, -b + 98, 236)]; k.dn.append((*k.P((c, v + 30, 30))[:2], 190, .9))
     for u in (30, 72): k.hop(u - 16, -b + 12, 7, u + 16, -b + 30, 60, vl('van', GO, .46, p=12), g(.6)); 
     for i, u in enumerate((24, 40, 56, 72, 88)): k.thanh((u, -b + 9, 72 + i % 2 * 6), (u, -b + 9.5, 112), 4, 5, vl('phang', ramp('#5a6270', '#8a929c', '#b8c0c6', '#e0e6e6'), .6))
-    run = b + 26; mai_cong(k, L, -b, a, b, 136, run * .72, 26, vl('van', GO, .52, p=17, doc=1, noi=1), rg=1, nhac=0, vach=vl('van', GO, .42, p=12, doc=1), bo=GO, dau=False)
+    run = b + 26; mai_cong(k, L, -b, a, b, 136, run * .72, 26, mai(mau) if mau else vl('van', GO, .52, p=17, doc=1, noi=1), rg=1, nhac=10 if mau else 0, vach=vl('van', GO, .42, p=12, doc=1), bo=DA if mau else GO, dau=bool(mau))
     # đe trên gốc cây, bàn đồ nghề phía trước
     k.cong = (60, 0, 0)
     k.tru(-20, 34, 7, 32, 20, vl('van', GO, .46, p=7, doc=1), nap=g(.6)); thep = vl('phang', ramp('#23252e', '#393d49', '#565c68', '#7e8590', '#a8aeb4'), .56); k.hop(-30, 28, 32, -10, 40, 40, thep); k.hop(-40, 25, 40, 2, 43, 50, thep); k.thanh((2, 34, 43), (16, 34, 46), 8, 5, thep)

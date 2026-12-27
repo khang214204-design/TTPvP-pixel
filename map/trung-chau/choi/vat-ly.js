@@ -3,7 +3,9 @@
 // di.js gọi vaoCanh(S), buoc(dt); canh.js gọi veDat(g, trong) dưới chân mọi vật và veVat(q, g, veThuong) cho vật đang có q.vl.
 // Nhà, giếng, cổng, đèn chỉ rung. Đồ vỡ có 'oc' trong khu.json (ô chặn của riêng nó) hoặc 'va' thì lúc vỡ đi qua được, liền lại thì chặn như cũ; cây gãy còn gốc nên vẫn chặn.
 window.VatLy = (() => {
-  const { vai, ng, it } = Chung, K = .5, TAU = Math.PI * 2, rand = (a, b) => a + Math.random() * (b - a), kep = (v, a, b) => v < a ? a : v > b ? b : v, tron = Math.round;
+  // hình vỡ, vết đất vẽ bằng bộ nhớ thường (willReadFrequently): vẽ hàng nghìn điểm nhỏ rồi đọc lại trên chip đồ hoạ làm điện thoại đứng, mất hình
+  const vai = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return [c, c.getContext('2d', { willReadFrequently: true })]; };
+  const { ng, it } = Chung, K = .5, TAU = Math.PI * 2, rand = (a, b) => a + Math.random() * (b - a), kep = (v, a, b) => v < a ? a : v > b ? b : v, tron = Math.round;
   // [bền, giây tới lúc liền]. Bền trừ theo sức; để yên 8 giây thì bền đầy lại
   const DO = { bui: [2, 20], chum: [2, 25], bao: [2, 25], 'gia-thuoc': [2, 25], 'gia-phoi': [2, 25], 'phoi-lua': [2, 25], 'ong-truc': [2, 25], ao: [2, 25], cuoc: [2, 25], thung: [3, 25], rao: [3, 30], 'rao-go': [3, 30], ban: [3, 30], cui: [3, 25], mang: [3, 30], 'vu-khi': [3, 30], 'go-gay': [3, 30], xe: [4, 35], 'moc-nhan': [4, 30], bia: [4, 30], ruong: [4, 35], 'xe-mo': [5, 40], 'ghe-da': [5, 40], truc: [3, 40], cay: [5, 45], da: [8, 45] };
   const DAT = { 1: 0, 2: 10, 3: 20, 5: 45 }, TRAN = { 2: 44, 3: 78, 5: 140 }, CAY = new Set(['cay', 'truc']), YEN = new Set(['npc', 'ga', 'meo', 'cho']), LA = { cay: ['#3f7a3a', '#5f9c46', '#86bd58'], bui: ['#3f7a3a', '#5f9c46', '#86bd58'], truc: ['#4f8f3c', '#86b84e', '#b4d46c'] }; // DAT: vết đất sống mấy giây; TRAN: vết đất lớn nhất
@@ -79,7 +81,7 @@ window.VatLy = (() => {
   // ---- vết trên mặt đất: hố, cháy, sương, độc, mực. Vẽ sẵn rồi dùng lại
   const HE = { tho: ['#1c1218', '#3b2a28', '#d8b98a'], hoa: ['#0c0608', '#2c1412', '#a8603a'], moc: ['#0e1a12', '#21361f', '#86a85a'], kim: ['#161826', '#34384e', '#cfd8ea'], thuy: ['#1a2c48', '#4a74a0', '#d8f2ff'], muc: ['#080c1c', '#1a2240', '#7f8cb4'] }, kHo = {};
   function hinhHo(r, suc, he, kieu) {
-    r = Math.max(12, tron(r / 10) * 10); const ma = [r, suc, he, kieu].join(); if (kHo[ma]) return kHo[ma]; const ks = Object.keys(kHo); if (ks.length > 36) delete kHo[ks[0]];
+    r = Math.max(12, tron(r / 10) * 10); const ma = [r, suc, he, kieu].join(); if (kHo[ma]) return kHo[ma]; const ks = Object.keys(kHo); if (ks.length > 24) delete kHo[ks[0]];
     const [toi, giua, sang] = HE[he] || HE.tho, R = tron(r * 1.7), [c, q] = vai(R * 2, R + 8), cx = R, cy = R / 2 + 4, n = (a, b) => Math.abs(Math.sin(a * 12.9 + b * 78.2 + kieu * 37.7) * 43758.5) % 1, mep = a => .82 + .12 * Math.sin(a * 5 + kieu * 2) + .08 * Math.sin(a * 11 + kieu), sau = suc > 2;
     for (let y = -r * K; y <= r * K; y += 2) for (let x = -r; x <= r; x += 2) { const a = Math.atan2(y / K, x), d = Math.hypot(x, y / K) / (r * mep(a)); if (d > 1 || (d > .8 && n(x, y) < (d - .8) * 4)) continue;
       const vach = sau && y < 0 && d > .55, ria = sau && d > .84; q.globalAlpha = ria ? .5 : sau ? .78 - d * .25 : .42 * (1.1 - d); q.fillStyle = ria ? (y > 0 ? sang : giua) : vach ? giua : d < .55 || n(y, x) < .3 ? toi : giua; q.fillRect(tron(cx + x), tron(cy + y), 2, 2); }
@@ -91,7 +93,7 @@ window.VatLy = (() => {
   const uot = (x, y) => 'n#'.includes(O(x, y) || '#') || (L.nuoc || []).some(([a, b, c, d]) => x > a && x < c && y > b && y < d) || (L.song || []).some(([a, b]) => ((x - a) / (L.rong + 20)) ** 2 + ((y - b) / (L.rong * .6 + 10)) ** 2 < 1);
   function dat(x, z, r, suc, he) { // một vết trên đất; gần vết cũ cùng cỡ thì làm mới vết cũ chứ không chồng thêm
     if (!L || suc < 2 || uot(x, z * K)) return; r = Math.min(r, TRAN[suc]); const cu = ho.find(h => Math.hypot(h.x - x, h.z - z) < Math.max(h.r, r) * .55 && h.r >= r * .8); if (cu) { cu.t = Math.min(cu.t, .4); cu.doi = Math.max(cu.doi, DAT[suc]); return; }
-    if (ho.length >= 28) ho.shift(); ho.push({ x, z, r, t: 0, doi: DAT[suc] * rand(.9, 1.15), he, suc, c: hinhHo(r, suc, he, tron(rand(0, 2))) });
+    if (ho.length >= 20) ho.shift(); ho.push({ x, z, r, t: 0, doi: DAT[suc] * rand(.9, 1.15), he, suc, c: hinhHo(r, suc, he, tron(rand(0, 2))) });
   }
   const BONG = { cay: [.51, .23, 16, 15], truc: [.38, .14, 12, 14], bui: [.5, .17, 8, 9], da: [.52, .17, 5, 8] }; // bóng vẽ sẵn của từng loại: nửa rộng, nửa cao theo bề rộng hình, lệch tâm
   function veDat(g, trong) {

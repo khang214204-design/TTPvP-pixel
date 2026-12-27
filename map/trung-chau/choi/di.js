@@ -58,7 +58,18 @@ function doNhip(t) {
   if (cu && t - cu < 2000) nhip.push([t, t - cu]); while (nhip[0]?.[0] < t - 10000) nhip.shift(); if (t - tDo < 1000 || $('nut').hidden) return; tDo = t;
   const gan = nhip.filter(n => n[0] > t - 1000).length; $('nhip').textContent = `Hình: ${gan} khung/giây, khựng lâu nhất ${Math.round(Math.max(0, ...nhip.map(n => n[1])))} ms`;
 }
-function vong(t) { doNhip(t); const dt = Math.min(.05, (t - cu) / 1000 || 0); cu = t; if (!dangMo && !document.hidden) { buoc(dt); ve(dt); } requestAnimationFrame(vong); }
+let hong = 0; // số khung liên tiếp bị lỗi
+function vong(t) { // hẹn khung sau trước đã: một khung lỗi thì bỏ khung đó, game không đứng
+  requestAnimationFrame(vong); doNhip(t); const dt = Math.min(.05, (t - cu) / 1000 || 0); cu = t; if (dangMo || document.hidden || matHinh) return;
+  try { buoc(dt); ve(dt); if (hong) { hong = 0; if (!$('tai').dataset.giu) $('tai').hidden = true; } } catch (e) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (++hong === 1) console.error(e); if (hong === 30) { $('tai').textContent = 'Lỗi, chụp màn này gửi Claude: ' + String(e.stack || e).slice(0, 260); $('tai').hidden = false; } }
+}
+// Điện thoại thiếu bộ nhớ hình thì trình duyệt xoá sạch mọi tấm vẽ, màn thành đen. Lúc đó nhớ chỗ đứng rồi tự mở lại trang.
+let matHinh = false; const chup = () => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay() }), KHO = 'ttpvp-mo-lai';
+function moLai() {
+  if (matHinh || !S) return; matHinh = true; let gan = false; try { const cu = JSON.parse(sessionStorage.getItem(KHO) || 'null'); gan = cu && Date.now() - cu.luc < 60000; sessionStorage.setItem(KHO, JSON.stringify({ luc: Date.now(), ...chup() })); } catch { gan = true; /* không nhớ được thì chờ người chơi bấm */ }
+  const t = $('tai'); t.hidden = false; t.dataset.giu = 1; if (!gan) { t.textContent = 'Máy vừa hết bộ nhớ hình, đang mở lại…'; setTimeout(() => location.reload(), 500); } else { t.textContent = 'Máy hết bộ nhớ hình. Chạm vào đây để mở lại.'; t.style.pointerEvents = 'auto'; t.onclick = () => location.reload(); }
+}
+man.addEventListener('contextlost', () => setTimeout(moLai, 300)); setInterval(() => { if (g.isContextLost?.()) moLai(); }, 1500);
 
 // ---- điều khiển: chạm ở đâu cần hiện ở đó; máy tính dùng mũi tên hoặc WASD
 const khung = $('khung'), PHIM = { ArrowUp: 'l', KeyW: 'l', ArrowDown: 'x', KeyS: 'x', ArrowLeft: 't', KeyA: 't', ArrowRight: 'p', KeyD: 'p' };
@@ -93,8 +104,9 @@ $('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong')
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
   if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : CANH[location.hash.slice(1)] ? location.hash.slice(1) : 'lang', luu); ngang.khi = doCo; doCo();
-  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay() }));
+  window.claude?.hot?.snapshot?.(chup);
   window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong);
 }
-const bat = d => mo(d || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);
+const daLuu = () => { try { const d = JSON.parse(sessionStorage.getItem(KHO) || 'null'); if (d && !d.dung && Date.now() - d.luc < 30000) { sessionStorage.setItem(KHO, JSON.stringify({ ...d, dung: 1 })); return d; } } catch { /* không có thì vào như thường */ } };
+const bat = d => mo(d || daLuu() || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);
 }
