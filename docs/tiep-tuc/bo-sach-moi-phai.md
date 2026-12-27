@@ -79,7 +79,7 @@ Bốn tuyệt kỹ và vài chiêu mang chất phái nhất thì vẫn vẽ riê
 
 **Thứ tự:** làm khuôn và 6 cuốn mới của Đan tông (đã xong) → Khang chơi thử → chỉnh → 14 cuốn còn lại → Kiếm tông, Đạo môn → các phái còn lại.
 
-**Bên làm gói:** prompt cũ (`prompt-bo-sung-goi-ky-nang.txt`) chỉ xin 6 chiêu mỗi phái, nên **tạm dừng, đừng gửi**. Duyệt cách này xong thì viết prompt mới xin tên, miêu tả, biểu tượng và hình tuyệt kỹ; phần đánh do bên này làm để đúng góc nhìn chéo.
+**Bên làm gói (Gemini):** nhận [prompt đợt 1](prompt-gemini-dot-1.txt), thay cho `prompt-bo-sung-goi-ky-nang.txt`. Xem [chia việc ba AI](chia-viec-ba-ai.md).
 
 ## Lấy từ đâu
 

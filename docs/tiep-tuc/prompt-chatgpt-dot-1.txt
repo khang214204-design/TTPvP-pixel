@@ -1,0 +1,52 @@
+GIAO VIỆC CHO CHATGPT, ĐỢT 1
+
+Bạn giúp làm hình và lời cho một game tu tiên pixel, chơi trên điện thoại và PC. Chỉ giao ảnh và chữ, không viết hay sửa mã. Không chép hình, lời của game hay truyện khác. Làm lần lượt từng việc, xong ảnh nào chờ mình duyệt rồi mới sang ảnh sau.
+
+=== VIỆC 1: NĂM ẢNH MẪU KHU MAP ===
+Mỗi khu gửi kèm hai ảnh, đúng thứ tự: ảnh 1 là phac-<tên khu>.png, ảnh 2 là net-ve.png (nét vẽ, dùng chung).
+
+--- Ảnh 1: Kiếm tông (ảnh 1: phac-kiem-tong.png; ảnh 2: net-ve.png) ---
+Create a finished game map picture, landscape 16:9, highest resolution. Image 1 is a rough layout plan: keep the relative position of every building, path, platform, tree group and exit, but ignore all text labels, colored label frames and dashed circles. White triangles are only exits: draw the path leaving the picture there. Image 2 is only the art style and camera to match: same crisp detailed pixel art, same diagonal isometric 2:1 view from above, same dark outlines. Redraw the plan in that diagonal view. Do not copy the fields or river from image 2.
+
+Scene: the mountain home of a sword sect in an ancient Chinese cultivation (xianxia) world. Cold blue-grey rock peaks, pale stone paths, dark pine trees, thin mist at the edges. Bottom: a tall stone and red wood mountain gate. Above it a wide round sword training ground of packed earth with a few wooden training posts along its edge. Left: the disciples' house with teal roof tiles. Right: a dark sunken sword graveyard, dozens of old swords standing in black rock, faint blue glow, empty floor in the middle. Top: a long stone stair up to a large pale stone terrace with a grand two-storey main hall with teal roof tiles.
+
+Paths and open grounds stay wide, empty and easy to read, because characters walk and fight there. Bright daytime, light from the upper right. No people, no animals, no monsters, no text, no letters on signs or banners, no UI, no border, no watermark. No horizon, no sky.
+
+--- Ảnh 2: Đạo môn (ảnh 1: phac-dao-mon.png; ảnh 2: net-ve.png) ---
+Create a finished game map picture, landscape 16:9, highest resolution. Image 1 is a rough layout plan: keep the relative position of every building, path, platform, tree group and exit, but ignore all text labels, colored label frames and dashed circles. White triangles are only exits: draw the path leaving the picture there. Image 2 is only the art style and camera to match: same crisp detailed pixel art, same diagonal isometric 2:1 view from above, same dark outlines. Redraw the plan in that diagonal view. Do not copy the fields or river from image 2.
+
+Scene: the mountain home of a Daoist sect in an ancient Chinese cultivation (xianxia) world. A large round stone terrace in the center with a grand two-storey main hall with slate blue roof tiles. Around it five small peaks, each with a slim stone pagoda, joined to the center by stone bridges over misty gaps: top, white metal peak; right, blue water peak with small waterfalls; lower right, green wood peak with trees; lower left, red fire peak with glowing cracks; left, yellow-brown earth peak. Bottom: a stone and red wood mountain gate, dark pine trees.
+
+Paths and open grounds stay wide, empty and easy to read, because characters walk and fight there. Bright daytime, light from the upper right. No people, no animals, no monsters, no text, no letters on signs or banners, no UI, no border, no watermark. No horizon, no sky.
+
+--- Ảnh 3: Nho môn (ảnh 1: phac-nho-mon.png; ảnh 2: net-ve.png) ---
+Create a finished game map picture, landscape 16:9, highest resolution. Image 1 is a rough layout plan: keep the relative position of every building, path, platform, tree group and exit, but ignore all text labels, colored label frames and dashed circles. White triangles are only exits: draw the path leaving the picture there. Image 2 is only the art style and camera to match: same crisp detailed pixel art, same diagonal isometric 2:1 view from above, same dark outlines. Redraw the plan in that diagonal view. Do not copy the fields or river from image 2.
+
+Scene: the home of a scholar sect in an ancient Chinese cultivation (xianxia) world. Gentle green hills, dense bamboo groves on the left. Left center: a large clear lotus pond with a small red pavilion in the middle, joined to the main path by a wooden bridge. Top right of center: a wide lecture hall with teal roof tiles. Right: a tall three-storey library tower with orange-brown roof tiles. Lower right: a wide empty stone court for contests, with low stone railings. A pale stone path runs from the bottom exit up to the lecture hall.
+
+Paths and open grounds stay wide, empty and easy to read, because characters walk and fight there. Bright daytime, light from the upper right. No people, no animals, no monsters, no text, no letters on signs or banners, no UI, no border, no watermark. No horizon, no sky.
+
+--- Ảnh 4: Phường thị biên (ảnh 1: phac-phuong-thi-bien.png; ảnh 2: net-ve.png) ---
+Create a finished game map picture, landscape 16:9, highest resolution. Image 1 is a rough layout plan: keep the relative position of every building, path, platform, tree group and exit, but ignore all text labels, colored label frames and dashed circles. White triangles are only exits: draw the path leaving the picture there. Image 2 is only the art style and camera to match: same crisp detailed pixel art, same diagonal isometric 2:1 view from above, same dark outlines. Redraw the plan in that diagonal view. Do not copy the fields or river from image 2.
+
+Scene: a border market town in an ancient Chinese cultivation (xianxia) world. A wide blue river crosses the picture from left to right with one broad wooden and stone bridge in the middle. Upper bank: bright green land, human market with orange-brown roof tiles, cloth-covered stalls with fruit, pottery and fabric, and an inn. Lower bank: darker green land with bamboo and vines, beast-folk market with dark red roof tiles, wooden totems, hanging bones, herbs and furs, and a house with teal roof tiles. One main path from top to bottom over the bridge, one side street on each bank.
+
+Paths and open grounds stay wide, empty and easy to read, because characters walk and fight there. Bright daytime, light from the upper right. No people, no animals, no monsters, no text, no letters on signs or banners, no UI, no border, no watermark. No horizon, no sky.
+
+--- Ảnh 5: Hẻm Phong Ấn (ảnh 1: phac-hem-phong-an.png; ảnh 2: net-ve.png) ---
+Create a finished game map picture, landscape 16:9, highest resolution. Image 1 is a rough layout plan: keep the relative position of every building, path, platform, tree group and exit, but ignore all text labels, colored label frames and dashed circles. White triangles are only exits: draw the path leaving the picture there. Image 2 is only the art style and camera to match: same crisp detailed pixel art, same diagonal isometric 2:1 view from above, same dark outlines. Redraw the plan in that diagonal view. Do not copy the fields or river from image 2.
+
+Scene: a forbidden sealed gorge in an ancient Chinese cultivation (xianxia) world. Dark grey-violet rock, dead black trees, cold mist, but every path stays clear to read. Lower left: a broken red wooden gate and a blank warning stone at the entrance. A narrow winding path climbs between rock walls to the upper right. Upper right: a wide round arena of cracked dark red stone with glowing red cracks and an empty middle, four huge stone guardian statues standing around its edge, thick iron chains hanging between them.
+
+Paths and open grounds stay wide, empty and easy to read, because characters walk and fight there. Bright daytime, light from the upper right. No people, no animals, no monsters, no text, no letters on signs or banners, no UI, no border, no watermark. No horizon, no sky.
+
+=== VIỆC 2: LỜI NGƯỜI Ở BA SƠN MÔN ===
+Viết cho Kiếm tông, Đạo môn, Nho môn, mỗi nơi 8 người: đệ tử, chấp sự, trưởng lão, người làm việc vặt, khách tới thăm. Trả về một bảng cho mỗi nơi, gồm các cột:
+Tên gọi | Nam hay nữ | Tuổi (thiếu, thanh, trung, lão) | Đứng ở đâu, buổi nào | Câu buổi sáng | Câu ban ngày | Câu buổi chiều | Câu ban đêm (đêm ở trong nhà thì để trống) | Một việc nhỏ hay nhờ người chơi
+
+Cách viết: tiếng Việt, giọng tu tiên, câu ngắn dưới 60 chữ cái, mỗi người một tính. Xưng ta, ngươi, sư huynh, sư muội, sư thúc. Không hiện đại, không đùa kiểu mạng. Không tự đặt thêm nhân vật có tên riêng, không kể chuyện lớn của cốt truyện.
+Chỗ có sẵn:
+- Kiếm tông: cổng sơn môn, sân luyện kiếm, nhà đệ tử, Kiếm trủng (kiếm tự chọn chủ), chính điện.
+- Đạo môn: cổng sơn môn, chính điện, năm núi Kim, Mộc, Thủy, Hỏa, Thổ.
+- Nho môn: cổng sơn môn, giảng đường, Tàng thư lâu, đình giữa hồ sen, sân thi văn, rừng trúc.
+Mẫu giọng: "Rau mới cắt, sương còn đọng đây này." / "Một ấm trà, nửa quyển sách. Thế là đủ."

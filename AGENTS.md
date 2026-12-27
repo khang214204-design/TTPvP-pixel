@@ -5,3 +5,4 @@
 - Xong mỗi bước: đẩy lên GitHub, sửa dòng của phần đó trong `docs/tiep-tuc/tien-do.md`, và ghi lời Khang vừa quyết vào cuối `docs/tiep-tuc/nhat-ky-quyet-dinh.md`.
 - `chieu/` là bản gốc của bộ chiêu, `map/trung-chau/choi/chieu/` là bản chép: sửa bản gốc rồi chép đè.
 - `sao-luu/` chỉ để tra cứu, không sửa, không nạp vào game.
+- Ba AI cùng làm dự án. Chỉ Claude sửa kho; AI khác giao tệp mới cho Khang. Xem `docs/tiep-tuc/chia-viec-ba-ai.md`.

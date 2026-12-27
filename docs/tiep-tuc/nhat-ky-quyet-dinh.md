@@ -242,3 +242,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 19:47 **Khang:** Nên để miêu tả chiêu ở trong phần thông tin nhân vật - công pháp
 - 20:24 **Khang:** 1. Đan tông tầm đánh hơi gần, 2. Luật cần tham khảo thêm ,3. Ok, 4 chiêu thức cần bổ sung nhiều lắm chắc để làm sao mình định moiix phái cái vài chục skills từ đơn mục tiêu tới skills diện rộng để người chơi tự do phối (3 là chuyển phái không bắt chờ một ngày; Đạo môn chưa nói gì)
 - 20:43 **Khang:** Duyệt hết, tạm thời có vài skills test trước vậy đc rồi (28 cuốn mỗi phái, luật tông môn lần 3, làm Đan tông trước; đợt đầu 6 chiêu)
+- 21:18 **Khang:** Dự án hiện tại của mình chưa hoàn chỉnh nên sẽ có sai sót và đơn sơ nên về sau muốn chỉnh thay đổi chỗ nào đó thì có dễ không, và hiện tại mình có 3ai công việc đang làm là claude( bạn) geimini(đang làm phần skills theo tài liệu bạn đã giao) chatgpt ( đang rãnh) nên cần b giao việc chia ra hợp lý tránh cùng sữa 1 file gây lỗi

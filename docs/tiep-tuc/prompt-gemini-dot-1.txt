@@ -1,0 +1,56 @@
+ĐỔI CÁCH LÀM GÓI KỸ NĂNG, ĐỢT 1 (thay cho bản yêu cầu v2.1 đã gửi trước)
+
+Phần bạn đã làm xong thì giữ, vẫn dùng được. Từ giờ làm theo bản này.
+
+1. ĐỔI GÌ
+- Chỉ làm 3 phái: Nho môn, Ngự thú tông, Khí tông. Xong thì giao rồi dừng, chờ góp ý.
+- KHÔNG sửa 118 kỹ năng cũ và các tệp có sẵn trong tu-tien-skills/. Bỏ mục C, mục D và mục F của bản trước. Hiệu ứng nào đã làm xong thì gửi kèm trong dot-1/hieu-ung/, chưa làm thì thôi. Phần đánh và hiệu ứng trong game do bên game viết.
+- Mỗi phái giờ cần 28 cuốn sách chiêu thay vì 6 kỹ năng. Đánh thường (lmb) và lướt (movement) làm như bản trước, không tính vào 28.
+
+2. 28 CUỐN MỖI PHÁI
+- Một mục tiêu 6; Đường thẳng 3; Quạt 3; Vùng 4; Quanh mình 3; Bẫy 2 (gồm cả vật gọi ra); Hộ thân 3; Tuyệt kỹ 4.
+- Các chiêu rmb, artifact, secret, ultimate đã ghi tên ở bản trước phải có trong 28 cuốn, giữ nguyên tên và cách đánh.
+- Trong một phái, không để hai cuốn giống cả kiểu lẫn nét riêng, kiểu chỉ đổi màu hay đổi số.
+- Mỗi phái có một dấu riêng gắn lên đối thủ (ví dụ Đan tông có dấu độc, tối đa 5). Khoảng 8 cuốn gieo dấu, 3 cuốn ăn dấu để mạnh lên.
+- Diện càng rộng thì tổng sát thương lên một kẻ càng thấp: một mục tiêu 100%, đường và quạt 80%, vùng và quanh mình 60%.
+- Khống chế tối đa 1,2 giây. Mỗi phái không quá 4 cuốn có khống chế.
+- Góc nhìn chéo từ trên xuống, đánh được mọi hướng. Tầm từ 1 đến 7 ô. Thẩm mỹ tu tiên, không máy móc hiện đại. Không chép chiêu, hình của game khác.
+
+3. GIAO GÌ: một thư mục mới tên dot-1/
+- dot-1/nho-mon.json, dot-1/ngu-thu-tong.json, dot-1/khi-tong.json, đúng mẫu:
+{
+  "phai": "nho-mon",
+  "taiNguyen": { "ten": "Chính Khí", "max": 10 },
+  "dau": { "ten": "tên dấu", "max": 5, "lau": 8 },
+  "mau": ["#......", "5 đến 8 màu, từ tối tới sáng"],
+  "danhThuong": { "ten": "...", "ta": "..." },
+  "luot": { "ten": "...", "ta": "..." },
+  "sach": [
+    {
+      "id": "nho_chu_tram",
+      "ten": "Chữ Trảm",
+      "loai": "Đường thẳng",
+      "ta": "một câu ngắn, dưới 90 chữ cái, nói chiêu làm gì",
+      "tamO": 6,
+      "rongO": 1.5,
+      "layDa": 0.5,
+      "hoi": 4,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.2,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": { "kieu": "", "giay": 0 },
+      "hinh": "2 đến 4 câu tả hình: vật gì hiện ra, bay hay mọc thế nào, lúc trúng ra sao, để lại gì"
+    }
+  ]
+}
+- Nghĩa các số: tamO là xa tối đa, rongO là bề rộng hoặc bán kính, đều tính bằng ô (1 ô = bề ngang một người); layDa, hoi tính bằng giây; tieu, them là tài nguyên tốn và tích; nhan là tổng sát thương so với 100; so là số nhát trúng.
+- "loai" chỉ dùng đúng 8 chữ: Một mục tiêu, Đường thẳng, Quạt, Vùng, Quanh mình, Bẫy, Hộ thân, Tuyệt kỹ.
+- id viết thường không dấu, bắt đầu bằng nho_, thu_ hoặc khi_, không trùng nhau.
+- dot-1/icons/<id>.png: mỗi cuốn một biểu tượng 48 x 48, nền trong suốt, pixel, viền tối, nhìn rõ khi thu còn 32 px.
+
+4. TRƯỚC KHI GIAO, tự kiểm và báo kết quả
+- Mỗi phái đủ 28 cuốn, đúng số lượng từng loại; JSON đọc được; đủ biểu tượng; không trùng id, không trùng tên.
+- Chưa rõ chỗ nào thì hỏi lại, đừng tự đổi thiết kế.
