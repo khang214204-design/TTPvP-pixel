@@ -1,0 +1,56 @@
+YÊU CẦU BỔ SUNG CHO GÓI tu-tien-skills (v2 -> v2.1)
+
+Gói v2 đã ghép được vào game: 118 kỹ năng đọc đúng, 46/46 bài thử đạt, 3 chiêu của Thái Huyền Kiếm Tông đã đánh được trên map. Cần bổ sung các phần dưới đây. Làm trên đúng gói v2, giữ nguyên mọi id đang có, chỉ thêm, không đổi cấu trúc cũ.
+
+A. BỐI CẢNH GAME (bắt buộc theo)
+- Web thuần, canvas 2D, chơi trên điện thoại Android cầm ngang và PC.
+- Góc nhìn chéo từ trên xuống, KHÔNG phải nhìn ngang. Vòng tròn trên mặt đất vẽ thành bầu dục, cao bằng 0,5 bề ngang (gói v2 đang dùng 0,22-0,24).
+- Nhân vật đi và đánh theo mọi hướng. Có né, đỡ, phản đòn; người chơi phải nhắm, không phải bấm là trúng.
+- 1 ô = 52 px = bề ngang một nhân vật. Điểm ảnh của hiệu ứng được phóng 2 lần khi vẽ lên map.
+- Mỗi lần khống chế tối đa 1,2 giây, không nối tiếp nhau.
+- PvP: hai bên máu và sát thương cơ bản bằng nhau, không nhân theo cảnh giới.
+- Thẩm mỹ tu tiên phương Đông, không khoa học viễn tưởng.
+
+B. PHÁI MỚI: NHO MÔN (id: nho_mon), đủ 6 ô như các phái khác
+- Lối đánh: viết chữ, quạt, cấm đoán, giữ khoảng cách. Vũ khí: bút, quạt.
+- Tài nguyên: Chính Khí, tối đa 10. Màu: mực đen, ngọc, giấy ngà. Thêm một bảng màu "chinh_khi".
+- lmb: vung bút, vệt mực 3 nhịp, tích Chính Khí.
+- rmb: viết chữ Trảm (斬) bay tới, vệt rộng 3 ô, bay 6 ô.
+- movement: Đạp Mặc, lướt trên vệt mực, để lại vệt làm chậm.
+- artifact: quạt đẩy lùi, thổi ngược đạn.
+- secret: viết chữ Cấm (禁) xuống đất, ai đứng trong thì không lướt được.
+- ultimate: Ngôn Xuất Pháp Tùy, đọc một lệnh, kẻ trong vòng bị khoá một chiêu 4 giây.
+
+C. THÊM TRƯỜNG "field" CHO CẢ 118 KỸ NĂNG VÀ 6 KỸ NĂNG MỚI trong data/skills.json
+"field": {
+  "label": "strike | projectile | guard_break | area | self",
+  "shape": "line | cone | circle_self | circle_point | ring | none",
+  "range": số ô tối đa tới mục tiêu,
+  "width": số ô (với line), "angle": độ (với cone), "radius": số ô (với circle, ring),
+  "windup": giây lấy đà trước khi trúng,
+  "hitTimes": [giây của từng nhát trúng, số phần tử đúng bằng combat.hits],
+  "statusDuration": giây, tối đa 1.2 với khống chế,
+  "pvp": { "dmgMult": số, "cooldown": số }
+}
+Nghĩa của label: strike đỡ được; projectile đỡ được và bị vật cản chặn; guard_break không đỡ được, phải né; area hiện vùng trên đất trước khi nổ; self tác dụng lên mình.
+Lấy đà gợi ý: đánh thường 0,08-0,13 giây; strike và projectile 0,2-0,3; guard_break 0,43-0,5; area 0,6-0,75; ultimate 0,75-0,9.
+
+D. HIỆU ỨNG CHO GÓC NHÌN CHÉO
+1. Mọi hiệu ứng trong src/fx-xianxia/ nhận thêm tham số:
+   - floorK: độ dẹt vòng dưới đất, mặc định giữ như cũ, game sẽ đưa 0.5.
+   - aim: góc đánh trên mặt đất, tính bằng radian, 0 là sang phải, PI/2 là xuống dưới màn hình.
+   - tx, ty: chỗ mục tiêu so với người đánh.
+   - noActor: true thì không vẽ người và hình nộm.
+2. Vẽ lại để nhìn đúng ở 8 hướng aim (0, 45, 90... 315 độ): kiem-khi-hoa-long, thuy-mac-kiem-vu, tien-am-lien-hoa, phap-thien-tuong-dia.
+3. Thêm 4 hiệu ứng: chu-tram (chữ Trảm bằng mực bay tới), chu-cam (chữ Cấm hiện trên đất), quat-phong (quạt gió hình quạt), ngon-phap (vòng chữ lan ra quanh người).
+4. Giữ tách lớp drawBack (sau nhân vật) và draw (trước nhân vật). Nền trong suốt. Không tạo mảng mới trong mỗi khung hình.
+5. Mỗi hiệu ứng nằm gọn trong 160 x 170 điểm ảnh, tối đa 2,5 giây, để vẽ sẵn thành tấm ảnh không quá 2048 px mỗi chiều.
+
+E. BIỂU TƯỢNG
+- Mỗi kỹ năng một biểu tượng 48 x 48, nền trong suốt, vẽ pixel, viền tối, nhìn rõ khi thu còn 44 px. Tên file: icons/<id>.png.
+
+F. BÀN GIAO
+- Trả trọn thư mục tu-tien-skills/ đã cập nhật, kèm CHANGELOG.md ghi từng chỗ thêm hoặc sửa.
+- tests/qa-suite.mjs kiểm thêm: đủ trường field, hitTimes đúng số nhát, khống chế không quá 1,2 giây, đủ biểu tượng, hiệu ứng chạy được với floorK = 0.5 và 8 hướng aim. Chạy đạt hết rồi mới giao, gửi kèm kết quả.
+- Mã và hình phải tự làm hoặc có giấy phép cho dùng thương mại; ghi nguồn trong NOTICE.md. Không chép hình, mã từ game khác.
+- Chưa rõ chỗ nào thì hỏi lại, đừng tự đổi thiết kế.

@@ -1,0 +1,22 @@
+{
+  "ghiChu": "Phần game cần mà gói tu-tien-skills không có: kiểu đánh, nhãn, tầm, lấy đà. Số cân bằng (sát thương, số nhát, hồi chiêu, tầng) lấy từ gói, đừng chép vào đây. Sửa xong chạy chieu/ma-ve/xuat_ky_nang.mjs.",
+  "quyDoi": { "st": 100, "linh": 0.3 },
+  "phai": { "thai_huyen_kiem_tong": "kiem-tong", "cuu_tieu_phap_cac": "dao-mon", "dai_loi_am_co_tu": "phat-mon", "van_duoc_doc_coc": "dan-tong", "u_minh_huyet_ma_giao": "huyet-sat", "thien_co_tran_cac": "tran-tong", "tien_am_van_yeu_dien": "am-luat" },
+  "bo": { "kiem-tong": [null, "sect_kiem_kiem_anh_phan_quang", "sect_kiem_thanh_truc_kiem_hap", "sect_kiem_van_kiem_quy_tong"] },
+  "chieu": {
+    "sect_kiem_kiem_anh_phan_quang": { "kieu": "kiemDuoi", "nhan": "Đạn", "tam": 7, "layDa": 0.42, "ta": "Phi kiếm đuổi theo mục tiêu; tiêu Kiếm Ý để thêm kiếm" },
+    "sect_kiem_thanh_truc_kiem_hap": { "kieu": "kiemHap", "nhan": "Thân", "tam": 4.5, "layDa": 0.4, "soKiem": 9, "lau": 7, "ta": "Chín thanh kiếm xoay quanh người, tự đánh kẻ tới gần" },
+    "sect_kiem_van_kiem_quy_tong": { "kieu": "tranKiem", "nhan": "Vùng", "tam": 5, "layDa": 0.45, "ve": "tran-kiem", "trung": [0.56, 1.5], "ta": "Kiếm lớn rồi mưa kiếm giáng xuống trận. Cần đủ Kiếm Ý" }
+  },
+  "ve": {
+    "tran-kiem": {
+      "fx": "src/fx-xianxia/van-kiem-quy-tong.js", "bang": "thanh_nguyen", "hinh": 18, "tam": [114, 0], "khung": [70, 134, 70, 32],
+      "doi": [
+        ["drawTaijiBagua(p, tx, 0, rad, 0.24,", "drawTaijiBagua(p, tx, 0, rad, 0.5,"],
+        ["10 + ease.outExpo(u) * 62, 0.22,", "10 + ease.outExpo(u) * 54, 0.5,"],
+        ["8 + ease.outQuad(u2) * 44, 0.22,", "8 + ease.outQuad(u2) * 44, 0.5,"],
+        ["const landY = R.range(-2, 4);", "const landY = Math.sqrt(Math.max(0, 1 - (u * 0.9) ** 2)) * (i % 2 ? 1 : -1) * R.range(10, 20);"]
+      ]
+    }
+  }
+}

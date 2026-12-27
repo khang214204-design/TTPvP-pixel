@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 27/12/2026, 18:48. Giờ Việt Nam.
+Cập nhật lần cuối: 27/12/2026, 19:06. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -16,7 +16,9 @@ Cập nhật lần cuối: 27/12/2026, 18:48. Giờ Việt Nam.
 | Cảm giác đánh thường kiểu mới trên trang đi thử | sân tập ở Làng |
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
-| Gói kỹ năng v2 `tu-tien-skills/` (118 kỹ năng): 4 câu hỏi trong kế hoạch, duyệt rồi mới code | [kế hoạch](ke-hoach-ky-nang-v2.md) |
+| Đánh thử ba chiêu mới của Kiếm tông (gói kỹ năng v2): đúng ý, có mượt không | trang đi thử, sân tập; nút Thử có nút đổi bộ chiêu mới, cũ |
+| 8 phái chơi được, 8 phái làm NPC | [so sánh](phai-choi-va-phai-npc.md) |
+| Khang đưa prompt cho bên làm gói để bổ sung Nho môn, góc chéo, biểu tượng | [prompt](prompt-bo-sung-goi-ky-nang.txt) |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
 | Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
@@ -25,7 +27,6 @@ Cập nhật lần cuối: 27/12/2026, 18:48. Giờ Việt Nam.
 
 Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi thử thấy sao.
 
-**Đang giữ lại theo lời Khang (27/12 09:31):** khoan làm phần chiêu thức, Khang sắp gửi thêm tài liệu. Có tài liệu thì đọc trước rồi hỏi hướng.
 
 ## Từng phần
 
@@ -42,6 +43,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chưa làm:** 12 vật bay còn lại; động tác đánh của 13 phái; bản huyễn ảnh của trùm; mũ, quần, giày rời; trâm xương lơ lửng khi tóc không búi.
 
 ### Chiêu, quái tự đánh, trùm (`chieu/`)
+- **Gói kỹ năng v2, xong bước 1 và 2 của [kế hoạch](ke-hoach-ky-nang-v2.md):** số liệu đọc từ `tu-tien-skills/data/`; ba chiêu Kiếm tông đánh được. Sửa gói xong chạy `node chieu/ma-ve/xuat_ky_nang.mjs`, thử bằng `map/trung-chau/bo-ve/thu_ky_nang.js`. Chưa thử trên điện thoại thật. Việc kế: Khang thấy mượt thì làm 16 kỹ năng chung và màn chọn kỹ năng.
 - **Đã duyệt:** kiểu hiệu ứng (clip `sao-luu/chieu-thu/ba-chieu.mp4`); đánh thường mượt; bộ nút; heo rừng, heo lớn.
 - **Có bản chạy, chờ chơi thử:** 12 chiêu của Kiếm tông, Đan tông, Nho môn; né, phản kích, đỡ; quái đào đá, nhện hang; Đương Khang. Số sát thương và hồi chiêu là số tạm. Bản chiêu đầu Khang nói "còn skill sẽ sửa sau", chưa nói sửa gì.
 - **Chưa làm:** 13 phái còn lại; hai nhánh cho mỗi chiêu; màu chiêu theo hành linh căn (hiện gắn cứng theo phái); chín đạo sét, vòng khí đột phá; Đốt Mạch dùng được trong Lịch Luyện; trận Khương Bách Niên; 12 chiêu, né, đỡ theo kiểu mượt.

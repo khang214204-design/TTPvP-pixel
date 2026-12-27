@@ -153,7 +153,8 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
     const cu = so.find(c => c.d === d && c.cua === s && c.t < .5 && !o.lon && !c.lon); // nhiều nhát của cùng một chiêu thì cộng dồn vào một số
     if (cu) { cu.st += v; cu.s = String(cu.st); cu.t = Math.min(cu.t, .04); } else { let y = d.y - (o.soCao || 122); const x = d.x + 8; for (let k = 0; k < 6 && so.some(c => c.t < .9 && Math.abs(c.x - x) < 56 && Math.abs(c.y - y) < 28); k++) y -= 28; so.push({ d, cua: s, st: v, s: String(v), x, y, mau: o.mau || '#ffe27a', co: o.lon ? 44 : 32, lon: o.lon, t: 0 }); }
     if (khung) s.dung = Math.max(s.dung || 0, khung); lac(o.rung ?? 3); if (o.r) CH.push({ phu: 1, t: 0, x: d.x + Math.cos(gd) * 4, y: d.y - (o.cao ?? 50) + Math.sin(gd) * 4 * K, r: o.r, cs: o.cs || XANH });
-    if (s.phai === 'kiem-tong' && s.so < 3 && !s.tich) { s.tich = 1; s.n.tang = Math.min(3, (s.n.tang || 0) + 1); }
+    const bt = PHAI[s.phai].tang; if (bt) { const v = s.so === 4 ? bt.thuong / bt.soThuong : s.so < 3 && !s.m0.id ? 1 : 0; if (v && !s.tich) { s.tich = 1; s.n.tang = Math.min(bt.max, (s.n.tang || 0) + v); } }
+    else if (s.phai === 'kiem-tong' && s.so < 3 && !s.tich) { s.tich = 1; s.n.tang = Math.min(3, (s.n.tang || 0) + 1); }
   }
   const lac = v => { rung = Math.max(rung, v); };
   const di = (n, x, y) => { const b = Math.max(1, Math.ceil(Math.hypot(x - n.x, y - n.y) / 6)), dx = (x - n.x) / b, dy = (y - n.y) / b; for (let i = 0; i < b; i++) { let ok = false; if (!chan(n.x + dx, n.y)) { n.x += dx; ok = true; } if (!chan(n.x, n.y + dy)) { n.y += dy; ok = true; } if (!ok) return false; } return true; };
@@ -522,11 +523,14 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
   function moAnh(s, mau) { const n = s.n; if (gio - (n.moT || 0) < .018) return; n.moT = gio; anhMo.push({ x: n.x, y: n.y, n: { dt: n.dt, i: n.i, goc: n.goc }, mau, t: 0, doi: .26 }); }
 
   // ---------------------------------------------------------------- vòng đời một lượt tung
+  let loiThieu = ''; const GOC = Object.fromEntries(Object.entries(PHAI).map(([p, v]) => [p, v.chieu]));
+  function datBo(phai, bo) { PHAI[phai].chieu = GOC[phai].map((m, k) => bo?.[k] || m); PHAI[phai].tang = bo?.tang; for (let k = 0; k < 4; k++) hoi.delete(phai + k); } // thay ô chiêu; không đưa bo thì về bộ cũ
+  const cong = { get g() { return g; }, O, K, rand, ez, zz, xa, doc, LOC, dich: () => dich(), danh, at, elip, vung, D, bui, buiVong, da, toe, nut, hut, lac, tuyen: (x0, y0, x1, y1, w, mau, a) => tuyen(x0, y0, x1, y1, w, w, mau, a) }; // đồ nghề cho ky-nang.js
   function tung(phai, k, n, goc, diem) {
     let m0 = k < 4 ? PHAI[phai].chieu[k] : null;
     if (k < 4) for (const s of CH) if (s.m0 === m0 && m0.lai?.(s)) { tay = s.tayT > s.t || m0.ten === 'Xuyên Vân Kiếm' ? (s.tayT = Math.max(s.tayT, s.dt || 0), s) : tay; return true; }
     if (k < 4 && conHoi(phai, k) > 0) return false; if (k === 4 && n.phan > 0) return phan(phai, n); if (k === 4 && dang() && tay.m0 === NE['kiem-tong'] && tay.t > .04) { ngat(); return ra(DAMNHE, phai, 7, n, goc); }
-    if (dang()) return false; if (k === 4) { m0 = THUONG[phai][n.nhat = gio - (n.nhatT ?? -9) < .75 ? ((n.nhat ?? -1) + 1) % 3 : 0]; if (phai === 'kiem-tong' && muot?.()) m0 = CANM[n.nhat]; } thaDo(n); if (k < 4) n.linh = Math.max(10, n.linh - 12); return ra(m0, phai, k, n, goc, diem);
+    if (dang()) return false; if (k < 4 && (loiThieu = m0.thieu?.(n) || '')) return false; if (k === 4) { m0 = THUONG[phai][n.nhat = gio - (n.nhatT ?? -9) < .75 ? ((n.nhat ?? -1) + 1) % 3 : 0]; if (phai === 'kiem-tong' && muot?.()) m0 = CANM[n.nhat]; } thaDo(n); if (k < 4) n.linh = Math.max(10, n.linh - (m0.linh ?? 12)); return ra(m0, phai, k, n, goc, diem);
   }
   const dang = () => tay && tay.t < tay.tayT;     // đang ra đòn, chưa bấm đòn khác được
   function ra(m0, phai, k, n, goc, diem, them_) {
@@ -548,7 +552,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
     if (n.nhanhT > 0 && (n.nhanhT -= dt) <= 0) n.nhanh = 1; if (n.nhanhT > 0 && n.chay) { moAnh({ n }, '#ffd45a'); if (Math.random() < dt * 20) bui(n.x, n.y / K, rand(0, 6.28), rand(20, 60), rand(6, 9), .4); } }
 
   return {
-    PHAI, THUONG, NE, K, O, tung, ne, do: doDon, danhNguoi, NHIP, bao, lac, bui: (x, y, a, v) => bui(x, y / K, a, v, rand(8, 14), .45), conHoi, lai, buoc, buocNguoi, quang, anhMo, MAUDT,
+    PHAI, THUONG, NE, K, O, cong, datBo, thieu: () => { const v = loiThieu; loiThieu = ''; return v; }, tung, ne, do: doDon, danhNguoi, NHIP, bao, lac, bui: (x, y, a, v) => bui(x, y / K, a, v, rand(8, 14), .45), conHoi, lai, buoc, buocNguoi, quang, anhMo, MAUDT,
     veDat(q) { g = q; for (const v of dau) veDau(v); for (const s of CH) s.m0?.dat?.(s); },
     vatDung() { const ds = []; for (const s of CH) s.m0?.dung?.(s, ds); if (dangDo) { const n = dangDo; ds.push({ y: n.y - 1, ve: () => veDo(n, false) }, { y: n.y + 1, ve: () => veDo(n, true) }); } for (const p of hat) if (p.loai === 'bui' || p.loai === 'khoi' || p.loai === 'da' || p.loai === 'muc') ds.push({ y: p.z * K + (p.loai === 'bui' ? 3 : 0), ve: () => veHat(p) }); for (const v of ds) { const f = v.ve; v.ve = q => { g = q; f(); }; } return ds; },
     veSang(q) { g = q; vePhun(); for (const p of hat) veHatSang(p); for (const s of CH) s.m0?.sang?.(s); for (const s of CH) if (s.phu && s.r) sao(s.x, s.y, s.r, s.t / .13, s.cs); for (const c of so) { const k = c.t < .08 ? 1.25 : 1; chu(c.s, c.x, c.y - ez(c.t / .5) * 22, c.mau, tron(c.co * k), kep((1.1 - c.t) * 4, 0, 1)); } },

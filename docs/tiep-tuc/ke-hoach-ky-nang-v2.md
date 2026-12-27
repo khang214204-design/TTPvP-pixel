@@ -1,12 +1,12 @@
 # Kế hoạch ghép gói kỹ năng v2
 
-**Chờ Khang duyệt, chưa viết mã.** Gói ở `tu-tien-skills/`, Khang đưa lên `main` ngày 27/12/2026. Bảy file `data/*.json` là gốc: game đọc từ đó, không viết cứng danh sách và không sửa vào đó.
+**Khang duyệt cả 4 câu ngày 27/12/2026. Bước 1 và 2 đã làm, chờ Khang đánh thử.** Gói ở `tu-tien-skills/`, Khang đưa lên `main` ngày 27/12/2026. Bảy file `data/*.json` là gốc: game đọc từ đó, không viết cứng danh sách và không sửa vào đó.
 
 ## Đã kiểm
 
 - Đủ file, đủ 118 kỹ năng: 48 của 8 phái, 40 của 10 loại vũ khí, 12 bí pháp, 2 theo cảnh giới, 16 chung.
 - `combat-sim.js` không cần thư viện ngoài. Bản Studio trong `dist/` mở được, không báo lỗi mã; giao diện của nó cần tải một file từ gstatic.com, mạng ở đây chặn nên chưa xem được giao diện.
-- **Chưa chạy được 46 bài thử của gói:** thiếu thư viện vẽ `pixelfx` (mã mở, giấy phép MIT theo lời gói, chưa tự kiểm). Mười hiệu ứng riêng và 98 hiệu ứng khác đều gọi thư viện này.
+- 46/46 bài thử của gói đạt sau khi có thư viện vẽ `pixelfx`.
 
 ## Chỗ lệch với game và cách xử lý đề xuất
 
@@ -29,7 +29,7 @@
 | `rmb`, `artifact`, `secret` | Ba ô chiêu Q, E, R |
 | `ultimate` | Tuyệt kỹ F |
 
-Đỡ giữ nguyên. Chiêu đã duyệt của Kiếm tông, Đan tông, Nho môn vẫn là mặc định; chiêu trong gói là món để chọn thay vào ô.
+Đỡ giữ nguyên. Kiếm tông đang dùng: Q Xuyên Vân Kiếm (chiêu cũ), E Kiếm Ảnh Phân Quang, R Kiếm Hạp, F Vạn Kiếm Quy Tông.
 
 ## Chia 8 phái vào 16 phái
 
@@ -62,9 +62,9 @@ Nho môn, Khí tông, Hợp Hoan tông, Sát thủ lâu, Thương hội không c
 6. **Bí pháp, Tâm Ma, đột phá, thiên kiếp** trong cốt truyện.
 7. **PvP:** bản cân bằng riêng, rồi mới qua mạng.
 
-## Cần Khang quyết
+## Khang đã quyết
 
-1. Giữ 16 phái, chia chiêu trong gói như bảng trên?
-2. Giữ chiêu đã duyệt làm mặc định, chiêu trong gói là món chọn thêm?
-3. Đổi các tên trùng truyện, game khác?
-4. Cho tải thư viện `patch-gg/pixelfx` về để vẽ hiệu ứng?
+1. Chia chiêu theo phái như bảng trên; đồng thời xem lại 16 phái, phái thừa thì làm NPC: [đề xuất](phai-choi-va-phai-npc.md).
+2. Chiêu cũ do AI tự làm lúc đầu nên **thay và sửa được**, không phải giữ làm mặc định.
+3. **Giữ tên** lấy từ truyện, phim nếu không vướng bản quyền. Tên là tên riêng của một tác phẩm (Tru Tiên, Thần Kiếm Ngự Lôi Chân Quyết, Đại Diễn Quyết, các "Tự Bí") thì vẫn dùng lúc làm thử, tra lại trước khi phát hành. Nút chiêu đang chỉ hiện phần tên trước dấu "·".
+4. Được tải thư viện `pixelfx`. Đã kiểm: giấy phép MIT, 46/46 bài thử của gói đạt. Thư viện chỉ dùng lúc vẽ hình, không nằm trong game; giấy phép ở `chieu/ky-nang/GIAY-PHEP-PIXELFX.txt`.

@@ -100,3 +100,9 @@ Ba nhát đánh thường của Kiếm tông, Đan tông, Nho môn, đủ bốn 
 - Sửa động tác: bảng `_N` là quay ngang, `_D` nhìn từ trước, `_L3` là nhát ba nhìn từ lưng. Các bảng của một phái phải cùng mốc giây. Sửa xong chạy cả hai lệnh.
 - `muot.json`, mỗi phái: `dai` (chiều dài vũ khí), `o[hướng][hình] = [x, y, rộng, cao, lệch x, lệch y]` trong tấm webp, và ba nhát. Mỗi nhát có `dau` (hình đầu), `gio` (giây của từng hình), `cham` (giây trúng đòn hoặc đạn rời vũ khí), `vet` (các đoạn có vệt chém), `tien` và `moc` (bước tới bao nhiêu px, từ giây nào tới giây nào), `luoi[hướng]` (bốn số mỗi mốc 1/120 giây: chỗ nắm x, y tính từ chân, hướng vũ khí x, y).
 - Lúc kiếm trúng đòn thì cả người lẫn vệt cùng đứng lại 0,04 tới 0,075 giây (`khungThat`). Sát thương, tầm đánh, thời gian ra đòn giữ như cũ.
+
+## Chiêu lấy từ gói kỹ năng
+
+- `ky-nang/goi.json` và hình trong `ky-nang/` do `ma-ve/xuat_ky_nang.mjs` làm ra từ `tu-tien-skills/`, đừng sửa tay. Số cân bằng sửa ở `tu-tien-skills/data/*.json`; kiểu đánh, nhãn, tầm sửa ở `ky-nang/bo-sung.json`. Lệnh này cũng chép `chieu/` sang map.
+- `ky-nang.js` có ba kiểu đánh dùng chung: `kiemDuoi`, `kiemHap`, `tranKiem`. Thêm chiêu cùng kiểu thì chỉ thêm dòng trong `bo-sung.json`.
+- `BC.datBo(phái, bộ)` thay ô chiêu, `Chieu.doiBo(true hoặc false)` đổi giữa bộ mới và bộ cũ. Không nạp được `goi.json` thì tự dùng bộ cũ.
