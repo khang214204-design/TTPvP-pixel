@@ -30,7 +30,8 @@ Thứ tự vùng và cảnh giới theo đúng sơ đồ 9 vùng đã duyệt. H
 
 - **Vì sao làm vậy:** hắn đã sống quá lâu. Cứ trăm năm hắn lại mất đi một thứ, tới mức không còn biết buồn, biết đói, biết nhớ ai. Hắn lấy từng thứ của người khác để được làm người trở lại.
 - **Vì sao cần bạn:** hung thủ nào cũng bị bạn hạ. Sau đó chính hắn là người tới thu dọn hiện trường, và lấy đi thứ hắn cần.
-- **Manh mối đã có sẵn ở chương 1:** lúc Khương Bách Niên soi gáo nước rồi bật cười, trong nước còn có bóng người đứng sau lưng ông. Đó là đệ tử chân truyền.
+- **Chỗ khớp sẵn ở chương 1:** hắn ở lại thôn để bạn đuổi theo một mình. Hỏi còn bao nhiêu trang sách, hắn đáp "Ta cũng muốn biết". Nếu bạn giữ Khương Bách Niên sống, ông bị giải về đúng sơn môn của hắn.
+- **Chỗ phải thêm vào chương 1:** Khương Bách Niên từng thấy mặt người đưa sách, mà ở giếng làng lại đứng ngay trước hắn. Mình đề xuất thêm một hình vào cảnh soi gáo nước: sau mái tóc đen còn có bóng đệ tử chân truyền. Ông nhận ra, bật cười và không dám nói.
 - **Lúc lộ ra:** cuối chương 4. Trước đó người chơi chỉ thấy vài chỗ lạ, như hắn không bao giờ ăn, không nhớ tên ai.
 - **Kết:** đánh hắn, hoặc giúp hắn già đi như người thường.
 
@@ -54,9 +55,9 @@ Thứ tự vùng và cảnh giới theo đúng sơ đồ 9 vùng đã duyệt. H
 
 | | Hướng 1 | Hướng 2 | Hướng 3 |
 | --- | --- | --- | --- |
-| Điểm mạnh | Bất ngờ và gần gũi nhất, khớp sẵn với chương 1 | Trùm cuối to, dễ làm hoành tráng | Hợp với chuyện chính, ma, yêu tranh nhau |
+| Điểm mạnh | Bất ngờ và gần gũi nhất | Trùm cuối to, dễ làm hoành tráng | Hợp với chuyện chính, ma, yêu tranh nhau |
 | Điểm yếu | Phải gài manh mối khéo, không lộ sớm | Ít cảm xúc, vì cây không phải người quen | Nhiều nhân vật, dễ rối |
-| Phải sửa chương 1 | Không | Không | Thêm vài câu cho sư phụ |
+| Phải sửa chương 1 | Thêm một hình ở cảnh gáo nước | Không | Thêm vài câu cho sư phụ |
 
 **Mình nghiêng về hướng 1.** Người chơi gặp hắn từ đầu, quý hắn, nên lúc lộ ra mới đau. Câu chuyện của hắn cũng soi lại Khương Bách Niên: một người sợ chết, một người không chết được.
 
