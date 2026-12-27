@@ -1,0 +1,14 @@
+// Thử bấm Xuyên Vân Kiếm lần hai: trang chạy ở cổng 8123, rồi node thu_bam_tiep.js [địa chỉ]. Ảnh ra ../ma-ve/anh/bam-tiep-*.png.
+const { chromium } = require('playwright'), ANH = __dirname + '/../ma-ve/anh/'; require('fs').mkdirSync(ANH, { recursive: true });
+(async () => {
+  const b = await chromium.launch(), loi = [], sai = [], p = await (await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 })).newPage(); p.on('pageerror', e => loi.push(String(e)));
+  await p.goto(process.argv[2] || 'http://localhost:8123/'); await p.waitForFunction(() => window.Di?.canh() && window.Chieu?.BC && KyNang.du); await p.evaluate(async () => { await Di.sangCanh('lang'); await Chieu.doi('kiem-tong'); });
+  const thu = (tre, lam = '') => p.evaluate(([tre, lam]) => { // đâm trúng, chờ tre giây rồi bấm lại; lam: việc làm trong lúc chờ
+    const B = Chieu.BC, n = Chieu.n, d = Chieu.nom[0], b = i => { for (; i > 0; i--) Di.buoc(1 / 60); }; B.xoa(); Chieu.doiO(0, 'cu0'); B.xoa(); n.khoa = false; n.dt = null; n.suc = 3; Object.assign(d, { x: d.x0, y: d.y0, vx: 0, vz: 0, hien: 1 }); if (!d.ghi) { d.ghi = 1; const cu = d.trung; d.trung = function (e) { this.tong += e.st || 0; return cu.call(this, e); }; } d.tong = 0; Di.ng.x = d.x - 150; Di.ng.y = d.y;
+    Chieu.tung(0, 0, d); let i = 0; while (!d.tong && i++ < 60) b(1); const m = d.tong; if (lam === 'trật') { return { lai: B.lai('kiem-tong', 0) }; } b(Math.round((tre - .15) * 60)); if (lam === 'đánh') { Chieu.tung(4, 0); } if (lam === 'né') { Chieu.ne(); b(20); } if (lam === 'chiêu') { Chieu.tung(1, 0, d); } b(9);
+    const lai = B.lai('kiem-tong', 0), sang = document.querySelectorAll('#chieu .nutchieu')[0].classList.contains('lai'), t = d.tong, ok = Chieu.tung(0, Math.atan2((d.y - Di.ng.y) / .5, d.x - Di.ng.x), d); b(20); const them = d.tong - t; b(200); return { m, lai: +lai.toFixed(2), sang, ok, them, ket: !!B.dangTung() || n.khoa, conDanh: Chieu.tung(4, 0) };
+  }, [tre, lam]);
+  for (const [t, l, dung] of [[.2, '', 1], [.6, '', 1], [1.2, '', 1], [2, '', 1], [2.4, '', 1], [2.7, '', 0], [1, 'đánh', 1], [1, 'né', 1], [1, 'chiêu', 0]]) { const r = await thu(t, l); console.log(t, l, JSON.stringify(r)); if (!r.m || r.ket || !r.conDanh || (r.lai > 0) !== r.sang || dung && !(r.ok && r.them > 0) || !dung && r.ok) sai.push([t, l]); }
+  for (const [i, t] of [.5, 1.6].entries()) { await p.evaluate(t => { const B = Chieu.BC, n = Chieu.n, d = Chieu.nom[0]; B.xoa(); n.khoa = false; n.dt = null; Object.assign(d, { x: d.x0, y: d.y0, vx: 0, vz: 0 }); Di.ng.x = d.x - 150; Di.ng.y = d.y; Chieu.tung(0, 0, d); for (let i = 0; i < (t + .28) * 60; i++) Di.buoc(1 / 60); Di.ve?.(0); }, t); await p.screenshot({ path: `${ANH}bam-tiep-${i}.png`, clip: { x: 500, y: 130, width: 344, height: 260 } }); }
+  console.log(sai.length ? ['SAI', sai] : 'Đạt hết', 'lỗi', loi); await b.close();
+})();

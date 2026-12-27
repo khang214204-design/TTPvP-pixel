@@ -146,7 +146,7 @@ window.Chieu = (() => {
   function ghiNut(dt) { // nút chỉ đổi khi con số đổi
     doCo(); nut[4].classList.toggle('lai', n.phan > 0); nut[6].classList.toggle('giu', n.do); const v = Math.floor(n.suc); if (cuGhi[5] !== v) { cuGhi[5] = v; [...suc.children].forEach((e, i) => e.classList.toggle('day', i < v)); if (v) nut[5].classList.remove('het'); }
     if (ghiLoi > 0 && !cam && (ghiLoi -= dt) <= 0) loi.classList.remove('hien'); nhip -= dt; if (nhip > 0) return; nhip = .08; const t = BC.dangTung();
-    for (let k = 0; k < 4; k++) { const h = BC.conHoi(phai, k), p = Math.round(h / cuaPhai()[k].hoi * 40), lai = BC.lai(phai, k), s = p + '|' + Math.ceil(h) + lai; if (cuGhi[k] === s) continue; cuGhi[k] = s; const b = nut[k]; b.cho.style.setProperty('--p', p * 9 + 'deg'); b.classList.toggle('dangho', h > 0 && !lai); b.classList.toggle('lai', lai); b.so.textContent = h > 0 && !lai ? Math.ceil(h) : ''; }
+    for (let k = 0; k < 4; k++) { const h = BC.conHoi(phai, k), con = BC.lai(phai, k), lai = con > 0, p = Math.round((lai ? con : h / cuaPhai()[k].hoi) * 40), s = p + '|' + Math.ceil(h) + lai; if (cuGhi[k] === s) continue; cuGhi[k] = s; const b = nut[k]; b.cho.style.setProperty('--p', p * 9 + 'deg'); b.classList.toggle('dangho', h > 0 && !lai); b.classList.toggle('lai', lai); b.so.textContent = h > 0 && !lai ? Math.ceil(h) : ''; }
     const y = Math.floor(n.tang || 0) + '' + !!n.dan2; if (cuGhi[4] !== y) { cuGhi[4] = y; [...kiemY.children].forEach((e, i) => e.classList.toggle('day', i < Math.floor(n.tang || 0))); cuaPhai().forEach((m, i) => { if (m.ten === 'Phục Đan') nut[i].hinh.replaceChildren(bieuTuong(i)); }); }
   }
 

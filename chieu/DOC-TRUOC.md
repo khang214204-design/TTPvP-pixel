@@ -59,7 +59,7 @@ Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.
 
 - Điện thoại: chạm nút là tự nhắm mục tiêu gần nhất; giữ rồi kéo là nhắm tay; kéo vào ✕ là bỏ. Giữ nút Đánh là đánh liên tục.
 - Máy tính: Q, E, R là ba chiêu, F là tuyệt kỹ, J là đánh, phím cách là né, giữ K là đỡ, C là đổi phái.
-- Xuyên Vân Kiếm trúng rồi bấm lần nữa để đâm tiếp. Liên Hỏa bấm lần nữa để nổ sớm. Thổi Đan Hỏa vào lò đan thì lò nổ.
+- Xuyên Vân Kiếm trúng rồi có 2,5 giây để bấm lần nữa đâm tiếp (nút sáng, vòng vàng cạn dần). Liên Hỏa bấm lần nữa để nổ sớm. Thổi Đan Hỏa vào lò đan thì lò nổ.
 
 ## Quái
 

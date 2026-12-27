@@ -252,3 +252,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 22:23 (ghi gộp) **Khang:** Võ hiệp cũng rộng lớn và chiêu thức không kém gì tiên hiệp nhỉ? Mà cái nào làm dễ hơn để mình xem xét lại
 - 22:23 (ghi gộp) **Khang:** Hay là bỏ cớ chế võ hiệp khỏi game đi cho nhẹ việc hơn, sau này các phần nào mình nói bị sai với kiểu tiên hiệp thì bạn nhắc mình cái nha
 - 22:23 **Khang:** Hiện tại trong dự án mình có nhiều cơ chế võ hiệp đó bạn xem và báo mình nên gỡ khỏi không
+- 22:41 **Khang:** Xem Thân pháp đổi phải học mới dùng được được không? Tham khảo thử b , khiên linh lực cũng đạt cảnh giới nào mới mở được tham khảo truyện, còn về cái skill tái kích hoạt lần 2 khi trúng bị lỗi ko hiện sáng skill và thời gian tái kích hoạt quá ngắn
+- 22:41 **Khang:** Và làm hoàn chỉnh phần vật lý của game luôn, chư chiêu càng mạnh ảnh hưởng càng lớn tới mặt đất đồ vật cây cối và mấy đó tự phục hồi sau bao lâu đó

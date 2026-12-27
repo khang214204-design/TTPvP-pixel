@@ -21,7 +21,10 @@
 .cham kbd { display: none; }
 .nutchieu.giu { transform: scale(.93); filter: brightness(1.35); }
 .nutchieu.dangho .hinh { opacity: .55; }
-#chieu .nutchieu.lai { border-color: #fff; box-shadow: 0 0 0 2px #0b1020, 0 0 16px 6px var(--mau); }
+#chieu .nutchieu.lai { border-color: #fff; box-shadow: 0 0 0 2px #0b1020, 0 0 18px 8px var(--mau); animation: laisang .5s steps(2, jump-none) infinite alternate; }
+.nutchieu.lai:not(.dt) .cho { inset: -9px; background: conic-gradient(#ffe27a var(--p, 0deg), #0b1020b0 0); -webkit-mask: radial-gradient(closest-side, transparent 84%, #000 86%); mask: radial-gradient(closest-side, transparent 84%, #000 86%); } /* vòng vàng cạn dần: còn bấm lần hai được */
+@keyframes laisang { to { filter: brightness(1.45); } }
+@media (prefers-reduced-motion: reduce) { #chieu .nutchieu.lai { animation: none; filter: brightness(1.25); } }
 #chieu .phai { position: absolute; left: 14px; top: 122px; }
 #chieu .phai.bo { top: 164px; } #chieu .phai[hidden] { display: none; }
 #chieu .huy { position: absolute; z-index: 2; right: calc(18px * var(--s)); bottom: calc(174px * var(--s)); width: calc(56px * var(--s)); height: calc(56px * var(--s)); border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #5a1c1cd8; border: 2px solid #ff8a7a; }

@@ -106,6 +106,21 @@ Luật ba mức đã duyệt. Chưa hỏi: kiểu gọi phi kiếm số 2 mở �
 | Chiêu Phật môn: Quét La Hán, Kim Chung Tráo, Sư Tử Hống | Trên giấy, chưa làm | Đổi thành Phật quang, pháp tướng, chú ấn |
 | Sát thủ lâu: thế thân, đâm lưng | Trên giấy, chưa làm | Giữ phái, đổi sang ẩn thân thuật, độn thuật |
 | Hai hộ vệ áo đen: đao, phi tiêu | Đã có hình, đòn đánh | Giữ hình, đổi phi tiêu thành pháp khí hoặc bùa |
-| Đỡ, phản đòn đúng nhịp | Đang có trong game | Giữ luật, đổi hình thành khiên linh lực |
-| Né, phản kích | Đang có trong game | Giữ, gọi là thân pháp |
+| Đỡ, phản đòn đúng nhịp | Đang có trong game | Đổi thành khiên linh lực, mở theo cảnh giới (xem dưới) |
+| Né, phản kích | Đang có trong game | Đổi thành thân pháp, phải học mới dùng được (xem dưới) |
 | Đánh thường chém kiếm, Xuyên Vân, Khiêu Nguyệt | Đang có trong game | Giữ, thêm kiếm khí bay ra khỏi lưỡi kiếm |
+
+## Thân pháp phải học, khiên linh lực mở theo cảnh giới
+
+*Khang gợi ý 27/12/2026. Bảng dưới là đề xuất, chờ duyệt; game chưa khoá gì. Duyệt thì đổi bảng "Học chiêu" ở `he-thong-tu-luyen.md`, đang ghi đỡ và né học ngay ở Làng.*
+
+| Cảnh giới | Thân pháp | Khiên linh lực |
+|---|---|---|
+| Phàm nhân | Bước tránh ngắn 1 ô, không phản kích | Chưa có |
+| Luyện Khí, vào phái | Học thân pháp của phái từ sách: né như hiện nay, né đúng lúc thì phản kích | Linh Khí Tráo từ tầng 4: khiên mỏng, giảm 30%, tốn linh lực |
+| Trúc Cơ | Độn thuật: né xa hơn theo hành của mình | Hộ Thể Linh Quang: giảm 55%, đúng nhịp thì phản đòn |
+
+- PvP: hai bên mở sẵn như nhau.
+- Quái đòn đỏ (không đỡ được) không xuất hiện trước khi học thân pháp, hoặc báo trước đủ lâu để bước tránh.
+- **Nguồn:** Ngự Phong Quyết nằm cuối công pháp cơ bản của Luyện Khí trong Phàm Nhân Tu Tiên ([bài người hâm mộ](https://www.bilibili.com/opus/1123118997175271433)). Quỷ Cốc Bát Hoang có ô thân pháp riêng, học bằng sách ([hướng dẫn](https://www.3dmgame.com/gl/3828440_10.html)).
+- **Khiên thì các truyện không thống nhất:** Phàm Nhân ở Luyện Khí chủ yếu dùng bùa, pháp khí. Hộ Thể Linh Quang ở Trúc Cơ lấy theo `tu-tien-skills/data/realms.json`. Mốc tầng 4 là đề xuất.
