@@ -37,5 +37,5 @@
 #mo-thu[aria-expanded=true]{background:#8c2f2a!important}
 #nut{left:max(80px,calc(1.4cqw + 70px));right:auto;top:calc(max(8px,2cqh) + 146px*max(1,var(--s)));justify-items:start;padding:10px;background:#0f1a2cf2;border:1px solid #d6aa5c;z-index:3}
 #nut[hidden]{display:none}#nut .hang{flex-wrap:wrap;max-width:470px}
-#chieu .loi{top:35cqh;left:50%;translate:-50% 0}
+#chieu .loi{top:15cqh;left:50%;translate:-50% 0}
 #nut #gio{display:none} /* buổi và giờ đã ghi cạnh mini map */

@@ -59,7 +59,17 @@ Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.
 - Máy tính: Q, E, R là ba chiêu, F là tuyệt kỹ, J là đánh, phím cách là né, giữ K là đỡ, C là đổi phái.
 - Xuyên Vân Kiếm trúng rồi bấm lần nữa để đâm tiếp. Liên Hỏa bấm lần nữa để nổ sớm. Thổi Đan Hỏa vào lò đan thì lò nổ.
 
-## Thêm quái sau này
+## Quái
+
+`quai.js` nạp trước `choi-chieu.js`. Khu nào có quái thì ghi `quai: [['heo-rung', x, y, r], ...]` (tâm bãi, bán kính bãi) và truyền vào `Chieu.vaoCanh`. Hình lấy từ `nguoi/quai/` của trang, theo `quai.json`. Loài nào có trong bảng `LOAI` thì mới hiện; giờ mới có heo rừng.
+
+Heo rừng: đi loanh quanh bãi, thấy người trong 4,5 ô (không bị vách che) thì đuổi. Ở gần thì hất nanh (xanh, đỡ được), ở xa thì lấy đà lao thẳng 5 ô (đỏ, phải né; húc vào vật cản thì choáng 1,6 giây). Mỗi lúc nhiều nhất hai con ra đòn. Chạy quá xa bãi thì quay về và hồi máu. Ngã thì rơi linh thạch, nanh, da; lại gần là nhặt, đếm trong `Chieu.n.tui`, trang nhận sự kiện `nhatdo`. Trở lại sau 45 giây khi người chơi đã đi xa (bản thật là một ngày trong game).
+
+Máu người chơi xuống 1 thì kiệt sức: quái bỏ đi 6 giây. Đây là cách tạm.
+
+Số máu, sát thương, tốc độ đều là số thử.
+
+## Thêm loại mục tiêu khác
 
 Mục tiêu chỉ cần `{ x, y, trung(t) }`. `t` có `st` (sát thương), `goc`, `day` (đẩy lùi, đơn vị mặt đất), `nga`; hoặc `{ chay: giây }`, `{ khoa: giây }`. Chữ Cấm ghi `cam > 0` lên mục tiêu đang đứng trong vùng, khói Đan Yên Bộ ghi `cham > 0`.
 

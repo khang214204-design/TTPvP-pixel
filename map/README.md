@@ -51,3 +51,7 @@ Cách làm cảnh đã chốt 26/12/2026: vẽ lại từng món bằng mã theo
 ## Mini map và nút lúc đi map
 
 `trung-chau/choi/nut-map.js`, `nut-map.css`, `mini-map.js` ghép từ mẫu đã duyệt ở `giao-dien/nhiem-vu/` (PR 21): ảnh, máu, linh lực, việc đang theo dõi (chạm để tự đi, qua được nhiều khu), ba nút bảng, mini map (chạm để xem cả khu), thuốc, nói chuyện. Các nút đánh nằm trong `chieu/`. Nút Thử chỉ dành cho bản thử. Hình mini map là `ve/<khu>/mini.webp`; vẽ lại khu nào thì chạy `node bo-ve/chup_mini.js`.
+
+## Quái
+
+Hình ở `trung-chau/choi/nguoi/quai/` (xuất từ `nhan-vat/quai/` bằng `bo-ve/xuat_nguoi.py`). Bãi quái ghi trong `canh-*.js`: `quai: [['heo-rung', x, y, r], ...]`, mỗi mục một con. Cách đuổi, đánh, ngã, rơi đồ nằm ở `chieu/quai.js`.
