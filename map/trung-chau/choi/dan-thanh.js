@@ -5,8 +5,8 @@ window.DAN = window.DAN || {};
 DAN.thanh = {
   cho: {
     congTay: { o: [960, 700, 26], ve: true }, congBac: { o: [2915, 815, 30], ve: true }, congDong: { o: [3360, 1890, 30], ve: true }, congNam: { o: [690, 1915, 30], ve: true }, khachDiem: { o: [928, 1100, 22], ve: true }, phuongThi: { o: [2388, 1920, 24], ve: true },
-    tuuQuan: { o: [1368, 720, 80, 1480, 600] }, hocDuong: { o: [1978, 875, 60, 2150, 780] }, dauGia: { o: [2898, 1515, 80, 3050, 1400] }, kho: { o: [1108, 1290, 60, 1200, 1200] }, cho: { o: [1998, 1635, 90, 2040, 1560] }, choDuoi: { o: [1850, 1720, 80, 1900, 1640] }, tiemRen: { o: [1588, 1890, 50, 1650, 1790] },
-    gieng: { o: [2688, 1180, 60, 2790, 1160] }, bangTin: { o: [2628, 1390, 60, 2620, 1250] }, benAo: { o: [2228, 2020, 60, 2150, 2080] }, quangTruong: { o: [1698, 1085, 110, 2048, 1200] }, daiThuDo: { o: [2380, 1090, 90, 2048, 1200] }, duongTay: { o: [1240, 860, 90] }, duongDong: { o: [3050, 1720, 90] },
+    tuuQuan: { o: [1368, 720, 120, 1480, 600] }, hocDuong: { o: [1978, 875, 60, 2150, 780] }, dauGia: { o: [2898, 1515, 80, 3050, 1400] }, kho: { o: [1108, 1290, 60, 1200, 1200] }, cho: { o: [1998, 1635, 90, 2040, 1560] }, choDuoi: { o: [1850, 1720, 80, 1900, 1640] }, tiemRen: { o: [1588, 1890, 50, 1650, 1790] },
+    gieng: { o: [2688, 1180, 60, 2790, 1160] }, bangTin: { o: [2628, 1390, 60, 2620, 1250] }, benAo: { o: [2228, 2020, 60, 2150, 2080] }, quangTruong: { o: [1698, 1085, 140, 2048, 1200] }, daiThuDo: { o: [2380, 1090, 90, 2048, 1200] }, duongTay: { o: [1240, 860, 90] }, duongDong: { o: [3050, 1720, 90] },
   },
   nguoi: [
     { ten: 'Lão nông', ve: { gioi: 'nam', tuoi: 'lao', toc_nguoi: 'nhan', ao: 'tho-ngan', toc: 'bui-cao', toc_mau: 'bac', rau: 'quai-non', dau: [] }, lich: { sang: ['congTay', 'cho'], ngay: ['cho', 'choDuoi', 'tuuQuan'], chieu: ['congTay'] }, loi: { sang: ['Rau mới cắt, sương còn đọng đây này.'], ngay: ['Nắng thế này, lúa ở bậc trên mau chín lắm.'], chieu: ['Phải về trước khi đóng cổng thôi.'] } },

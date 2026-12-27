@@ -3,24 +3,26 @@
 // Người qua đường không chặn đường ai: chen nhau thì đi xuyên qua, để người chơi không bao giờ bị kẹt.
 window.DanCu = (() => {
   const { ng, anh, quen } = Chung, O = 16, TOC_DO = 66, MAU = {}, bat = m => Math.random() * m, chon = ds => ds[Math.floor(bat(ds.length))];
-  let S = null, D = null, dan = [], tam = null, K = null, luoi = null, truong = {}, buoiCu = '', luot = 0, duongDan = '', soTim = 0;
+  let S = null, D = null, dan = [], tam = null, K = null, luoi = null, truong = {}, buoiCu = '', luot = 0, duongDan = '', soTim = 0, hong = 0;
 
   // ---- đường đi: mỗi chỗ đứng loang một lần ra cả khu (nhớ lại), ai muốn tới đó thì cứ lần theo; mỗi khung hình chỉ tìm cho một người
   const o = (x, y) => Math.floor(y / O) * luoi.w + Math.floor(x / O), giua = i => [i % luoi.w * O + 8, Math.floor(i / luoi.w) * O + 8];
-  const chan = i => (luoi.c[i] ||= S.chan(...giua(i)) ? 2 : 1) === 2, HAI = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
+  const kin = (x, y) => S.chan(x, y) || S.chan(x - 7, y) || S.chan(x + 7, y) || S.chan(x, y - 6) || S.chan(x, y + 6); // chừa lề để không lẹm góc tường
+  const chan = i => (luoi.c[i] ||= kin(...giua(i)) ? 2 : 1) === 2, HAI = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
   function loang(ten) { // ve[i]: ô kế tiếp trên đường tới chỗ ten; -1 là chính chỗ đó, -2 là không tới được
     if (truong[ten]) return truong[ten]; const n = luoi.w, ve = new Int32Array(n * luoi.h).fill(-2), [x, y] = D.cho[ten].o, dau = o(x, y), hang = [dau]; ve[dau] = -1;
     for (const c of hang) { const a = c % n, b = Math.floor(c / n); for (const [p, q] of HAI) { const x = a + p, y = b + q, m = y * n + x; if (x < 0 || y < 0 || x >= n || y >= luoi.h || ve[m] !== -2 || chan(m) || (p && q && (chan(b * n + x) || chan(y * n + a)))) continue; ve[m] = c; hang.push(m); } }
     return truong[ten] = ve;
   }
-  function thong(a, b) { const m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8); for (let i = 1; i <= m; i++) if (S.chan(a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m)) return false; return true; }
+  function thong(a, b) { const m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5); for (let i = 1; i <= m; i++) if (kin(a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m)) return false; return true; }
   function timDuong(n) {
-    const ve = loang(n.toi), d = []; let i = o(n.x, n.y); if (ve[i] === -2) i = HAI.map(([a, b]) => i + a + b * luoi.w).find(k => ve[k] >= -1) ?? -2; if (i < 0) return false;
+    const ve = loang(n.toi), d = []; let i = o(n.x, n.y); if (ve[i] === -2) { let gn = 1e9, tot = -2; for (let b = -5; b <= 5; b++) for (let a = -5; a <= 5; a++) { const k = i + a + b * luoi.w, d = a * a + b * b; if (ve[k] >= -1 && d < gn) { gn = d; tot = k; } } i = tot; } if (i < 0) return false; // đứng sát tường thì bước ra ô thoáng gần nhất
     for (; i >= 0; i = ve[i]) d.push(giua(i)); d.push(n.dich); const r = []; let cho = [n.x, n.y];
     for (let k = 0; k < d.length;) { let j = Math.min(d.length - 1, k + 24); while (j > k && !thong(cho, d[j])) j -= j - k > 6 ? 3 : 1; r.push(cho = d[j]); k = j + 1; } n.duong = r; return true;
   }
   function choDung(ten, n) { // một chỗ trống quanh điểm đứng, cách người khác ít nhất 46
-    const [x, y, r] = D.cho[ten].o; for (let i = 0; i < 24; i++) { const a = bat(6.28), k = Math.sqrt(Math.random()) * r, p = [x + Math.cos(a) * k, y + Math.sin(a) * k * .7]; if (!S.chan(...p) && thong([x, y], p) && (i > 17 || !dan.some(m => m !== n && m.dich && Math.hypot(m.dich[0] - p[0], (m.dich[1] - p[1]) * 1.4) < 46))) return p; } return [x, y];
+    const [x, y, r] = D.cho[ten].o; let tot = [x, y], xa = -1;
+    for (let i = 0; i < 40 && xa < 46; i++) { const a = bat(6.28), k = Math.sqrt(Math.random()) * r, p = [x + Math.cos(a) * k, y + Math.sin(a) * k * .7]; if (kin(...p) || !thong([x, y], p)) continue; const d = Math.min(99, ...dan.filter(m => m !== n && m.dich).map(m => Math.hypot(m.dich[0] - p[0], (m.dich[1] - p[1]) * 1.4))); if (d > xa) { xa = d; tot = p; } } return tot;
   }
 
   // ---- mỗi người: 'an' ở nhà, 'cho' chờ tìm đường, 'di' đang đi, 'dung' đang đứng
@@ -39,7 +41,7 @@ window.DanCu = (() => {
   }
   function buocMot(n, dt) {
     if (n.noi && (n.noiCon -= dt) <= 0) n.noi = null; if (n.tt === 'an') return; n.mo = Math.min(1, n.mo + dt * 1.6); n.chaoCho -= dt; const xa = xaNg(n), gan = xa < 84 && !ng.chay;
-    if (n.tt === 'cho') { n.t += dt * 5; if (soTim > 0) return; soTim = 1; if (timDuong(n)) n.tt = 'di'; else { n.tt = 'an'; } return; }
+    if (n.tt === 'cho') { n.t += dt * 5; if (soTim > 0) return; soTim = 1; if (timDuong(n)) n.tt = 'di'; else { hong++; n.tt = n.dang = 'dung'; n.cho = 2; n.nho[n.toi] = ++luot; } return; }
     if (n.tt === 'di') {
       if ((gan && n.nghe > 0) || n.dungLai > 0) { n.nghe -= dt; n.dungLai -= dt; n.dang = 'dung'; n.t += dt * 5; quay(n, ng.x, ng.y); return; } // người chơi đứng ngay cạnh thì dừng lại một lát
       if (xa > 160) n.nghe = 5; n.dang = 'di'; n.t += dt * 8.6; let con = TOC_DO * n.nhanh * dt;
@@ -75,17 +77,18 @@ window.DanCu = (() => {
     q.save(); q.globalAlpha = mo * Math.max(0, n.mo); if (n.quy) { /* hồn không có bóng */ } else { q.fillStyle = 'rgba(40,34,58,.34)'; q.beginPath(); q.ellipse(x - 3, y, 22, 7, 0, 0, 7); q.fill(); } q.translate(x, y); if (n.lat) q.scale(-1, 1); q.drawImage(tam, a + i * w, b + (hang + n.h) * h, w, h, -cx, -cy, w, h); q.restore();
   }
   const vat = trong => !tam ? [] : dan.filter(n => n.tt !== 'an' && trong(n.x, n.y - 50, 90)).map(n => ({ c: n.y, x: n.x - K.khung[2], y: n.y - K.khung[3], rong: K.khung[0], cao: K.khung[1], tuVe: q => ve(q, n) }));
-  function bong(g, n) { // khung lời, tự xuống dòng
+  function bong(g, n) { // khung lời, tự xuống dòng; phóng theo màn để chữ luôn cao cỡ 17 điểm trên máy
+    const tl = Math.max(1, 17 / 26 / (g.getTransform().a / (g.canvas.width / g.canvas.clientWidth || 1))), X0 = n.x, Y0 = n.y - (n.tuoi === 'thieu' ? 90 : 110); g.save(); g.translate(X0, Y0); g.scale(tl, tl); g.translate(-X0, -Y0);
     g.font = '26px VT323, monospace'; const tu = n.noi.split(' '), d = ['']; for (const t of tu) { const s = d.at(-1) ? d.at(-1) + ' ' + t : t; if (g.measureText(s).width > 290 && d.at(-1)) d.push(t); else d[d.length - 1] = s; }
     const w = Math.ceil(Math.max(...d.map(s => g.measureText(s).width)) / 2) * 2 + 24, h = d.length * 24 + 14, x = Math.round(n.x - w / 2), y = Math.round(n.y - (n.tuoi === 'thieu' ? 96 : 116) - h);
     g.globalAlpha = Math.min(1, n.noiCon * 4); g.fillStyle = '#131c33'; g.fillRect(x - 2, y + 2, w + 4, h - 4); g.fillRect(x + 2, y - 2, w - 4, h + 4); g.fillStyle = '#f6ead0'; g.fillRect(x, y + 2, w, h - 4); g.fillRect(x + 2, y, w - 4, h); const m = Math.round(n.x);
     g.fillStyle = '#131c33'; g.fillRect(m - 8, y + h, 16, 4); g.fillRect(m - 5, y + h + 4, 10, 4); g.fillStyle = '#f6ead0'; g.fillRect(m - 6, y + h - 2, 12, 5); g.fillRect(m - 3, y + h + 3, 6, 3);
-    g.fillStyle = '#2a2233'; g.textAlign = 'center'; d.forEach((s, i) => g.fillText(s, m, y + 24 + i * 24)); g.globalAlpha = 1;
+    g.fillStyle = '#2a2233'; g.textAlign = 'center'; d.forEach((s, i) => g.fillText(s, m, y + 24 + i * 24)); g.restore();
   }
   return {
-    vaoCanh, buoc, vat, get dan() { return dan; },
+    vaoCanh, buoc, vat, get hong() { return hong; }, get dan() { return dan; },
     veSang(g, trong) { if (tam) for (const n of dan.filter(n => n.noi && n.tt !== 'an' && xaNg(n) < 420 && trong(n.x, n.y - 100, 60)).sort((a, b) => xaNg(a) - xaNg(b)).slice(0, 3).reverse()) bong(g, n); },
-    gan() { const n = dan.filter(n => n.tt === 'di' || n.tt === 'dung').sort((a, b) => xaNg(a) - xaNg(b))[0]; return n && xaNg(n) < 84 ? n.muc : null; }, // người gần nhất, theo dạng [mã, tên, x, y] như người đứng sẵn trong khu
+    gan() { const n = dan.filter(n => n.tt === 'di' || n.tt === 'dung').sort((a, b) => xaNg(a) - xaNg(b))[0]; return n && !n.noi && xaNg(n) < 84 ? n.muc : null; }, // người gần nhất, theo dạng [mã, tên, x, y] như người đứng sẵn trong khu
     noi(muc) { const n = muc.dan, s = loi(n) || 'Chào ngươi.'; if (n.ban) { n.ban.ban = null; n.ban.kich = null; n.ban = null; } n.kich = null; quay(n, ng.x, ng.y); n.dungLai = 4; n.chaoCho = 40; noi(n, s); },
   };
 })();
