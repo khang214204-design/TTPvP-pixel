@@ -6,7 +6,7 @@
 |---|---|---|---|
 | **Claude** | Toàn bộ mã game: đánh, map, giao diện, ghép đồ hai bên gửi, thử, cập nhật trang | Mã trong kho | Không sửa `tu-tien-skills/` khi Gemini chưa giao xong |
 | **Gemini** | Nội dung chiêu của các phái mới: tên, miêu tả, số liệu, biểu tượng | Một thư mục mới `dot-1/`, theo [prompt](prompt-gemini-dot-1.txt) | Mã trong `chieu/`, `map/`, `giao-dien/`; 118 kỹ năng cũ |
-| **ChatGPT** | Ảnh mẫu cho 5 khu map còn thiếu, lời người qua đường | Ảnh và một tệp chữ, theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
+| **ChatGPT** | Tiếng động; ảnh mẫu cho 5 khu map còn thiếu; lời người qua đường | Tệp WAV theo [prompt âm thanh](prompt-chatgpt-am-thanh.txt); ảnh và một tệp chữ theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
 
 ## Cách giao nhận
 1. Mỗi lần một đợt nhỏ. Xong đợt này, Claude ghép và Khang chơi thử rồi mới giao đợt sau.
@@ -17,7 +17,7 @@
 ## Thứ tự
 | Đợt | Claude | Gemini | ChatGPT |
 |---|---|---|---|
-| 1 | Chỉnh Đan tông theo lời Khang, 14 cuốn còn lại, sửa màn Tông môn theo luật lần 3 | Nho môn, Ngự thú tông, Khí tông | Ảnh Kiếm tông trước, rồi 4 khu kia; lời người ở ba sơn môn |
+| 1 | Đan tông đủ 28 cuốn (xong), gắn tiếng động, sửa màn Tông môn theo luật lần 3 | Nho môn, Ngự thú tông, Khí tông | 5 tiếng động nghe thử, ảnh Kiếm tông trước, rồi 4 khu kia; lời người ở ba sơn môn |
 | 2 | Kiếm tông và Đạo môn đủ sách; dựng map Kiếm tông | Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Viết prompt sau khi xem đợt 1 |
 | 3 | Ghép phái của đợt 1 | Khôi lỗi môn, Sát thủ lâu | Như trên |
 

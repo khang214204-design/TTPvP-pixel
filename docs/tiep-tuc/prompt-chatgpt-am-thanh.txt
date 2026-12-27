@@ -1,0 +1,60 @@
+GIAO VIỆC CHO CHATGPT: ÂM THANH, ĐỢT 1
+
+Bạn làm tiếng động cho một game tu tiên pixel, chơi trên trình duyệt điện thoại Android và PC. Chỉ giao tệp âm thanh và một bảng ghi chú. Không viết, không sửa mã game: bên game tự gắn vào.
+Game hiện CHƯA dùng nhạc nền. Đợt này chỉ làm tiếng động, không làm nhạc.
+
+1. CÁCH LÀM
+- Tự tạo tiếng bằng Python (tổng hợp sóng, tiếng ồn lọc, gảy dây kiểu Karplus-Strong, vang nhẹ), rồi xuất tệp cho tải về. Không tải, không cắt tiếng từ game, phim, video hay thư viện khác.
+- Nếu không xuất được tệp âm thanh thì nói thẳng, đừng gửi tệp rỗng. Khi đó chỉ cần gửi bảng ở mục 4, thêm cột tả cách tạo từng tiếng.
+- Làm trước 5 tiếng có dấu (*) để nghe thử. Được duyệt rồi mới làm phần còn lại.
+
+2. CHẤT TIẾNG
+- Tu tiên phương Đông: gỗ, đồng, đá, nước, lụa, lửa, gió, chuông nhỏ, dây đàn tranh. Không tiếng laze, súng, máy móc, không tiếng 8-bit bíp bíp.
+- Ngắn, gọn, nghe rõ bằng loa điện thoại: phần chính nằm từ 200 đến 6000 Hz. Tiếng hay lặp lại (đánh thường, bước chân) phải nhỏ và êm để không nhức tai.
+- Tiếng trúng đòn phải bắt đầu ngay, không có khoảng lặng ở đầu.
+
+3. KỸ THUẬT
+- WAV, 44100 Hz, 16 bit, mono. Đỉnh tối đa -3 dB, không rè. Đầu và cuối tệp vuốt về 0 để không nghe "tách".
+- Tên tệp đúng như dưới. Chỗ ghi x3 thì làm ba bản hơi khác nhau: ten-1.wav, ten-2.wav, ten-3.wav.
+- Tiếng nền (mục E) phải lặp liền mạch, không nghe chỗ nối.
+
+4. DANH SÁCH
+A. Đánh chung
+- trung-nhe x3 (*): đòn thường trúng, 0,15 giây
+- trung-manh (*): đòn nặng trúng, 0,35 giây
+- do-don: khiên đỡ được đòn, 0,25 giây
+- phan-don (*): phản đòn đúng nhịp, tiếng chuông đồng vang gọn, 0,6 giây
+- ne: lướt né, tiếng áo lụa và gió, 0,25 giây
+- bi-danh: người chơi trúng đòn, 0,25 giây
+- vung-kiem x3: kiếm vung hụt, 0,2 giây
+- vung-gay x3: gậy gỗ vung, 0,2 giây
+B. Chiêu Đan tông
+- kim-bay: kim độc bay vút, 0,2 giây
+- lua-phut (*): lửa phụt ra, 0,6 giây
+- lua-no: quả lửa nổ, 0,7 giây
+- doc-gieo: bọt độc sủi, 0,3 giây
+- doc-no: nổ dấu độc, ướt và trầm, 0,5 giây
+- ho-lo-vo: hồ lô vỡ, khói xì ra, 0,7 giây
+- re-moc: rễ cây trồi lên đất, 0,6 giây
+- lo-roi: lò đồng lớn rơi xuống đất, 1,2 giây
+- co-bay: cổ trùng vỗ cánh, 1 giây, lặp được
+- khien-mo: khiên vàng mở, 0,5 giây
+- hoi-mau: hồi máu, vài nốt chuông nhỏ đi lên, 0,6 giây
+C. Giao diện
+- bam (*): bấm nút, tiếng mõ gỗ nhỏ, 0,08 giây
+- mo-bang: mở bảng, tiếng cuộn giấy, 0,3 giây
+- dong-bang: đóng bảng, 0,2 giây
+- khong-duoc: bấm khi chưa dùng được, trầm và nhẹ, 0,2 giây
+- nhat-do: nhặt đồ, 0,3 giây
+- nhan-viec, xong-viec: nhận và xong nhiệm vụ, 0,8 và 1,2 giây
+D. Đi lại
+- buoc-dat x3, buoc-da x3, buoc-nuoc x3: bước chân, 0,12 giây, rất nhỏ
+E. Tiếng nền, mỗi tệp 20 giây, lặp liền mạch, nhỏ
+- nen-ngay: chim, gió qua lá
+- nen-dem: dế, gió nhẹ
+- nen-hang: giọt nước, gió hang
+- nen-cho: tiếng chợ rì rầm xa, không nghe ra lời
+
+5. GIAO
+- Một tệp nén am-thanh-dot-1.zip gồm các tệp WAV và ghi-chu.csv với các cột: tên tệp, dài bao nhiêu giây, đỉnh dB, lặp được hay không, cách tạo một câu.
+- Tự kiểm trước khi giao: đủ tệp, đúng tên, không tệp nào câm, đỉnh không quá -3 dB. Gửi kèm kết quả kiểm.

@@ -27,39 +27,39 @@ Vào trận mang ba chiêu và một tuyệt kỹ. Chỉ tính trong phái đã 
 
 ## Ví dụ: đủ 28 cuốn của Đan tông
 
-**Đậm** là đã đánh được trong game (14 cuốn). Còn lại là tên đặt thử, đổi được. Đổi chiêu ở Thông tin nhân vật, mục Công pháp.
+Cả 28 cuốn đã đánh được. Đổi chiêu ở Thông tin nhân vật, mục Công pháp.
 
 **Dấu độc:** hình thoi xanh dưới chân kẻ địch, tối đa 5 dấu, mất sau 8 giây. Độc Châm, Phệ Tâm Cổ, Chướng Khí Đàm, Đan Vũ, Bách Độc Bạo Phát và Vạn Độc Phệ Thiên Trận gieo dấu; Thôi Độc Quyết nổ dấu.
 
 | Kiểu | Chiêu | Làm gì |
 |---|---|---|
-| Đơn mục tiêu | **Độc Châm Dẫn Mạch** | Kim bay nhanh 7 ô, gieo độc |
+| Đơn mục tiêu | Độc Châm Dẫn Mạch | Kim bay nhanh 7 ô, gieo độc |
 | | Hỏa Đan Chỉ | Búng viên đan lửa, nổ vào một kẻ |
-| | **Phệ Tâm Cổ** | Cổ trùng đuổi theo rồi bám, cắn 4 giây |
-| | Đoạn Tràng Tán | Ném gói thuốc bột, kẻ trúng hồi máu kém đi |
+| | Phệ Tâm Cổ | Cổ trùng đuổi theo rồi bám, cắn 4 giây |
+| | Đoạn Tràng Tán | Ném gói thuốc bột, kẻ trúng đánh yếu đi 30% trong 4 giây (đổi từ "hồi máu kém", vì chưa có kẻ địch nào hồi máu) |
 | | Dược Đằng Tỏa | Dây leo khoá chân 0,8 giây |
-| | **Thôi Độc Quyết** | Nổ hết độc trên một kẻ |
-| Đường thẳng | **Xích Luyện Hỏa Xà** | Rắn lửa bò 7 ô, xuyên qua người |
+| | Thôi Độc Quyết | Nổ hết độc trên một kẻ |
+| Đường thẳng | Xích Luyện Hỏa Xà | Rắn lửa bò 7 ô, xuyên qua người |
 | | Độc Tuyền Trào | Dòng độc chảy dài, để lại vệt |
 | | Phi Lô | Lò nhỏ lăn thẳng, đụng thì nổ |
-| Quạt | **Đan Hỏa** | Thổi lửa, để lại vệt cháy |
+| Quạt | Đan Hỏa | Thổi lửa, để lại vệt cháy |
 | | Bách Hoa Phấn | Phấn hoa làm chậm |
 | | Hồ Lô Phún Vụ | Phun sương đẩy lùi |
-| Vùng | **Bách Độc Bạo Phát** | Bào tử nổ dây chuyền |
-| | **Đan Vũ** | Năm viên đan rơi rải rác |
-| | **Chướng Khí Đàm** | Vũng khí độc, đứng trong thì bị gieo độc dần |
+| Vùng | Bách Độc Bạo Phát | Bào tử nổ dây chuyền |
+| | Đan Vũ | Năm viên đan rơi rải rác |
+| | Chướng Khí Đàm | Vũng khí độc, đứng trong thì bị gieo độc dần |
 | | Địa Hỏa Liên | Ba đoá sen lửa mọc lần lượt |
-| Quanh mình | **Thần Nông Dược Đỉnh** | Đỉnh thuốc đẩy lửa, hồi máu |
-| | **Dĩ Độc Công Tâm** | Mất máu, chiêu độc sau mạnh hơn |
+| Quanh mình | Thần Nông Dược Đỉnh | Đỉnh thuốc đẩy lửa, hồi máu |
+| | Dĩ Độc Công Tâm | Mất máu, chiêu độc sau mạnh hơn |
 | | Hỏa Hoàn | Vòng lửa đẩy mọi kẻ ra xa |
-| Bẫy, vật gọi ra | **Trấn Lô** | Lò chắn đường, thổi lửa vào thì nổ |
+| Bẫy, vật gọi ra | Trấn Lô | Lò chắn đường, thổi lửa vào thì nổ |
 | | Phục Cổ | Trứng cổ chôn dưới đất, giẫm lên thì nở |
-| Hộ thân | **Phục Đan** | Hồi máu, lần sau tăng tốc |
-| | Kim Đan Hộ Thể | Lớp khiên đỡ một lượng sát thương |
-| | Thanh Tâm Tán | Gỡ chậm, cháy, độc trên mình |
-| Tuyệt kỹ | **Vạn Độc Phệ Thiên Trận** | Rễ trói rồi đầm độc |
-| | **Liên Hỏa** | Sen lửa bay, chạm thì nổ rộng |
-| | Cửu Chuyển Hoàn Hồn | 4 giây không gục được, hết giờ hồi một ít máu |
+| Hộ thân | Phục Đan | Hồi máu, lần sau tăng tốc |
+| | Kim Đan Hộ Thể | Khiên đỡ 35 máu trong 6 giây |
+| | Thanh Tâm Tán | Gỡ trạng thái xấu, thêm một vạch sức, 4 giây trúng đòn không bị khựng |
+| Tuyệt kỹ | Vạn Độc Phệ Thiên Trận | Rễ trói rồi đầm độc |
+| | Liên Hỏa | Sen lửa bay, chạm thì nổ rộng |
+| | Cửu Chuyển Hoàn Hồn | 4 giây không gục được, hết giờ hồi 30 máu |
 | | Đan Kiếp Thiên Hỏa | Lò khổng lồ rơi xuống, cháy cả vùng |
 
 Vài bộ phối thử:
@@ -77,7 +77,7 @@ Vài bộ phối thử:
 
 Bốn tuyệt kỹ và vài chiêu mang chất phái nhất thì vẫn vẽ riêng.
 
-**Thứ tự:** làm khuôn và 6 cuốn mới của Đan tông (đã xong) → Khang chơi thử → chỉnh → 14 cuốn còn lại → Kiếm tông, Đạo môn → các phái còn lại.
+**Thứ tự:** làm khuôn và 20 cuốn mới của Đan tông (đã xong) → Khang chơi thử → chỉnh → Kiếm tông, Đạo môn → các phái còn lại.
 
 **Bên làm gói (Gemini):** nhận [prompt đợt 1](prompt-gemini-dot-1.txt), thay cho `prompt-bo-sung-goi-ky-nang.txt`. Xem [chia việc ba AI](chia-viec-ba-ai.md).
 

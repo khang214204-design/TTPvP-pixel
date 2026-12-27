@@ -13,3 +13,4 @@
 #nhan-vat .than>*{min-width:0}
 @media (max-width:760px),(max-height:760px) and (orientation:portrait){#nhan-vat .chon .ds button{min-height:52px;padding:2px 5px}#nhan-vat .chon .ds canvas{width:26px;height:26px}#nhan-vat .chon .than{gap:12px}}
 @media (max-width:760px) and (orientation:landscape),(max-height:760px) and (orientation:portrait){#nhan-vat .chon .than{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr)}#nhan-vat .chon{padding:8px 14px 10px}#nhan-vat .chon .dau{margin-bottom:2px}#nhan-vat .chon .ds small{white-space:nowrap;font-size:12px}#nhan-vat .chon .ds button{font-size:13.5px}}
+#nhan-vat .nhom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#nhan-vat .nhom:not(:empty){margin-bottom:8px}#nhan-vat .nhom button{font-size:13px;padding:3px 4px}#nhan-vat .nhom [aria-pressed=true]{background:#2b4a63;border-color:#f0cd8c}
