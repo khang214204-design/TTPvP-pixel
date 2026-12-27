@@ -145,9 +145,9 @@ window.taoBoChieu = ({ K = .5, kiem, chan = () => false, dich = () => [] } = {})
   }
 
   // ---------------------------------------------------------------- trúng đòn
-  const zz = d => d.y / K, xa = (d, x, z) => Math.hypot(d.x - x, zz(d) - z);
+  const zz = d => d.y / K, to = d => Math.max(0, (d.than || 0) - 32), xa = (d, x, z) => Math.max(0, Math.hypot(d.x - x, zz(d) - z) - to(d)); // to: mục tiêu to thì trúng tính tới mép thân
   const doc = (s, d) => { const dx = d.x - s.x, dz = zz(d) - s.z; return [dx * s.c + dz * s.s, -dx * s.s + dz * s.c]; }; // toạ độ dọc, ngang theo hướng chiêu
-  const LOC = { quat: (s, r, nua) => dich().filter(d => { const [u, v] = doc(s, d); return Math.hypot(u, v) < r + 14 && (Math.abs(Math.atan2(v, u)) < nua + .1 || Math.hypot(u, v) < 24); }), tron: (x, z, r) => dich().filter(d => xa(d, x, z) < r + 12), duong: (s, dai, rong) => dich().filter(d => { const [u, v] = doc(s, d); return u > -10 && u < dai + 14 && Math.abs(v) < rong + 14; }), vuong: (x, z, r) => dich().filter(d => Math.abs(d.x - x) < r + 8 && Math.abs(zz(d) - z) < r + 8) };
+  const LOC = { quat: (s, r, nua) => dich().filter(d => { const [u, v] = doc(s, d); const q = Math.hypot(u, v), b = to(d); return q < r + 14 + b && (Math.abs(Math.atan2(v, u)) < nua + .1 + Math.atan2(b, q) || q < 24 + b); }), tron: (x, z, r) => dich().filter(d => xa(d, x, z) < r + 12), duong: (s, dai, rong) => dich().filter(d => { const [u, v] = doc(s, d); return u > -10 - to(d) && u < dai + 14 + to(d) && Math.abs(v) < rong + 14 + to(d); }), vuong: (x, z, r) => dich().filter(d => Math.abs(d.x - x) < r + 8 + to(d) && Math.abs(zz(d) - z) < r + 8 + to(d)) };
   function danh(s, d, st, o = {}) {
     const v = tron(st * rand(.96, 1.04)), gd = o.goc ?? s.a, khung = o.khung ?? .06; d.trung?.({ st: v, goc: gd, day: o.day || 0, nga: o.nga, khung, phai: s.phai });
     const cu = so.find(c => c.d === d && c.cua === s && c.t < .5 && !o.lon && !c.lon); // nhiều nhát của cùng một chiêu thì cộng dồn vào một số
@@ -172,7 +172,7 @@ window.taoBoChieu = ({ K = .5, kiem, chan = () => false, dich = () => [] } = {})
           else if (t < .37 && !s.cham) { s.nv('dam', 3); di_ = 250 * (ez((t - .25) / .12) - ez((t - dt - .25) / .12)); }
           else if (s.l2) { const q = t - s.l2; if (q < .07) s.nv('dam', 1, '#d6eeff'); else if (q < .13) { s.nv('dam', 3); di_ = O * dt / .06; } else s.nv('dam', q < .35 ? 4 : 5); if (q >= .12 && !s.c2) { s.c2 = 1; for (const d of gan()) trungDam(d, 64, 6); } }
           else s.nv('dam', t < .6 ? 4 : 5);
-          function gan() { return dich().filter(d => { const dx = d.x - n.x, dz = zz(d) - n.y / K, u = dx * s.c + dz * s.s, v = -dx * s.s + dz * s.c; return u > -6 && u < 84 && Math.abs(v) < 38; }); }
+          function gan() { return dich().filter(d => { const dx = d.x - n.x, dz = zz(d) - n.y / K, u = dx * s.c + dz * s.s, v = -dx * s.s + dz * s.c; return u > -6 && u < 84 + to(d) && Math.abs(v) < 38 + to(d); }); }
           function trungDam(d, st, r) { danh(s, d, st, { day: O, rung: 5, r: 70, cao: 46 }); toe(d.x, zz(d) + 2, 46, 20, ['#ffffff', '#bfe2ff', '#8fc4fa'], s.a, .5, 760); for (let i = 0; i < r; i++) da(d.x, zz(d), s.a + rand(-1, 1), rand(80, 200), rand(130, 280), 2 + i % 2); }
           if (di_ > .3) { const x0 = n.x, z0 = n.y / K; if (!di(n, n.x + s.c * di_, n.y + s.s * di_ * K)) s.cham ||= 1; moAnh(s, '#8fc4fa'); s.q += di_; if (s.q > 44) { s.q = 0; s.v.push([n.x + s.c * 34, n.y / K + s.s * 34, t]); } for (let i = 0; i < di_ / 9; i++) { const k = rand(0, 1); bui(lan(x0, n.x, k), lan(z0, n.y / K, k), s.a + (rand(0, 1) < .5 ? 1 : -1) * rand(1.2, 1.9), rand(20, 80), rand(7, 13), .6); }
             if (!s.cham && !s.l2) { const ds = gan(); if (ds.length) { s.cham = 1; s.cho = t + .65; for (const d of ds) trungDam(d, 96, 8); } } }
@@ -307,7 +307,7 @@ window.taoBoChieu = ({ K = .5, kiem, chan = () => false, dich = () => [] } = {})
         buoc(s) {
           const t = s.t; if (t < .46) s.nv('danh1', 2 + Math.floor(t * 12) % 3, '#7df0c8'); else s.nv('danh3', t < .5 ? 3 : 4 + (t - .5) * 7); if (t < .46 && Math.random() < .3) { const [x, z] = at(s, 70, rand(-20, 20)); them({ loai: 'muc', x, z, h: rand(30, 90), g: 600, c: 1, doi: 2, tham: 1 }); }
           if (t < .54 || s.xong) return; const [x, z] = this_(s).vi(s), sp = { x, z, c: s.c, s: s.s, a: s.a };
-          const ds = dich().filter(d => { const [u, v] = doc(sp, d); return Math.abs(u) < 30 && Math.abs(v) < 1.5 * O + 14; }); if (ds.length) { for (const d of ds) { danh(s, d, 152, { day: O, rung: 6, khung: .08, r: 80, cs: NGOCS, mau: '#a8ffdc', cao: 56 }); toe(d.x, zz(d), 55, 14, ['#ffffff', '#c8ffe8', '#4fd6a4'], s.a, 1); vet({ loai: 'chem', x: d.x - s.c * 92, z: zz(d) - s.s * 92, r: 92, a0: s.a - .8, a1: s.a + .8, day: 6, mau: '#7df0c8' }); } this_(s).vo(s, x, z); } else if (t > .84) this_(s).vo(s, x, z);
+          const ds = dich().filter(d => { const [u, v] = doc(sp, d); return Math.abs(u) < 30 + to(d) && Math.abs(v) < 1.5 * O + 14 + to(d); }); if (ds.length) { for (const d of ds) { danh(s, d, 152, { day: O, rung: 6, khung: .08, r: 80, cs: NGOCS, mau: '#a8ffdc', cao: 56 }); toe(d.x, zz(d), 55, 14, ['#ffffff', '#c8ffe8', '#4fd6a4'], s.a, 1); vet({ loai: 'chem', x: d.x - s.c * 92, z: zz(d) - s.s * 92, r: 92, a0: s.a - .8, a1: s.a + .8, day: 6, mau: '#7df0c8' }); } this_(s).vo(s, x, z); } else if (t > .84) this_(s).vo(s, x, z);
         },
         dat(s) { if (s.t < .84 && !s.xong) vung(D.duong(s.x, s.y, 6 * O, 1.5 * O, s.a), ti(s.t, 0, .46), .75); },
         sang(s) {
