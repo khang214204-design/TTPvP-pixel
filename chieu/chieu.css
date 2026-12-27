@@ -31,3 +31,10 @@
 .kiemy { position: absolute; right: calc(24px * var(--s)); bottom: calc(132px * var(--s)); display: flex; gap: 7px; }
 .kiemy i { width: 11px; height: 11px; transform: rotate(45deg); background: #131c33; border: 2px solid #8fc4fa; }
 .kiemy i.day { background: #d6eeff; box-shadow: 0 0 8px 2px #8fc4fa; }
+#mau-trum { position: absolute; left: 48%; top: max(6px, 1.6cqh); width: 27cqw; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#mau-trum.hien { opacity: 1; }
+#mau-trum b { display: block; font: 700 max(14px, calc(15px * var(--s, 1))) 'Noto Serif', serif; color: #ffe9b0; text-shadow: 0 1px 0 #0b1020, 0 0 4px #0b1020, 0 0 4px #0b1020; }
+#mau-trum div { position: relative; height: calc(11px * var(--s, 1)); margin-top: 3px; background: #0b1020d9; border: 1px solid #c99a4a; padding: 1px; }
+#mau-trum i { display: block; height: 100%; background: linear-gradient(#ff9a7a, #e8503a 45%, #a8261a); transition: width .15s; }
+#mau-trum u { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #0b1020; }
+@media (prefers-reduced-motion: reduce) { #mau-trum, #mau-trum i { transition: none; } }

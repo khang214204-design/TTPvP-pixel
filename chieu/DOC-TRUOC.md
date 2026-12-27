@@ -72,6 +72,14 @@ Máu người chơi xuống 1 thì kiệt sức: quái bỏ đi 6 giây. Đây l
 
 Số máu, sát thương, tốc độ đều là số thử.
 
+## Trùm
+
+`trum.js` nạp sau `quai.js`, trước `choi-chieu.js`. Ghi chung danh sách quái của khu: `['duong-khang', x, y, r]` (chỗ đứng, bán kính sân). Hình ở `chieu/trum/duong-khang/` (ba tấm theo hướng và `trum.json`), gộp từ `nhan-vat/duong-khang/` bằng `chieu/ma-ve/ghep_trum.py`; chỉ tải khi người chơi tới gần.
+
+Đương Khang theo Cảnh 4 của `docs/cot-truyen/chuong-1-ruong-bac-thang.md`: đứng quay lưng, người vào gần thì kêu một tiếng rồi đánh. Ba đòn: húc thẳng (đỏ, né sang bên cho nó đâm vật cản thì choáng 2,8 giây), hất nanh hai nhịp (xanh, đỡ hoặc phản đòn được), giậm chân đất trồi hình quạt (đỏ, phải né). Còn nửa máu thì ho khói đen, ra đòn nhanh hơn nhưng nhắm lệch nhiều hơn. Hết máu thì nằm thở.
+
+Rời sân hoặc kiệt sức thì nó về chỗ cũ và hồi đầy máu. Bản thử: hạ rồi đi xa 15 ô thì đánh lại được. Trang nhận sự kiện `trum`, `detail` là `{ ma, luc }` với `luc` là `vao`, `nua`, `ha`, `ve`; đoạn chọn moi bã thuốc hay kết liễu nối vào `ha`. Máu 2400 và sát thương là số thử, chờ Khang chơi.
+
 ## Thêm loại mục tiêu khác
 
 Mục tiêu chỉ cần `{ x, y, trung(t) }`. `t` có `st` (sát thương), `goc`, `day` (đẩy lùi, đơn vị mặt đất), `nga`; hoặc `{ chay: giây }`, `{ khoa: giây }`. Chữ Cấm ghi `cam > 0` lên mục tiêu đang đứng trong vùng, khói Đan Yên Bộ ghi `cham > 0`.
