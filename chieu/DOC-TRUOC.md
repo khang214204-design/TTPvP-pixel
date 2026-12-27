@@ -64,6 +64,7 @@ Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.
 ## Quái
 
 `quai.js` nạp trước `choi-chieu.js`. Khu nào có quái thì ghi `quai: [['heo-rung', x, y, r], ...]` (tâm bãi, bán kính bãi) và truyền vào `Chieu.vaoCanh`. Hình lấy từ `nguoi/quai/` của trang, theo `quai.json`. Loài nào có trong bảng `LOAI` thì mới hiện; giờ mới có heo rừng.
+- `heo-lon` (ba con chắn lối lên bậc giữa, số thử chờ Khang chơi): máu 420, hất nanh hai nhịp cách nhau 0,6 giây (xanh, đỡ được; phản đòn được nhịp đầu thì không có nhịp sau), húc xa 7 ô (đỏ, phải né), ít bị đẩy lùi, húc trúng vật cản thì choáng 2,2 giây. Bãi đề nghị ở Ruộng: `['heo-lon', 1060, 1312, 40], ['heo-lon', 1150, 1375, 40], ['heo-lon', 985, 1268, 40]`.
 
 Heo rừng: đi loanh quanh bãi, thấy người trong 4,5 ô (không bị vách che) thì đuổi. Ở gần thì hất nanh (xanh, đỡ được), ở xa thì lấy đà lao thẳng 5 ô (đỏ, phải né; húc vào vật cản thì choáng 1,6 giây). Mỗi lúc nhiều nhất hai con ra đòn. Chạy quá xa bãi thì quay về và hồi máu. Ngã thì rơi linh thạch, nanh, da; lại gần là nhặt, đếm trong `Chieu.n.tui`, trang nhận sự kiện `nhatdo`. Trở lại sau 45 giây khi người chơi đã đi xa (bản thật là một ngày trong game).
 
