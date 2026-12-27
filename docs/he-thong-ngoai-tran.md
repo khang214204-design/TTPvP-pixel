@@ -1,6 +1,6 @@
 # Hệ thống ngoài trận
 
-*Cập nhật 26/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf#b697cf87-5ddd).*
+*Cập nhật 27/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf#b697cf87-5ddd).*
 
 *Hướng chính đã duyệt ngày 26/12/2026, có thể thêm hoặc đổi sau. Chỗ nào ghi “gợi ý” thì chưa duyệt.*
 
@@ -77,6 +77,24 @@ Võ Lâm Truyền Kỳ chia đúng như vậy: bộ Định Quốc, An Bang [kh�
 - Yêu đan để dành cho luyện đan và đột phá.
 
 Mịch Trường Sinh cho yêu thú rơi [yêu đan theo phẩm và hành, kèm da, nanh, xương](https://wiki.biligame.com/mcs/%E5%A6%96%E5%85%BD). Quỷ Cốc Bát Hoang có [trùm chắc chắn rơi một món](https://www.3dmgame.com/gl/3824864_84.html).
+
+## Đột phá Trúc Cơ
+
+*Đã duyệt ngày 27/12/2026.*
+
+Người chơi cần tu vi Luyện Khí đầy và linh nhũ, rồi độ kiếp chín đạo sét như trong đoạn kết chương 1. Hỏng thì bị thương, không mất linh nhũ, nghỉ rồi thử lại.
+
+| Mức | Chuẩn bị thêm | Độ kiếp |
+| --- | --- | --- |
+| Nhân | Không cần | Chín đạo sét thường |
+| Địa | Ba yêu đan cùng hành với người chơi | Sét nhanh hơn |
+| Thiên | Yêu đan đủ năm hành | Sét nhanh nhất |
+
+- **Mức càng cao:** trong cốt truyện, máu và sát thương tăng nhiều hơn, vòng khí dưới chân đẹp hơn. PvP không cộng gì.
+- **Lỡ lên mức thấp:** nâng lại được trước khi lên Kim Đan.
+- **Lên Trúc Cơ thì cưỡi được phi kiếm** để đi nhanh ngoài thành.
+
+Ba mức học từ [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_68.html): mức Thiên khó gom nhất và tăng nhiều nhất. Phi kiếm theo [Phàm Nhân Tu Tiên](https://www.bilibili.com/opus/1132882853682479104): Trúc Cơ muốn bay lâu phải có pháp khí.
 
 ## Thành trì
 
