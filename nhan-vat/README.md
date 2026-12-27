@@ -17,6 +17,7 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | `npc/` | 10 NPC tông môn và phường thị, 6 nhân vật cốt truyện chương 1 (Khương Bách Niên có thêm ba mức tóc đen dần `-1`, `-2`, `-3`): dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
 | `duong-khang/` | Đương Khang đứng và đi ba hướng: bản `to` khung 320 x 288, chân ở (160, 240); bản `nho` đi theo người chơi khung 160 x 144, chân ở (80, 120); `tranh.webp` cho màn hội thoại. Số khung, tốc độ ở `duong-khang.json`. Bản to có đủ đòn của trùm: `lay-da`, `huc`, `choang`, `hat1`, `hat2`, `giam`, `keu`, `ho` (kèm `khoi-den.png`), `trung`, `guc`, `nam` |
 | `khuong-bach-nien/` | Trùm cuối chương 1, khung 208 x 176, chân ở (104, 144), ba hướng. `khuong-gia`: `kim`, `khoi`, `uong`, `choang`, `trung`, `quy`, `ho`, `doi` (uống bình ngọc trẻ lại). `khuong-tre` và `-1`, `-2`, `-3` (tóc bạc dần): `luot`, `vong`, `hut`, `trung`, `quy`, `ho`; `-3` có `gia-lai`. `khuong-cuoi`: ngồi sau trận. Số khung, khung lặp, chỗ kim rời tay ở `khuong-bach-nien.json` |
+| `phi-kiem/` | Thanh phi kiếm (`kiem-*`, `hien-*` là lúc hiện ra), bóng (`bong.png`), tư thế đứng trên kiếm của 25 áo và đệ tử chân truyền, ba hướng, 8 khung. Thứ tự vẽ và độ cao ở `phi-kiem.json` |
 | `quai/` | Quái ở Trung Châu: heo rừng, heo lớn, nhện hang, quái đào đá. Đứng, đi, đánh (`danh`, quái đào đá thêm `huc` là đập đầu), trúng đòn, ngã, ba hướng; khung 208 x 176, chân ở (104, 144) như người; số khung, tốc độ, khung chạm đòn ở `quai.json` |
 | `npc-danh/` | Động tác ba hướng của hai hộ vệ áo đen, sư huynh nội môn (thêm bản sau khi nuốt cấm đan), ba kiếm linh. Số khung, khung chạm đòn, chỗ phi tiêu rời tay ở `npc-danh.json` |
 | `mau/` | Ảnh mẫu của 6 phái, 4 tộc, 10 NPC và nhân vật cốt truyện, bản thu nhỏ |
@@ -55,6 +56,7 @@ python3 npc_truyen.py <thư mục>                 # thêm nhân vật cốt tru
 python3 duong_khang.py <thư mục>                # duong-khang/
 python3 npc_danh.py <thư mục>                   # npc-danh/
 python3 khuong_danh.py <thư mục>                # khuong-bach-nien/
+python3 phi_kiem.py <thư mục>                   # phi-kiem/
 python3 quai.py <thư mục>                       # quai/ (heo vẽ ở heo_rung.py)
 python3 xuat_di.py <thư mục>                    # tren-map/di/, chạy khoảng 9 phút
 node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp trong du-lieu/
@@ -80,3 +82,4 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.
 - Đã duyệt: đòn đánh của Đương Khang bản to (`anh/duong-khang-danh.jpg`).
 - Chờ duyệt: Khương Bách Niên đánh hai chặng (`anh/khuong-bach-nien-danh.jpg`). Khói thuốc, luồng hút thọ nguyên là hiệu ứng, chưa vẽ.
+- Chờ duyệt: đứng trên phi kiếm (`anh/phi-kiem.jpg`). Người chơi tự tạo chưa có tư thế này trong `tren-map/`, duyệt rồi mới xuất.
