@@ -1,0 +1,230 @@
+# Nhật ký: lời Khang và các lựa chọn
+
+Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:** là tin nhắn. **Chọn:** là thẻ câu hỏi, chữ đậm là đáp án Khang bấm, câu sau là điều đáp án đó nói sẽ xảy ra. Khi tài liệu khác và nhật ký lệch nhau thì tin nhật ký, và dòng sau thay dòng trước. Trước 21:26 ngày 25/12 là bản game cũ đã bỏ. Vài luồng cũ Khang đã xoá nên không còn để trích.
+
+
+## 25/12/2026
+
+- 11:11 **Khang:** Hãy học tham khảo và lấy những ý tưởng kỹ năng của những tài liệu mình thu thập này để làm 1 con game pixel nha, như ánh sáng âm thanh vfx nhân vật kỹ năng vật lý tài nguyên map.v.v... những thứ để làm game. Cứ học nhiêu đây trước mình sẽ đi tìm kiếm thêm nữa (gửi kèm 5 clip, 7 ảnh)
+- 12:17 **Khang:** Học thêm, tham khảo thêm tài liệu,ý tưởng mình vẫn đang tiền kiếm trên mạng thêm để nữa làm dễ dàng hơn. Bạn cũng lên mạng tìm thêm để hiểu rõ hơn về tu tiên như truyện tranh tu tiên, game tu tiên như cảnh giới bí pháp tâm pháp độ thuần thục trang bị vật phẩm, công pháp, tên gọi.v.v... (gửi kèm 4 clip, 3 ảnh)
+- 12:21 **Khang:** Tốt nhất là tìm hiểu về mọi thứ trong nội dung các bộ truyện tu tiên nha
+- 13:31 **Khang:** Chỗ độ thuần thục mình tìm được thêm thông tin này khá hay có thể học đây, để tìm kiếm thêm tài liệu nữa nha. (gửi kèm ảnh thang độ thuần thục)
+- 13:37 **Khang:** Hiện như này là đủ nội dung chưa, nếu đủ thì mình sẽ sang trả lời phần mà bạn hỏi. À nhớ đưa lên github nha
+- 14:05 **Khang:** Tạm thời chưa
+- 14:19 **Khang:** Vậy tiếp tục làm nha
+- 14:48 **Khang:** Bản test này hiện tại tạm ổn rồi đó. Có thể phát triển và sửa đổi trong quá trình làm
+- 14:54 **Khang:** Bạn nghĩ nên làm chế độ cốt truyện trước hay làm chế độ pvp trước
+- 15:28 **Khang:** Còn gì để thêm vào được không bạn, bạn cứ tìm các bộ truyện tu tiên, võ hiệp trên mạng kể cả những bộ ít nổi tiếng
+- 15:33 **Khang:** Ko cần lấy bộ Việt Nam đâu
+- 15:34 **Khang:** Ko cần vì đã có kiểu khôi lỗi bên tu tiên r
+- 15:37 **Khang:** Có thể thêm nếu game mình đang làm khi thấy hợp lý thì có thể đưa vô
+- 15:39 **Khang:** Bạn cập nhật đầy đủ trong tài liệu chưa, như tộc, phái, kiểu tu, vân vân......
+- 15:43 **Khang:** Gửi trước bạn 1 ảnh để tham khảo, bạn cứ lên mạng tìm kiếm và thêm vào tài liệu cho đầy đủ về tu tiên nha (gửi kèm: ảnh chụp màn hình)
+- 15:52 **Khang:** Ảnh 1 2 bạn cần đây (gửi kèm: 1880.jpg, 1881.jpg, 1882.jpg, 1883.jpg)
+- 16:02 **Khang:** Hiện tại ổn, bạn thấy giờ cần làm thêm song song phần nào nữa không
+- 16:04 **Khang:** Ok làm cả 2 luôn, nhạc âm thanh bạn có thể tìm nguồn trên mạng, github, hay tự tạo để có thể đưa vào game ko bị bản quyền
+- 17:11 **Khang:** Chọn lại đấu 1
+- 17:14 **Khang:** Cốt truyện và khởi đầu nên viết lại, có thể tham khảo truyện game phim trên mạng để viết theo, nếu tự tạo thì mình thấy chưa hay và ko hợp lý về sau, còn trong game cũng đi tham khảo các game tu tiên khác để thiết kế kiểu tương tự như phần tạo nhân vật, bộ skill.v.v....... sau đó mới áp hệ thống cốt truyện của mình vào
+- 17:18 **Khang:** Bạn tìm các bộ truyện có motip gần giống nhau là ok, game thì các cơ chế ux/ui cubxg vậy
+- 17:21 **Khang:** https://play.tandangvantien.com/ https://play.voidpathgrown.workers.dev/?fbclid=Iwb21leAWXewdjbGNrBZd66mV4dG4DYWVtAjExAHBkb2YFc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfQ75XCihD7nf-bnJ9WZYNyvOs9paDm9xwiJV-xHKRj3ZuYqvXa6SQf6DRafg_aem_f6jIAUU3d5SO_mt2SPfVMQ một số game
+- 17:22 **Khang:** https://truyenqq.com.vn/nguoi-o-re-bi-ep-thanh-phan-dien bộ truyện này mình đang đọc, cứ tìn thêm nhiều bộ khác để xem
+- 17:30 **Khang:** Vậy bỏ qua, chỉnh lại nét nhân vật cũ cho đẹp thôi
+- 17:31 **Khang:** Cốt truyện nào b thấy hợp lý nhất với cơ chế tạo nhân vật ở nhiều khởi đầu khác của mình
+- 17:36 **Khang:** Ok
+- 18:47 **Khang:** Giờ mình thấy chưa ổn, chắc xoá kịch bản cốt truyện chính với bản game hiện tại cùng với file thế giới và file nhân vật. Mình đang tìm các hình ảnh để bạn xem và làm theo lại
+- 18:50 **Khang:** Chừa lại 3 phần đánh dấu đỏ (gửi kèm: 1899.jpg)
+- 18:51 **Chọn:** Ok, mình ngừng dùng kịch bản, bản game, file thế giới và file nhân vật hiện tại, chờ hình của bạn để làm lại. Bạn muốn xử lý các bản cũ thế nào? **Xoá hẳn** (ghi lại theo lời Khang nhắn). Xoá trang game, kịch bản, file thế giới, file nhân vật và mã game. Không lấy lại được các trang đã xoá.
+- 18:56 **Khang:** Bỏ luôn
+- 20:25 **Khang:** Bỏ nhạc lun
+- 21:26 **Khang:** Làm asset giống như hình (gửi kèm: 1902.jpg)
+- 21:30 **Khang:** Xem thêm các đồ hoạ và học theo, ngoại trừ map (gửi kèm: 1860.mp4, 1859.mp4, 1858.mp4, 1822.jpg)
+- 21:31 **Khang:** Chỉ làm nhân vật trước
+- 21:35 **Khang:** Xong làm thử trận game đối kháng 1v1 , map lôi đài sinh tử trong truyện tu tiên trung
+- 21:39 **Khang:** Nhân vật như này mình thấy đẹp rồi đó, nữa có thể làm thêm nhiều nhân vật cho game
+- 21:41 **Khang:** Nữa dựa theo tài liệu 1 và tài liệu 2 để làm nha
+- 21:47 **Khang:** Đúng 2 tài liệu đó, có liệt kê khá đầy đủ để bạn làm game. Giờ chỉ cần tìm thêm Ux/ui và bộ chiêu thức cho các phái tài kiệu map......còn nhiều thứ sẽ cần tìm thêm
+- 21:49 **Khang:** Tham khảo tài liệu mình tìm được nha nếu nhìn rối mắt thì nói mình để tìm thêm, trong clip là cách thể hiện map (gửi kèm: 1888.jpg, 1889.jpg, 1890.jpg, 1891.jpg, 1857.mp4)
+- 21:52 **Khang:** Nút có thể tham khảo game "the hidden ones","where wins meet"
+- 21:58 **Khang:** Dò xem những mục nào cần tìm để lấy về làm nữa, những phần nào không tìm được thì nói với mình để mình tìm về cho bạn dễ hình dung (gửi kèm: 1904.jpg)
+- 22:10 **Khang:** Mình muốn làm dạng góc nhìn từ trên xuống như các game khác đi, bỏ bản nhìn ngang này
+- 22:35 **Khang:** 2 clip góc nhìn từ trên xuống, 1 clip góc quay di chuyển theo (có thể tham khảo),ảnh ma đạo, trùm cũng đã có (gửi kèm: 1907.mp4, 1858.mp4, 1908.mp4, 1910.jpg)
+- 22:37 **Khang:** Cứ cái nào không hình dung ra được cứ yêu cầu mình tìm ảnh, video để hình dung ra được
+
+## 26/12/2026
+
+- 07:57 **Khang:** Bạn hiểu sai vấn đề đang làm hay gì rồi, chúng ta đang làm phần 1v1 chưa nói gì đến boss vậy phần boss bạn làm ở đâu vậy, bạn cứ bám theo tài liệu 1,2 mà làm tới đâu chưa rõ thì nói mình đừng tự làm đại dẫn đến sai, còn 3 nhân vật mẫu mình thấy đẹp kiêu bạn giữ nét vẽ đó và bám theo tài liệu rồi thiết kế theo nên hiện tại game có bị sai với tài liệu không
+- 08:02 **Khang:** Nét vẽ hình dáng có thể giữ nhưng giới tính độ tuổi khuôn mặt thì thay đổi tùy biến chứ đừng nên lấy sẳn 3 nhân vật này nó sẽ không có chất riêng và hay, hãy tham khảo trên mạng để dễ làm
+- 08:02 **Chọn:** Chọn màu áo cho lão giả và thiếu niên theo tài liệu thế nào? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 08:06 **Khang:** Ok cứ làm những bản thử trước khi nào thấy ổn thì bắt tay làm hoàn chỉnh
+- 08:06 **Khang:** Làm tới đâu thì hỏi tới đó xem đúng ý tưởng mình không để tránh sai và làm lại nha
+- 08:08 **Khang:** Mỗi phái nên có cách né riêng để nó hay hơn, nhiều game có mỗi cách tránh né khác nhau bạn hãy tham khảo và tổng hợp
+- 08:09 **Chọn:** Duyệt danh sách chiêu ba phái ở tin ngay dưới, đúng ý bạn chưa? **Đúng ý, làm Kiếm tông trước**. Mình làm thử 4 chiêu Kiếm tông, gửi bạn chơi, bạn thấy ổn mới sang Đan tông và Nho môn.
+- 08:10 **Chọn:** Xem mười mẫu nhân vật thử, hướng này đúng ý bạn chưa? **Gần đúng, cần sửa**. Bạn nhắn mình chỗ cần sửa, như mặt, tóc hay áo. Mình sửa mẫu trước, chưa vẽ động tác.
+- 08:11 **Khang:** Tạm thời cứ làm trước mình sẽ đề xuất sửa sau
+- 08:46 **Chọn:** Chọn hướng né cho Kiếm tông, Đan tông, Nho môn: đúng ý Khang chưa? **Đúng hướng, cần sửa vài chỗ**. Sau đó Khang nói muốn né hoàn hảo thì được phản kích.
+- 08:52 **Chọn:** Xem video ba phái, động tác đúng ý thì làm gì tiếp? **Đúng ý, đưa vào trận 1v1**. Ba người này thay hình tạm trong trận 1v1 để bạn chơi thử, mặt, tóc, áo vẫn sửa được sau.
+- 08:53 **Khang:** Này để né hoàn hảo thì phản kích lại nhỉ
+- 10:03 **Khang:** Xem lại cách camera có giống với clip này chưa (gửi kèm: 1908.mp4)
+- 10:03 **Khang:** Ý là góc nhìn bha
+- 10:11 **Khang:** Có thể đưa vô cài đặt tùy ý chọn xa gần
+- 10:12 **Chọn:** Chọn góc nhìn cho trận 1v1 theo hình so sánh ngay dưới? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 10:13 **Khang:** Nếu xong rồi thì bây giờ chúng ta tạm dừng phần trong trận pvp mà làm phần ngoài trận như map, giao diện, cốt truyện, nhân vật.v.v.....cho đầy đủ để nữa làm trận đánh pvp dễ hơn
+- 10:15 **Khang:** Đúng phải tìm hướng đi và tham khảo kỹ càng game truyện....trên mạng để tránh sai sót phải làm lại
+- 10:15 **Chọn:** Chơi thử Kiếm tông rồi cho mình biết: làm tiếp Đan tông chưa? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 10:17 **Chọn:** Chọn phần nhân vật ngoài trận mình vẽ thử trước **Tạo nhân vật trước**. Mình vẽ thử bảng chọn mặt, tóc, tuổi, giới tính, gửi bạn xem rồi mới sang tộc, áo phái và NPC.
+- 10:20 **Khang:** Khi làm map, nhân vật hay npc, trang bị, vũ khí, và nhiều thứ khác nếu không tìm được mẫu thì hãy nói với mình để mình hỗ trợ tìm ảnh mẫu nha
+- 10:25 **Khang:** Mình cũng có a.i gói Gemini pro nên bạn cần làm asset cái gì cũng có thể gửi prompt để mình làm giúp cho game
+- 10:28 **Chọn:** Duyệt 8 vùng và kiểu map lớn trong hình thử này? **Kiểu vẽ được, đổi vùng**. Bạn nói vùng nào thêm, bỏ hoặc làm trước, mình sửa danh sách và hình.
+- 10:30 **Chọn:** Chọn bước tiếp theo sau khi bấm thử trang tạo nhân vật **Chưa đúng ý**. Mình dừng lại, bạn kể hoặc gửi ảnh màn tạo nhân vật bạn muốn.
+- 10:57 **Khang:** (gửi kèm: 1911.jpg, 1912.jpg, 1913.jpg)
+- 11:01 **Khang:** Của game sword of staff, bạn hãy tham khảo (gửi kèm: 1914.jpg, 1915.jpg, 1916.jpg, 1917.jpg)
+- 11:01 **Chọn:** Màn Tạo nhân vật bản thử này đã đúng ý bạn chưa? **Chưa đúng, đổi cách làm** (ghi lại theo lời Khang nhắn). Bạn gửi ảnh màn tạo nhân vật bạn thích, mình làm lại theo ảnh đó.
+- 11:01 **Chọn:** Chọn chỗ bạn thấy chưa đúng ý nhất ở trang tạo nhân vật (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 11:03 **Chọn:** Xem ba tộc vẽ theo ảnh của bạn, đúng ý chưa? **Đúng ý**. Mình giữ ba tộc này, đưa sừng, tai, vảy, hình xăm vào danh sách phần chọn, rồi làm các tộc còn lại.
+- 11:04 **Khang:** Thiết kế map kiểu gần giống với game thế giới mở được không bạn, một bản đồ lớn bên trong nhiều map khu vực nhỏ khác nhau hãy kham thảo game truyện trên mạng, không tìm được có thể nhờ mình
+- 11:06 **Khang:** Thông tin map có thể tham khảo trên mạng như chính ma yêu........
+- 11:11 **Chọn:** Xem bản thử 2, cách bày màn đã đúng ý chưa? **Đúng ý**. Mình giữ cách bày này, ghép tóc, tai, sừng và áo mới vào, rồi gửi bạn xem lại.
+- 11:13 **Chọn:** Duyệt sơ đồ 8 vùng, 33 khu nhỏ và phe giữ từng vùng? **Đổi vùng hoặc khu nhỏ**. Bạn nói chỗ cần thêm, bỏ hoặc dời, mình sửa sơ đồ trước khi vẽ.
+- 11:21 **Khang:** Có thể tham khảo game phong vân truyền kỳ về các cơ chế, thành trì, kỹ năng, trang bị ,như kỹ năng trang bị ai cũng có thể sử dụng và theo phái riêng mới sử dụng đc..., bản đồ, và thêm các game tiên hiệp khác trên mạng.......
+- 11:21 **Chọn:** Đổi vùng, khu nhỏ theo hướng nào? Ý khác thì bạn nhắn thẳng **Chia theo truyện, game bạn chọn** (ghi lại theo lời Khang nhắn). Bạn nhắn tên hoặc gửi ảnh, mình chia lại vùng theo mẫu đó.
+- 11:21 **Khang:** Cách khi vào bản đồ này mình không biết là lớn hay nhỏ nhưng khá hay (gửi kèm: 1921.mp4)
+- 11:22 **Khang:** (gửi kèm: 1922.jpg)
+- 11:38 **Khang:** https://phidoi.vtcgame.vn/cam-nang-pd2/he-thong-ban-do-va-ghi-chu-ve-cac-cap-do-mo-khoa-cua-ban-do-do-37 cách chia bản đồ này cũng tham khảo luôn cho game tu tiên mình
+- 11:41 **Khang:** Bản đồ lớn của pvtk bấm vào sẽ ra thêm map nhỏ nhiều khu của kv đó có thể tham khảo (gửi kèm: 1926.jpg)
+- 11:42 **Khang:** Tham khảo thêm mấy clip này học theo cái nào ok nói mình, thấy phần làm nhân vật pixel và kèm hình ảnh dạng hoạt hình miêu tả thấy ok và đẹp đó (gửi kèm: 1923.mp4, 1924.mp4, 1925.mp4)
+- 11:49 **Khang:** Học theo ux/ui game the hidden ones nó chia ra phần đi cốt truyện và phần đánh pvp chọn phần nào thì qua giao diện đó, game mình thì phần cốt truyện làm dạng map mở được không, người chơi từ từ đột phá mạnh lên mở được map khu vực mới học đc nhiều chiêu thứ mới,khám phá nhiệm vụ cốt truyện mở luyện quái cày, gia nhập tông môn.........phần PvP thì vào đáng với người chơi khác với những thứ đã học đc.......mình làm từ từ cho hoàn chỉnh nha
+- 12:46 **Chọn:** Chọn cách tính sức mạnh khi vào PvP? **Bằng chỉ số, hơn nhau ở chiêu**. Người luyện lâu có nhiều chiêu và trang bị để chọn hơn, nhưng máu và sát thương hai bên như nhau.
+- 12:48 **Khang:** Ok, nữa có thể thêm hoặc thay đổi sau
+- 12:51 **Chọn:** Duyệt sơ đồ 9 vùng mở theo cảnh giới và cách ra vào map lớn? **Đổi vùng hoặc khu nhỏ**. Bạn nhắn chỗ muốn thêm, bỏ hoặc đổi, mình sửa đúng chỗ đó.
+- 12:52 **Chọn:** Xem chân dung hoạt hình đi kèm nhân vật pixel, đúng ý bạn chưa? **Thử thêm tranh Gemini**. Mình gửi prompt cho cùng nhân vật này, bạn tạo ảnh rồi so hai bản trước khi chọn.
+- 12:53 **Chọn:** Xem bản thử màn chính, chia Cốt truyện và PvP vậy đúng ý chưa? **Chưa đúng ý**. Bạn gửi một ảnh màn chính The Hidden Ones, mình bày lại theo ảnh đó.
+- 12:54 **Chọn:** Sửa sơ đồ vùng ở chỗ nào? Ý khác thì bạn nhắn thẳng **Thêm cả hai**. Mỗi vùng tăng lên khoảng 6 đến 8 khu nhỏ: thành, sơn môn, dã ngoại, bí cảnh, map đấu.
+- 12:55 **Khang:** Vùng tham khảo truyện tranh tu tiên để đặt và chia cho chuẩn hơn
+- 12:55 **Chọn:** Duyệt sơ đồ mới: 9 thành trì, 16 phái có chỗ riêng? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 12:57 **Khang:** (gửi kèm: 1927.jpg)
+- 12:58 **Khang:** (gửi kèm: 1928.jpg)
+- 13:00 **Khang:** (gửi kèm: 1929.jpg, 1930.jpg, 1931.jpg)
+- 13:01 **Chọn:** Duyệt cách chia 9 vùng theo truyện tu tiên? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 13:02 **Chọn:** Chọn cách làm chân dung hoạt hình cho game **Dùng cả hai**. Nhân vật người chơi vẽ bằng mã, mình vẽ lại cho gần nét Gemini; NPC và nhân vật cốt truyện dùng tranh Gemini.
+- 13:04 **Chọn:** Duyệt sơ đồ đủ bốn tầng, mỗi vùng một cấm địa? **Đúng ý, làm Trung Châu**. Mình lên bố cục các khu nhỏ của Trung Châu, gửi bạn xem trước khi vẽ kỹ.
+- 13:06 **Chọn:** Xem bản thử 2 của màn chính, đã đúng kiểu The Hidden Ones chưa? **Gần đúng, cần sửa**. Bạn nói chỗ nào chưa ưng, mình sửa đúng chỗ đó.
+- 13:10 **Chọn:** Xem chân dung vẽ bằng mã bản 2, đúng ý bạn chưa? **Đúng ý, vẽ đủ phần chọn**. Mình vẽ hết kiểu tóc, mái, mắt, miệng, tuổi, tai sừng và áo cho chân dung, rồi đưa vào màn Tạo nhân vật.
+- 13:11 **Chọn:** Duyệt bố cục 9 khu của Trung Châu? **Đúng ý, vẽ kỹ Làng trước**. Mình vẽ kỹ khu Làng theo góc nhìn của trận đấu, gửi bạn xem rồi mới sang khu sau.
+- 13:11 **Khang:** Game dạng màn quay ngang như các game khác nha như the hidden ones hay where wins meet (gửi kèm: 1932.jpg)
+- 13:14 **Khang:** Clip game the hidden ones, tham khảo thôi nha đừng làm y rang mình sợ bản quyền (gửi kèm: 1933.mp4)
+- 13:20 **Chọn:** Xem bộ phần chọn mới và 12 tộc, đúng ý bạn chưa? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 14:31 **Chọn:** Duyệt nét vẽ khu Làng? **Sửa vài chỗ**. Bạn nhắn chỗ muốn sửa, ví dụ nhà, cây, màu hay cỡ, mình sửa rồi gửi lại.
+- 14:37 **Chọn:** Xem màn chính bản thử 3 đã đúng ý bạn chưa? **Chưa đúng ý**. Mình dừng bản này; bạn nhắn điểm lệch hoặc gửi thêm ảnh mẫu, mình làm lại.
+- 14:39 **Chọn:** Xem đủ phần chọn, cả chân dung và pixel, đúng ý bạn chưa? **Đúng ý**. Mình giữ cả hai bộ và vẽ tiếp áo cho 6 phái còn thiếu, cả pixel và chân dung.
+- 14:44 **Khang:** Mình thấy nền của bản 2 khá ok đó, và khi chuyển qua lại đổi nền rồi mới bấm nút kia để vào như clip (gửi kèm: 1936.mp4)
+- 14:44 **Chọn:** Chọn chỗ lệch nhất của màn chính để mình làm lại cho đúng (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 14:47 **Chọn:** Xem áo của 6 phái mới, đúng ý bạn chưa? **Đúng ý**. Mình đưa nốt áo 5 phái còn lại vào màn Tạo nhân vật cho đủ 16 phái, rồi hỏi bạn trước khi sang NPC.
+- 14:48 **Khang:** Trong tài liệu bạn không tìm được ảnh mẫu có thể đưa prompt để mình làm ảnh mẫu cho bạn trước khi tự làm
+- 14:49 **Khang:** Ảnh làng và có theo thời điểm, bạn cho thay đổi theo buổi mỗi bai lâu đó (gửi kèm: 1937.jpg)
+- 14:55 **Chọn:** Xem màn chính bản thử 4 đã đúng ý bạn chưa? **Gần đúng, cần sửa**. Bạn nhắn chỗ cần sửa, mình sửa ngay trên bản này.
+- 14:56 **Khang:** Phần chuyển cảnh khi bấn nút lớn chưa được ok cho lắm
+- 14:57 **Khang:** Khi chuyển cảnh bản đồ khá ok (gửi kèm: 1939.mp4)
+- 14:59 **Khang:** (gửi kèm: 1940.png, 1941.png, 1942.png)
+- 15:00 **Khang:** À nhớ up lên dự án lên github để lưu trữ nhé, và game phải tối ưu cho cả pc android trình duyệt
+- 15:03 **Khang:** Tạo theo prompt xong (gửi kèm: 1943.png, 1944.png, 1945.png)
+- 15:12 **Chọn:** Chọn cách làm cảnh cho Làng và các khu sau? **Dùng cảnh vẽ lại**. Mình vẽ từng món bằng mã theo ảnh mẫu, nét pixel giống người hơn, mỗi khu làm lâu hơn.
+- 15:13 **Khang:** Phần sảnh nghiêng điện thoại nền cũng theo nhẹ thấy đáng để thêm không, vừa tham khảo từ game này, nếu không hợp hoặc làm nặng máy thì thôi vậy (gửi kèm: 1946.mp4)
+- 19:01 **Khang:** Bổ sung thêm tham khảo học hỏi như truyện và game phàm nhân tu tiên, game Tale of Immortal - quỷ cốc bát hoang tham khảo cơ chế bản đồ công pháp.........., và 1 số clip mình sưu tập đc để học hỏi map thành trì kỹ năng vật lý vfx......để phát triển cho game mình (gửi kèm: 1957.mp4, 1958.mp4, 1961.mp4, 1962.mp4, 1963.mp4, 1964.mp4, 1965.mp4)
+- 19:04 **Chọn:** Chọn hướng nào cho cốt truyện chính của game? **Mỗi chương một vụ án**. Bạn đi phá án giữa các tông môn, hung thủ là Boss, các vụ nối dần vào một âm mưu lớn.
+- 19:14 **Khang:** Đây bro, mà mỗi lần phải làm 3 ảnh như vậy hả b (gửi kèm: 1967.png, 1968.png, 1969.png)
+- 19:16 **Chọn:** Xem chuyển cảnh mới ở màn chính đã đúng ý bạn chưa? **Đúng ý**. Mình chốt màn chính và chuyển sang màn Hội thoại, thiếu ảnh mẫu thì gửi prompt cho bạn trước.
+- 19:16 **Chọn:** Xem 6 phái và 4 tộc vẽ theo ảnh của bạn, đúng ý chưa? **Đúng ý**. Mình chốt mẫu, rồi soạn prompt cho NPC tông môn và phường thị.
+- 19:21 **Khang:** Chỗ từ clip có phần trong thành mình thấy thiết kế khá ok, chỗ map chiến đấu có vật lý và skill làm cũng khá đẹp có thể học
+- 19:23 **Chọn:** Xem dàn ý chương 1, vụ án này đúng ý bạn chưa? **Đúng ý, viết tiếp**. Mình viết thử lời thoại cảnh mở đầu ở Làng rồi gửi bạn xem.
+- 19:26 **Khang:** (gửi kèm: 1970.png, 1971.png)
+- 19:30 **Khang:** (gửi kèm: 1975.png)
+- 19:32 **Chọn:** Khu Ruộng bậc thang vậy đúng ý bạn chưa? **Đúng ý, làm Thành lớn**. Mình phác bố cục Thành lớn, học phần trong thành ở clip bạn khen, rồi gửi một prompt xin một ảnh ban ngày.
+- 19:33 **Chọn:** Xem hai người đi thử trong Làng, lưng và dáng đi đúng ý chưa? **Đúng ý, làm các áo còn lại**. Mình vẽ lưng, mặt ngang và dáng đi cho các áo còn lại theo cách này.
+- 19:35 **Chọn:** Đọc thử lời thoại mở đầu ở Làng, giọng này đúng ý chưa? **Đúng ý, viết khu tiếp theo**. Mình viết đoạn ở Ruộng bậc thang, kèm vài tên gợi ý cho các nhân vật.
+- 19:37 **Khang:** À lời thoại hợp với kiểu tu tiên chưa b
+- 19:38 **Khang:** Vậy sửa lại lời thoại nha
+- 19:39 **Chọn:** Chọn bước tiếp theo cho cách làm chiêu học từ clip? **Vẽ clip thử 3 chiêu**. Khiêu Nguyệt Kiếm, Liên Hỏa, Chữ Trảm.
+- 19:42 **Khang:** (gửi kèm: 1977.png)
+- 19:44 **Khang:** Nhìn cái trong clip ok hơn nhỉ b (gửi kèm: 1978.jpg)
+- 19:46 **Khang:** Là góc quay trong clip góc chéo hả b, vậy của mình góc gì và góc nào ok hơn
+- 19:51 **Chọn:** Xem 10 NPC pixel đặt dưới tranh của bạn, đúng ý chưa? **Đúng ý**. Mình chốt 10 NPC, chuyển tranh cho màn hội thoại và bản pixel cho map.
+- 19:54 **Chọn:** Xem màn Hội thoại bản thử 1 đã đúng ý bạn chưa? **Gần đúng, cần sửa**. Bạn nhắn chỗ chưa ổn, mình sửa chỗ đó rồi gửi lại.
+- 19:55 **Khang:** Làm thêm nét mặt khi trò truyện theo nội dung được không nét mặt mình thấy cứng ngắt
+- 19:56 **Chọn:** Duyệt giọng tu tiên mới, khu Ruộng bậc thang và bộ tên nhân vật? **Đúng ý, dùng bộ tên 1**. Mình đặt tên Khương Bách Niên, Lục Tiểu Mãn, Tô Vân Nương, rồi viết tiếp khu Thành lớn.
+- 19:58 **Chọn:** Chọn hướng cho hiệu ứng 3 chiêu trong clip thử? **Đúng ý, vẽ tiếp chiêu khác**. Vẽ các chiêu còn lại của Kiếm tông, Đan tông, Nho môn theo kiểu này, vẫn chưa đưa vào trận.
+- 19:59 **Khang:** Chưa đưa vào trận vội nhưng cần chơi bên phần cốt truyện nha
+- 20:01 **Chọn:** Xem 23 bộ áo còn lại đi thử trong Làng, đúng ý chưa? **Đúng ý**. Mình chốt cả 25 bộ áo và báo bên làm map đưa vào Làng.
+- 20:08 **Khang:** Chỗ số 3 đã có trong tài liệu 1(hệ thống.....),chỗ chiêu (1964) là chiêu hoá hình và bạn tham khảo trong clip có 4 nv đang dùng như phi kiếm để bay..... Có thể học. (gửi kèm: 1979.jpg)
+- 20:11 **Chọn:** Chọn góc nhìn nào cho map cốt truyện, sau khi đi thử góc phố chéo? **Cả map góc chéo**. Làm trọn Thành lớn, rồi vẽ lại Làng và Ruộng bậc thang góc chéo. Trận 1v1 giữ góc thẳng.
+- 20:15 **Khang:** (gửi kèm: 1980.png, 1981.png)
+- 20:16 **Chọn:** Duyệt lời thoại Thành lớn và tên Bạch Lộ thành? **Đúng ý, nhưng đổi tên thành**. Mình gửi vài tên khác cho bạn chọn, vẫn viết tiếp khu Sơn môn.
+- 20:28 **Khang:** Nhớ xem tài liệu 1(hệ thống tu tiên.......) nha mình thấy như chỗ linh căn chưa có phải không hay đã làm rồi...và các phần khác nữa
+- 22:58 **Chọn:** Nét mặt lúc trò chuyện ở bản thử 2 đúng ý bạn chưa? **Đúng ý**. Mình chốt màn Hội thoại, rồi soạn prompt ảnh mẫu cho màn Nhiệm vụ.
+- 23:03 **Khang:** Khi quay sang trái nv bih lỗi cầm vũ khí tay trái luôn, và mình thấy sao ai cũng đánh tầm gần, còn skill sẽ sửa sau
+- 23:05 **Chọn:** Cho người chơi có linh căn bằng cách nào khi chạm bia ở đài thu đồ? **Tự chọn một hành**. Bia hiện năm màu Kim, Mộc, Thủy, Hỏa, Thổ, bạn chọn một. Chiêu mang màu và hiệu ứng của hành đó.
+- 23:06 **Khang:** Bí pháp và thiên kiếp vẫn có bên lịch luyện được nha chứ ko mỗi bên 1v1
+- 23:07 **Chọn:** Duyệt nhân vật cốt truyện chương 1 và Đương Khang như trong hình? **Đúng ý**. Mình báo các phần giao diện, map và cốt truyện lấy hình về dùng.
+- 23:08 **Khang:** Được
+- 23:10 **Chọn:** Xem Thành lớn góc chéo đã đúng ý bạn chưa? **Đúng ý, vẽ lại Làng**. Mình vẽ lại Làng theo góc chéo, xong gửi bạn xem rồi mới tới Ruộng bậc thang.
+- 23:12 **Chọn:** Chọn tên cho Thành lớn? **Thanh Hà thành**. Nghĩa là sông xanh, hợp con hào nước trước cổng. Cũng là tên địa danh có thật.
+- 23:13 **Chọn:** Duyệt lời thoại Sơn môn để viết đoạn cuối chương 1? **Đúng ý, viết đoạn cuối**. Mình viết cảnh chỉ mặt hung thủ ở Làng và trận cuối ở Hang linh thạch.
+- 23:18 **Khang:** (gửi kèm: 1982.png)
+- 23:23 **Chọn:** Xem Làng góc chéo đã đúng ý bạn chưa? **Đúng ý, vẽ lại Ruộng bậc thang**. Mình vẽ lại Ruộng bậc thang góc chéo, đặt ông giữ ruộng vào, xong gửi bạn đi thử.
+- 23:24 **Khang:** Nhớ Thêm mini map nha
+- 23:26 **Khang:** Mới chỉ có các nút đáng còn thiếu vài nút nữa
+- 23:28 **Chọn:** Duyệt đoạn kết để chốt trọn cốt truyện chương 1? **Đúng ý, chốt chương 1**. Mình viết tiếp mở đầu riêng cho các tộc và tuổi khác.
+- 23:28 **Chọn:** Duyệt lưng và mặt ngang của tóc, tai, sừng như trong clip? **Đúng ý**. Mình báo luồng map và giao diện dùng đủ 21 kiểu tóc cùng mọi tai, sừng.
+- 23:30 **Khang:** Làm đi
+- 23:30 **Khang:** (gửi kèm: 1983.png)
+- 23:32 **Chọn:** Duyệt cách học chiêu và luyện thuần thục trong Lịch Luyện ở bên dưới? **Đúng ý**. Mình ghi vào tài liệu 1 và báo các luồng chiêu, cốt truyện, giao diện làm theo.
+- 23:36 **Chọn:** Duyệt cách xếp quái và đồ rơi ở Trung Châu bên dưới? **Đúng ý**. Mình ghi vào tài liệu 1, rồi gửi bạn prompt Gemini để tạo ảnh mẫu heo rừng, quái đào đá, nhện hang.
+- 23:37 **Khang:** Trùm cốt truyện nhưng về sau vẫn cho hồi sinh làm boss bình thường để đánh
+- 23:39 **Khang:** Ok
+- 23:40 **Khang:** (gửi kèm: 1984.png)
+- 23:51 **Chọn:** Duyệt cách mở đầu theo 12 tộc và 4 độ tuổi? **Đúng ý, viết đủ các tộc**. Mình viết đủ lời thoại mở đầu cho từng tộc và tuổi theo cách này.
+- 23:55 **Chọn:** Màn Nhiệm vụ bản thử 1 đúng ý bạn chưa? **Đúng ý**. Mình ghi màn này vào tài liệu UX/UI rồi sang màn Bản đồ.
+- 23:55 **Chọn:** Mini map và các nút lúc đi map đã đủ chưa? **Đủ rồi, ghép vào map**. Mình báo phần làm map và làm chiêu ghép mini map cùng đủ nút vào trang đi thử.
+- 23:56 **Khang:** Xem clip kiểm tra nha, mình đi giữa đường nhưng bị cây cột đèn chặn lại ? (gửi kèm: 1985.mp4)
+- 23:58 **Khang:** (gửi kèm: 1986.png)
+- 23:58 **Chọn:** Duyệt năm người mới của Thành lớn và Sơn môn? **Đúng ý, làm động tác đánh**. Mình vẽ lưng, mặt ngang và đòn đánh cho hai hộ vệ, sư huynh, kiếm linh.
+
+## 27/12/2026
+
+- 07:24 **Chọn:** Duyệt cách đột phá Trúc Cơ bên dưới? **Đúng ý**. Mình ghi vào tài liệu 1 và báo các luồng cốt truyện, map, chiêu, giao diện.
+- 07:25 **Chọn:** Duyệt lời thoại 12 tộc để sang dàn ý toàn truyện? **Đúng ý, làm dàn ý toàn truyện**. Mình tìm hiểu thêm rồi gửi vài hướng cho người đứng sau và chương 2 ở Đào Nguyên.
+- 07:27 **Chọn:** Nhân vật tự tạo đi trên map như bản thử này được chưa? **Đúng ý, đưa vào trang map**. Mình bàn với phần làm map để người chơi tạo xong là đi được khắp các khu.
+- 07:28 **Chọn:** Duyệt sáu hình đoạn kết và bốn con quái Trung Châu? **Đúng ý, làm đòn đánh**. Mình báo thread map đặt vào các khu, rồi làm đòn đánh và lúc ngã cho quái.
+- 07:29 **Chọn:** Duyệt động tác đánh của hai hộ vệ, sư huynh và kiếm linh? **Đúng ý**. Mình báo thread map và thread bộ chiêu dùng cho các trận trong cốt truyện.
+- 07:32 **Chọn:** Chơi thử Né và Đỡ: kiểu né riêng của ba phái đúng ý chưa? **Đúng hướng, sửa vài chỗ**. Bạn nhắn chỗ muốn sửa, ví dụ né xa hơn, dễ bấm trúng nhịp hơn; mình sửa rồi đưa lại.
+- 07:34 **Chọn:** Trang bị và đan trong Lịch Luyện làm như bên dưới, đúng ý bạn chưa? **Gần đúng, cần sửa**. Bạn nhắn chỗ muốn đổi, mình sửa rồi gửi lại.
+- 07:37 **Khang:** Tham khảo các game khác để làm nha, như trang bị áo nón quần vũ khí ....khi mặc đều thay đổi theo trang bị đó các loại đan như hồi hp mp buff.....
+- 07:44 **Chọn:** Đánh thử năm con heo rừng: cách đánh và độ khó vừa ý chưa? **Đúng ý, làm tiếp**. Mình giữ cách này và làm tiếp heo lớn chắn lối lên bậc giữa, rồi hỏi bạn lại.
+- 07:45 **Khang:** Xem clip khi di chuyển bị dựt hình (gửi kèm: 1987.mp4)
+- 08:06 **Khang:** Có làm tùy vào sự lựa chọn của người chơi mà đi theo mỗi hướng không? Và mình muốn làm thêm vài cốt truyện nữa cho người chơi về lâu dài mên bạn xem nên chia bản đồ như nào
+- 08:06 **Chọn:** Chọn ai là người đứng sau toàn bộ truyện? (thẻ đã đóng, không chọn trên thẻ; xem tin nhắn quanh lúc đó)
+- 08:07 **Khang:** (gửi kèm: 1991.png)
+- 08:09 **Chọn:** Duyệt đòn đánh của trùm Đương Khang trong clip bên dưới? **Đúng ý, làm tiếp trùm cuối**. Mình báo phần map và bộ chiêu ghép trận này, rồi vẽ đòn đánh của Khương Bách Niên.
+- 08:09 **Chọn:** Bản sửa trang bị bảy ô và các loại đan như bên dưới, đúng ý bạn chưa? **Gần đúng, cần sửa**. Bạn nhắn chỗ muốn đổi, mình sửa rồi gửi lại.
+- 08:20 **Khang:** (gửi kèm: 1995.png)
+- 08:22 **Khang:** Chỗ đan đổi hp mp theo kiểu tu tiên nha
+- 08:22 **Chọn:** Đánh thử ba con heo lớn: cách đánh và độ khó vừa ý chưa? **Đúng ý, làm tiếp**. Mình giữ cách này, rồi làm Đương Khang, trùm của Ruộng bậc thang, và hỏi bạn lại.
+- 08:33 **Khang:** Viết thử bản rẻ đường sớm hơn mình xem bản nào ưng thì chọn nha
+- 08:37 **Khang:** Còn dùng phù như pháp bảo thì sao b
+- 08:41 **Chọn:** Duyệt cách rẽ ba đường và chia truyện lên bản đồ này không? **Muốn rẽ đường sớm hơn** (ghi lại theo lời Khang nhắn). Ba đường tách từ chương 3, khác nhau nhiều hơn nhưng phải viết nhiều hơn hẳn.
+- 09:31 **Khang:** Mình sắp bổ sung thêm tài liệu cho bạn áp dụng vào game nên khoan hả làm phần chiêu thức nha
+- 10:24 **Khang:** Phi kiếm bay ok nhưng tìm cách xuats hiện và thu kiến sao cho ngầu nữa
+- 10:24 **Chọn:** Duyệt cách cưỡi phi kiếm trong clip bên dưới? **Gần đúng, cần sửa** (ghi lại theo lời Khang nhắn). Bạn nói chỗ nào chưa ưng, mình sửa rồi gửi lại.
+- 10:24 **Khang:** Với phần đánh của nhân vật chưa được mượt hơn các clip mình gửi bạn tham khảo cần xem lại
+- 10:27 **Khang:** À các phái cũng có cách phi hành riêng chứ ko phải ai cũng phi kiếm phải không
+- 11:09 **Chọn:** Chọn kiểu gọi và thu phi kiếm nào trong clip bên dưới? **Dùng cả ba, chọn được**. Mới lên Trúc Cơ dùng kiểu 1, kiểu 2 và 3 mở sau để người chơi đổi.
+- 11:10 **Chọn:** Duyệt danh sách vật bay của 16 phái bên dưới trước khi mình vẽ? **Đúng ý, vẽ thử ba phái**. Mình vẽ hồ lô Đan tông, cuộn tranh Nho môn, đài sen Phật môn trước cho bạn xem.
+- 11:10 **Chọn:** Duyệt kiểu đánh mới trong clip trước và sau bên dưới? **Đúng ý, sửa hết theo kiểu này**. Mình làm tiếp hướng lên, xuống, rồi Đan tông, Nho môn và người tự tạo, xong đưa lên trang đi thử.
+- 11:12 **Khang:** https://youtube.com/shorts/IO7fF4e2y4s tham khảo một số cơ chế đi cốt truyện như cách boss xuất hiện...... Trước mình cũng có gửi 1 clip rồi
+- 11:18 **Khang:** (gửi kèm: 2006.mp4)
+- 11:38 **Chọn:** Duyệt hồ lô, cuộn tranh và đài sen trong clip bên dưới? **Gần đúng, cần sửa**. Bạn nhắn món nào và chỗ nào, mình sửa trước khi vẽ thêm.
+- 11:41 **Khang:** Clip mẫu hồ lô là ngồi lên, và khi phi hành cũng tiêu hao nha và bay càng cao càng tiêi hao nhiều
+- 12:13 **Chọn:** Phi hành ba mức cao, càng cao càng tốn linh lực như bên dưới, đúng ý bạn chưa? **Đúng ý**. Mình ghi vào tài liệu 1 và GitHub, rồi báo luồng map ghép vào trang đi thử.
+- 12:14 **Khang:** B giờ làm sao lưu dự án đang làm để có hết hạn mức đổi ai hay sao đó vẫn làm tiếp tục được nha
+- 12:15 **Khang:** Được làm tới đâu lưu tới đó
+- 12:16 **Khang:** Với có cách nào giúp giảm tiêu hao token không mình thấy bộ nhớ đệm của đoạn chat rất hao
+- 12:18 **Khang:** Có thể làm bản tóm tắt dự án hay tài liệu từ đầu để các ai hay dự án mới gì đó làm tiếp đọc vẫn hiểu nhanh và ko bị thiếu hay sai phần nào không
