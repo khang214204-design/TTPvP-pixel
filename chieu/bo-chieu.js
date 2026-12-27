@@ -528,7 +528,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
   const cong = { get g() { return g; }, O, K, rand, ez, zz, xa, doc, LOC, dich: () => dich(), danh, at, elip, vung, D, bui, buiVong, da, toe, nut, hut, lac, tuyen: (x0, y0, x1, y1, w, mau, a) => tuyen(x0, y0, x1, y1, w, w, mau, a) }; // đồ nghề cho ky-nang.js
   function tung(phai, k, n, goc, diem) {
     let m0 = k < 4 ? PHAI[phai].chieu[k] : null;
-    if (k < 4) for (const s of CH) if (s.m0 === m0 && m0.lai?.(s)) { tay = s.tayT > s.t || m0.ten === 'Xuyên Vân Kiếm' ? (s.tayT = Math.max(s.tayT, s.dt || 0), s) : tay; return true; }
+    if (k < 4) for (const s of CH) if (s.m0 === m0 && m0.lai?.(s)) { tay = s.tayT > s.t || m0.ten === 'Xuyên Vân Kiếm' ? (s.tayT = Math.max(s.tayT, s.dt || 0), s.het = Math.max(s.het, s.tayT + .05), s) : tay; return true; }
     if (k < 4 && conHoi(phai, k) > 0) return false; if (k === 4 && n.phan > 0) return phan(phai, n); if (k === 4 && dang() && tay.m0 === NE['kiem-tong'] && tay.t > .04) { ngat(); return ra(DAMNHE, phai, 7, n, goc); }
     if (dang()) return false; if (k < 4 && (loiThieu = m0.thieu?.(n) || '')) return false; if (k === 4) { m0 = THUONG[phai][n.nhat = gio - (n.nhatT ?? -9) < .75 ? ((n.nhat ?? -1) + 1) % 3 : 0]; if (phai === 'kiem-tong' && muot?.()) m0 = CANM[n.nhat]; } thaDo(n); if (k < 4) n.linh = Math.max(10, n.linh - (m0.linh ?? 12)); return ra(m0, phai, k, n, goc, diem);
   }
@@ -544,6 +544,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
     gio += dt; rung = Math.max(0, rung - dt * 22); for (const h of hoi.values()) h[0] = Math.max(0, h[0] - dt);
     for (const s of [...CH]) { if (s.phu) { s.t += dt; continue; } if (s.dung > 0) { s.dung -= dt; if (s.m0.khungThat && tay === s) continue; } const t1 = s.t + dt; while (s.ds.length && s.ds[0][0] <= t1) { s.t = Math.max(s.t, s.ds[0][0]); s.ds.shift()[1](); } s.t = t1; s.m0.buoc?.(s, dt); if (tay === s && s.t >= s.tayT) { tay = null; s.n.khoa = false; if (s.n.thu !== s || s.n.chay) s.n.dt = null; s.n.vien = null; } }
     for (let i = CH.length; i--;) if (CH[i].phu ? CH[i].t > .13 : CH[i].t > CH[i].het) CH.splice(i, 1);
+    if (tay && !CH.includes(tay)) ngat(); // chốt an toàn: chiêu đã hết mà tay chưa thả thì thả, không bao giờ kẹt
     buocHat(dt);
   }
   function buocNguoi(n, dt) {
