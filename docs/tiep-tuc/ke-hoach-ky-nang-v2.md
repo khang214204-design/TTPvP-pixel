@@ -64,7 +64,7 @@ Nho môn, Khí tông, Hợp Hoan tông, Sát thủ lâu, Thương hội không c
 
 ## Khang đã quyết
 
-1. Chia chiêu theo phái như bảng trên; đồng thời xem lại 16 phái, phái thừa thì làm NPC: [đề xuất](phai-choi-va-phai-npc.md).
+1. Chia chiêu theo phái như bảng trên; 15 phái gia nhập được, Thương hội làm NPC, chờ duyệt: [đề xuất](phai-choi-va-phai-npc.md).
 2. Chiêu cũ do AI tự làm lúc đầu nên **thay và sửa được**, không phải giữ làm mặc định.
 3. **Giữ tên** lấy từ truyện, phim nếu không vướng bản quyền. Tên là tên riêng của một tác phẩm (Tru Tiên, Thần Kiếm Ngự Lôi Chân Quyết, Đại Diễn Quyết, các "Tự Bí") thì vẫn dùng lúc làm thử, tra lại trước khi phát hành. Nút chiêu đang chỉ hiện phần tên trước dấu "·".
 4. Được tải thư viện `pixelfx`. Đã kiểm: giấy phép MIT, 46/46 bài thử của gói đạt. Thư viện chỉ dùng lúc vẽ hình, không nằm trong game; giấy phép ở `chieu/ky-nang/GIAY-PHEP-PIXELFX.txt`.

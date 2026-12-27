@@ -11,6 +11,7 @@ Các trang riêng tư của tài khoản Khang. Mất tài khoản hay đổi AI
 | [Nhân vật tự tạo đi trong Làng](https://claude.ai/artifact/A6XGdjEYbw25VSyYcsPZFm) | `nhan-vat/tren-map/` |
 | [Hội thoại, bản thử 3](https://claude.ai/artifact/6Bmb2boaaa23qcbT9uF4Uf), nét mặt đứng yên. [Bản cũ](https://claude.ai/artifact/AhXCbebbDdaQB3N8vh8ZM4) | `giao-dien/hoi-thoai/trang/` |
 | [Đồng hành, bản thử 2](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) | `giao-dien/dong-hanh/trang/` |
+| [Tông môn, bản thử 1](https://claude.ai/artifact/BXQk9BXaYtT2Sa4bNYNGYH) | `giao-dien/tong-mon/trang/` |
 | [Tạo nhân vật](https://claude.ai/artifact/HGTUKCPT4KeTZeyzu5z8qw) | `giao-dien/tao-nhan-vat/trang/` |
 | [Màn chính](https://claude.ai/artifact/EsFdFdR6pqxNgMbSYbD7LU) | `giao-dien/man-chinh/trang/` |
 | [Sinh Tử Đài 1v1](https://claude.ai/artifact/WYbg7GjSkM19NKDSnUEyTc) | `game/`; đóng gói bằng `game/ve/dong-goi.py` |

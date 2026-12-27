@@ -9,6 +9,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12: nét mặt là hình đứng yên, đã duyệt |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
 | Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 2, chờ duyệt |
+| Tông môn: bản đồ sơn môn, gia nhập, học chiêu, đổi phái | `tong-mon/` | bản thử 1, chờ duyệt |
 | Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
@@ -93,3 +94,8 @@ Bản thử 1, chưa duyệt. Trang mở ra ở màn Bản đồ; thêm `#viec` 
 - Tên, vị trí, nhãn, điều kiện mở, truyền tống trận của 9 khu và 9 vùng: `nhiem-vu/trang/ban-do-du-lieu.js`. Sương và ổ khoá là lớp riêng nằm trên hình, xoá `khoa` là hết sương.
 - Vẽ lại hai tấm Trung Châu và Thiên hạ: `python3 ban-do/ma-ve/ve_map.py`. Cắt lại khung, thẻ, nút vàng, ô đồ từ ảnh mẫu: `python3 ban-do/ma-ve/cat_mau.py`.
 - Thử tự động: `node nhiem-vu/thu/ban-do.js 0` và `1` (sáu cỡ máy), `node nhiem-vu/thu/ban-do.js di 0`, `1`, `2` (đi tới từng nơi, từng người, từng cổng trong thành).
+
+## Tông môn
+
+- Dữ liệu phái, chỗ trên bản đồ, luật (số thử): `tong-mon/trang/tong-mon.js`. Chiêu của phái có trong gói kỹ năng: `goi-chieu.js`, do `python3 tong-mon/xuat.py` làm ra, đừng sửa tay.
+- Kiểm tra: `node tong-mon/thu/thu.js <thư mục ảnh>`.

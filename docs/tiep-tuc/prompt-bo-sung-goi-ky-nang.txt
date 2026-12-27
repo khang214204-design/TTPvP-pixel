@@ -11,17 +11,91 @@ A. BỐI CẢNH GAME (bắt buộc theo)
 - PvP: hai bên máu và sát thương cơ bản bằng nhau, không nhân theo cảnh giới.
 - Thẩm mỹ tu tiên phương Đông, không khoa học viễn tưởng.
 
-B. PHÁI MỚI: NHO MÔN (id: nho_mon), đủ 6 ô như các phái khác
+B. TÁM PHÁI MỚI, mỗi phái đủ 6 ô lmb, rmb, movement, artifact, secret, ultimate như các phái khác (48 kỹ năng)
+Người chơi được gia nhập và đổi tông môn, nên mỗi phái phải chơi khác hẳn nhau, không dùng lại chiêu của 8 phái đang có. Mỗi phái thêm một bảng màu riêng và một tài nguyên tối đa 10, trừ chỗ ghi số khác. Tên chiêu dưới đây giữ nguyên; chỗ nào ghi "đặt tên" thì tự đặt tên Hán Việt.
+Làm theo ba đợt, xong đợt nào giao đợt đó: đợt 1 Nho môn, Ngự thú tông, Khí tông; đợt 2 Ngũ độc môn, Quỷ tông, Hợp Hoan tông; đợt 3 Khôi lỗi môn, Sát thủ lâu.
+
+NHO MÔN (id: nho_mon)
 - Lối đánh: viết chữ, quạt, cấm đoán, giữ khoảng cách. Vũ khí: bút, quạt.
-- Tài nguyên: Chính Khí, tối đa 10. Màu: mực đen, ngọc, giấy ngà. Thêm một bảng màu "chinh_khi".
+- Tài nguyên, màu: Chính Khí. Mực đen, ngọc, giấy ngà.
 - lmb: vung bút, vệt mực 3 nhịp, tích Chính Khí.
-- rmb: viết chữ Trảm (斬) bay tới, vệt rộng 3 ô, bay 6 ô.
+- rmb: Chữ Trảm (斬) bay tới, vệt rộng 3 ô, bay 6 ô.
 - movement: Đạp Mặc, lướt trên vệt mực, để lại vệt làm chậm.
-- artifact: quạt đẩy lùi, thổi ngược đạn.
-- secret: viết chữ Cấm (禁) xuống đất, ai đứng trong thì không lướt được.
+- artifact: Quạt Phiến Phong, đẩy lùi, thổi ngược đạn.
+- secret: Chữ Cấm (禁) viết xuống đất, ai đứng trong thì không lướt được.
 - ultimate: Ngôn Xuất Pháp Tùy, đọc một lệnh, kẻ trong vòng bị khoá một chiêu 4 giây.
 
-C. THÊM TRƯỜNG "field" CHO CẢ 118 KỸ NĂNG VÀ 6 KỸ NĂNG MỚI trong data/skills.json
+NGỰ THÚ TÔNG (id: ngu_thu_tong)
+- Lối đánh: người và linh thú đánh từ hai hướng. Thú có máu riêng, gục thì phải gọi lại. Vũ khí: roi.
+- Tài nguyên, màu: Thú Hồn. Xanh rừng, nâu, vàng đất.
+- lmb: quất roi 3 nhịp, thú cắn theo nhịp cuối.
+- rmb: Phốc Sát, thú lao thẳng từ chỗ nó đứng tới điểm ngắm mà vồ, tối đa 6 ô.
+- movement: đặt tên; thú chạy tới cõng đi một đoạn.
+- artifact: Áp Chế, thú đè người đang đỡ, vòng 1 ô quanh thú.
+- secret: Linh Thú Hộ Chủ, thú đứng chắn giữa chủ và đối thủ.
+- ultimate: Nhân Thú Hợp Nhất, khoác hình thú 6 giây, đòn thường quạt 150 độ, xa 3 ô.
+
+KHÍ TÔNG (id: khi_tong)
+- Lối đánh: ném pháp bảo ra, món phải bay về mới dùng lại được. Vũ khí: vòng, ấn, dây.
+- Tài nguyên, màu: Khí Linh. Đồng, vàng, đỏ son.
+- lmb: ném vòng nhỏ ra rồi về, 3 nhịp.
+- rmb: Phi Hoàn, vòng vàng lượn cung 6 ô rồi về từ phía bên kia, trúng được hai lần.
+- movement: đặt tên; đạp pháp bảo trượt dài 3,5 ô.
+- artifact: Khổn Tiên Thằng, dây vàng trói rồi kéo lại, xa 5 ô.
+- secret: Trấn Sơn Ấn, ấn đá phóng to rơi xuống điểm ngắm, vòng 2 ô.
+- ultimate: Hồ Lô Trảm Tiên, tia sáng ghim đối thủ, đao bay chém xuống.
+
+NGŨ ĐỘC MÔN (id: ngu_doc_mon)
+- Lối đánh: bào mòn, bẫy, cổ trùng và rắn. Khác Vạn Dược Độc Cốc: không có lửa, không hồi máu.
+- Tài nguyên, màu: tầng độc trên đối thủ, tối đa 5. Tím, xanh rêu, đen.
+- lmb: chưởng độc 3 nhịp, nhịp cuối thêm một tầng.
+- rmb: Độc Sa Chưởng, chưởng khí tím bay thẳng 6 ô.
+- movement: đặt tên; lướt đi, rải vệt độc phía sau 1 giây.
+- artifact: Linh Xà Cổ, rắn trườn uốn lượn 7 ô trên đất, đánh một cái là chết.
+- secret: Thiên Thù Võng, mạng nhện vòng 2 ô, 4 giây, làm chậm.
+- ultimate: Vạn Cổ Phệ Thân, đàn cổ trùng quạt 90 độ, xa 4 ô, mọi tầng độc nổ cùng lúc.
+
+QUỶ TÔNG (id: quy_tong)
+- Lối đánh: gom hồn, khoá đường đi. Khác U Minh Huyết Ma Giáo: không dùng máu, chỉ hồn lửa xanh và xương.
+- Tài nguyên, màu: đốm hồn rơi trên đất, đi qua để nhặt. Lửa xanh, xám, trắng xương.
+- lmb: trảo quỷ 3 nhịp, nhịp cuối rơi một đốm hồn.
+- rmb: Quỷ Hỏa, lửa xanh bay chậm đuổi theo, đánh một cái là tan.
+- movement: đặt tên; tan thành sương, đi nhanh hơn, không lướt xa.
+- artifact: Cốt Lao, vách xương vành tròn 2 ô, 3 giây, chừa một lối hở, đánh vỡ được.
+- secret: Hóa Hư, mờ đi 0,6 giây, đòn thường xuyên qua.
+- ultimate: Bách Quỷ Dạ Hành, ba hàng âm binh rộng 5 ô lần lượt chạy tới, mỗi hàng có một khe để lách.
+
+HỢP HOAN TÔNG (id: hop_hoan_tong)
+- Lối đánh: múa lụa, bóng giả, đổi chỗ. Trang phục kín đáo, không có yếu tố gợi dục, chỉ có múa và ảo ảnh.
+- Tài nguyên, màu: trăng, 4 phần là tròn. Hồng, bạc, tím nhạt.
+- lmb: vung lụa 3 nhịp, tầm 2,5 ô.
+- rmb: Bán Nguyệt Vũ, xoay hai vòng quanh mình 1,5 ô, vừa đi vừa đánh.
+- movement: đặt tên; để bóng lại chỗ cũ, bấm lần nữa để quay về.
+- artifact: Mê Hồn Linh, lắc chuông, quạt 60 độ xa 4 ô, đối thủ tự bước về phía mình 1 giây.
+- secret: Huyễn Ảnh, gọi bóng bên kia đối thủ, bấm lần nữa để đổi chỗ.
+- ultimate: Nguyệt Mãn Thiên Ảnh, chỉ mở khi trăng tròn, bóng trên viền vòng 3 ô lần lượt lao vào giữa.
+
+KHÔI LỖI MÔN (id: khoi_loi_mon)
+- Lối đánh: điều khiển một con rối lớn bằng dây tơ, rối đánh trước, người vòng ra sau. Rối bằng gỗ, sắt, bùa chú; không phải người máy. Khác Thiên Cơ Trận Các: không cắm trận.
+- Tài nguyên, màu: thanh bền của rối, tối đa 100, cạn thì rối gãy 8 giây. Gỗ, sắt, chỉ đỏ.
+- lmb: búng dây tơ, rối đấm theo 3 nhịp.
+- rmb: Thiết Quyền Lệnh, rối trượt thẳng 4 ô từ chỗ nó đứng tới đấm.
+- movement: đặt tên; dây tơ kéo người về phía rối, tối đa 3 ô.
+- artifact: Khiên Ti Thủ, rối chộp và kéo lại, quạt 90 độ, xa 2 ô trước rối.
+- secret: Hoán Vị, người và rối đổi chỗ.
+- ultimate: Thiên Cơ Khai Tỏa, 5 giây rối không hao bền và đánh nhanh hơn.
+
+SÁT THỦ LÂU (id: sat_thu_lau)
+- Lối đánh: vòng ra sau lưng; đòn trong cung 120 độ phía sau lưng đau hơn. Vũ khí: đoản đao, phi tiêu.
+- Tài nguyên, màu: Sát Ý. Đen, xám khói, đỏ thẫm.
+- lmb: đâm đoản đao 3 nhịp nhanh.
+- rmb: Tẩm Độc Tiêu, ba phi tiêu quạt 30 độ, xa 6 ô.
+- movement: đặt tên; ở gần thì lướt vòng ra sau lưng đối thủ, ở xa thì lướt ngắn.
+- artifact: Địa Lôi Phù, bùa nổ dưới chân, vòng 1,5 ô, bấm lần nữa để kích.
+- secret: Thế Thân Mộc, bị đánh trong 0,4 giây thì để lại khúc gỗ, hiện ra sau lưng đối thủ.
+- ultimate: Vô Thanh Nhất Kích, ẩn thân 2,5 giây rồi đâm thẳng 2 ô; vẫn thấy bóng gợn mờ và dấu chân.
+
+C. THÊM TRƯỜNG "field" CHO CẢ 118 KỸ NĂNG CŨ VÀ 48 KỸ NĂNG MỚI trong data/skills.json
 "field": {
   "label": "strike | projectile | guard_break | area | self",
   "shape": "line | cone | circle_self | circle_point | ring | none",
@@ -42,7 +116,7 @@ D. HIỆU ỨNG CHO GÓC NHÌN CHÉO
    - tx, ty: chỗ mục tiêu so với người đánh.
    - noActor: true thì không vẽ người và hình nộm.
 2. Vẽ lại để nhìn đúng ở 8 hướng aim (0, 45, 90... 315 độ): kiem-khi-hoa-long, thuy-mac-kiem-vu, tien-am-lien-hoa, phap-thien-tuong-dia.
-3. Thêm 4 hiệu ứng: chu-tram (chữ Trảm bằng mực bay tới), chu-cam (chữ Cấm hiện trên đất), quat-phong (quạt gió hình quạt), ngon-phap (vòng chữ lan ra quanh người).
+3. Mỗi phái mới có hiệu ứng riêng cho rmb, artifact, secret, ultimate, không đổi màu hiệu ứng phái khác rồi dùng lại. Linh thú, rối, rắn, âm binh vẽ đủ 4 hướng, có dáng đứng, chạy, đánh, gục. Ghi rõ phần nào chạy theo con vật, phần nào chạy theo người.
 4. Giữ tách lớp drawBack (sau nhân vật) và draw (trước nhân vật). Nền trong suốt. Không tạo mảng mới trong mỗi khung hình.
 5. Mỗi hiệu ứng nằm gọn trong 160 x 170 điểm ảnh, tối đa 2,5 giây, để vẽ sẵn thành tấm ảnh không quá 2048 px mỗi chiều.
 
