@@ -3,7 +3,7 @@
 window.taoCanh = khu => {
   const { vai, VUNG, QUANG, ng, anh, veNguoi, nhay } = Chung, HINH = {}, [sangC, sg] = vai(), [denC, dg] = vai(); // sangC: phần tự sáng; denC: bản đồ sáng nhỏ bằng 1/4
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng', 'den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc', 'ho-lo']), LUA = [26, 40];
-  const o = { ...khu, nguoiDung: khu.nguoi, gioiHan: khu.gioi }, [loiC, lg] = vai(64, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
+  const o = { ...khu, nguoiDung: khu.nguoi, gioiHan: khu.gioi }, [loiC, lg] = vai(120, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
   o.mo = async () => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), ...['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])].map(async t => { HINH[t] = await anh(`${khu.duong}${t}.webp`); }), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
@@ -23,14 +23,15 @@ window.taoCanh = khu => {
     q.nhay = 0; if (!q.di) return; const dx = q.di[0] - q.x, dy = q.di[1] - q.y, d = Math.hypot(dx, dy); if (d < 2) { q.di = null; return; }
     q.x += dx / d * 26 * dt; q.y += dy / d * 26 * dt; q.c = q.y + q.cao; q.lat = dx < 0; q.nhay = Math.abs(Math.sin(tgG * 11 + q.x0)) * 3;
   }
-  o.buoc = dt => { tgG += dt; ngap += (({ x: 15, v: 30, n: 9 })[O(ng.x, ng.y)] - ngap || -ngap) * Math.min(1, dt * 12); const dem = Buoi.troi(Buoi.h).den; for (const q of L.ga) buocGa(q, dt, dem); Chung.buocKhoi(dt, L.khoi); };
+  const LUN = { x: 15, v: 30, n: 9 };
+  o.buoc = dt => { tgG += dt; ngap += (LUN[O(ng.x, ng.y)] - ngap || -ngap) * Math.min(1, dt * 12); const dem = Buoi.troi(Buoi.h).den; for (const q of L.ga) buocGa(q, dt, dem); Chung.buocKhoi(dt, L.khoi); };
   function veHinh(q, i, x, y, lat) { const h = L.hinh[i]; if (lat) { q.save(); q.translate(x + h[2], y); q.scale(-1, 1); q.drawImage(HINH.do, h[0], h[1], h[2], h[3], 0, 0, h[2], h[3]); q.restore(); } else q.drawImage(HINH.do, h[0], h[1], h[2], h[3], x, y, h[2], h[3]); }
-  function cheChan(g, tg) { // lội ruộng: vẽ lại một mảnh nền lên chân, mép trên lởm chởm như ngọn lúa
-    if (ngap < 2) return; const x = Math.round(ng.x) - 32, y = Math.round(ng.y), uot = O(ng.x, ng.y) === 'n';
-    lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, 64, 48); lg.fillStyle = '#000';
-    for (let i = 0; i < 64; i++) { const k = Math.floor((x + i) / 3), c = uot ? ngap : ngap * (.62 + .38 * Math.abs(Math.sin(k * 12.9898) * 43758.5 % 1)); lg.fillRect(i, Math.round(40 - c), 1, Math.ceil(c) + 5); }
-    lg.globalCompositeOperation = 'source-in'; lg.drawImage(HINH.nen, x, y - 40, 64, 48, 0, 0, 64, 48); g.drawImage(loiC, x, y - 40);
-    if (uot) { g.strokeStyle = '#c9eeea'; for (const k of [0, 1]) { const p = (tg * (ng.chay ? 1.6 : .5) + k * .5) % 1; g.globalAlpha = (1 - p) * .8; g.beginPath(); g.ellipse(ng.x, ng.y - ngap + 1, 14 + p * 20, 4 + p * 6, 0, 0, 7); g.stroke(); } g.globalAlpha = 1; }
+  function cheChan(g, tg, X = ng.x, y0 = ng.y, w = 64, lun = ngap, chay = ng.chay) { // lội ruộng: vẽ lại một mảnh nền lên chân, mép trên lởm chởm như ngọn lúa
+    if (lun < 2) return; const ngap = lun, x = Math.round(X) - w / 2, y = Math.round(y0), uot = O(X, y0) === 'n';
+    lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, 120, 48); lg.fillStyle = '#000';
+    for (let i = 0; i < w; i++) { const k = Math.floor((x + i) / 3), c = uot ? ngap : ngap * (.62 + .38 * Math.abs(Math.sin(k * 12.9898) * 43758.5 % 1)); lg.fillRect(i, Math.round(40 - c), 1, Math.ceil(c) + 5); }
+    lg.globalCompositeOperation = 'source-in'; lg.drawImage(HINH.nen, x, y - 40, w, 48, 0, 0, w, 48); g.drawImage(loiC, 0, 0, w, 48, x, y - 40, w, 48);
+    if (uot) { g.strokeStyle = '#c9eeea'; for (const k of [0, 1]) { const p = (tg * (chay ? 1.6 : .5) + k * .5) % 1; g.globalAlpha = (1 - p) * .8; g.beginPath(); g.ellipse(X, y - ngap + 1, w * .22 + p * 20, 4 + p * 6, 0, 0, 7); g.stroke(); } g.globalAlpha = 1; }
   }
   o.ve = ({ g, VW, VH, z, cx, cy, W, H, tg, toan, dt }) => {
     if (sangC.width !== VW || sangC.height !== VH) { sangC.width = VW; sangC.height = VH; denC.width = Math.ceil(VW / 4) + 1; denC.height = Math.ceil(VH / 4) + 1; }
@@ -45,7 +46,7 @@ window.taoCanh = khu => {
     for (const q of thay) {
       if (!daVe && q.c > ng.y) nguoi();
       const khuat = q.n === undefined && q.lon && q.c > ng.y && ng.x > q.x + q.rong * .1 && ng.x < q.x + q.rong * .9 && ng.y - 70 > q.y && ng.y - 40 < q.y + q.cao * (q.t === 'cay' ? .72 : .9); if (q.n === undefined) q.mo += ((khuat && !toan ? .42 : 1) - q.mo) * Math.min(1, dt * 8);
-      if (q.tuVe) { q.tuVe(g, tg); if (q.rong) che(q.x, q.y, q.rong, q.cao, c => q.tuVe(c, tg)); continue; }
+      if (q.tuVe) { q.tuVe(g, tg); if (q.loi) cheChan(g, tg, q.loi[0], q.loi[1], Math.min(120, q.loi[2]), LUN[O(q.loi[0], q.loi[1])] || 0, q.loi[3]); if (q.rong) che(q.x, q.y, q.rong, q.cao, c => q.tuVe(c, tg)); continue; }
       const x = Math.round(q.x), y = Math.round(q.y - (q.nhay || 0)); g.globalAlpha = q.mo; if (!khu.veVat?.(q, g, tg, HINH)) veHinh(g, q.h, x, y, q.lat); g.globalAlpha = 1; che(q.x, q.y, q.rong, q.cao, c => { c.globalAlpha = q.mo; veHinh(c, q.h, x, y, q.lat); c.globalAlpha = 1; });
       const s = L.hinh[q.h]; if (thap && s.length > 4) { sg.globalAlpha = q.mo; sg.drawImage(HINH.sang, s[4], s[5], s[6], s[7], x + s[8], y + s[9], s[6], s[7]); sg.globalAlpha = 1; oSang.push([x + s[8], y + s[9], s[6], s[7]]); }
       if (q.lua && T.den > .25) { const i = Math.floor(tg * 10 + q.x) % 8, b = [q.lua[0] - 13, q.lua[1] - 34, ...LUA]; for (const c of [g, sg]) c.drawImage(HINH.lua, i * 26, 0, ...LUA, ...b); oSang.push(b); }

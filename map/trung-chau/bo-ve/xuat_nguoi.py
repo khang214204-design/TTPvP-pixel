@@ -9,5 +9,12 @@ for ten, v in json.load(open(f'{D}/di-map.json'))['nhan_vat'].items():
     for i, dang in enumerate(('dung', 'di', 'chay')):
         for j, h in enumerate(('xuong', 'ngang', 'len')): im.paste(Image.open(f"{D}/{v[dang]['huong'][h]}").convert('RGBA'), (0, (i * 3 + j) * 176))
     im.save(f'../choi/nguoi/ao/{ten}.webp', lossless=True, method=4)
-for ten in ('ban-rong', 'chu-tuu-quan', 'tan-tu', 'tho-ren', 'dau-gia', 'ngoai-mon', 'truong-lao', 'chan-truyen', 'tap-dich', 'to-van-nuong', 'khuong-bach-nien', 'chu-thu-dien', 'luc-tieu-man', 'ong-giu-ruong'): Image.open(f'{N}/{ten}.png').convert('RGBA').save(f'../choi/nguoi/npc/{ten}.webp', lossless=True)
+for ten in ('ban-rong', 'chu-tuu-quan', 'tan-tu', 'tho-ren', 'dau-gia', 'ngoai-mon', 'truong-lao', 'chan-truyen', 'tap-dich', 'to-van-nuong', 'khuong-bach-nien', 'chu-thu-dien', 'luc-tieu-man', 'ong-giu-ruong', 'canh-kho', 'vo-gac-cong', 'quan-kho'): Image.open(f'{N}/{ten}.png').convert('RGBA').save(f'../choi/nguoi/npc/{ten}.webp', lossless=True)
 Image.open(f'{N}/../duong-khang/to-dung-xuong.png').convert('RGBA').save('../choi/nguoi/npc/duong-khang.webp', lossless=True)
+# Quái: nhan-vat/quai sang webp, giữ nguyên tên và bảng quai.json
+Q = f'{N}/../quai'; bang = json.load(open(f'{Q}/quai.json'))
+for ma, q in bang['quai'].items():
+    os.makedirs(f'../choi/nguoi/quai/{ma}', exist_ok=True); q.pop('tranh', None)
+    for d in q['dong_tac'].values():
+        for h, f in d['huong'].items(): d['huong'][h] = f.replace('.png', '.webp'); Image.open(f'{Q}/{f}').convert('RGBA').save(f"../choi/nguoi/quai/{d['huong'][h]}", lossless=True, method=5)
+json.dump(bang, open('../choi/nguoi/quai/quai.json', 'w'), ensure_ascii=False, indent=1)

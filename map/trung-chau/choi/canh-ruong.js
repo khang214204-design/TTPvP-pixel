@@ -7,6 +7,7 @@ CANH.ruong = (() => {
     cua: [{ o: [0, 2000, 110, 2190], canh: 'lang', den: [3260, 306], huong: 'xuong' }, { o: [2340, 2110, 2720, 2200], canh: 'thanh', den: [960, 700], huong: 'ngang' }],
     loiRa: [[180, 2030, 170, 'Lối về Làng'], [110, 905, 150, 'Lối sang Tây Mạc (chưa vẽ)'], [2430, 2090, 170, 'Lối sang Thanh Hà thành'], [3480, 260, 170, 'Lối lên Nho môn (chưa vẽ)']],
     nguoi: [['ong-giu-ruong', 'Ông giữ ruộng', 440, 1500], ['duong-khang', 'Đương Khang', 3190, 790, [320, 288, 160, 240]]],
+    quai: [['heo-rung', 1200, 1795, 110], ['heo-rung', 1390, 1835, 140], ['heo-rung', 1550, 1880, 120], ['heo-rung', 1500, 1690, 130], ['heo-rung', 1760, 1705, 140]], // năm con ở bậc dưới theo truyện: [loài, tâm bãi x, y, bán kính]
     noi: [['Chòi nghỉ', 470, 1480, 290], ['Bãi luyện dưới', 1644, 1708, 330], ['Bãi luyện giữa', 1207, 916, 370], ['Bãi trống lớn', 3230, 780, 380], ['Vườn thuốc', 2200, 1440, 280], ['Guồng nước', 2500, 1590, 190], ['Cầu gỗ', 2173, 1920, 170]],
     moThem(L) { for (let i = 0, n = 0; n < 70 && i < 9000; i++) { const a = Math.floor(bam(i) * L.o[0].length), b = Math.floor(bam(i + .5) * L.o.length); if (L.o[b][a] === 'n') { LAP.push([a * 8, b * 8, bam(i + .7) * 6.3]); n++; } } },
     matNuoc({ g, tg, trong }, L) {

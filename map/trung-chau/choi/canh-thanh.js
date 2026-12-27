@@ -1,7 +1,7 @@
 // Khu 3, Thành lớn, góc chéo. Toạ độ sàn u (xuống phải), v (xuống trái), gốc ở giữa quảng trường.
 CANH.thanh = (() => {
   const { it } = Chung, bam = i => (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1, P = (u, v) => [u - v + 2048, (u + v) / 2 + 1240];
-  const NGUOI = [['ngoai-mon', 'Đệ tử ngoại môn', -150, 175], ['truong-lao', 'Trưởng lão', 40, 215], ['chan-truyen', 'Đệ tử chân truyền', 190, 130], ['chu-tuu-quan', 'Chủ tửu quán', -960, -235], ['dau-gia', 'Người chủ trì đấu giá', 780, -192], ['ban-rong', 'Người bán hàng rong', 330, 345], ['tan-tu', 'Tán tu', 540, 345], ['tap-dich', 'Tạp dịch', -330, 560], ['tho-ren', 'Thợ rèn', 350, 880]].map(([m, t, u, v]) => [m, t, ...P(u, v)]);
+  const NGUOI = [['ngoai-mon', 'Đệ tử ngoại môn', -150, 175], ['truong-lao', 'Trưởng lão', 40, 215], ['chan-truyen', 'Đệ tử chân truyền', 190, 130], ['chu-tuu-quan', 'Chủ tửu quán', -960, -235], ['dau-gia', 'Người chủ trì đấu giá', 780, -192], ['ban-rong', 'Người bán hàng rong', 330, 345], ['tan-tu', 'Tán tu', 540, 345], ['tap-dich', 'Tạp dịch', -330, 560], ['tho-ren', 'Thợ rèn', 350, 880]].map(([m, t, u, v]) => [m, t, ...P(u, v)]).concat([['quan-kho', 'Quản kho', 1176, 1288]]);
   let SONG = [];
   return taoCanh({
     ten: 'Thanh Hà thành', duong: 've/thanh/', gioi: [30, 60, 4066, 2370], batDau: P(-330, 20), sang: 'lang', tam: 760, nguoi: NGUOI,
