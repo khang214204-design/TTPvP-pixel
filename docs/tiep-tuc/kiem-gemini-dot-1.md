@@ -18,7 +18,7 @@ Kiểm ngày 27/12/2026, thư mục `dot-1/`: Nho môn, Ngự thú tông, Khí t
 | Tuyệt Mệnh Vồ, Kim Chùy Bổ, Tử Kim Tỏa | Nói "chí mạng", "phá giáp", "sát thương chuẩn", luật đã duyệt không có | Gemini |
 | Ba cuốn khiên: Văn Tâm Hộ Thể, Linh Thú Hộ Chủ, Kim Thuẫn Khai; hồi máu thú: Dưỡng Thú Quyết | Không ghi đỡ hay hồi bao nhiêu máu | Gemini |
 | Các cuốn đẩy, hất, kéo ngoài 4 cuốn khống chế | Không ghi đẩy xa mấy ô | Gemini |
-| Ngôn Xuất Pháp Tùy | Miêu tả ghi khoá một chiêu 4 giây, số liệu ghi 1,2 giây | Khang chọn |
+| Ngôn Xuất Pháp Tùy | Miêu tả ghi khoá một chiêu 4 giây, số liệu ghi 1,2 giây | Gemini sửa thành 4 giây (Khang chọn, ngoại lệ riêng cuốn này) |
 
 ## Lưu ý khi ghép
 - 10 tên trùng với gói `tu-tien-skills` là do chính prompt đòi giữ, không phải lỗi.

@@ -6,7 +6,7 @@
 |---|---|---|---|
 | **Claude** | Toàn bộ mã game: đánh, map, giao diện, ghép đồ hai bên gửi, thử, cập nhật trang | Mã trong kho | Không sửa `tu-tien-skills/` khi Gemini chưa giao xong |
 | **Gemini** | Nội dung chiêu của các phái mới: tên, miêu tả, số liệu, biểu tượng | Một thư mục mới `dot-1/`, theo [prompt](prompt-gemini-dot-1.txt) | Mã trong `chieu/`, `map/`, `giao-dien/`; 118 kỹ năng cũ |
-| **ChatGPT** | Tiếng động; ảnh mẫu cho 5 khu map còn thiếu; lời người qua đường | Tệp WAV theo [prompt âm thanh](prompt-chatgpt-am-thanh.txt); ảnh và một tệp chữ theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
+| **ChatGPT** | Tiếng động; nhạc nền; ảnh mẫu cho 5 khu map còn thiếu; lời người qua đường | Tệp WAV theo [prompt âm thanh](prompt-chatgpt-am-thanh.txt); ảnh và một tệp chữ theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
 
 ## Hai phiên Claude
 Khang chia ngày 27/12/2026.
@@ -25,9 +25,10 @@ Cập nhật 27/12/2026.
 |---|---|---|
 | Gemini | Đợt 1: Nho môn, Ngự thú tông, Khí tông | Đã nhận, [kiểm xong](kiem-gemini-dot-1.md) |
 | Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã viết, chờ Khang gửi |
-| Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Đã viết, chờ Khang cho gửi |
+| Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Khang bảo chờ: gửi sau khi đợt 1 ghép và chơi thử xong |
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
-| ChatGPT | Ảnh Đạo môn; 5 tiếng động nghe thử | Phiên code đã đưa Khang, chờ hàng về |
+| ChatGPT | Ảnh Đạo môn | Phiên code đã đưa Khang, chờ hàng về |
+| ChatGPT | [5 tiếng động và 2 bài nhạc nghe thử](prompt-chatgpt-am-thanh.txt) | Đã viết lại, chờ Khang gửi |
 | ChatGPT | Ảnh Nho môn, Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm sau ảnh Đạo môn |
 
 ## Cách giao nhận

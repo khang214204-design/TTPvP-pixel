@@ -19,12 +19,15 @@ Game không có chí mạng, phá giáp, sát thương chuẩn. Viết lại câ
 - Dưỡng Thú Quyết: thêm "hoiMau", số máu hồi cho thú.
 - Mọi cuốn có đẩy, hất, văng hoặc kéo: thêm "dayO", số ô bị đẩy, tối đa 1,5; kéo lại thì ghi số âm.
 
-5. GIAO GÌ
+5. NGÔN XUẤT PHÁP TÙY KHOÁ 4 GIÂY
+Cuốn này khoá một chiêu của đối thủ 4 giây. Sửa số "giay" trong "khongChe" thành 4. Đây là ngoại lệ riêng của cuốn này vì chỉ khoá một chiêu, đối thủ vẫn đi, né, đánh được. Các khống chế khác vẫn tối đa 1,2 giây.
+
+6. GIAO GÌ
 - dot-1-sua/sua.json, chỉ ghi các trường thay đổi:
 {
   "dau": { "ngu-thu-tong": "tên dấu mới" },
   "sach": {
-    "<id cũ>": { "ten": "...", "ta": "...", "khien": 0, "hoiMau": 0, "dayO": 0 }
+    "<id cũ>": { "ten": "...", "ta": "...", "khien": 0, "hoiMau": 0, "dayO": 0, "khongChe": { "kieu": "...", "giay": 0 } }
   }
 }
 - dot-1-sua/icons/ gồm đúng ba biểu tượng ở mục 1.

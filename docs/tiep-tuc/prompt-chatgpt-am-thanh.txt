@@ -1,7 +1,7 @@
-GIAO VIỆC CHO CHATGPT: ÂM THANH, ĐỢT 1
+GIAO VIỆC CHO CHATGPT: TIẾNG ĐỘNG VÀ NHẠC NỀN, ĐỢT 1
 
-Bạn làm tiếng động cho một game tu tiên pixel, chơi trên trình duyệt điện thoại Android và PC. Chỉ giao tệp âm thanh và một bảng ghi chú. Không viết, không sửa mã game: bên game tự gắn vào.
-Game hiện CHƯA dùng nhạc nền. Đợt này chỉ làm tiếng động, không làm nhạc.
+Bạn làm tiếng động và nhạc nền cho một game tu tiên pixel, chơi trên trình duyệt điện thoại Android và PC. Chỉ giao tệp âm thanh và một bảng ghi chú. Không viết, không sửa mã game: bên game tự gắn vào.
+Game hiện chưa có âm thanh trên bản đồ. Đợt này làm cả tiếng động và nhạc nền. Nếu bạn đã giao 5 tiếng nghe thử rồi thì không làm lại, chỉ làm thêm phần nhạc.
 
 1. CÁCH LÀM
 - Tự tạo tiếng bằng Python (tổng hợp sóng, tiếng ồn lọc, gảy dây kiểu Karplus-Strong, vang nhẹ), rồi xuất tệp cho tải về. Không tải, không cắt tiếng từ game, phim, video hay thư viện khác.
@@ -55,6 +55,23 @@ E. Tiếng nền, mỗi tệp 20 giây, lặp liền mạch, nhỏ
 - nen-hang: giọt nước, gió hang
 - nen-cho: tiếng chợ rì rầm xa, không nghe ra lời
 
-5. GIAO
-- Một tệp nén am-thanh-dot-1.zip gồm các tệp WAV và ghi-chu.csv với các cột: tên tệp, dài bao nhiêu giây, đỉnh dB, lặp được hay không, cách tạo một câu.
+5. NHẠC NỀN
+- Chất nhạc: tu tiên phương Đông, thanh thoát, nghe lâu không mệt. Đàn tranh, sáo trúc, tỳ bà, chuông, trống nhỏ. Không lời hát. Không điện tử, không 8-bit.
+- Tự soạn giai điệu mới. Không chép, không phỏng theo bài nào của game, phim hay ca sĩ.
+- Cũng tạo bằng Python như mục 1. Mỗi bài 60 đến 90 giây, lặp liền mạch, không nghe chỗ nối. Nhỏ hơn tiếng động, đỉnh tối đa -9 dB, để không che tiếng đánh.
+- Xuất OGG hoặc MP3 cho nhẹ. Không được thì xuất WAV 22050 Hz mono và nói rõ.
+- Chỗ lặp của MP3 hay bị hở, nên ưu tiên OGG.
+Danh sách:
+- nhac-man-chinh (*): màn chính, rộng và cao xa
+- nhac-lang (*): làng ven ruộng, ấm và thong thả
+- nhac-thanh: thành lớn, nhộn nhịp vừa phải
+- nhac-da-ngoai: ruộng, đường núi có quái, nhẹ mà hơi cảnh giác
+- nhac-hang: hang linh thạch, trầm và vắng
+- nhac-son-mon: sơn môn tông phái, trang nghiêm
+- nhac-chien: đánh thường với quái, nhanh, có trống
+- nhac-trum: đánh trùm, dồn dập
+Làm trước 2 bài có dấu (*) để nghe thử. Được duyệt rồi mới làm 6 bài còn lại.
+
+6. GIAO
+- Một tệp nén am-thanh-dot-1.zip gồm các tệp tiếng động, nhạc và ghi-chu.csv với các cột: tên tệp, dài bao nhiêu giây, đỉnh dB, lặp được hay không, cách tạo một câu.
 - Tự kiểm trước khi giao: đủ tệp, đúng tên, không tệp nào câm, đỉnh không quá -3 dB. Gửi kèm kết quả kiểm.
