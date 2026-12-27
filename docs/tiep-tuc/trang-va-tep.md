@@ -9,7 +9,7 @@ Các trang riêng tư của tài khoản Khang. Mất tài khoản hay đổi AI
 | [Trung Châu, đi thử](https://claude.ai/artifact/UPvyWcsv4zvmzigDtodk6C) | `map/trung-chau/choi/`; đóng gói người tự tạo bằng `map/trung-chau/bo-ve/dong_goi.py` |
 | [Bản đồ, nhiệm vụ, đi map](https://claude.ai/artifact/DZwKmJMYxG3bXdQZnBUvdd) | `giao-dien/nhiem-vu/trang/` |
 | [Nhân vật tự tạo đi trong Làng](https://claude.ai/artifact/A6XGdjEYbw25VSyYcsPZFm) | `nhan-vat/tren-map/` |
-| [Hội thoại](https://claude.ai/artifact/AhXCbebbDdaQB3N8vh8ZM4) | `giao-dien/hoi-thoai/trang/` |
+| [Hội thoại, bản thử 3](https://claude.ai/artifact/6Bmb2boaaa23qcbT9uF4Uf), nét mặt đứng yên. [Bản cũ](https://claude.ai/artifact/AhXCbebbDdaQB3N8vh8ZM4) | `giao-dien/hoi-thoai/trang/` |
 | [Tạo nhân vật](https://claude.ai/artifact/HGTUKCPT4KeTZeyzu5z8qw) | `giao-dien/tao-nhan-vat/trang/` |
 | [Màn chính](https://claude.ai/artifact/EsFdFdR6pqxNgMbSYbD7LU) | `giao-dien/man-chinh/trang/` |
 | [Sinh Tử Đài 1v1](https://claude.ai/artifact/WYbg7GjSkM19NKDSnUEyTc) | `game/`; đóng gói bằng `game/ve/dong-goi.py` |
