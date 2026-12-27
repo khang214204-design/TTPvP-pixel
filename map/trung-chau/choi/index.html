@@ -2,18 +2,22 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Trung Châu: đi thử Làng và Ruộng bậc thang</title>
-<meta name="claude:search" content="Bản đi thử hai khu đầu của vùng Trung Châu trong game pixel tu tiên nhìn từ trên xuống: Làng và Ruộng bậc thang. Đi bằng cần cảm ứng hoặc bàn phím, lội ruộng, qua cầu, lên bậc đá, xem trời đổi dần sáng sớm, ngày, chiều, đêm. Pixel xianxia village and rice terraces, day and night cycle.">
+<title>Trung Châu: đi thử ba khu góc chéo</title>
+<meta name="claude:search" content="Bản đi thử vùng Trung Châu trong game pixel tu tiên nhìn từ trên xuống: Làng, Ruộng bậc thang và Thành lớn góc chéo, ba phái ra chiêu với hình nộm. Đi bằng cần cảm ứng hoặc bàn phím, lội ruộng, qua cầu, lên bậc đá, xem trời đổi dần sáng sớm, ngày, chiều, đêm. Pixel xianxia village and rice terraces, day and night cycle.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="stylesheet" href="kieu.css">
+<link rel="stylesheet" href="chieu/chieu.css">
+<link rel="stylesheet" href="nut-map.css">
+<link rel="stylesheet" href="tao/tao.css">
 </head>
 <body>
 <div id="khung">
   <canvas id="man" aria-label="Khu đang đứng"></canvas>
-  <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
-  <div id="nut">
+  <div id="nut" hidden>
+    <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
     <div id="buoi" role="group" aria-label="Chuyển buổi"></div>
-    <div class="hang"><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
+    <div class="hang"><button id="tao">Tạo nhân vật</button><button id="ao">Đổi áo</button><button id="bay">Bay</button><button id="kieubay">Kiểu gọi</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
+    <p id="nhip"></p>
   </div>
   <p id="noi" aria-live="polite"></p>
   <div id="can" hidden><i></i></div>
@@ -24,9 +28,23 @@
 <script src="ngang.js"></script>
 <script src="buoi.js"></script>
 <script src="chung.js"></script>
+<script src="tao/ghep-day-du.js"></script>
+<script src="tao/nguon.js"></script>
+<script src="tao/ghep-di.js"></script>
+<script src="tao/tao.js"></script>
+<script src="phi-hanh/phi-hanh.js"></script>
+<script src="phi-hanh/bay.js"></script>
+<script src="chieu/bo-chieu.js"></script>
+<script src="chieu/quai.js"></script>
+<script src="chieu/trum.js"></script>
+<script src="chieu/choi-chieu.js"></script>
 <script src="canh.js"></script>
 <script src="canh-lang.js"></script>
 <script src="canh-ruong.js"></script>
+<script src="canh-thanh.js"></script>
+<script src="canh-hang.js"></script>
+<script src="mini-map.js"></script>
+<script src="nut-map.js"></script>
 <script src="di.js"></script>
 </body>
 </html>
