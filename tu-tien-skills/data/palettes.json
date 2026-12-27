@@ -4,69 +4,194 @@
     "name": "Thanh Nguyên Kiếm Khí",
     "shortName": "Ngọc Bích",
     "desc": "Kiếm quang ngọc bích thanh thoát chuẩn Thái Huyền Kiếm Tông.",
-    "colors": ["#051a14", "#0c4a38", "#168a68", "#2fd49c", "#8efad4", "#e6fff6", "#ffffff"]
+    "colors": [
+      "#051a14",
+      "#0c4a38",
+      "#168a68",
+      "#2fd49c",
+      "#8efad4",
+      "#e6fff6",
+      "#ffffff"
+    ]
   },
   {
     "id": "tu_tieu_loi",
     "name": "Tử Tiêu Thần Lôi",
     "shortName": "Tử Tiêu Lôi",
     "desc": "Thiên lôi tím rực uy nghiêm của Cửu Tiêu Pháp Các và Thiên Kiếp.",
-    "colors": ["#120724", "#2e125c", "#5b24a8", "#9448f0", "#ce8cff", "#f2d8ff", "#ffffff"]
+    "colors": [
+      "#120724",
+      "#2e125c",
+      "#5b24a8",
+      "#9448f0",
+      "#ce8cff",
+      "#f2d8ff",
+      "#ffffff"
+    ]
   },
   {
     "id": "thanh_lien_hoa",
     "name": "Thanh Liên Địa Tâm Hỏa",
     "shortName": "Thanh Liên",
     "desc": "Dị hỏa xanh ngọc tinh thuần, thích hợp cho Đan Hỏa và Huyễn Thủy.",
-    "colors": ["#04181a", "#0a444a", "#107c7e", "#1ec2b4", "#70f2d8", "#d8fff6", "#ffffff"]
+    "colors": [
+      "#04181a",
+      "#0a444a",
+      "#107c7e",
+      "#1ec2b4",
+      "#70f2d8",
+      "#d8fff6",
+      "#ffffff"
+    ]
   },
   {
     "id": "tam_muoi_hoa",
     "name": "Tam Muội Chân Hỏa",
     "shortName": "Chân Hỏa",
     "desc": "Ngọn lửa vàng kim – đỏ rực đầy uy lực của Thể Tu và Hỏa Pháp.",
-    "colors": ["#240808", "#66140c", "#b82a12", "#f26018", "#ffa828", "#ffe87a", "#ffffff"]
+    "colors": [
+      "#240808",
+      "#66140c",
+      "#b82a12",
+      "#f26018",
+      "#ffa828",
+      "#ffe87a",
+      "#ffffff"
+    ]
   },
   {
     "id": "han_bang",
     "name": "Hàn Băng Huyền Âm",
     "shortName": "Hàn Băng",
     "desc": "Băng cổ lam lạnh thấu xương, sắc nét cho Băng Pháp và Thủy Trận.",
-    "colors": ["#0a122e", "#162c66", "#245ca8", "#4aa0e8", "#96dcff", "#e0f7ff", "#ffffff"]
+    "colors": [
+      "#0a122e",
+      "#162c66",
+      "#245ca8",
+      "#4aa0e8",
+      "#96dcff",
+      "#e0f7ff",
+      "#ffffff"
+    ]
   },
   {
     "id": "huyet_ma",
     "name": "Huyết Ma Sát Khí",
     "shortName": "Huyết Ma",
     "desc": "Huyết sát đỏ thẫm rợn người của U Minh Huyết Ma Giáo và Cấm Thuật.",
-    "colors": ["#120306", "#3d0812", "#7a1020", "#c21e32", "#f24850", "#ffa6aa", "#ffffff"]
+    "colors": [
+      "#120306",
+      "#3d0812",
+      "#7a1020",
+      "#c21e32",
+      "#f24850",
+      "#ffa6aa",
+      "#ffffff"
+    ]
   },
   {
     "id": "u_minh",
     "name": "U Minh Quỷ Hỏa",
     "shortName": "Quỷ Hỏa",
     "desc": "Tím đen chuyển lục ma huyền bí của Oán Hồn, Hư Không và Cấm Hồn.",
-    "colors": ["#080612", "#1b1030", "#3a1e60", "#66349e", "#36c488", "#a8ffd8", "#ffffff"]
+    "colors": [
+      "#080612",
+      "#1b1030",
+      "#3a1e60",
+      "#66349e",
+      "#36c488",
+      "#a8ffd8",
+      "#ffffff"
+    ]
   },
   {
     "id": "phat_quang",
     "name": "Phật Quang Kim Thân",
     "shortName": "Phật Quang",
     "desc": "Hoàng kim trang nghiêm thanh tẩy tà ma của Đại Lôi Âm Cổ Tự.",
-    "colors": ["#241604", "#5c3a0a", "#a36c14", "#e6a824", "#ffdc54", "#fff6b8", "#ffffff"]
+    "colors": [
+      "#241604",
+      "#5c3a0a",
+      "#a36c14",
+      "#e6a824",
+      "#ffdc54",
+      "#fff6b8",
+      "#ffffff"
+    ]
   },
   {
     "id": "van_doc",
     "name": "Vạn Độc Cổ Trùng",
     "shortName": "Vạn Độc",
     "desc": "Lục độc rực rỡ của Vạn Dược Độc Cốc, Độc Cổ và Mộc Linh Căn.",
-    "colors": ["#0d140a", "#1c3a14", "#346e1c", "#64b428", "#a8eb46", "#e4ff9a", "#ffffff"]
+    "colors": [
+      "#0d140a",
+      "#1c3a14",
+      "#346e1c",
+      "#64b428",
+      "#a8eb46",
+      "#e4ff9a",
+      "#ffffff"
+    ]
   },
   {
     "id": "thai_cuc",
     "name": "Thái Cực Âm Dương",
     "shortName": "Thái Cực",
     "desc": "Bạch ngân – huyền mặc cân bằng của Thiên Cơ Trận Các và Đạo Vực.",
-    "colors": ["#0a0a10", "#222230", "#4a4a62", "#8686a4", "#c8cce0", "#eef0fa", "#ffffff"]
+    "colors": [
+      "#0a0a10",
+      "#222230",
+      "#4a4a62",
+      "#8686a4",
+      "#c8cce0",
+      "#eef0fa",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "nho_gia_mac_ngoc",
+    "name": "Nho Gia Mặc Ngọc",
+    "shortName": "Mặc Ngọc",
+    "desc": "Mực đen huyền mặc, ngọc bích chính khí và sắc giấy ngà của Nho Môn.",
+    "colors": [
+      "#0d111a",
+      "#1c2638",
+      "#2d6b58",
+      "#48b08e",
+      "#a2e8c8",
+      "#f0ebd8",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "lam_thu_thanh_moc",
+    "name": "Lâm Thú Thanh Mộc",
+    "shortName": "Lâm Thú",
+    "desc": "Xanh rừng sâu, nâu đất và vàng kim linh thú của Ngự Thú Tông.",
+    "colors": [
+      "#102014",
+      "#284d22",
+      "#527d32",
+      "#8f6a38",
+      "#c8a248",
+      "#f0dc8c",
+      "#ffffff"
+    ]
+  },
+  {
+    "id": "khi_linh_kim_son",
+    "name": "Khí Linh Kim Son",
+    "shortName": "Kim Son",
+    "desc": "Đồng cổ, vàng ròng và đỏ son pháp bảo của Khí Tông.",
+    "colors": [
+      "#261408",
+      "#593216",
+      "#a86c22",
+      "#d9a238",
+      "#f6d878",
+      "#ff6842",
+      "#ffffff"
+    ]
   }
 ]

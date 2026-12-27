@@ -1,9 +1,4 @@
-// xianxia/nhu-lai-than-chuong — Như Lai Thần Chưởng / Đại Hoang Tù Thiên Chỉ
-// A radiant Sacred Lotus Halo & Mandala opens high above the target with descending golden light shafts;
-// a GIANT, SCULPTED, GLOWING GOLDEN PIXEL-ART BUDDHA PALM (~46×52px with 5 distinct sculpted fingers,
-// palm Dharma emblem, dark bronze-gold outline & white-hot rim) slams down from the sky onto the target,
-// shattering stone chunks, erupting golden lotus petals, shock rings, and leaving a glowing crater!
-
+// xianxia/nhu-lai-than-chuong — Như Lai Thần Chưởng / Đại Hoang Tù Thiên Chỉ (v2.1 oblique-ready, zero-GC)
 import {
   Particles,
   Bits,
@@ -22,7 +17,7 @@ import {
   WHITE,
   READY,
 } from "../../../pixelfx/src/core/index.js";
-import { drawLotus, DEEP_INK } from "./_xianxia-lib.js";
+import { drawLotus, DEEP_INK, KEEP_FAR, KEEP_NEAR, makeObliqueState, resolveObliqueParams } from "./_xianxia-lib.js";
 
 const TX = 114;
 const SLAM = 0.62;
@@ -30,8 +25,8 @@ const D = 2.5;
 
 export const meta = {
   name: "Như Lai Thần Chưởng",
-  desc: "A sacred golden lotus mandala opens overhead as a colossal sculpted golden Buddha Palm slams from heaven onto the target, shattering stone and leaving a glowing palm crater.",
-  tags: ["xianxia", "holy", "buddha", "palm", "ultimate", "one-shot"],
+  desc: "Sacred golden mandala opens above (tx, ty) as a colossal sculpted Buddha Palm slams downward onto the lotus crater (floorK=0.5 ready, zero-GC).",
+  tags: ["xianxia", "holy", "buddha", "palm", "ultimate", "oblique", "one-shot"],
   size: [280, 180],
   origin: [74, 152],
   duration: D,
@@ -39,9 +34,16 @@ export const meta = {
   fps: 30,
   bg: "ground",
   actor: 2,
+  attachTo: "target",
+  layers: { drawBack: "sacred mandala halo, descending rays, far lotus & far shockwaves", draw: "colossal Buddha Palm, impact flare, petals & sparks" },
   options: {
     palette: ["#241604", "#5c3a0a", "#a36c14", "#e6a824", "#ffdc54", "#fff6b8", "#ffffff"],
     seed: 67,
+    floorK: 0.24,
+    aim: 0,
+    tx: undefined,
+    ty: undefined,
+    noActor: false,
   },
 };
 
@@ -68,56 +70,46 @@ export const act = {
   dust: [{ t: SLAM, x: 14, n: 8, dir: 1 }],
 };
 
-/**
- * Draw a sculpted, colossal golden pixel-art Buddha Palm (~46×52px) centered at (cx, cy).
- * Open sacred hand silhouette: 5 distinct sculpted fingers + broad palm + luminous Dharma chakra mark!
- */
+// Pre-allocated finger definitions (zero-GC)
+const FINGERS = [
+  [-16, 4, -22, -7, 3.6],
+  [-10, -6, -11, -24, 3.6],
+  [-2.5, -8, -2.5, -28, 3.9],
+  [5.5, -7, 6.5, -25, 3.6],
+  [13, -3, 15.5, -18, 3.2],
+];
+
 function drawBuddhaPalm(p, cx, cy, sc, C, alpha) {
   if (alpha <= 0.02 || sc <= 0.1) return;
   const s = sc;
-
-  // Finger specs: [offsetX, baseY, tipX, tipY, width] — Thumb (left), Index, Middle, Ring, Pinky
-  const fingers = [
-    [-16, 4, -22, -7, 3.6],
-    [-10, -6, -11, -24, 3.6],
-    [-2.5, -8, -2.5, -28, 3.9],
-    [5.5, -7, 6.5, -25, 3.6],
-    [13, -3, 15.5, -18, 3.2],
-  ];
-
-  // Outer golden aura behind the colossal hand (balanced so center Dharma Wheel stays razor crisp!)
-  p.glow(cx, cy - 4 * s, 32 * s, C[4], 0.45 * alpha);
+  p.glow(cx, cy - 4 * s, 30 * s, C[4], 0.44 * alpha);
   p.glow(cx, cy + 2 * s, 14 * s, WHITE, 0.22 * alpha);
 
-  // 1) Dark bronze-ink contour pass (hand + all 5 fingers + wrist cuff)
   p.ellipse(cx, cy + 5 * s, 16.5 * s, 14.5 * s, DEEP_INK, alpha);
   p.rect(cx - 10 * s, cy + 16 * s, 20 * s, 7 * s, DEEP_INK, alpha);
-  for (const [bx, by, tx, ty, w] of fingers) {
-    p.beam(cx + bx * s, cy + by * s, cx + tx * s, cy + ty * s, (w * 2 + 2.2) * s, DEEP_INK, alpha);
+  for (let i = 0; i < 5; i++) {
+    const f = FINGERS[i];
+    p.beam(cx + f[0] * s, cy + f[1] * s, cx + f[2] * s, cy + f[3] * s, (f[4] * 2 + 2.2) * s, DEEP_INK, alpha);
   }
 
-  // 2) Warm sculpted gold body pass (darker right/bottom shadow, bright top-left light)
   p.ellipse(cx, cy + 5 * s, 15 * s, 13 * s, C[3], alpha);
   p.ellipse(cx - 2 * s, cy + 3 * s, 12.5 * s, 10.5 * s, C[4], alpha);
   p.ellipse(cx - 3.5 * s, cy + 1.5 * s, 8.5 * s, 7.5 * s, C[5], alpha);
 
-  // Ornate wrist bangle at palm base
   p.rect(cx - 9 * s, cy + 16.5 * s, 18 * s, 5.5 * s, C[2], alpha);
   p.line(cx - 9 * s, cy + 17 * s, cx + 9 * s, cy + 17 * s, C[6], alpha);
   p.line(cx - 8 * s, cy + 19.5 * s, cx + 8 * s, cy + 19.5 * s, WHITE, alpha * 0.8);
 
-  // Sculpted 5 fingers with dark crease separation, gold volume, and bright sunlit ridges
-  for (const [bx, by, tx, ty, w] of fingers) {
-    p.beam(cx + bx * s, cy + by * s, cx + tx * s, cy + ty * s, w * 2 * s, C[3], alpha);
-    p.beam(cx + (bx - 0.8) * s, cy + (by - 0.5) * s, cx + (tx - 0.8) * s, cy + (ty - 0.5) * s, w * 1.25 * s, C[5], alpha);
-    p.line(cx + (bx - 1.2) * s, cy + by * s, cx + (tx - 1.0) * s, cy + ty * s, WHITE, alpha * 0.9);
-    // Finger joint creases
-    const mx = (bx + tx) * 0.52;
-    const my = (by + ty) * 0.52;
+  for (let i = 0; i < 5; i++) {
+    const f = FINGERS[i];
+    p.beam(cx + f[0] * s, cy + f[1] * s, cx + f[2] * s, cy + f[3] * s, f[4] * 2 * s, C[3], alpha);
+    p.beam(cx + (f[0] - 0.8) * s, cy + (f[1] - 0.5) * s, cx + (f[2] - 0.8) * s, cy + (f[3] - 0.5) * s, f[4] * 1.25 * s, C[5], alpha);
+    p.line(cx + (f[0] - 1.2) * s, cy + f[1] * s, cx + (f[2] - 1.0) * s, cy + f[3] * s, WHITE, alpha * 0.9);
+    const mx = (f[0] + f[2]) * 0.52;
+    const my = (f[1] + f[3]) * 0.52;
     p.line(cx + (mx - 1.8) * s, cy + my * s, cx + (mx + 1.6) * s, cy + my * s, C[2], alpha * 0.75);
   }
 
-  // Sculpted palm heel creases & sacred Dharma Wheel / Svastika-Lotus emblem in center of palm!
   p.arc(cx - 2 * s, cy + 7 * s, 10 * s, 1.4 * s, -2.5, -0.4, C[2], alpha * 0.85);
   p.ring(cx, cy + 5 * s, 6.2 * s, 1.5 * s, WHITE, alpha);
   p.ring(cx, cy + 5 * s, 3.0 * s, 1.2 * s, C[6], alpha);
@@ -131,25 +123,28 @@ function drawBuddhaPalm(p, cx, cy, sc, C, alpha) {
 export function create(o) {
   const C = fit(o.palette, 7);
   const R = new Rng(o.seed);
-  const tx = o.tx ?? TX;
-  const floor = () => 0;
+  const ob = resolveObliqueParams(o, TX, 0.24, 24, makeObliqueState());
+  const compact = ob.noActor;
+  const sc = compact ? 0.60 : 1.0;
+  const floor = () => ob.ty;
   const ps = new Particles({ rng: R, ground: floor, sparks: [WHITE, C[6], C[5], C[3]] });
   const bits = new Bits({ ground: floor });
   const lights = new Lights();
+  const shockPal = [WHITE, C[6], C[5], C[3]];
+  const shockPal2 = [C[6], C[4], C[2]];
 
-  // Floating golden lotus petals bursting outward on impact
-  const petals = [];
-  for (let i = 0; i < 18; i++) {
+  const petals = new Array(16);
+  for (let i = 0; i < petals.length; i++) {
     const a = R.range(-Math.PI, 0);
-    petals.push({
-      x: tx + R.range(-16, 16),
-      y: -6,
-      vx: Math.cos(a) * R.range(42, 130),
-      vy: Math.sin(a) * R.range(55, 135) - 20,
+    petals[i] = {
+      x: ob.tx + R.range(-12, 12) * sc,
+      y: ob.ty - 5,
+      vx: Math.cos(a) * R.range(36, 110) * sc,
+      vy: Math.sin(a) * R.range(48, 115) * sc - 16,
       phase: R.range(0, TAU),
-      life: R.range(0.75, 1.35),
+      life: R.range(0.7, 1.25),
       age: -1,
-    });
+    };
   }
 
   let t = 0;
@@ -157,94 +152,80 @@ export function create(o) {
 
   function drawLayer(p, far) {
     if (t >= D) return;
+    const keep = far ? KEEP_FAR : KEEP_NEAR;
 
-    // Sacred Golden Mandala Halo cleanly framed inside top viewport + descending rays
     if (far && t < 1.75) {
       const mFade = smooth(0, 0.24, t) * (1 - smooth(1.25, 1.75, t));
       if (mFade > 0.02) {
-        const mr = 32 * ease.outBack(clamp(t / 0.3));
-        const my = -96;
-        p.glow(tx, my, mr * 1.4, C[4], 0.42 * mFade);
-        p.ring(tx, my, mr, 2, C[6], mFade);
-        p.ring(tx, my, mr * 0.72, 1.5, WHITE, mFade * 0.85);
+        const mr = 30 * sc * ease.outBack(clamp(t / 0.3));
+        const my = ob.ty - 88 * sc;
+        p.glow(ob.tx, my, mr * 1.4, C[4], 0.42 * mFade);
+        p.ring(ob.tx, my, mr, 2, C[6], mFade);
+        p.ring(ob.tx, my, mr * 0.72, 1.4, WHITE, mFade * 0.85);
         for (let k = 0; k < 12; k++) {
           const a = t * 0.7 + (k * TAU) / 12;
-          p.line(tx + Math.cos(a) * mr * 0.72, my + Math.sin(a) * mr * 0.72, tx + Math.cos(a) * mr, my + Math.sin(a) * mr, C[5], mFade);
+          p.line(ob.tx + Math.cos(a) * mr * 0.72, my + Math.sin(a) * mr * 0.72, ob.tx + Math.cos(a) * mr, my + Math.sin(a) * mr, C[5], mFade);
         }
-        // Descending golden light rays parting clouds
         for (let k = -2; k <= 2; k++) {
-          const rx = tx + k * 12;
-          p.glowLine(rx, my, rx + k * 5, 0, 9, C[4], 0.22 * mFade);
-          p.line(rx, my + 4, rx + k * 4, -4, C[6], 0.32 * mFade);
+          const rx = ob.tx + k * 10 * sc;
+          p.glowLine(rx, my, rx + k * 4 * sc, ob.ty, 8 * sc, C[4], 0.22 * mFade);
         }
       }
     }
 
-    // Blooming Sacred Lotus & Glowing Palm Crater on the floor
     if (t >= SLAM) {
       const since = t - SLAM;
       const craterFade = 1 - smooth(1.2, D - SLAM - 0.05, since);
       if (craterFade > 0.02) {
-        const open = ease.outBack(clamp(since / 0.28));
-        drawLotus(p, tx, 2, 42, 0.24, open, since * 0.5, C, far, craterFade * 0.9);
+        drawLotus(p, ob.tx, ob.ty + 1, 40 * sc, ob.floorK, ease.outBack(clamp(since / 0.28)), since * 0.5, C, far, craterFade * 0.9);
       }
-      // Expanding shock rings on slam
       if (since < 0.65) {
         const u = since / 0.65;
-        const keep = far ? (g) => Math.sin(g) < 0 : (g) => Math.sin(g) >= 0;
-        band(p, tx, 0, 14 + ease.outExpo(u) * 66, 0.22, 5.2 * (1 - u), (1 - u), [WHITE, C[6], C[5], C[3]], keep, u < 0.25);
+        band(p, ob.tx, ob.ty, (12 + ease.outExpo(u) * 58) * sc, ob.floorK, 4.8 * sc * (1 - u), 1 - u, shockPal, keep, u < 0.25);
         if (u > 0.1) {
           const u2 = clamp((u - 0.1) / 0.82);
-          band(p, tx, 0, 10 + ease.outQuad(u2) * 46, 0.22, 3 * (1 - u2), (1 - u2) * 0.8, [C[6], C[4], C[2]], keep, false);
+          band(p, ob.tx, ob.ty, (8 + ease.outQuad(u2) * 40) * sc, ob.floorK, 2.8 * sc * (1 - u2), (1 - u2) * 0.8, shockPal2, keep, false);
         }
       }
     }
 
     if (far) return;
 
-    // ---- FRONT LAYER: Colossal Sculpted Golden Buddha Palm descending & pressing down! ----
     if (t >= 0.12 && t < 2.25) {
-      let py = -96;
-      let sc = 0.72;
+      let py = ob.ty - 88 * sc;
+      let psc = 0.68 * sc;
       let alpha = clamp((t - 0.12) / 0.22);
       if (t < 0.44) {
         const u = clamp((t - 0.12) / 0.32);
-        py = -96 + u * 6;
-        sc = 0.65 + ease.outBack(u) * 0.35;
+        py = ob.ty - 88 * sc + u * 6 * sc;
+        psc = (0.62 + ease.outBack(u) * 0.34) * sc;
       } else if (t < SLAM) {
         const u = ease.inQuad((t - 0.44) / (SLAM - 0.44));
-        py = -90 + u * 68;
-        sc = 1.0 + u * 0.12;
-        // Golden air-compression speed streaks above descending palm
-        for (let k = -2; k <= 2; k++) {
-          p.line(tx + k * 11, py - 34, tx + k * 11, py - 12, WHITE, 0.7);
-        }
+        py = ob.ty - 82 * sc + u * 62 * sc;
+        psc = (0.96 + u * 0.12) * sc;
+        for (let k = -2; k <= 2; k++) p.line(ob.tx + k * 10 * sc, py - 28 * sc, ob.tx + k * 10 * sc, py - 10 * sc, WHITE, 0.7);
       } else {
         const since = t - SLAM;
         const press = Math.min(1, since / 0.14);
-        py = -22 + press * 5;
-        sc = 1.12 - press * 0.06;
+        py = ob.ty - 20 * sc + press * 4 * sc;
+        psc = (1.08 - press * 0.06) * sc;
         alpha = 1 - smooth(1.0, 1.6, since);
       }
-      drawBuddhaPalm(p, tx, py, sc, C, alpha);
+      drawBuddhaPalm(p, ob.tx, py, psc, C, alpha);
     }
 
-    // Blinding golden impact flare
     if (t >= SLAM && t < SLAM + 0.25) {
       const u = (t - SLAM) / 0.25;
-      flare(p, tx, -12, 52 * (1 - u * 0.6), (1 - u), [WHITE, C[6], C[5], C[3]]);
+      flare(p, ob.tx, ob.ty - 10 * sc, 48 * sc * (1 - u * 0.6), 1 - u, shockPal);
     }
 
-    // Drifting golden lotus petals
-    for (const pt of petals) {
+    for (let i = 0; i < petals.length; i++) {
+      const pt = petals[i];
       if (pt.age < 0 || pt.age >= pt.life) continue;
-      const u = pt.age / pt.life;
-      const a = (1 - smooth(0.6, 1, u));
-      const flutter = Math.sin(pt.age * 9 + pt.phase) * 2;
+      const a = 1 - smooth(0.6, 1, pt.age / pt.life);
       p.px(pt.x, pt.y, WHITE);
-      p.dot(pt.x + 1, pt.y + (flutter > 0 ? 1 : 0), C[5], a);
-      p.dot(pt.x - 1, pt.y, C[4], a * 0.8);
-      p.glow(pt.x, pt.y, 4, C[5], 0.35 * a);
+      p.dot(pt.x + 1, pt.y + (Math.sin(pt.age * 9 + pt.phase) > 0 ? 1 : 0), C[5], a);
+      p.glow(pt.x, pt.y, 4, C[5], 0.32 * a);
     }
 
     bits.draw(p);
@@ -257,49 +238,36 @@ export function create(o) {
       t += dt;
       if (!slamDone && t >= SLAM) {
         slamDone = true;
-        lights.add(tx, -10, 86, WHITE, 1.25, 0.42);
-        for (const pt of petals) pt.age = 0;
-        for (let k = 0; k < 30; k++) {
+        lights.add(ob.tx, ob.ty - 8, 72 * sc, WHITE, 1.2, 0.4);
+        for (let i = 0; i < petals.length; i++) petals[i].age = 0;
+        for (let k = 0; k < (compact ? 16 : 30); k++) {
           const a = R.range(-Math.PI, 0);
-          const sp = R.range(60, 220);
-          ps.spawn(P.SPARK, tx + R.range(-16, 16), -4, Math.cos(a) * sp, Math.sin(a) * sp - 30, R.range(0.22, 0.55));
+          const sp = R.range(compact ? 28 : 50, compact ? 105 : 200) * sc;
+          ps.spawn(P.SPARK, ob.tx + R.range(-10, 10) * sc, ob.ty - 4, Math.cos(a) * sp, Math.sin(a) * sp - 18, R.range(0.18, compact ? 0.36 : 0.5));
         }
-        for (let k = 0; k < 14; k++) {
+        for (let k = 0; k < (compact ? 8 : 14); k++) {
           bits.add({
-            kind: B.CHUNK,
-            x: tx + R.range(-18, 18),
-            y: -2,
-            vx: R.range(-140, 140),
-            vy: R.range(-180, -60),
-            a: R.range(0, TAU),
-            va: R.range(-10, 10),
-            s: R.range(1.6, 3.0),
-            c: C[2],
-            life: R.range(0.55, 1.05),
-            bounce: 0.32,
+            kind: B.CHUNK, x: ob.tx + R.range(-14, 14) * sc, y: ob.ty - 2,
+            vx: R.range(-120, 120) * sc, vy: R.range(-160, -50) * sc,
+            a: R.range(0, TAU), va: R.range(-10, 10), s: R.range(1.4, 2.6), c: C[2],
+            life: R.range(0.5, 0.95), bounce: 0.32,
           });
         }
-        for (let k = 0; k < 12; k++) {
-          ps.spawn(P.DUST, tx + R.range(-20, 20), -2, R.range(-105, 105), R.range(-36, -8), R.range(0.4, 0.75), C[4], R.range(5, 9));
-        }
       }
-      for (const pt of petals) {
+      for (let i = 0; i < petals.length; i++) {
+        const pt = petals[i];
         if (pt.age < 0 || pt.age >= pt.life) continue;
         pt.age += dt;
         pt.vx *= 1 - 1.6 * dt;
         pt.vy += 85 * dt;
-        pt.x += (pt.vx + Math.sin(pt.age * 7 + pt.phase) * 18) * dt;
-        pt.y = Math.min(-1, pt.y + pt.vy * dt);
+        pt.x += (pt.vx + Math.sin(pt.age * 7 + pt.phase) * 16 * sc) * dt;
+        pt.y = Math.min(ob.ty - 1, pt.y + pt.vy * dt);
       }
       ps.update(dt);
       bits.update(dt);
       lights.update(dt);
     },
-    drawBack(p) {
-      drawLayer(p, true);
-    },
-    draw(p) {
-      drawLayer(p, false);
-    },
+    drawBack(p) { drawLayer(p, true); },
+    draw(p) { drawLayer(p, false); },
   };
 }

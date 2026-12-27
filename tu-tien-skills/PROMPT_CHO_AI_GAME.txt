@@ -1,15 +1,17 @@
-Mình bàn giao cho bạn gói Hệ Thống Kỹ Năng Game Tu Tiên v2 (`tu-tien-skills/`) đã thiết kế, dựng mẫu chạy thử và kiểm thử xong (46/46 QA pass).
+Mình bàn giao bản nâng cấp gói Hệ Thống Kỹ Năng Game Tu Tiên v2.1 — Đợt 1 (`tu-tien-skills/`) đã kiểm thử đạt 100% QA (bảo toàn 100% 118 kỹ năng v2 cũ + 8 phái cũ + 10 bảng màu cũ + 10 vũ khí).
 
-Hãy đọc theo đúng thứ tự sau trước khi lên kế hoạch tích hợp vào game của mình:
-1. Đọc `AI_HANDOFF.md` để nắm toàn bộ bản đồ file, JSON schema thực tế, công thức chiến đấu, hệ VFX và hướng dẫn tối ưu PC/Mobile.
-2. Đọc `docs/MASTER_SPEC.md` nếu cần bối cảnh thiết kế chi tiết từng tông môn, vũ khí, cảnh giới, bí pháp và cơ chế Phong Vân Truyền Kỳ (PVTK).
-3. Kiểm tra 7 file dữ liệu gốc trong `data/` (`realms.json`, `tiers.json`, `palettes.json`, `elements.json`, `sects.json`, `weapons.json`, `skills.json` — tổng 118 kỹ năng) và coi đây là Single Source of Truth (không hard-code danh sách kỹ năng).
-4. Tham khảo logic chuẩn trong `src/combat-sim.js` (công thức sát thương, Ngũ Hành tương sinh/khắc + 8 phản ứng combo, quy đổi tài nguyên chéo phái, Risk-Reward Tâm Ma/Suy Nhược, và 16 Kỹ Năng Chung PVTK: 8 Chủ Động, 4 Tự Động max 2, 4 Bị Động max 3 Lv 1–20 + chỉ số Xuất Thủ).
-5. Tham khảo VFX trong `src/fx-xianxia/` (10 hiệu ứng Tu Tiên pixel-art chế tác riêng, xem ảnh mẫu trong `previews/*.png`), `src/xianxia-fx.js`, và chiến lược tối ưu hiệu năng trong `src/perf-config.js` (3 mức cấu hình PC/Mobile, phân loại `32 live_procedural | 86 prebake_atlas`, ưu tiên pre-bake sprite sheet atlas + 1D Palette LUT cho Mobile để không giật lag).
+Hãy đọc theo đúng thứ tự sau trước khi ghép vào game `TTPvP-pixel`:
+1. Đọc `CHANGELOG.md` để nắm nhanh từng mục bổ sung/chỉnh sửa từ v2.0 -> v2.1 Đợt 1.
+2. Đọc `NOTICE.md` (xác nhận toàn bộ tài nguyên tự tạo hoặc MIT `pixelfx`, dùng thương mại an toàn).
+3. Đọc `AI_HANDOFF.md` để nắm schema mới `"field"` trên TOÀN BỘ 136 kỹ năng, giao thức góc nhìn chéo (`floorK = 0.5`, `aim`, `tx`, `ty`, `noActor`) cho 28 hiệu ứng `src/fx-xianxia/`, hướng dẫn gắn sprite Linh Thú 4 hướng (`sprites/companions/linh-thu.*`) và 136 biểu tượng `icons/<id>.png`.
+4. Kiểm tra 7 file JSON trong `data/` (Single Source of Truth): 13 bảng màu, 11 đại phái (+Nho Môn `nho_mon`, Ngự Thú Tông `ngu_thu_tong`, Khí Tông `khi_tong`), 10 vũ khí × 4 bậc, 136 kỹ năng đều có `"field"` (`label`, `shape`, `range`, `width`/`angle`/`radius`, `windup`, `hitTimes`, `statusDuration <= 1.2s` cho CC, `pvp: { dmgMult, cooldown }`).
+5. Xem `previews/oblique-8dir-check.png`, `previews/icons-sheet-dot1.png`, và `sprites/companions/linh-thu.png` để đối chiếu thẩm mỹ pixel & hướng chiếu trước khi tích hợp lên `chieu/bo-chieu.js`.
 
-Lưu ý bắt buộc khi triển khai:
-- Giữ chuẩn thẩm mỹ Tu Tiên phương Đông, KHÔNG dùng hiệu ứng Sci-Fi.
-- Tối ưu mượt cho cả PC (60 FPS) và điện thoại (30–45 FPS, Zero-GC, không nổ draw call, nút chạm >= 44px).
-- Sau này mình có thể bổ sung hoặc tinh chỉnh thêm kỹ năng/chỉ số trực tiếp trong `data/*.json`, nên hãy thiết kế kiến trúc game data-driven để dễ cập nhật.
+Ràng buộc bắt buộc của `TTPvP-pixel`:
+- Góc nhìn chéo `K = 0.5`, `1 ô = 52 px`, VFX phóng 2× trên map; truyền `{ floorK: 0.5, aim, tx, ty, noActor: true }` khi pre-bake hoặc gọi vẽ tách lớp `drawBack` (sau nhân vật) / `draw` (trước nhân vật).
+- Mỗi hiệu ứng nằm gọn trong `160 × 170` px, tối đa `2.5s`, không cấp phát mảng trong mỗi khung hình.
+- Khống chế tối đa `1.2s` (không nối chuỗi); PvP máu & sát thương cơ bản ngang nhau (dùng `field.pvp`).
+- 136 biểu tượng `icons/<id>.png` (`48 × 48` trong suốt, viền tối) giữ file PNG riêng, không nhúng base64 vào HTML.
+- Đợt 2 (Ngũ Độc Môn, Quỷ Tông, Hợp Hoan Tông) và Đợt 3 (Khôi Lỗi Môn, Sát Thủ Lâu) sẽ giao sau khi bạn ghép xong Đợt 1.
 
-Hãy kiểm tra gói bàn giao này, đối chiếu với kiến trúc hiện tại của dự án game, rồi đề xuất kế hoạch tích hợp từng bước cho mình duyệt trước khi code.
+Hãy kiểm tra toàn bộ thay đổi trong `tu-tien-skills/` và đề xuất kế hoạch tích hợp Đợt 1 vào `game/` và `chieu/` cho mình duyệt trước khi sửa code game.

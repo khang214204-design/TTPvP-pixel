@@ -44,15 +44,32 @@
       }
     },
     "perf": {
-      "strategy": "live_procedural",
-      "badge": "Live OK",
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.22,
-      "mobileEcoMs": 3.79,
-      "maxFrameMs": 7.69
+      "pcBenchmarkMs": 8.6,
+      "mobileEcoMs": 11.83,
+      "maxFrameMs": 76.67
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "guard_break",
+      "shape": "line",
+      "range": 2,
+      "width": 1.4,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.26,
+        0.42
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.08,
+        "cooldown": 0.6
+      }
+    }
   },
   {
     "id": "sect_kiem_kiem_anh_phan_quang",
@@ -103,11 +120,30 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.01,
-      "mobileEcoMs": 2.65,
-      "maxFrameMs": 9.68
+      "pcBenchmarkMs": 3.88,
+      "mobileEcoMs": 4.75,
+      "maxFrameMs": 19.58
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 2.97,
+      "angle": 105,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69,
+        0.91,
+        1.13
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.46,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "sect_kiem_ngu_kiem_don",
@@ -154,15 +190,30 @@
       }
     },
     "perf": {
-      "strategy": "live_procedural",
-      "badge": "Live OK",
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.88,
-      "mobileEcoMs": 3.25,
-      "maxFrameMs": 12.46
+      "pcBenchmarkMs": 5.94,
+      "mobileEcoMs": 5.82,
+      "maxFrameMs": 15.62
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_kiem_van_kiem_quy_tong",
@@ -213,11 +264,34 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.03,
-      "mobileEcoMs": 7.21,
-      "maxFrameMs": 11.32
+      "pcBenchmarkMs": 6.07,
+      "mobileEcoMs": 6.82,
+      "maxFrameMs": 13.28
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.44,
+      "radius": 3.08,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        0.99,
+        1.19,
+        1.38,
+        1.58,
+        1.77,
+        1.96,
+        2.16,
+        2.35
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.31,
+        "cooldown": 16
+      }
+    }
   },
   {
     "id": "sect_kiem_thanh_truc_kiem_hap",
@@ -282,11 +356,31 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.08,
-      "mobileEcoMs": 3.07,
-      "maxFrameMs": 10.88
+      "pcBenchmarkMs": 3.3,
+      "mobileEcoMs": 3.93,
+      "maxFrameMs": 10.51
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31,
+        1.53,
+        1.75
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.8,
+        "cooldown": 10
+      }
+    }
   },
   {
     "id": "sect_kiem_hien_te_kiem_tam",
@@ -351,11 +445,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.39,
-      "mobileEcoMs": 3.28,
-      "maxFrameMs": 8.73
+      "pcBenchmarkMs": 4.87,
+      "mobileEcoMs": 4.39,
+      "maxFrameMs": 11.76
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "guard_break",
+      "shape": "line",
+      "range": 2.37,
+      "width": 1.4,
+      "windup": 0.45,
+      "hitTimes": [
+        0.45,
+        0.73
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.61,
+        "cooldown": 14
+      }
+    }
   },
   {
     "id": "sect_phap_linh_dan_ngu_hanh",
@@ -406,11 +516,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.46,
-      "mobileEcoMs": 3.51,
-      "maxFrameMs": 15.25
+      "pcBenchmarkMs": 3.18,
+      "mobileEcoMs": 2.63,
+      "maxFrameMs": 8.62
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.33,
+      "width": 0.88,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.16,
+        "cooldown": 0.8
+      }
+    }
   },
   {
     "id": "sect_phap_ngu_hanh_bao_pha",
@@ -475,11 +600,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.42,
-      "mobileEcoMs": 5.82,
-      "maxFrameMs": 14.42
+      "pcBenchmarkMs": 6.59,
+      "mobileEcoMs": 7.33,
+      "maxFrameMs": 29.75
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 2.31,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.52,
+        "cooldown": 5
+      }
+    }
   },
   {
     "id": "sect_phap_loi_quang_thiem",
@@ -549,11 +691,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.38,
-      "mobileEcoMs": 2.99,
-      "maxFrameMs": 7.65
+      "pcBenchmarkMs": 4.5,
+      "mobileEcoMs": 4.62,
+      "maxFrameMs": 10.14
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.63,
+      "radius": 1.63,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 0.98,
+        "cooldown": 6
+      }
+    }
   },
   {
     "id": "sect_phap_than_kiem_ngu_loi",
@@ -624,11 +782,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 8.98,
-      "mobileEcoMs": 9.57,
-      "maxFrameMs": 39.26
+      "pcBenchmarkMs": 11.74,
+      "mobileEcoMs": 13.68,
+      "maxFrameMs": 46.73
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.72,
+      "radius": 3.27,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.38,
+        "cooldown": 17
+      }
+    }
   },
   {
     "id": "sect_phap_ngu_hanh_luan",
@@ -693,11 +870,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.94,
-      "mobileEcoMs": 3,
-      "maxFrameMs": 5.14
+      "pcBenchmarkMs": 4.72,
+      "mobileEcoMs": 4.89,
+      "maxFrameMs": 14.55
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.61,
+      "radius": 2.5,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 1,
+      "pvp": {
+        "dmgMult": 1.77,
+        "cooldown": 11
+      }
+    }
   },
   {
     "id": "sect_phap_dan_loi_nhap_the",
@@ -767,11 +962,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.62,
-      "mobileEcoMs": 1.99,
-      "maxFrameMs": 4.79
+      "pcBenchmarkMs": 3.42,
+      "mobileEcoMs": 3.26,
+      "maxFrameMs": 7.2
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.86,
+      "width": 1.2,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.49,
+        "cooldown": 13
+      }
+    }
   },
   {
     "id": "sect_the_ba_vuong_khai_son",
@@ -832,15 +1044,31 @@
       }
     },
     "perf": {
-      "strategy": "live_procedural",
-      "badge": "Live OK",
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.5,
-      "mobileEcoMs": 2.93,
-      "maxFrameMs": 9.1
+      "pcBenchmarkMs": 6.16,
+      "mobileEcoMs": 6.3,
+      "maxFrameMs": 18.97
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "guard_break",
+      "shape": "cone",
+      "range": 2,
+      "angle": 90,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.38
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.12,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "sect_the_chan_nhac_bang_son",
@@ -891,11 +1119,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.53,
-      "mobileEcoMs": 4.97,
-      "maxFrameMs": 23.03
+      "pcBenchmarkMs": 6.64,
+      "mobileEcoMs": 7.32,
+      "maxFrameMs": 29.2
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.93
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.58,
+        "cooldown": 5
+      }
+    }
   },
   {
     "id": "sect_the_long_tuong_bon_tap",
@@ -946,11 +1190,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.19,
-      "mobileEcoMs": 3.65,
-      "maxFrameMs": 9.13
+      "pcBenchmarkMs": 3.3,
+      "mobileEcoMs": 3.14,
+      "maxFrameMs": 10
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.31,
+      "radius": 2.31,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 6.5
+      }
+    }
   },
   {
     "id": "sect_the_phap_thien_tuong_dia",
@@ -1001,11 +1261,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 7.32,
-      "mobileEcoMs": 7.89,
-      "maxFrameMs": 13.28
+      "pcBenchmarkMs": 7.5,
+      "mobileEcoMs": 8.78,
+      "maxFrameMs": 22.18
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 3.37,
+      "radius": 3.37,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.42,
+        "cooldown": 18
+      }
+    }
   },
   {
     "id": "sect_the_huyen_trong_xich",
@@ -1056,11 +1334,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 7.06,
-      "mobileEcoMs": 7.18,
-      "maxFrameMs": 11.85
+      "pcBenchmarkMs": 7.22,
+      "mobileEcoMs": 8.31,
+      "maxFrameMs": 16.09
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 2.4,
+      "radius": 2.4,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.93
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.89,
+        "cooldown": 10.5
+      }
+    }
   },
   {
     "id": "sect_the_nhien_huyet_ba_the",
@@ -1123,11 +1417,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.92,
-      "mobileEcoMs": 4.54,
-      "maxFrameMs": 8.44
+      "pcBenchmarkMs": 3.83,
+      "mobileEcoMs": 4.67,
+      "maxFrameMs": 12.49
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 2.12,
+      "radius": 2.12,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.93
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.36,
+        "cooldown": 14
+      }
+    }
   },
   {
     "id": "sect_ma_huyet_sat_trao",
@@ -1190,11 +1500,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.22,
-      "mobileEcoMs": 3.82,
-      "maxFrameMs": 9.27
+      "pcBenchmarkMs": 5.64,
+      "mobileEcoMs": 7.55,
+      "maxFrameMs": 15.49
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 2.03,
+      "angle": 85,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.26,
+        0.42
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.1,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "sect_ma_van_quy_phe_tam",
@@ -1259,11 +1586,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.36,
-      "mobileEcoMs": 5.62,
-      "maxFrameMs": 12.31
+      "pcBenchmarkMs": 5.24,
+      "mobileEcoMs": 7.49,
+      "maxFrameMs": 19.25
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.72,
+      "width": 1.29,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69,
+        0.91
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.52,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_ma_huyet_anh_don",
@@ -1327,11 +1672,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.66,
-      "mobileEcoMs": 5.75,
-      "maxFrameMs": 24.49
+      "pcBenchmarkMs": 3.87,
+      "mobileEcoMs": 4.8,
+      "maxFrameMs": 10.13
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.83,
+      "radius": 1.83,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_ma_huyet_hai_tu_la",
@@ -1382,11 +1743,32 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.8,
-      "mobileEcoMs": 5.84,
-      "maxFrameMs": 14.05
+      "pcBenchmarkMs": 3.88,
+      "mobileEcoMs": 4.45,
+      "maxFrameMs": 7.9
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.86,
+      "radius": 3.37,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68,
+        1.9,
+        2.12
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.37,
+        "cooldown": 17.5
+      }
+    }
   },
   {
     "id": "sect_ma_van_hon_phien",
@@ -1451,11 +1833,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.27,
-      "mobileEcoMs": 3.74,
-      "maxFrameMs": 10.34
+      "pcBenchmarkMs": 4.88,
+      "mobileEcoMs": 5.18,
+      "maxFrameMs": 12.56
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31,
+        1.53
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.83,
+        "cooldown": 10.5
+      }
+    }
   },
   {
     "id": "sect_ma_thien_ma_giai_the",
@@ -1506,11 +1907,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.7,
-      "mobileEcoMs": 5.44,
-      "maxFrameMs": 10.63
+      "pcBenchmarkMs": 4.19,
+      "mobileEcoMs": 3.68,
+      "maxFrameMs": 6.88
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.61,
+      "radius": 2.5,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 16
+      }
+    }
   },
   {
     "id": "sect_doc_thanh_dang_tien",
@@ -1574,11 +1992,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.83,
-      "mobileEcoMs": 3.04,
-      "maxFrameMs": 8.9
+      "pcBenchmarkMs": 5.3,
+      "mobileEcoMs": 5.21,
+      "maxFrameMs": 15.99
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.33,
+      "width": 0.88,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.38
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.06,
+        "cooldown": 0.75
+      }
+    }
   },
   {
     "id": "sect_doc_bach_doc_bao_phat",
@@ -1643,11 +2077,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.6,
-      "mobileEcoMs": 6.16,
-      "maxFrameMs": 12.61
+      "pcBenchmarkMs": 6.45,
+      "mobileEcoMs": 7.48,
+      "maxFrameMs": 17.03
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.49,
+        "cooldown": 5
+      }
+    }
   },
   {
     "id": "sect_doc_hoa_diep_tan_huong",
@@ -1711,11 +2163,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.04,
-      "mobileEcoMs": 4.26,
-      "maxFrameMs": 10.41
+      "pcBenchmarkMs": 5.27,
+      "mobileEcoMs": 4.79,
+      "maxFrameMs": 7.97
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.92,
+      "radius": 1.92,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 0.94,
+        "cooldown": 6
+      }
+    }
   },
   {
     "id": "sect_doc_van_doc_phe_thien",
@@ -1786,11 +2254,33 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.26,
-      "mobileEcoMs": 4.14,
-      "maxFrameMs": 8.35
+      "pcBenchmarkMs": 4.85,
+      "mobileEcoMs": 5.05,
+      "maxFrameMs": 10.66
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.72,
+      "radius": 3.27,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68,
+        1.9,
+        2.12,
+        2.34
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.29,
+        "cooldown": 16.5
+      }
+    }
   },
   {
     "id": "sect_doc_than_nong_duoc_dinh",
@@ -1859,11 +2349,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.27,
-      "mobileEcoMs": 3.81,
-      "maxFrameMs": 8.67
+      "pcBenchmarkMs": 3.04,
+      "mobileEcoMs": 2.53,
+      "maxFrameMs": 6.99
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.4,
+      "radius": 2.4,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.33,
+        "cooldown": 11
+      }
+    }
   },
   {
     "id": "sect_doc_dan_doc_cong_tam",
@@ -1927,11 +2433,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.38,
-      "mobileEcoMs": 2.45,
-      "maxFrameMs": 8.08
+      "pcBenchmarkMs": 2.49,
+      "mobileEcoMs": 2.55,
+      "maxFrameMs": 6.44
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.92,
+        "cooldown": 13.5
+      }
+    }
   },
   {
     "id": "sect_tran_phong_linh_phu",
@@ -2003,11 +2527,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.42,
-      "mobileEcoMs": 1.73,
-      "maxFrameMs": 4.37
+      "pcBenchmarkMs": 2.5,
+      "mobileEcoMs": 2.95,
+      "maxFrameMs": 8.31
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "guard_break",
+      "shape": "cone",
+      "range": 2,
+      "angle": 90,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.38
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.09,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "sect_tran_bat_quai_toa_linh",
@@ -2058,11 +2598,29 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.47,
-      "mobileEcoMs": 2.27,
-      "maxFrameMs": 4.49
+      "pcBenchmarkMs": 3.39,
+      "mobileEcoMs": 3.15,
+      "maxFrameMs": 5.35
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 2.5,
+      "radius": 2.5,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.55,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_tran_di_hinh_hoan_vi",
@@ -2130,11 +2688,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.83,
-      "mobileEcoMs": 6.58,
-      "maxFrameMs": 15.97
+      "pcBenchmarkMs": 7.3,
+      "mobileEcoMs": 6.43,
+      "maxFrameMs": 17.04
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.73,
+      "radius": 1.73,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0.91,
+        "cooldown": 6
+      }
+    }
   },
   {
     "id": "sect_tran_chu_thien_tinh_dau",
@@ -2204,11 +2777,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.06,
-      "mobileEcoMs": 5.78,
-      "maxFrameMs": 14.65
+      "pcBenchmarkMs": 6.4,
+      "mobileEcoMs": 5.59,
+      "maxFrameMs": 10.51
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 3.56,
+      "radius": 3.56,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68,
+        1.9
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.49,
+        "cooldown": 19
+      }
+    }
   },
   {
     "id": "sect_tran_thien_co_tran_ban",
@@ -2259,11 +2852,28 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.88,
-      "mobileEcoMs": 2.38,
-      "maxFrameMs": 5.88
+      "pcBenchmarkMs": 3.24,
+      "mobileEcoMs": 2.29,
+      "maxFrameMs": 5.01
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.74,
+        "cooldown": 10.5
+      }
+    }
   },
   {
     "id": "sect_tran_ngu_phu_bao_pha",
@@ -2327,11 +2937,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.02,
-      "mobileEcoMs": 5.58,
-      "maxFrameMs": 17.8
+      "pcBenchmarkMs": 7.33,
+      "mobileEcoMs": 7.3,
+      "maxFrameMs": 16.3
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.03,
+      "radius": 2.79,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 14
+      }
+    }
   },
   {
     "id": "sect_phat_kim_cang_chuong",
@@ -2397,11 +3024,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.67,
-      "mobileEcoMs": 3.11,
-      "maxFrameMs": 5.99
+      "pcBenchmarkMs": 3.45,
+      "mobileEcoMs": 2.93,
+      "maxFrameMs": 10.65
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.14,
+      "width": 1.2,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.38
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.1,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "sect_phat_su_tu_hong",
@@ -2466,11 +3109,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.04,
-      "mobileEcoMs": 5.76,
-      "maxFrameMs": 12.87
+      "pcBenchmarkMs": 7.91,
+      "mobileEcoMs": 6.68,
+      "maxFrameMs": 16.27
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.4,
+      "radius": 2.4,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.43,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_phat_bach_lien_bo",
@@ -2533,11 +3192,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.39,
-      "mobileEcoMs": 3.88,
-      "maxFrameMs": 9.13
+      "pcBenchmarkMs": 4.52,
+      "mobileEcoMs": 4.82,
+      "maxFrameMs": 8.97
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.73,
+      "radius": 1.73,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0.88,
+        "cooldown": 6
+      }
+    }
   },
   {
     "id": "sect_phat_nhu_lai_than_chuong",
@@ -2588,11 +3262,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.83,
-      "mobileEcoMs": 4.01,
-      "maxFrameMs": 5.93
+      "pcBenchmarkMs": 3.49,
+      "mobileEcoMs": 3.75,
+      "maxFrameMs": 7.73
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.86,
+      "radius": 3.37,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.39,
+        "cooldown": 17
+      }
+    }
   },
   {
     "id": "sect_phat_tu_kim_bat",
@@ -2643,11 +3336,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.78,
-      "mobileEcoMs": 4.85,
-      "maxFrameMs": 11.14
+      "pcBenchmarkMs": 4.86,
+      "mobileEcoMs": 4.55,
+      "maxFrameMs": 9.8
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 2.21,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.71,
+        "cooldown": 10.5
+      }
+    }
   },
   {
     "id": "sect_phat_xa_loi_niet_ban",
@@ -2710,11 +3420,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.53,
-      "mobileEcoMs": 4.56,
-      "maxFrameMs": 7.76
+      "pcBenchmarkMs": 4.43,
+      "mobileEcoMs": 5.24,
+      "maxFrameMs": 7.43
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.88,
+      "radius": 2.88,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.4,
+        0.62
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.98,
+        "cooldown": 24
+      }
+    }
   },
   {
     "id": "sect_am_phuong_cau_hoang",
@@ -2761,15 +3488,31 @@
       }
     },
     "perf": {
-      "strategy": "live_procedural",
-      "badge": "Live OK",
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.33,
-      "mobileEcoMs": 3,
-      "maxFrameMs": 6.89
+      "pcBenchmarkMs": 3.51,
+      "mobileEcoMs": 5.87,
+      "maxFrameMs": 12.01
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 1.54,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.38
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.07,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "sect_am_thap_dien_mai_phuc",
@@ -2834,11 +3577,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 8.08,
-      "mobileEcoMs": 7.14,
-      "maxFrameMs": 18.49
+      "pcBenchmarkMs": 8.69,
+      "mobileEcoMs": 8.64,
+      "maxFrameMs": 24.55
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.46,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_am_lang_ba_huyen_bo",
@@ -2901,11 +3662,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.57,
-      "mobileEcoMs": 5.75,
-      "maxFrameMs": 29.41
+      "pcBenchmarkMs": 7.9,
+      "mobileEcoMs": 9.86,
+      "maxFrameMs": 32.94
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.92,
+      "radius": 1.92,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0.94,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "sect_am_tu_hai_trieu_am",
@@ -2956,11 +3733,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.41,
-      "mobileEcoMs": 3.29,
-      "maxFrameMs": 6.59
+      "pcBenchmarkMs": 3.86,
+      "mobileEcoMs": 4.31,
+      "maxFrameMs": 8.39
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 3.27,
+      "radius": 3.27,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68,
+        1.9
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.32,
+        "cooldown": 16.5
+      }
+    }
   },
   {
     "id": "sect_am_phuc_hi_co_cam",
@@ -3024,11 +3821,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 8.56,
-      "mobileEcoMs": 9.07,
-      "maxFrameMs": 24.25
+      "pcBenchmarkMs": 9.55,
+      "mobileEcoMs": 11.93,
+      "maxFrameMs": 24.24
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.75,
+      "radius": 2.6,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.77,
+        "cooldown": 10
+      }
+    }
   },
   {
     "id": "sect_am_doan_huyen_tuyet_khuc",
@@ -3099,11 +3914,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.23,
-      "mobileEcoMs": 3.44,
-      "maxFrameMs": 12.53
+      "pcBenchmarkMs": 5.09,
+      "mobileEcoMs": 4.81,
+      "maxFrameMs": 10.89
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 3.14,
+      "width": 1.2,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.95,
+        "cooldown": 13
+      }
+    }
   },
   {
     "id": "wpn_sword_b1_thanh_phong_tam_thuc",
@@ -3153,11 +3985,26 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.11,
-      "mobileEcoMs": 2.36,
-      "maxFrameMs": 5.73
+      "pcBenchmarkMs": 3.17,
+      "mobileEcoMs": 3.09,
+      "maxFrameMs": 7.39
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 1.81,
+      "angle": 85,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 0.92,
+        "cooldown": 0.5
+      }
+    }
   },
   {
     "id": "wpn_sword_b2_ngu_kiem_phi_thu",
@@ -3207,11 +4054,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.62,
-      "mobileEcoMs": 2.39,
-      "maxFrameMs": 4.51
+      "pcBenchmarkMs": 2.56,
+      "mobileEcoMs": 2.51,
+      "maxFrameMs": 4.71
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 2.38,
+      "angle": 105,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.53
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.21,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "wpn_sword_b3_kiem_khi_hoa_long",
@@ -3263,10 +4126,28 @@
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
       "pcBenchmarkMs": 4.91,
-      "mobileEcoMs": 4.83,
-      "maxFrameMs": 9.06
+      "mobileEcoMs": 5.42,
+      "maxFrameMs": 10.46
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.4,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.92,
+        "cooldown": 8
+      }
+    }
   },
   {
     "id": "wpn_sword_b4_van_kiem_quy_tong",
@@ -3317,11 +4198,34 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.1,
-      "mobileEcoMs": 5.98,
-      "maxFrameMs": 12.97
+      "pcBenchmarkMs": 4.92,
+      "mobileEcoMs": 5.53,
+      "maxFrameMs": 11.3
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.58,
+      "radius": 3.17,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        0.99,
+        1.19,
+        1.38,
+        1.58,
+        1.77,
+        1.96,
+        2.16,
+        2.35
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.36,
+        "cooldown": 16
+      }
+    }
   },
   {
     "id": "wpn_blade_b1_pha_phong_tram",
@@ -3367,15 +4271,30 @@
       }
     },
     "perf": {
-      "strategy": "live_procedural",
-      "badge": "Live OK",
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.94,
-      "mobileEcoMs": 3.86,
-      "maxFrameMs": 10.75
+      "pcBenchmarkMs": 5.56,
+      "mobileEcoMs": 5.77,
+      "maxFrameMs": 13.62
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 2.06,
+      "angle": 85,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1,
+        "cooldown": 0.75
+      }
+    }
   },
   {
     "id": "wpn_blade_b2_huyet_nguyet_lien_tram",
@@ -3425,11 +4344,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.52,
-      "mobileEcoMs": 4.2,
-      "maxFrameMs": 7.92
+      "pcBenchmarkMs": 5.04,
+      "mobileEcoMs": 4.75,
+      "maxFrameMs": 7.02
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 2.63,
+      "angle": 105,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.53
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.3,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "wpn_blade_b3_liet_dia_ba_dao",
@@ -3499,11 +4434,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.04,
-      "mobileEcoMs": 5.14,
-      "maxFrameMs": 10.44
+      "pcBenchmarkMs": 4.85,
+      "mobileEcoMs": 4.48,
+      "maxFrameMs": 10.35
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.61,
+      "radius": 2.5,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 8.5
+      }
+    }
   },
   {
     "id": "wpn_blade_b4_khai_thien_tich_dia",
@@ -3566,11 +4518,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 7.34,
-      "mobileEcoMs": 8.01,
-      "maxFrameMs": 16.33
+      "pcBenchmarkMs": 5,
+      "mobileEcoMs": 4.73,
+      "maxFrameMs": 7.98
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 5,
+      "radius": 3.46,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.49,
+        "cooldown": 18
+      }
+    }
   },
   {
     "id": "wpn_spear_b1_hoi_ma_thuong",
@@ -3620,11 +4589,26 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.14,
-      "mobileEcoMs": 1.65,
-      "maxFrameMs": 4.18
+      "pcBenchmarkMs": 2.25,
+      "mobileEcoMs": 1.88,
+      "maxFrameMs": 3.89
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "guard_break",
+      "shape": "line",
+      "range": 2.11,
+      "width": 1.4,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 0.96,
+        "cooldown": 0.6
+      }
+    }
   },
   {
     "id": "wpn_spear_b2_toan_phong_tao_diep",
@@ -3674,11 +4658,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.58,
-      "mobileEcoMs": 3.62,
-      "maxFrameMs": 11.76
+      "pcBenchmarkMs": 6.2,
+      "mobileEcoMs": 4.68,
+      "maxFrameMs": 15.36
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "guard_break",
+      "shape": "cone",
+      "range": 2.53,
+      "angle": 90,
+      "windup": 0.45,
+      "hitTimes": [
+        0.45,
+        0.73
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.24,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "wpn_spear_b3_du_long_xuat_hai",
@@ -3729,11 +4729,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.31,
-      "mobileEcoMs": 4.07,
-      "maxFrameMs": 6.43
+      "pcBenchmarkMs": 4.29,
+      "mobileEcoMs": 4.1,
+      "maxFrameMs": 6.92
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 8
+      }
+    }
   },
   {
     "id": "wpn_spear_b4_ba_vuong_pha_quan",
@@ -3798,11 +4815,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.87,
-      "mobileEcoMs": 9.73,
-      "maxFrameMs": 19.61
+      "pcBenchmarkMs": 5.9,
+      "mobileEcoMs": 6.22,
+      "maxFrameMs": 16.62
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.44,
+      "radius": 3.08,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.33,
+        "cooldown": 16
+      }
+    }
   },
   {
     "id": "wpn_fist_b1_thong_boi_quyen",
@@ -3852,11 +4887,28 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.94,
-      "mobileEcoMs": 2.8,
-      "maxFrameMs": 8.18
+      "pcBenchmarkMs": 3.16,
+      "mobileEcoMs": 3.4,
+      "maxFrameMs": 9.21
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2,
+      "width": 1.2,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.26,
+        0.42
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 0.88,
+        "cooldown": 0.55
+      }
+    }
   },
   {
     "id": "wpn_fist_b2_bat_cuc_bang_son",
@@ -3921,11 +4973,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.6,
-      "mobileEcoMs": 6.39,
-      "maxFrameMs": 12.31
+      "pcBenchmarkMs": 5.87,
+      "mobileEcoMs": 6.73,
+      "maxFrameMs": 12.36
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.71,
+      "width": 1.2,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.53
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.21,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "wpn_fist_b3_thien_canh_chan_dia",
@@ -3975,11 +5043,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 1.95,
-      "mobileEcoMs": 4.14,
-      "maxFrameMs": 7.66
+      "pcBenchmarkMs": 2.39,
+      "mobileEcoMs": 2.22,
+      "maxFrameMs": 6.11
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.75,
+      "radius": 2.6,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.98,
+        "cooldown": 8.5
+      }
+    }
   },
   {
     "id": "wpn_fist_b4_dai_hoang_tu_thien",
@@ -4030,11 +5115,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.97,
-      "mobileEcoMs": 5.16,
-      "maxFrameMs": 7.67
+      "pcBenchmarkMs": 3.87,
+      "mobileEcoMs": 4.41,
+      "maxFrameMs": 9.69
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.86,
+      "radius": 3.37,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.4,
+        "cooldown": 16.5
+      }
+    }
   },
   {
     "id": "wpn_claw_b1_linh_te_nhat_chi",
@@ -4084,11 +5187,28 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.95,
-      "mobileEcoMs": 3.2,
-      "maxFrameMs": 5.21
+      "pcBenchmarkMs": 3.63,
+      "mobileEcoMs": 3.85,
+      "maxFrameMs": 5.75
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 1.94,
+      "angle": 85,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.26,
+        0.42
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.04,
+        "cooldown": 0.6
+      }
+    }
   },
   {
     "id": "wpn_claw_b2_toai_hon_lien_trao",
@@ -4151,11 +5271,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.24,
-      "mobileEcoMs": 3.45,
-      "maxFrameMs": 8.06
+      "pcBenchmarkMs": 5.77,
+      "mobileEcoMs": 5.89,
+      "maxFrameMs": 9.01
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 2.31,
+      "angle": 105,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.3,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "wpn_claw_b3_doat_menh_tan_anh",
@@ -4225,11 +5362,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.96,
-      "mobileEcoMs": 4.3,
-      "maxFrameMs": 12.42
+      "pcBenchmarkMs": 4.83,
+      "mobileEcoMs": 4.15,
+      "maxFrameMs": 10.63
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.63,
+      "radius": 1.63,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.4,
+        0.62
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 8
+      }
+    }
   },
   {
     "id": "wpn_claw_b4_nhat_chi_pha_thuong_khung",
@@ -4294,11 +5448,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.89,
-      "mobileEcoMs": 5.95,
-      "maxFrameMs": 10.55
+      "pcBenchmarkMs": 5.75,
+      "mobileEcoMs": 6.44,
+      "maxFrameMs": 13.74
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 6.17,
+      "width": 1.76,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.38,
+        "cooldown": 16
+      }
+    }
   },
   {
     "id": "wpn_bow_b1_xuyen_van_tien",
@@ -4348,11 +5520,26 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 1.62,
-      "mobileEcoMs": 1.58,
-      "maxFrameMs": 5.1
+      "pcBenchmarkMs": 2.3,
+      "mobileEcoMs": 1.75,
+      "maxFrameMs": 5.81
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.17,
+      "width": 0.8,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 0.92,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "wpn_bow_b2_lien_chau_tam_tien",
@@ -4402,11 +5589,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.35,
-      "mobileEcoMs": 2.55,
-      "maxFrameMs": 5.81
+      "pcBenchmarkMs": 3.1,
+      "mobileEcoMs": 3.12,
+      "maxFrameMs": 7.99
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.5,
+      "width": 1.06,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.24,
+        "cooldown": 4.5
+      }
+    }
   },
   {
     "id": "wpn_bow_b3_luu_tinh_vu",
@@ -4471,11 +5675,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.57,
-      "mobileEcoMs": 3.7,
-      "maxFrameMs": 8.5
+      "pcBenchmarkMs": 3.61,
+      "mobileEcoMs": 3.47,
+      "maxFrameMs": 9.97
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 6.11,
+      "width": 1.71,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69,
+        0.91,
+        1.13,
+        1.35
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.98,
+        "cooldown": 9
+      }
+    }
   },
   {
     "id": "wpn_bow_b4_hau_nghe_xa_nhat",
@@ -4545,11 +5769,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.75,
-      "mobileEcoMs": 8.74,
-      "maxFrameMs": 22.83
+      "pcBenchmarkMs": 5.88,
+      "mobileEcoMs": 6.95,
+      "maxFrameMs": 14.13
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 6.39,
+      "width": 2,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.42,
+        "cooldown": 16.5
+      }
+    }
   },
   {
     "id": "wpn_staff_b1_ngu_hanh_linh_cau",
@@ -4615,11 +5857,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3,
-      "mobileEcoMs": 5.34,
-      "maxFrameMs": 9.32
+      "pcBenchmarkMs": 4.32,
+      "mobileEcoMs": 4.54,
+      "maxFrameMs": 11.9
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.3,
+      "width": 0.85,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.08,
+        "cooldown": 0.8
+      }
+    }
   },
   {
     "id": "wpn_staff_b2_tu_tuong_toan_qua",
@@ -4669,11 +5926,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.22,
-      "mobileEcoMs": 4.19,
-      "maxFrameMs": 6.91
+      "pcBenchmarkMs": 5.04,
+      "mobileEcoMs": 4.76,
+      "maxFrameMs": 7.96
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.33,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "wpn_staff_b3_ho_phong_hoan_vu",
@@ -4738,11 +6013,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 10.45,
-      "mobileEcoMs": 10.95,
-      "maxFrameMs": 21.88
+      "pcBenchmarkMs": 11.1,
+      "mobileEcoMs": 12.48,
+      "maxFrameMs": 18.35
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.17,
+      "radius": 2.88,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31,
+        1.53,
+        1.75
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 9.5
+      }
+    }
   },
   {
     "id": "wpn_staff_b4_thien_dia_dong_luc",
@@ -4813,11 +6108,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 9.42,
-      "mobileEcoMs": 10.23,
-      "maxFrameMs": 13.32
+      "pcBenchmarkMs": 10.59,
+      "mobileEcoMs": 9.5,
+      "maxFrameMs": 13.09
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 5.28,
+      "radius": 3.65,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68,
+        1.9
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.51,
+        "cooldown": 19
+      }
+    }
   },
   {
     "id": "wpn_inst_b1_thanh_phong_phien_nhan",
@@ -4881,11 +6196,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.38,
-      "mobileEcoMs": 3.75,
-      "maxFrameMs": 6.01
+      "pcBenchmarkMs": 5.59,
+      "mobileEcoMs": 4.18,
+      "maxFrameMs": 7.5
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.37,
+      "width": 0.92,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.38
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "wpn_inst_b2_pha_tran_khuc",
@@ -4949,11 +6280,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.46,
-      "mobileEcoMs": 4.15,
-      "maxFrameMs": 10.19
+      "pcBenchmarkMs": 7.15,
+      "mobileEcoMs": 5.75,
+      "maxFrameMs": 17.59
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.24,
+        "cooldown": 5
+      }
+    }
   },
   {
     "id": "wpn_inst_b3_huyen_hai_trieu_sinh",
@@ -5016,11 +6364,29 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.37,
+      "pcBenchmarkMs": 5.1,
       "mobileEcoMs": 4.22,
-      "maxFrameMs": 5.95
+      "maxFrameMs": 8.75
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.03,
+      "radius": 2.79,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.92,
+        "cooldown": 9
+      }
+    }
   },
   {
     "id": "wpn_inst_b4_quang_lang_tuyet_huong",
@@ -5084,11 +6450,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.99,
-      "mobileEcoMs": 3.55,
-      "maxFrameMs": 6.02
+      "pcBenchmarkMs": 3.16,
+      "mobileEcoMs": 3.78,
+      "maxFrameMs": 9.64
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 5,
+      "radius": 3.46,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.34,
+        "cooldown": 16
+      }
+    }
   },
   {
     "id": "wpn_tali_b1_hoa_loi_phu_tien",
@@ -5154,11 +6539,26 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 1.85,
-      "mobileEcoMs": 1.83,
-      "maxFrameMs": 4.02
+      "pcBenchmarkMs": 2.07,
+      "mobileEcoMs": 2.6,
+      "maxFrameMs": 5.81
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 5.28,
+      "width": 0.82,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.04,
+        "cooldown": 0.7
+      }
+    }
   },
   {
     "id": "wpn_tali_b2_kim_quang_ho_tran",
@@ -5208,11 +6608,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.6,
-      "mobileEcoMs": 2.8,
-      "maxFrameMs": 4.25
+      "pcBenchmarkMs": 2.54,
+      "mobileEcoMs": 3.02,
+      "maxFrameMs": 5.09
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.02,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.93
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "wpn_tali_b3_cuu_cung_khon_long",
@@ -5275,11 +6691,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.32,
-      "mobileEcoMs": 3.11,
-      "maxFrameMs": 5.32
+      "pcBenchmarkMs": 3.17,
+      "mobileEcoMs": 2.28,
+      "maxFrameMs": 9.8
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.89,
+      "radius": 2.69,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09,
+        1.31,
+        1.53
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 9.5
+      }
+    }
   },
   {
     "id": "wpn_tali_b4_chu_thien_phong_than",
@@ -5343,11 +6778,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.69,
-      "mobileEcoMs": 5.35,
-      "maxFrameMs": 8.34
+      "pcBenchmarkMs": 3.66,
+      "mobileEcoMs": 3.68,
+      "maxFrameMs": 5.81
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 5.14,
+      "radius": 3.56,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68,
+        1.9
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.47,
+        "cooldown": 18.5
+      }
+    }
   },
   {
     "id": "wpn_ves_b1_tran_hon_chung_minh",
@@ -5397,11 +6852,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.49,
-      "mobileEcoMs": 5.51,
-      "maxFrameMs": 8.11
+      "pcBenchmarkMs": 4.12,
+      "mobileEcoMs": 3.94,
+      "maxFrameMs": 5.87
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 1.63,
+      "radius": 1.63,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1,
+        "cooldown": 0.8
+      }
+    }
   },
   {
     "id": "wpn_ves_b2_luyen_yeu_dinh_hap",
@@ -5466,11 +6936,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.98,
-      "mobileEcoMs": 4.75,
-      "maxFrameMs": 8.19
+      "pcBenchmarkMs": 6.75,
+      "mobileEcoMs": 6.54,
+      "maxFrameMs": 11.17
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.21,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.3,
+        "cooldown": 5.5
+      }
+    }
   },
   {
     "id": "wpn_ves_b3_van_hon_phien_trieu",
@@ -5533,11 +7020,31 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.8,
-      "mobileEcoMs": 5.27,
-      "maxFrameMs": 8.05
+      "pcBenchmarkMs": 4.18,
+      "mobileEcoMs": 3.79,
+      "maxFrameMs": 6.44
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 6.11,
+      "width": 1.71,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69,
+        0.91,
+        1.13,
+        1.35
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 10
+      }
+    }
   },
   {
     "id": "wpn_ves_b4_hon_don_chung_tran_thien",
@@ -5588,11 +7095,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.2,
-      "mobileEcoMs": 5.34,
-      "maxFrameMs": 8.22
+      "pcBenchmarkMs": 4.69,
+      "mobileEcoMs": 3.82,
+      "maxFrameMs": 7.88
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 3.85,
+      "radius": 3.8,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.58,
+        "cooldown": 20
+      }
+    }
   },
   {
     "id": "bi_huyet_anh_don",
@@ -5655,11 +7181,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.18,
-      "mobileEcoMs": 1.97,
-      "maxFrameMs": 7.8
+      "pcBenchmarkMs": 2.72,
+      "mobileEcoMs": 2.01,
+      "maxFrameMs": 7.51
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.73,
+      "radius": 1.73,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 0.91,
+        "cooldown": 9
+      }
+    }
   },
   {
     "id": "bi_suc_dia_thanh_thon",
@@ -5727,11 +7268,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.18,
-      "mobileEcoMs": 2.41,
-      "maxFrameMs": 4.45
+      "pcBenchmarkMs": 3.03,
+      "mobileEcoMs": 2.19,
+      "maxFrameMs": 6.99
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.92,
+      "radius": 1.92,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 15
+      }
+    }
   },
   {
     "id": "bi_phong_loi_si_don",
@@ -5796,11 +7353,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.52,
-      "mobileEcoMs": 4.19,
-      "maxFrameMs": 10.23
+      "pcBenchmarkMs": 5.2,
+      "mobileEcoMs": 4.17,
+      "maxFrameMs": 9.08
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.12,
+      "radius": 2.12,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.4,
+        0.62
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 11
+      }
+    }
   },
   {
     "id": "bi_dai_dien_than_thuc",
@@ -5871,11 +7445,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.5,
-      "mobileEcoMs": 4.43,
-      "maxFrameMs": 15.75
+      "pcBenchmarkMs": 5.9,
+      "mobileEcoMs": 4.79,
+      "maxFrameMs": 13.74
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.57,
+      "width": 1.2,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25
+      ],
+      "statusDuration": 0.9,
+      "pvp": {
+        "dmgMult": 1.8,
+        "cooldown": 10
+      }
+    }
   },
   {
     "id": "bi_suu_hon_cam_hon",
@@ -5940,11 +7529,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.41,
-      "mobileEcoMs": 2.75,
-      "maxFrameMs": 5.48
+      "pcBenchmarkMs": 2.71,
+      "mobileEcoMs": 3.01,
+      "maxFrameMs": 8.52
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 3,
+      "width": 1.2,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.71,
+        "cooldown": 12
+      }
+    }
   },
   {
     "id": "bi_giai_tu_bi",
@@ -6016,11 +7622,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.65,
-      "mobileEcoMs": 3.88,
-      "maxFrameMs": 5.42
+      "pcBenchmarkMs": 3.78,
+      "mobileEcoMs": 5.07,
+      "maxFrameMs": 9.01
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 14
+      }
+    }
   },
   {
     "id": "bi_gia_tu_bi",
@@ -6088,11 +7709,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.07,
-      "mobileEcoMs": 3.31,
-      "maxFrameMs": 7.69
+      "pcBenchmarkMs": 4.12,
+      "mobileEcoMs": 3.67,
+      "maxFrameMs": 14.93
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.31,
+      "radius": 2.31,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0.99,
+        "cooldown": 24
+      }
+    }
   },
   {
     "id": "bi_nhien_huyet_bi_phap",
@@ -6155,11 +7791,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.95,
-      "mobileEcoMs": 5.09,
-      "maxFrameMs": 7.61
+      "pcBenchmarkMs": 3.29,
+      "mobileEcoMs": 4.13,
+      "maxFrameMs": 8.87
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 2.12,
+      "radius": 2.12,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.93
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.52,
+        "cooldown": 15
+      }
+    }
   },
   {
     "id": "bi_bao_dan_dong_quy",
@@ -6225,11 +7877,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.07,
-      "mobileEcoMs": 11.41,
-      "maxFrameMs": 33.52
+      "pcBenchmarkMs": 6.28,
+      "mobileEcoMs": 9.11,
+      "maxFrameMs": 18.26
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 5.83,
+      "radius": 3.8,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.6,
+        "cooldown": 28
+      }
+    }
   },
   {
     "id": "bi_nguyen_anh_xuat_khieu",
@@ -6292,11 +7961,27 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.21,
-      "mobileEcoMs": 2.93,
-      "maxFrameMs": 7.68
+      "pcBenchmarkMs": 2.3,
+      "mobileEcoMs": 1.95,
+      "maxFrameMs": 4.01
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.31,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.93
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.92,
+        "cooldown": 22
+      }
+    }
   },
   {
     "id": "bi_phan_thanh_chan_ma",
@@ -6347,11 +8032,30 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.71,
-      "mobileEcoMs": 7.08,
-      "maxFrameMs": 11.21
+      "pcBenchmarkMs": 3.82,
+      "mobileEcoMs": 3.42,
+      "maxFrameMs": 6.93
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.86,
+      "radius": 3.37,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.02,
+        1.24,
+        1.46,
+        1.68
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.47,
+        "cooldown": 20
+      }
+    }
   },
   {
     "id": "bi_truong_sinh_nghich_menh",
@@ -6420,11 +8124,28 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 8.02,
-      "mobileEcoMs": 12.82,
-      "maxFrameMs": 22.33
+      "pcBenchmarkMs": 8.14,
+      "mobileEcoMs": 8.29,
+      "maxFrameMs": 14.53
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 3.27,
+      "radius": 3.27,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65,
+        0.87,
+        1.09
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 2,
+        "cooldown": 24
+      }
+    }
   },
   {
     "id": "canh_dot_pha_linh_quang",
@@ -6497,11 +8218,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 8.53,
-      "mobileEcoMs": 8.95,
-      "maxFrameMs": 15.39
+      "pcBenchmarkMs": 9.08,
+      "mobileEcoMs": 8.49,
+      "maxFrameMs": 13.53
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.69,
+      "radius": 2.69,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.12,
+        "cooldown": 8
+      }
+    }
   },
   {
     "id": "canh_cuu_trong_thien_kiep",
@@ -6583,11 +8319,34 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 9.27,
-      "mobileEcoMs": 11.95,
-      "maxFrameMs": 28.76
+      "pcBenchmarkMs": 9.3,
+      "mobileEcoMs": 9.74,
+      "maxFrameMs": 13.62
     },
-    "activationType": "active"
+    "activationType": "active",
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 6,
+      "radius": 3.8,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        0.99,
+        1.19,
+        1.38,
+        1.58,
+        1.77,
+        1.96,
+        2.16,
+        2.35
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.6,
+        "cooldown": 22
+      }
+    }
   },
   {
     "id": "chung_tu_khi_quyet",
@@ -6640,9 +8399,24 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.02,
-      "mobileEcoMs": 3.56,
-      "maxFrameMs": 9.38
+      "pcBenchmarkMs": 2.92,
+      "mobileEcoMs": 2.14,
+      "maxFrameMs": 5.15
+    },
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.73,
+      "radius": 1.73,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 9
+      }
     }
   },
   {
@@ -6695,9 +8469,24 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.33,
-      "mobileEcoMs": 6.05,
-      "maxFrameMs": 10.11
+      "pcBenchmarkMs": 4.75,
+      "mobileEcoMs": 3.94,
+      "maxFrameMs": 6.82
+    },
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 1.83,
+      "radius": 1.83,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0.8,
+        "cooldown": 10
+      }
     }
   },
   {
@@ -6762,9 +8551,23 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.46,
-      "mobileEcoMs": 3.55,
-      "maxFrameMs": 6
+      "pcBenchmarkMs": 3.26,
+      "mobileEcoMs": 2.36,
+      "maxFrameMs": 7.34
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 10.5
+      }
     }
   },
   {
@@ -6818,9 +8621,24 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.18,
-      "mobileEcoMs": 3.34,
-      "maxFrameMs": 7.09
+      "pcBenchmarkMs": 3.35,
+      "mobileEcoMs": 2.81,
+      "maxFrameMs": 6.42
+    },
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 3.5,
+      "radius": 2.12,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0.8,
+        "cooldown": 12
+      }
     }
   },
   {
@@ -6874,9 +8692,25 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.98,
-      "mobileEcoMs": 4.17,
-      "maxFrameMs": 7.26
+      "pcBenchmarkMs": 4.4,
+      "mobileEcoMs": 4.21,
+      "maxFrameMs": 6.48
+    },
+    "field": {
+      "label": "guard_break",
+      "shape": "line",
+      "range": 2,
+      "width": 1.4,
+      "windup": 0.45,
+      "hitTimes": [
+        0.45,
+        0.73
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.21,
+        "cooldown": 7
+      }
     }
   },
   {
@@ -6930,9 +8764,25 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.82,
-      "mobileEcoMs": 3.04,
-      "maxFrameMs": 7.96
+      "pcBenchmarkMs": 3.59,
+      "mobileEcoMs": 3.36,
+      "maxFrameMs": 6.13
+    },
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 1.63,
+      "radius": 1.63,
+      "windup": 0.18,
+      "hitTimes": [
+        0.18,
+        0.46
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 1.01,
+        "cooldown": 7.5
+      }
     }
   },
   {
@@ -6985,9 +8835,27 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.61,
-      "mobileEcoMs": 2.58,
-      "maxFrameMs": 6.03
+      "pcBenchmarkMs": 2.6,
+      "mobileEcoMs": 1.95,
+      "maxFrameMs": 4.02
+    },
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.71,
+      "width": 1.2,
+      "windup": 0.1,
+      "hitTimes": [
+        0.1,
+        0.26,
+        0.42,
+        0.58
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 1.2,
+        "cooldown": 2.5
+      }
     }
   },
   {
@@ -7054,9 +8922,26 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.74,
-      "mobileEcoMs": 3.4,
-      "maxFrameMs": 6.42
+      "pcBenchmarkMs": 2.67,
+      "mobileEcoMs": 2.42,
+      "maxFrameMs": 3.54
+    },
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.86,
+      "width": 1.2,
+      "windup": 0.25,
+      "hitTimes": [
+        0.25,
+        0.47,
+        0.69
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.4,
+        "cooldown": 11
+      }
     }
   },
   {
@@ -7111,9 +8996,23 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 7.58,
-      "mobileEcoMs": 7.17,
-      "maxFrameMs": 34.36
+      "pcBenchmarkMs": 8.2,
+      "mobileEcoMs": 7.82,
+      "maxFrameMs": 19.48
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0.08,
+      "hitTimes": [
+        0.08
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 20
+      }
     }
   },
   {
@@ -7169,9 +9068,23 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 4.57,
-      "mobileEcoMs": 3.23,
-      "maxFrameMs": 12.35
+      "pcBenchmarkMs": 4.42,
+      "mobileEcoMs": 3.3,
+      "maxFrameMs": 7.57
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0.08,
+      "hitTimes": [
+        0.08
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 22
+      }
     }
   },
   {
@@ -7226,9 +9139,24 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 1.91,
-      "mobileEcoMs": 1.7,
-      "maxFrameMs": 3.77
+      "pcBenchmarkMs": 2.27,
+      "mobileEcoMs": 1.82,
+      "maxFrameMs": 5.6
+    },
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.14,
+      "width": 1.2,
+      "windup": 0.08,
+      "hitTimes": [
+        0.08
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 0.8,
+        "cooldown": 4.5
+      }
     }
   },
   {
@@ -7283,9 +9211,24 @@
       "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 5.22,
-      "mobileEcoMs": 6.64,
-      "maxFrameMs": 16.07
+      "pcBenchmarkMs": 6.24,
+      "mobileEcoMs": 5.86,
+      "maxFrameMs": 11.56
+    },
+    "field": {
+      "label": "self",
+      "shape": "circle_self",
+      "range": 2.12,
+      "radius": 2.12,
+      "windup": 0.08,
+      "hitTimes": [
+        0.08
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 24
+      }
     }
   },
   {
@@ -7340,13 +9283,27 @@
       }
     },
     "perf": {
-      "strategy": "prebake_atlas",
-      "badge": "Nên Bake Atlas",
+      "strategy": "live_procedural",
+      "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 6.39,
-      "mobileEcoMs": 5.8,
-      "maxFrameMs": 12.22
+      "pcBenchmarkMs": 7.58,
+      "mobileEcoMs": 5.33,
+      "maxFrameMs": 12
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0,
+      "hitTimes": [
+        0
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 0
+      }
     }
   },
   {
@@ -7402,13 +9359,27 @@
       }
     },
     "perf": {
-      "strategy": "live_procedural",
-      "badge": "Live OK",
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.65,
-      "mobileEcoMs": 3.55,
-      "maxFrameMs": 6.29
+      "pcBenchmarkMs": 4.36,
+      "mobileEcoMs": 3.72,
+      "maxFrameMs": 7.22
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0,
+      "hitTimes": [
+        0
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 0
+      }
     }
   },
   {
@@ -7467,9 +9438,23 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 2.25,
-      "mobileEcoMs": 2.12,
-      "maxFrameMs": 4.59
+      "pcBenchmarkMs": 2.51,
+      "mobileEcoMs": 2.23,
+      "maxFrameMs": 5.61
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0,
+      "hitTimes": [
+        0
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 0
+      }
     }
   },
   {
@@ -7528,9 +9513,1293 @@
       "badge": "Live OK",
       "pcBudgetMs": 4,
       "mobileBudgetMs": 8,
-      "pcBenchmarkMs": 3.07,
-      "mobileEcoMs": 3.1,
-      "maxFrameMs": 4.57
+      "pcBenchmarkMs": 3.21,
+      "mobileEcoMs": 3.02,
+      "maxFrameMs": 4.5
+    },
+    "field": {
+      "label": "self",
+      "shape": "none",
+      "range": 0,
+      "windup": 0,
+      "hitTimes": [
+        0
+      ],
+      "statusDuration": 2.5,
+      "pvp": {
+        "dmgMult": 0,
+        "cooldown": 0
+      }
+    }
+  },
+  {
+    "id": "sect_nho_but_mac",
+    "name": "Bút Mặc Tam Thức",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "nho_mon",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "moc",
+    "desc": "Vung bút lông phóng ba vệt mực liên hoàn giữ khoảng cách, mỗi nhịp trúng đích tích Chính Khí.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.25,
+      "hits": 3,
+      "aoeRadius": 68,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Vũ khí Nho Môn: bút lông & quạt phiến",
+      "Nhịp thứ 3 để lại vệt mực nhẹ tích +2 Chính Khí"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nho-but-mac",
+      "paletteId": "nho_gia_mac_ngoc",
+      "act": {
+        "windup": 0.1,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.6,
+      "width": 1.1,
+      "windup": 0.1,
+      "hitTimes": [
+        0.12,
+        0.34,
+        0.56
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 1,
+        "cooldown": 0.6
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 3.44,
+      "mobileEcoMs": 3.49,
+      "maxFrameMs": 7.44,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nho_chu_tram",
+    "name": "Chữ Trảm (斬)",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "nho_mon",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Viết chữ Trảm (斬) khổng lồ phóng thẳng 6 ô, vệt mực rộng 3 ô chém xuyên tuyến trước.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 4.8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.15,
+      "hits": 1,
+      "aoeRadius": 120,
+      "status": "armor_break",
+      "statusChance": 0.55,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Vệt chữ rộng 3 ô, tầm bay tối đa 6 ô (bị vật cản chặn)",
+      "Gây Phá Giáp nhẹ 1.0s khi trúng giữa tâm chữ"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nho-chu-tram",
+      "paletteId": "nho_gia_mac_ngoc",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.09,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 6,
+      "width": 3,
+      "windup": 0.28,
+      "hitTimes": [
+        0.68
+      ],
+      "statusDuration": 1,
+      "pvp": {
+        "dmgMult": 1.55,
+        "cooldown": 5.5
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.42,
+      "mobileEcoMs": 2.23,
+      "maxFrameMs": 3.91,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nho_dap_mac",
+    "name": "Đạp Mặc",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "nho_mon",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "luyen_khi",
+    "element": "moc",
+    "desc": "Lướt nhanh trên dải mực đen huyền, để lại vệt mực làm chậm kẻ địch giẫm lên phía sau.",
+    "cost": {
+      "qi": 18,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 6.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0.85,
+      "hits": 1,
+      "aoeRadius": 78,
+      "status": "slowed",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Lướt 3.2 ô theo hướng nhắm, né được đòn đánh thường",
+      "Vệt mực làm chậm 1.0s, không cộng dồn với khống chế khác"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nho-dap-mac",
+      "paletteId": "nho_gia_mac_ngoc",
+      "act": {
+        "windup": 0.16,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "area",
+      "shape": "line",
+      "range": 3.2,
+      "width": 1.5,
+      "windup": 0.2,
+      "hitTimes": [
+        0.22
+      ],
+      "statusDuration": 1,
+      "pvp": {
+        "dmgMult": 0.75,
+        "cooldown": 7
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.41,
+      "mobileEcoMs": 2.11,
+      "maxFrameMs": 3.06,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nho_quat_phien_phong",
+    "name": "Quạt Phiến Phong",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "nho_mon",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "phong",
+    "desc": "Mở quạt phiến ngọc bích quét luồng gió đẩy lùi kẻ địch và thổi ngược đạn đạo quay về phía đối thủ.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 8.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.45,
+      "hits": 1,
+      "aoeRadius": 110,
+      "status": "confused",
+      "statusChance": 0.45,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Thổi ngược toàn bộ đạn (projectile) trong hình quạt 90°",
+      "Đẩy lùi 1.8 ô giúp Nho Tu giữ khoảng cách an toàn"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nho-quat-phien-phong",
+      "paletteId": "nho_gia_mac_ngoc",
+      "act": {
+        "windup": 0.24,
+        "hitStop": 0.07,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 3.5,
+      "angle": 90,
+      "windup": 0.24,
+      "hitTimes": [
+        0.28
+      ],
+      "statusDuration": 0.8,
+      "pvp": {
+        "dmgMult": 1.15,
+        "cooldown": 9
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.35,
+      "mobileEcoMs": 2.17,
+      "maxFrameMs": 5.2,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nho_chu_cam",
+    "name": "Chữ Cấm (禁)",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "nho_mon",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "nguyen_anh",
+    "element": "quang_phat",
+    "desc": "Khắc chữ Cấm (禁) xuống mặt đất; mọi đối thủ đứng trong ấn vòng 2 ô đều bị phong ấn không thể lướt.",
+    "cost": {
+      "qi": 45,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 16
+    },
+    "risk": "Tốn nhiều Chính Khí và phải đứng vẽ ấn 0.62s dễ bị ngắt nếu đối thủ áp sát.",
+    "combat": {
+      "dmgMult": 1.75,
+      "hits": 1,
+      "aoeRadius": 104,
+      "status": "slowed",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Đặt vùng ấn chữ Cấm (禁) bán kính 2 ô ngăn kỹ năng lướt (anti-dash)",
+      "Hiệu ứng khống chế đi kèm giới hạn tối đa 1.2s trong PvP"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nho-chu-cam",
+      "paletteId": "nho_gia_mac_ngoc",
+      "act": {
+        "windup": 0.62,
+        "hitStop": 0.08,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 4.5,
+      "radius": 2,
+      "windup": 0.62,
+      "hitTimes": [
+        0.64
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 1.35,
+        "cooldown": 16.5
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 3.22,
+      "mobileEcoMs": 2.81,
+      "maxFrameMs": 13.43,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nho_ngon_xuat_phap_tuy",
+    "name": "Ngôn Xuất Pháp Tùy",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "nho_mon",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "quang_phat",
+    "desc": "Đọc một đạo chính lệnh vàng ngọc; kẻ địch trong vòng chữ lệnh bị khóa ngẫu nhiên một chiêu trong 4 giây.",
+    "cost": {
+      "qi": 65,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 6,
+      "cooldown": 18
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.1,
+      "hits": 1,
+      "aoeRadius": 156,
+      "status": "cursed",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Khóa 1 ô kỹ năng của mục tiêu trong 4s (cơ chế im lặng cục bộ, không phải stun)",
+      "Thời gian làm chậm/khống chế phụ không vượt quá 1.2s"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nho-ngon-xuat-phap-tuy",
+      "paletteId": "nho_gia_mac_ngoc",
+      "act": {
+        "windup": 0.78,
+        "hitStop": 0.14,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "area",
+      "shape": "circle_self",
+      "range": 3.5,
+      "radius": 3,
+      "windup": 0.78,
+      "hitTimes": [
+        0.78
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.15,
+        "cooldown": 20
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 3.34,
+      "mobileEcoMs": 2.73,
+      "maxFrameMs": 5.83,
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nguthu_linh_tien",
+    "name": "Linh Tiên Tam Thức",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "ngu_thu_tong",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "moc",
+    "desc": "Quất roi thú 3 nhịp liên hoàn dẫn đường; nhịp thứ 3 Thanh Mộc Linh Báo cắn bồi thêm từ hướng khác.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.3,
+      "hits": 3,
+      "aoeRadius": 72,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Vũ khí Ngự Thú Tông: roi điều thú; 2 nhịp đầu từ chủ, nhịp 3 thú cắn theo",
+      "Trúng đủ cả chủ và thú tích +2 Thú Hồn"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nguthu-linh-tien",
+      "paletteId": "lam_thu_thanh_moc",
+      "act": {
+        "windup": 0.11,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 2.8,
+      "width": 1.2,
+      "windup": 0.11,
+      "hitTimes": [
+        0.12,
+        0.34,
+        0.57
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 1,
+        "cooldown": 0.6
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.13,
+      "mobileEcoMs": 1.76,
+      "maxFrameMs": 3.82,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nguthu_phoc_sat",
+    "name": "Phốc Sát",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "ngu_thu_tong",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Hiệu lệnh linh thú lao thẳng từ vị trí hiện tại của nó tới điểm ngắm để vồ xé, tối đa 6 ô.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 4.8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.25,
+      "hits": 1,
+      "aoeRadius": 84,
+      "status": "bleeding",
+      "statusChance": 0.65,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hiệu ứng chạy theo linh thú (attachTo: companion), đánh gọng kìm hai hướng",
+      "Linh thú gục phải chờ gọi lại mới thi triển được"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nguthu-phoc-sat",
+      "paletteId": "lam_thu_thanh_moc",
+      "act": {
+        "windup": 0.24,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "strike",
+      "shape": "line",
+      "range": 6,
+      "width": 1.4,
+      "windup": 0.24,
+      "hitTimes": [
+        0.28
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 1.6,
+        "cooldown": 5.5
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.49,
+      "mobileEcoMs": 2.02,
+      "maxFrameMs": 4.54,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nguthu_thua_thu",
+    "name": "Thừa Thú Độn",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "ngu_thu_tong",
+    "weapon": "spear",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "luyen_khi",
+    "element": "moc",
+    "desc": "Huýt sáo gọi linh thú chạy tới cõng chủ nhân lướt nhanh một đoạn 3.8 ô thoát vòng vây.",
+    "cost": {
+      "qi": 20,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0.7,
+      "hits": 1,
+      "aoeRadius": 72,
+      "status": "haste",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Linh thú đón chủ nhân & tăng tốc ngắn 1.2s",
+      "Xuyên qua địa hình thấp trong lúc đang cưỡi thú"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nguthu-thua-thu",
+      "paletteId": "lam_thu_thanh_moc",
+      "act": {
+        "windup": 0.14,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "self",
+      "shape": "line",
+      "range": 3.8,
+      "width": 1.2,
+      "windup": 0.14,
+      "hitTimes": [
+        0.16
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 0.65,
+        "cooldown": 7.5
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.66,
+      "mobileEcoMs": 2.08,
+      "maxFrameMs": 5.9,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nguthu_ap_che",
+    "name": "Áp Chế",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "ngu_thu_tong",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "tho",
+    "desc": "Linh thú giáng toàn thân đè bẹp đối thủ đang đỡ đòn trong vòng 1 ô quanh thú — bắt buộc phải né.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 8.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.9,
+      "hits": 1,
+      "aoeRadius": 52,
+      "status": "stunned",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Phá thế đỡ (guard_break) trong vòng 1 ô quanh linh thú",
+      "Choáng ngắn tối đa 1.0s nếu đè trúng người đang giữ đỡ"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nguthu-ap-che",
+      "paletteId": "lam_thu_thanh_moc",
+      "act": {
+        "windup": 0.45,
+        "hitStop": 0.12,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "guard_break",
+      "shape": "circle_point",
+      "range": 4,
+      "radius": 1,
+      "windup": 0.45,
+      "hitTimes": [
+        0.45
+      ],
+      "statusDuration": 1,
+      "pvp": {
+        "dmgMult": 1.4,
+        "cooldown": 9.5
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.22,
+      "mobileEcoMs": 2.07,
+      "maxFrameMs": 3.43,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nguthu_ho_chu",
+    "name": "Linh Thú Hộ Chủ",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "ngu_thu_tong",
+    "weapon": "spear",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "nguyen_anh",
+    "element": "tho",
+    "desc": "Linh thú lao vào đứng chắn giữa chủ và đối thủ, dựng linh thuẫn thanh mộc hấp thụ đòn thay chủ.",
+    "cost": {
+      "qi": 40,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 16
+    },
+    "risk": "Linh thú chịu thay toàn bộ sát thương chắn được; nếu thú cạn máu sẽ gục và cần gọi lại.",
+    "combat": {
+      "dmgMult": 0.9,
+      "hits": 1,
+      "aoeRadius": 82,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.22
+    },
+    "affixes": [
+      "Liên kết hộ mệnh giữa chủ và thú (casterParts: dây nối, companionParts: thuẫn chắn)",
+      "Chặn hoàn toàn đạn đạo hướng thẳng vào chủ trong 2.0s"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nguthu-ho-chu",
+      "paletteId": "lam_thu_thanh_moc",
+      "act": {
+        "windup": 0.18,
+        "hitStop": 0.06,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "self",
+      "shape": "line",
+      "range": 2.5,
+      "width": 1.8,
+      "windup": 0.2,
+      "hitTimes": [
+        0.2
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 0.6,
+        "cooldown": 16
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 3.06,
+      "mobileEcoMs": 2.51,
+      "maxFrameMs": 4.77,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_nguthu_nhan_thu_hop_nhat",
+    "name": "Nhân Thú Hợp Nhất",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "ngu_thu_tong",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "moc",
+    "desc": "Khoác linh hình thú vương trong 6 giây; mọi đòn đánh thường quét hình quạt 150° rộng và xa 3 ô.",
+    "cost": {
+      "qi": 65,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 6,
+      "cooldown": 20
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.4,
+      "hits": 2,
+      "aoeRadius": 156,
+      "status": "bleeding",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Duy trì trạng thái hợp nhất 6s: đòn thường thành quạt 150°, tầm 3 ô",
+      "Trong lúc hợp nhất linh thú tạm ẩn hòa làm một với chủ"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nguthu-nhan-thu-hop-nhat",
+      "paletteId": "lam_thu_thanh_moc",
+      "act": {
+        "windup": 0.76,
+        "hitStop": 0.12,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "strike",
+      "shape": "cone",
+      "range": 3,
+      "angle": 150,
+      "windup": 0.76,
+      "hitTimes": [
+        0.76,
+        1.06
+      ],
+      "statusDuration": 2,
+      "pvp": {
+        "dmgMult": 2.3,
+        "cooldown": 21
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.51,
+      "mobileEcoMs": 1.94,
+      "maxFrameMs": 4.88,
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_khi_phi_khuyen",
+    "name": "Phi Khuyên",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "khi_tong",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "kim",
+    "desc": "Ném vòng đồng nhỏ bay ra rồi thu hồi về tay theo 3 nhịp; đón đúng vòng tích Khí Linh.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.65
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.3,
+      "hits": 3,
+      "aoeRadius": 68,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Vũ khí Khí Tông: vòng đồng, dây vàng & ấn đá",
+      "Món ném ra phải bay về tay mới ném lại nhịp kế"
+    ],
+    "vfx": {
+      "fxId": "xianxia/khi-phi-khuyen",
+      "paletteId": "khi_linh_kim_son",
+      "act": {
+        "windup": 0.12,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 4,
+      "width": 1,
+      "windup": 0.12,
+      "hitTimes": [
+        0.18,
+        0.48,
+        0.78
+      ],
+      "statusDuration": 0,
+      "pvp": {
+        "dmgMult": 1.05,
+        "cooldown": 0.65
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 1.87,
+      "mobileEcoMs": 1.41,
+      "maxFrameMs": 2.67,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_khi_phi_hoan",
+    "name": "Phi Hoàn",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "khi_tong",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Phóng vòng vàng kim lượn vòng cung xa 6 ô rồi quay ngược về từ phía bên kia, có thể trúng hai lần.",
+    "cost": {
+      "qi": 32,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.4,
+      "hits": 2,
+      "aoeRadius": 96,
+      "status": "armor_break",
+      "statusChance": 0.55,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Lượt đi và lượt về đều gây sát thương (trúng tối đa 2 lần)",
+      "Hồi 1 Khí Linh khi vòng bay về tay người ném"
+    ],
+    "vfx": {
+      "fxId": "xianxia/khi-phi-hoan",
+      "paletteId": "khi_linh_kim_son",
+      "act": {
+        "windup": 0.24,
+        "hitStop": 0.09,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "projectile",
+      "shape": "line",
+      "range": 6,
+      "width": 1.6,
+      "windup": 0.24,
+      "hitTimes": [
+        0.48,
+        1.02
+      ],
+      "statusDuration": 1,
+      "pvp": {
+        "dmgMult": 1.65,
+        "cooldown": 5.8
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.46,
+      "mobileEcoMs": 1.72,
+      "maxFrameMs": 3.9,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_khi_ngu_khi_luu_quang",
+    "name": "Ngự Khí Lưu Quang",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "khi_tong",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "luyen_khi",
+    "element": "hoa",
+    "desc": "Đạp lên pháp bảo đồng kim trượt dài 3.5 ô để lại vệt son vàng rực rỡ và tăng tốc ngắn.",
+    "cost": {
+      "qi": 18,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 6.8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0.8,
+      "hits": 1,
+      "aoeRadius": 68,
+      "status": "haste",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Trượt dài 3.5 ô theo hướng ngắm trên pháp bảo",
+      "Rút ngắn thời gian thu hồi pháp bảo đang bay ngoài sân"
+    ],
+    "vfx": {
+      "fxId": "xianxia/khi-ngu-khi-luu-quang",
+      "paletteId": "khi_linh_kim_son",
+      "act": {
+        "windup": 0.16,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "self",
+      "shape": "line",
+      "range": 3.5,
+      "width": 1.2,
+      "windup": 0.16,
+      "hitTimes": [
+        0.2
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 0.7,
+        "cooldown": 7.2
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.12,
+      "mobileEcoMs": 1.81,
+      "maxFrameMs": 5.13,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_khi_khon_tien_thang",
+    "name": "Khổn Tiên Thằng",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "khi_tong",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "kim",
+    "desc": "Quăng dây thừng vàng trói chặt mục tiêu ở cự ly tối đa 5 ô rồi kéo mạnh về trước mặt.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 9
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.65,
+      "hits": 2,
+      "aoeRadius": 72,
+      "status": "stunned",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Phá đỡ (guard_break) từ xa 5 ô, trói tối đa 1.0s rồi kéo về",
+      "Dây thừng phải thu về tay trước khi ném lại"
+    ],
+    "vfx": {
+      "fxId": "xianxia/khi-khon-tien-thang",
+      "paletteId": "khi_linh_kim_son",
+      "act": {
+        "windup": 0.44,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "guard_break",
+      "shape": "line",
+      "range": 5,
+      "width": 1,
+      "windup": 0.44,
+      "hitTimes": [
+        0.46,
+        0.96
+      ],
+      "statusDuration": 1,
+      "pvp": {
+        "dmgMult": 1.3,
+        "cooldown": 9.8
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 1.77,
+      "mobileEcoMs": 1.36,
+      "maxFrameMs": 2.52,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_khi_tran_son_an",
+    "name": "Trấn Sơn Ấn",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "khi_tong",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "nguyen_anh",
+    "element": "tho",
+    "desc": "Phóng ấn đá đồng cổ hóa lớn trên không rồi giáng ầm xuống điểm ngắm trong vòng 2 ô.",
+    "cost": {
+      "qi": 48,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 16
+    },
+    "risk": "Ấn rơi có độ trễ 0.65s lộ rõ vòng báo trước trên đất; đối thủ tỉnh táo dễ né khỏi tâm ấn.",
+    "combat": {
+      "dmgMult": 2.55,
+      "hits": 1,
+      "aoeRadius": 104,
+      "status": "petrified",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hiện vòng cảnh báo 2 ô dưới đất trước khi ấn nện xuống",
+      "Khống chế hóa đá/trầm trọng tối đa 1.1s"
+    ],
+    "vfx": {
+      "fxId": "xianxia/khi-tran-son-an",
+      "paletteId": "khi_linh_kim_son",
+      "act": {
+        "windup": 0.65,
+        "hitStop": 0.13,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "area",
+      "shape": "circle_point",
+      "range": 5,
+      "radius": 2,
+      "windup": 0.65,
+      "hitTimes": [
+        0.65
+      ],
+      "statusDuration": 1.1,
+      "pvp": {
+        "dmgMult": 1.8,
+        "cooldown": 16.5
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.37,
+      "mobileEcoMs": 2.05,
+      "maxFrameMs": 3.41,
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
+    }
+  },
+  {
+    "id": "sect_khi_ho_lo_tram_tien",
+    "name": "Hồ Lô Trảm Tiên",
+    "source": "sect",
+    "activationType": "active",
+    "sect": "khi_tong",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "hoa",
+    "desc": "Mở hồ lô đỏ son phóng tia linh quang trắng ghim chặt đối thủ, kế đó phi đao vàng chém bổ xuống.",
+    "cost": {
+      "qi": 70,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 6,
+      "cooldown": 20
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.6,
+      "hits": 2,
+      "aoeRadius": 120,
+      "status": "stunned",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hai nhịp rõ rệt: tia quang ghim (0.8s) → phi đao chém xuống (1.15s)",
+      "Hồ lô phải thu hồi sau đòn đánh; choáng tối đa 1.2s"
+    ],
+    "vfx": {
+      "fxId": "xianxia/khi-ho-lo-tram-tien",
+      "paletteId": "khi_linh_kim_son",
+      "act": {
+        "windup": 0.8,
+        "hitStop": 0.16,
+        "shakeAmp": 4,
+        "targetSkin": "flash"
+      }
+    },
+    "field": {
+      "label": "guard_break",
+      "shape": "line",
+      "range": 5.5,
+      "width": 1.8,
+      "windup": 0.8,
+      "hitTimes": [
+        0.8,
+        1.15
+      ],
+      "statusDuration": 1.2,
+      "pvp": {
+        "dmgMult": 2.35,
+        "cooldown": 22
+      }
+    },
+    "perf": {
+      "pcBenchmarkMs": 2.32,
+      "mobileEcoMs": 1.97,
+      "maxFrameMs": 5.2,
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8
     }
   }
 ]

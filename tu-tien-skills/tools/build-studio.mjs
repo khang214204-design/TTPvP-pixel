@@ -439,8 +439,9 @@ function buildBundle() {
   mon.recordFrame(3.4, 116.7);
   if (mon.avgRenderMs <= 0) throw new Error("VM FrameBudgetMonitor failed");
 
+  const xianxiaCount = Object.keys(api.fxModules).filter((k) => k.startsWith("xianxia/")).length;
   console.log(
-    `[build-studio] VM Verification PASSED: ${api.db.skills.length} skills rendered (10 bespoke xianxia/* + PVTK Universal + actSpan verified), ${Object.keys(api.fxModules).length} fx modules loaded!`
+    `[build-studio] VM Verification PASSED: ${api.db.skills.length} skills rendered (${xianxiaCount} bespoke xianxia/* + PVTK Universal + actSpan verified), ${Object.keys(api.fxModules).length} fx modules loaded!`
   );
 
   // ---- EMIT COMPLETELY SELF-CONTAINED HTML STUDIO ----

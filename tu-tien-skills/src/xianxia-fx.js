@@ -5,7 +5,7 @@
 import {
   createFrame,
   clearFrame,
-  createAct,
+  createAct as pixelfxCreateAct,
   createFx,
   chain,
   composite,
@@ -29,7 +29,6 @@ import {
 export {
   createFrame,
   clearFrame,
-  createAct,
   createFx,
   chain,
   composite,
@@ -47,6 +46,19 @@ export {
   shiftHits,
   hex,
 };
+
+/**
+ * Wrap pixelfx createAct so oblique parameters (`floorK`, `aim`, `tx`, `ty`, `noActor`) forward directly
+ * into bespoke xianxia/* modules, and `noActor: true` suppresses both hero and target dummy automatically.
+ */
+export function createAct(mod, o = {}) {
+  const inst = pixelfxCreateAct(mod, o);
+  if (o?.noActor) {
+    const rawDraw = inst.draw.bind(inst);
+    inst.draw = (frame, drawOpts) => rawDraw(frame, { body: false, target: false, ...(drawOpts || {}) });
+  }
+  return inst;
+}
 
 /** Weapon archetype -> pixelfx rig.js WEAPONS key */
 export const WEAPON_RIG_MAP = {
@@ -429,7 +441,15 @@ export function buildSkillModule(skill, fxModules, palettes, opts = {}) {
         until: endT,
         x: cueX,
         y: c.y ?? 0,
-        ...(isXianxiaFxId(c.fx) ? { tx } : {}),
+        ...(isXianxiaFxId(c.fx)
+          ? {
+              tx: opts.tx ?? tx,
+              ...(opts.ty !== undefined ? { ty: opts.ty } : {}),
+              ...(opts.floorK !== undefined ? { floorK: opts.floorK } : {}),
+              ...(opts.aim !== undefined ? { aim: opts.aim } : {}),
+              ...(opts.noActor !== undefined ? { noActor: opts.noActor } : {}),
+            }
+          : {}),
         ...(c.flip ? { flip: true } : {}),
         ...palOpt(mod, paletteColors),
       });
