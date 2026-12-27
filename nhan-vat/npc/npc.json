@@ -1,0 +1,237 @@
+{
+ "khung": [
+  208,
+  176
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "fps": 5,
+ "npc": {
+  "tap-dich": {
+   "ten": "Tạp dịch",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "tap-dich.png",
+   "tranh": "tranh/tap-dich.webp"
+  },
+  "ngoai-mon": {
+   "ten": "Đệ tử ngoại môn",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "ngoai-mon.png",
+   "tranh": "tranh/ngoai-mon.webp"
+  },
+  "chan-truyen": {
+   "ten": "Đệ tử chân truyền",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "chan-truyen.png",
+   "tranh": "tranh/chan-truyen.webp"
+  },
+  "truong-lao": {
+   "ten": "Trưởng lão",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "truong-lao.png",
+   "tranh": "tranh/truong-lao.webp"
+  },
+  "tong-chu": {
+   "ten": "Tông chủ",
+   "khu": "tông môn",
+   "so_khung": 6,
+   "hinh": "tong-chu.png",
+   "tranh": "tranh/tong-chu.webp"
+  },
+  "ban-rong": {
+   "ten": "Người bán hàng rong",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "ban-rong.png",
+   "tranh": "tranh/ban-rong.webp"
+  },
+  "chu-tuu-quan": {
+   "ten": "Chủ tửu quán",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "chu-tuu-quan.png",
+   "tranh": "tranh/chu-tuu-quan.webp"
+  },
+  "tho-ren": {
+   "ten": "Thợ rèn",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "tho-ren.png",
+   "tranh": "tranh/tho-ren.webp"
+  },
+  "dau-gia": {
+   "ten": "Người chủ trì đấu giá",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "dau-gia.png",
+   "tranh": "tranh/dau-gia.webp"
+  },
+  "tan-tu": {
+   "ten": "Tán tu",
+   "khu": "phường thị",
+   "so_khung": 6,
+   "hinh": "tan-tu.png",
+   "tranh": "tranh/tan-tu.webp"
+  },
+  "khuong-bach-nien": {
+   "ten": "Khương Bách Niên",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien.png",
+   "tranh": "tranh/khuong-bach-nien.webp"
+  },
+  "khuong-bach-nien-1": {
+   "ten": "Khương Bách Niên, một lọn tóc đen",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-1.png",
+   "tranh": "tranh/khuong-bach-nien-1.webp"
+  },
+  "khuong-bach-nien-2": {
+   "ten": "Khương Bách Niên, vài lọn tóc đen",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-2.png",
+   "tranh": "tranh/khuong-bach-nien-2.webp"
+  },
+  "khuong-bach-nien-3": {
+   "ten": "Khương Bách Niên, tóc đen quá nửa",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-3.png",
+   "tranh": "tranh/khuong-bach-nien-3.webp"
+  },
+  "to-van-nuong": {
+   "ten": "Tô Vân Nương",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "to-van-nuong.png",
+   "tranh": "tranh/to-van-nuong.webp"
+  },
+  "luc-tieu-man": {
+   "ten": "Lục Tiểu Mãn",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "luc-tieu-man.png",
+   "tranh": "tranh/luc-tieu-man.webp"
+  },
+  "luc-tieu-man-gia": {
+   "ten": "Lục Tiểu Mãn, già đi sau một đêm",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "luc-tieu-man-gia.png",
+   "tranh": "tranh/luc-tieu-man-gia.webp"
+  },
+  "chu-thu-dien": {
+   "ten": "Chu Thủ Điền",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "chu-thu-dien.png",
+   "tranh": "tranh/chu-thu-dien.webp"
+  },
+  "ong-giu-ruong": {
+   "ten": "Ông giữ ruộng",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "ong-giu-ruong.png",
+   "tranh": "tranh/ong-giu-ruong.webp"
+  },
+  "ho-ve-dao": {
+   "ten": "Hộ vệ áo đen cầm đao",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "ho-ve-dao.png",
+   "tranh": "tranh/ho-ve-dao.webp"
+  },
+  "ho-ve-phi-tieu": {
+   "ten": "Hộ vệ áo đen ném phi tiêu",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "ho-ve-phi-tieu.png",
+   "tranh": "tranh/ho-ve-phi-tieu.webp"
+  },
+  "quan-kho": {
+   "ten": "Quản kho",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "quan-kho.png",
+   "tranh": "tranh/quan-kho.webp"
+  },
+  "su-huynh": {
+   "ten": "Sư huynh nội môn",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "su-huynh.png",
+   "tranh": "tranh/su-huynh.webp"
+  },
+  "su-huynh-bac": {
+   "ten": "Sư huynh nội môn, một bên tóc mai đã bạc",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "su-huynh-bac.png",
+   "tranh": "tranh/su-huynh-bac.webp"
+  },
+  "kiem-linh-sang": {
+   "ten": "Kiếm linh, kiếm sáng nhất",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "kiem-linh-sang.png",
+   "tranh": "tranh/kiem-linh-sang.webp"
+  },
+  "kiem-linh-gay": {
+   "ten": "Kiếm linh, kiếm gãy mũi",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "kiem-linh-gay.png",
+   "tranh": "tranh/kiem-linh-gay.webp"
+  },
+  "kiem-linh-gi": {
+   "ten": "Kiếm linh, kiếm gỉ sét",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "kiem-linh-gi.png",
+   "tranh": "tranh/kiem-linh-gi.webp"
+  },
+  "khuong-bach-nien-tre": {
+   "ten": "Khương Bách Niên trẻ lại",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "khuong-bach-nien-tre.png",
+   "tranh": "tranh/khuong-bach-nien-tre.webp"
+  },
+  "canh-kho": {
+   "ten": "Người canh kho",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "canh-kho.png",
+   "tranh": "tranh/canh-kho.webp"
+  },
+  "canh-kho-gia": {
+   "ten": "Người canh kho, già đi sau một đêm",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "canh-kho-gia.png",
+   "tranh": "tranh/canh-kho-gia.webp"
+  },
+  "vo-gac-cong": {
+   "ten": "Vợ người gác cổng",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "vo-gac-cong.png",
+   "tranh": "tranh/vo-gac-cong.webp"
+  },
+  "vo-gac-cong-gia": {
+   "ten": "Vợ người gác cổng, già đi sau khi trúng thuốc",
+   "khu": "cốt truyện",
+   "so_khung": 6,
+   "hinh": "vo-gac-cong-gia.png",
+   "tranh": "tranh/vo-gac-cong-gia.webp"
+  }
+ }
+}

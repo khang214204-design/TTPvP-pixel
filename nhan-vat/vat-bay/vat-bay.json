@@ -1,0 +1,22 @@
+{
+ "ghi_chu": "Vẽ theo thứ tự: bóng ở mặt đất, sau, người, truoc (nếu có); vật và người cùng nhấc lên. cao: bàn chân cách mặt đất bao nhiêu điểm ảnh.",
+ "khung": [
+  208,
+  208
+ ],
+ "chan": [
+  104,
+  144
+ ],
+ "cao": {
+  "ho-lo": 44,
+  "cuon-tranh": 48,
+  "dai-sen": 50
+ },
+ "ngoi": [
+  "ho-lo"
+ ],
+ "nhun": 2,
+ "fps": 9,
+ "so_khung": 8
+}
