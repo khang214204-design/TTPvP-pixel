@@ -7,6 +7,7 @@ CANH.hang = (() => {
     cua: [{ o: [0, 1840, 90, 2140], canh: 'lang', den: [2760, 540], huong: 'xuong' }],
     loiRa: [[150, 1960, 190, 'Lối ra Vãn Hòa thôn']],
     noi: [['Cửa hang', 640, 1620, 330], ['Ngã rẽ cụt', 480, 1200, 220], ['Mỏ linh thạch', 1600, 960, 480], ['Ngách tối', 2480, 490, 330], ['Lò luyện đan', 2940, 1290, 430], ['Hồ linh nhũ', 3490, 856, 240], ['Lối tắt', 1700, 1790, 420]],
+    quai: [['dao-da', 1330, 1010, 70], ['dao-da', 1560, 880, 80], ['dao-da', 1800, 800, 80], ['dao-da', 1700, 1180, 80], ['dao-da', 1420, 1150, 70], ['dao-da', 1960, 960, 70], ['nhen-hang', 2330, 560, 50], ['nhen-hang', 2640, 520, 50], ['nhen-hang', 2850, 720, 50]], // sáu quái đào đá ở mỏ theo truyện, ba nhện hang ở ngách tối (đề xuất)
     moThem(L, HINH) {
       const [X, Y] = L.lo, n = L.vat.find(q => q.t === 'lo').n; // lửa trên miệng lò, tự sáng
       L.vat.push({ t: 'lua-xanh', sang: true, x: X - 100, y: Y - 378, c: Y + 60, rong: 200, cao: 190, mo: 1, tuVe(q, tg) { q.globalAlpha = L.nhom[n]?.mo ?? 1; q.drawImage(HINH['lua-xanh'], Math.floor(it ? 0 : tg * 10) % 8 * 200, 0, 200, 190, X - 100, Y - 378, 200, 190); q.globalAlpha = 1; } });
