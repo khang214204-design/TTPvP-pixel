@@ -82,4 +82,4 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.
 - Đã duyệt: đòn đánh của Đương Khang bản to (`anh/duong-khang-danh.jpg`).
 - Chờ duyệt: Khương Bách Niên đánh hai chặng (`anh/khuong-bach-nien-danh.jpg`). Khói thuốc, luồng hút thọ nguyên là hiệu ứng, chưa vẽ.
-- Chờ duyệt: đứng trên phi kiếm (`anh/phi-kiem.jpg`). Người chơi tự tạo chưa có tư thế này trong `tren-map/`, duyệt rồi mới xuất.
+- Đứng trên phi kiếm lúc đang bay: Khang duyệt 27/12 10:24 (`anh/phi-kiem.jpg`). Lúc gọi và thu kiếm chờ chọn một trong ba kiểu (`ma-ve/goi_kiem.py`). Vật bay riêng của các phái khác chờ duyệt danh sách. Người chơi tự tạo chưa có tư thế này trong `tren-map/`.
