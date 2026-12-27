@@ -18,7 +18,9 @@ window.Chieu = (() => {
     if (!san || n.tat || !HINH[phai]) return veCu(q, x, y); if (n.an) return; const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
     if (n.vien) veHinh(q, x, y, h, lat, dt, i, n.vien); veHinh(q, x, y, h, lat, dt, i);
   };
-  const moPhai = async p => { if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); } };
+  const moPhai = async p => {
+    const rieng = await window.Tao?.hinhDanh(p).catch(e => console.error(e)); if (rieng) { for (const k of Object.keys(BC?.PHAI || {})) if (k !== p) delete HINH[k]; HINH[p] = rieng; return; } // người tự tạo: chỉ giữ hình của phái đang dùng
+    if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); } };
 
   // ---------------------------------------------------------------- hình nộm rơm
   const NOMC = {};
@@ -127,6 +129,7 @@ window.Chieu = (() => {
   let tg = 0, px = 0, py = 0;
   return {
     n, tung, ne, do: doDon, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
+    napHinh: moPhai, // đổi nét mặt, tóc mà vẫn phái cũ thì gọi lại
     async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
     vaoCanh({ hinhNom: ds = [], quai = [], chan }) { chanMap = chan; NOM = ds.map(DICH); n.kiet = 0; if (window.Quai) { const lo = quai.filter(q => Quai.LOAI[q[0]]).map(q => Quai.tao(q, { BC, n, ng, chan, dan: () => NOM })); NOM.push(...lo); } BC?.xoa(); n.dt = n.vien = null; n.khoa = n.do = n.an = false; },
     tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
