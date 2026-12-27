@@ -1,0 +1,445 @@
+{
+  "id": "linh_thu_thanh_moc",
+  "name": "Thanh Mộc Linh Báo",
+  "sect": "ngu_thu_tong",
+  "license": "Original procedural pixel art — commercial-safe",
+  "image": "sprites/companions/linh-thu.png",
+  "sheetSize": {
+    "w": 528,
+    "h": 192
+  },
+  "frameSize": {
+    "w": 48,
+    "h": 48
+  },
+  "anchor": [
+    24,
+    42
+  ],
+  "grid": {
+    "cols": 11,
+    "rows": 4
+  },
+  "directions": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "colStart": 0,
+      "count": 2,
+      "fps": 4,
+      "frameMs": 250,
+      "loop": true
+    },
+    {
+      "id": "run",
+      "colStart": 2,
+      "count": 4,
+      "fps": 10,
+      "frameMs": 100,
+      "loop": true
+    },
+    {
+      "id": "attack",
+      "colStart": 6,
+      "count": 3,
+      "fps": 12,
+      "frameMs": 83,
+      "loop": false
+    },
+    {
+      "id": "downed",
+      "colStart": 9,
+      "count": 2,
+      "fps": 2,
+      "frameMs": 500,
+      "loop": true
+    }
+  ],
+  "frames": {
+    "down": {
+      "idle": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        },
+        {
+          "x": 48,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        }
+      ],
+      "run": [
+        {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 144,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 240,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        }
+      ],
+      "attack": [
+        {
+          "x": 288,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 336,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        }
+      ],
+      "downed": [
+        {
+          "x": 432,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        },
+        {
+          "x": 480,
+          "y": 0,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        }
+      ]
+    },
+    "up": {
+      "idle": [
+        {
+          "x": 0,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        },
+        {
+          "x": 48,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        }
+      ],
+      "run": [
+        {
+          "x": 96,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 144,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 192,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 240,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        }
+      ],
+      "attack": [
+        {
+          "x": 288,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 336,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 384,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        }
+      ],
+      "downed": [
+        {
+          "x": 432,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        },
+        {
+          "x": 480,
+          "y": 48,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        }
+      ]
+    },
+    "right": {
+      "idle": [
+        {
+          "x": 0,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        },
+        {
+          "x": 48,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        }
+      ],
+      "run": [
+        {
+          "x": 96,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 144,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 192,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 240,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        }
+      ],
+      "attack": [
+        {
+          "x": 288,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 336,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 384,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        }
+      ],
+      "downed": [
+        {
+          "x": 432,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        },
+        {
+          "x": 480,
+          "y": 96,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        }
+      ]
+    },
+    "left": {
+      "idle": [
+        {
+          "x": 0,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        },
+        {
+          "x": 48,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 250
+        }
+      ],
+      "run": [
+        {
+          "x": 96,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 144,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 192,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        },
+        {
+          "x": 240,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 100
+        }
+      ],
+      "attack": [
+        {
+          "x": 288,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 336,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        },
+        {
+          "x": 384,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 83
+        }
+      ],
+      "downed": [
+        {
+          "x": 432,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        },
+        {
+          "x": 480,
+          "y": 144,
+          "w": 48,
+          "h": 48,
+          "durationMs": 500
+        }
+      ]
+    }
+  },
+  "attachGuide": {
+    "sect_nguthu_linh_tien": {
+      "attachTo": "both",
+      "casterParts": "whip swing arc & spirit tether command",
+      "companionParts": "3rd-beat beast bite flash & snap sparks at companion jaws"
+    },
+    "sect_nguthu_phoc_sat": {
+      "attachTo": "companion",
+      "casterParts": "none (command cast pose only)",
+      "companionParts": "full pounce streak, claw rend & impact ring from companion to target point"
+    },
+    "sect_nguthu_thua_thu": {
+      "attachTo": "both",
+      "casterParts": "dust trail & rider mount aura",
+      "companionParts": "run cycle carrying caster + wind streak ribbons"
+    },
+    "sect_nguthu_ap_che": {
+      "attachTo": "companion",
+      "casterParts": "none",
+      "companionParts": "heavy guard-break crush ring (1 tile) centered on companion"
+    },
+    "sect_nguthu_ho_chu": {
+      "attachTo": "both",
+      "casterParts": "protective spirit link tether back to caster",
+      "companionParts": "jade shield barrier wall standing between caster and attacker"
+    },
+    "sect_nguthu_nhan_thu_hop_nhat": {
+      "attachTo": "caster",
+      "casterParts": "6s spirit-beast cloak, claws & 150° 3-tile slash arc on caster",
+      "companionParts": "companion merges visually into caster aura during buff"
+    }
+  }
+}
