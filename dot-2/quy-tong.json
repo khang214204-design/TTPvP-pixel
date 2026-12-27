@@ -1,0 +1,626 @@
+{
+  "phai": "quy-tong",
+  "taiNguyen": {
+    "ten": "Âm Hồn Hỏa",
+    "max": 10
+  },
+  "dau": {
+    "ten": "Âm Hồn Ấn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#0a0f12",
+    "#1c262b",
+    "#2c4a4e",
+    "#3a8f7e",
+    "#6ae0c2",
+    "#cfd8dc",
+    "#f4f9fa"
+  ],
+  "danhThuong": {
+    "ten": "Quỷ Trảo Tam Thức",
+    "ta": "Vung trảo quỷ 3 nhịp liên tiếp tầm gần, nhịp cuối làm rơi 1 đốm Âm Hồn Hỏa trên đất."
+  },
+  "luot": {
+    "ten": "Hóa Vụ Độn",
+    "ta": "Tan thân thành làn sương xám di chuyển nhanh hơn trong thoáng chốc, không lướt xa."
+  },
+  "sach": [
+    {
+      "id": "quy_quy_hoa",
+      "ten": "Quỷ Hỏa",
+      "loai": "Một mục tiêu",
+      "ta": "Thả đốm lửa xanh bay chậm đuổi theo một mục tiêu tầm 6.5 ô, đánh một cái là tan.",
+      "tamO": 6.5,
+      "rongO": 0.8,
+      "layDa": 0.4,
+      "hoi": 4,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.02,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một đốm lửa xanh ma trơi tách ra từ lòng bàn tay, lơ lửng bay chậm rẽ hướng bám theo mục tiêu tới 6.5 ô. Đốm lửa để lại đuôi tàn tro xám lạnh và dễ tan biến nếu bị chém trúng. Khi chạm địch, nó nổ bùng tia lửa xanh ngọc gieo Âm Hồn Ấn."
+    },
+    {
+      "id": "quy_cot_mau_xuyen_tam",
+      "ten": "Cốt Mâu Xuyên Tâm",
+      "loai": "Một mục tiêu",
+      "ta": "Ngưng thương xương trắng phóng thẳng 6 ô đâm một mục tiêu và gieo Âm Hồn Ấn.",
+      "tamO": 6,
+      "rongO": 0.7,
+      "layDa": 0.42,
+      "hoi": 4.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.05,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ngọn thương kết từ xương trắng viền lửa xanh hiện ra bên vai rồi lao vút 6 ô. Khi xuyên mục tiêu, mũi thương vỡ thành mảnh xương lạnh và tóe hoa lửa xanh. Mặt đất còn vệt sương xám mờ dọc đường bay."
+    },
+    {
+      "id": "quy_nhiep_hon_trao",
+      "ten": "Nhiếp Hồn Trảo",
+      "loai": "Một mục tiêu",
+      "ta": "Vươn tay ma khí xa 5 ô tóm một kẻ địch và kéo lại gần 1.4 ô.",
+      "tamO": 5,
+      "rongO": 0.9,
+      "layDa": 0.45,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.95,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "dayO": -1.4,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bàn tay xương lớn phủ lửa xanh vươn dài 5 ô từ màn sương xám chộp lấy đối thủ. Cánh tay giật mạnh kéo mục tiêu về phía mình 1.4 ô rồi tan thành làn khói lạnh. Chỗ chạm còn dấu trảo xanh mờ."
+    },
+    {
+      "id": "quy_minh_hoa_dan_bao",
+      "ten": "Minh Hỏa Dẫn Bạo",
+      "loai": "Một mục tiêu",
+      "ta": "Điểm hỏa một mục tiêu tầm 5.5 ô, ăn Âm Hồn Ấn để nổ lửa xanh đánh đau hơn.",
+      "tamO": 5.5,
+      "rongO": 0.9,
+      "layDa": 0.46,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.12,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ngón tay búng tia lửa xanh mảnh xuyên thẳng tới mục tiêu trong tầm 5.5 ô. Tia lửa kích cháy toàn bộ Âm Hồn Ấn trên người đối thủ thành cột lửa ngọc trắng chói lòa. Tàn lửa bay tản ra như đom đóm lạnh."
+    },
+    {
+      "id": "quy_u_cot_toa_lien",
+      "ten": "U Cốt Tỏa Liên",
+      "loai": "Một mục tiêu",
+      "ta": "Phóng xích xương trắng tầm 5 ô khóa chặt một mục tiêu đứng yên 1.1 giây.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.48,
+      "hoi": 8.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.9,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói chân",
+        "giay": 1.1
+      },
+      "hinh": "Sợi xích ghép từ đốt xương trắng phát ánh xanh phóng thẳng quấn chặt mục tiêu ở tầm 5 ô. Khóa xương đóng cạch giữ đối thủ bất động 1.1 giây. Khi xích đứt, từng mảnh xương rã thành sương xám."
+    },
+    {
+      "id": "quy_am_phong_doat_hon",
+      "ten": "Âm Phong Đoạt Hồn",
+      "loai": "Một mục tiêu",
+      "ta": "Cào 2 nhịp trảo lửa xanh tầm 3 ô vào một mục tiêu và tạo thêm 2 đốm hồn.",
+      "tamO": 3,
+      "rongO": 1,
+      "layDa": 0.35,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 1,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đôi trảo xương xanh vung chéo hai nhát sát thân trong tầm 3 ô xé rách không khí lạnh. Hai đốm lửa hồn xanh bật rơi xuống mặt đất gần mục tiêu để thu nhặt. Vệt cào xanh trắng sáng thoáng rồi mờ."
+    },
+    {
+      "id": "quy_minh_hoa_truc_tuyen",
+      "ten": "Minh Hỏa Trực Tuyến",
+      "loai": "Đường thẳng",
+      "ta": "Bắn luồng lửa xanh dài 6.5 ô xuyên qua hàng địch và gieo Âm Hồn Ấn.",
+      "tamO": 6.5,
+      "rongO": 1.2,
+      "layDa": 0.44,
+      "hoi": 5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Luồng lửa ma xanh ngọc phụt thẳng từ ống tay áo kéo dài suốt 6.5 ô. Ngọn lửa lạnh liếm qua mọi mục tiêu trên đường thẳng kèm tiếng gió rít âm u. Mặt đất còn vệt tro xám phát sáng nhẹ nửa giây."
+    },
+    {
+      "id": "quy_bach_cot_thuong_lam",
+      "ten": "Bạch Cốt Thương Lâm",
+      "loai": "Đường thẳng",
+      "ta": "Gọi hàng gai xương mọc nối tiếp thẳng 6 ô xuyên qua kẻ địch 2 nhịp.",
+      "tamO": 6,
+      "rongO": 1.3,
+      "layDa": 0.48,
+      "hoi": 6,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.84,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Từng mũi gai xương trắng nhọn nối đuôi nhau đâm vọt từ mặt đất thành hàng dài 6 ô. Gai xương lóe viền lửa xanh xuyên hai nhịp qua mục tiêu trên đường. Cả hàng gai rạn nứt rồi đổ sụp thành bụi xám."
+    },
+    {
+      "id": "quy_am_binh_xung_phong",
+      "ten": "Âm Binh Xung Phong",
+      "loai": "Đường thẳng",
+      "ta": "Triệu một kỵ binh âm hồn lao thẳng 7 ô đẩy lùi kẻ địch 1 ô trên đường.",
+      "tamO": 7,
+      "rongO": 1.4,
+      "layDa": 0.5,
+      "hoi": 7,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bóng âm binh khoác giáp xám cầm thương xương lao vọt thẳng 7 ô với vệt lửa xanh sau lưng. Kẻ địch bị húc trúng văng lùi 1 ô kèm tia sương lạnh bắn tung. Cuối đường, bóng âm binh tan vào màn khói."
+    },
+    {
+      "id": "quy_u_minh_phien_hoa",
+      "ten": "U Minh Phiến Hỏa",
+      "loai": "Quạt",
+      "ta": "Vẩy 5 đốm lửa xanh tỏa hình quạt xa 4.5 ô, gieo Âm Hồn Ấn lên địch.",
+      "tamO": 4.5,
+      "rongO": 2.6,
+      "layDa": 0.42,
+      "hoi": 5.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.78,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Năm đốm lửa xanh xoay nhanh trên đầu ngón tay rồi bắn xòe thành hình quạt rộng xa 4.5 ô. Mỗi đốm kéo đuôi khói xám mảnh rồi vỡ hoa lửa khi trúng đích. Mặt đất thoáng ánh xanh lạnh dọc theo hình quạt."
+    },
+    {
+      "id": "quy_cot_nhan_hoanh_tao",
+      "ten": "Cốt Nhận Hoành Tảo",
+      "loai": "Quạt",
+      "ta": "Quét lưỡi liềm xương hình quạt 3.5 ô, ăn Âm Hồn Ấn để chém đau hơn.",
+      "tamO": 3.5,
+      "rongO": 2.4,
+      "layDa": 0.45,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.85,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Lưỡi liềm lớn kết từ xương trắng và lửa xanh quét một đường cong sắc lẹm xa 3.5 ô. Khi cắt qua mục tiêu mang Âm Hồn Ấn, vệt chém bùng sáng trắng xanh dữ dội. Làn sương xám cuốn theo mũi liềm rồi lắng."
+    },
+    {
+      "id": "quy_am_khoc_chan_hon",
+      "ten": "Âm Khốc Chấn Hồn",
+      "loai": "Quạt",
+      "ta": "Thét sóng âm hồn hình quạt 4 ô làm chậm mọi kẻ địch trong 1 giây.",
+      "tamO": 4,
+      "rongO": 2.5,
+      "layDa": 0.46,
+      "hoi": 8,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1
+      },
+      "hinh": "Bóng đầu lâu sương xám hiện thoáng trước mặt rồi phát ba vòng sóng âm màu xanh lạnh xa 4 ô. Sóng âm quét qua khiến kẻ địch run rẩy chậm bước trong 1 giây. Không khí đọng lại vài vệt khói trắng mờ."
+    },
+    {
+      "id": "quy_cot_lao",
+      "ten": "Cốt Lao",
+      "loai": "Vùng",
+      "ta": "Dựng vách xương tròn bán kính 2 ô đứng 3 giây, chừa một lối hở, đánh vỡ được.",
+      "tamO": 5.5,
+      "rongO": 2,
+      "layDa": 0.52,
+      "hoi": 10,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.56,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng sương xám bán kính 2 ô khoanh trên đất rồi các cột xương trắng mọc dựng đứng thành vách kín chừa đúng một khe hở. Vách xương đứng chắn đường 3 giây, lóe lửa xanh khi bị đánh và có thể đập vỡ. Hết giờ, vách đổ rã thành tro xương."
+    },
+    {
+      "id": "quy_u_hoa_phan_dia",
+      "ten": "U Hỏa Phần Địa",
+      "loai": "Vùng",
+      "ta": "Đốt vòng lửa xanh bán kính 2.2 ô tại điểm ngắm, thiêu đốt 3 nhịp liên tiếp.",
+      "tamO": 5.5,
+      "rongO": 2.2,
+      "layDa": 0.5,
+      "hoi": 7.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng lửa ma xanh ngọc bùng cháy từ mặt đất tại điểm ngắm rộng bán kính 2.2 ô. Ngọn lửa lạnh nhảy múa ba nhịp thiêu đốt kẻ đứng trong vòng. Khi tắt, vòng tro xám trắng còn lấp lánh đốm lửa nhỏ."
+    },
+    {
+      "id": "quy_van_cot_suy_tram",
+      "ten": "Vạn Cốt Suy Trầm",
+      "loai": "Vùng",
+      "ta": "Triệu tay xương trồi lên từ mặt đất bán kính 2 ô làm chậm đối thủ 1.1 giây.",
+      "tamO": 5,
+      "rongO": 2,
+      "layDa": 0.54,
+      "hoi": 9,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1.1
+      },
+      "hinh": "Mặt đất bán kính 2 ô phủ sương xám lạnh rồi nhiều bàn tay xương trắng nhô lên bám lấy cổ chân đối thủ. Tay xương giữ ghì làm chậm bước 1.1 giây kèm hai nhịp sát thương. Sau đó chúng rút xuống đất biến mất."
+    },
+    {
+      "id": "quy_tu_hon_trieu_hoi",
+      "ten": "Tụ Hồn Triệu Hồi",
+      "loai": "Vùng",
+      "ta": "Tạo xoáy âm phong bán kính 2.4 ô kéo kẻ địch vào tâm 1 ô và rơi 2 đốm hồn.",
+      "tamO": 5,
+      "rongO": 2.4,
+      "layDa": 0.52,
+      "hoi": 8.5,
+      "tieu": 1,
+      "them": 2,
+      "nhan": 0.62,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": -1,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng xoáy sương xám viền lửa xanh quay ngược chiều kim đồng hồ tại điểm ngắm rộng 2.4 ô. Lực hút kéo đối thủ lệch vào tâm 1 ô rồi tách ra hai đốm Âm Hồn Hỏa rơi xuống đất. Xoáy sương khép lại thành chấm sáng rồi tan."
+    },
+    {
+      "id": "quy_hon_hoa_toan_hoan",
+      "ten": "Hồn Hỏa Toàn Hoàn",
+      "loai": "Quanh mình",
+      "ta": "Xoay 3 đốm lửa xanh quanh mình bán kính 2 ô gây 3 nhịp sát thương cận chiến.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.36,
+      "hoi": 6,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba đốm lửa xanh lớn xoay nhanh quanh thân tạo thành vòng lửa ngọc bán kính 2 ô. Đốm lửa liếm qua mục tiêu ba nhịp kèm tàn tro trắng bay lả tả. Kết thúc, lửa thu gọn thành làn khói mảnh."
+    },
+    {
+      "id": "quy_cot_thuong_chan_khai",
+      "ten": "Cốt Thương Chấn Khai",
+      "loai": "Quanh mình",
+      "ta": "Bung vòng gai xương bán kính 2.2 ô quanh mình đẩy lùi kẻ áp sát 1.2 ô.",
+      "tamO": 2.2,
+      "rongO": 2.2,
+      "layDa": 0.38,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1.2,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hàng gai xương trắng bung tua tủa ra mọi hướng quanh thân bán kính 2.2 ô. Sóng xung kích màu xám xanh đẩy lùi mọi kẻ đứng gần 1.2 ô. Các mũi xương vỡ giòn thành vụn trắng rơi xuống đất."
+    },
+    {
+      "id": "quy_am_vu_doat_linh",
+      "ten": "Âm Vụ Đoạt Linh",
+      "loai": "Quanh mình",
+      "ta": "Tỏa sóng sương lạnh bán kính 2.4 ô quanh mình, hút toàn bộ đốm hồn rơi gần đó.",
+      "tamO": 2.4,
+      "rongO": 2.4,
+      "layDa": 0.4,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 0.58,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Làn sương xám đậm tỏa tròn bán kính 2.4 ô rồi cuộn ngược về thân người. Sóng lạnh gây sát thương quanh mình đồng thời hút mọi đốm Âm Hồn Hỏa xung quanh bay vút vào người. Quanh chân lóe ánh ngọc xanh."
+    },
+    {
+      "id": "quy_minh_dang_phuc_an",
+      "ten": "Minh Đăng Phục Ấn",
+      "loai": "Bẫy",
+      "ta": "Đặt đèn hồn ẩn trên đất bán kính 1.6 ô; địch bước vào kích nổ choáng 1 giây.",
+      "tamO": 4.5,
+      "rongO": 1.6,
+      "layDa": 0.46,
+      "hoi": 9.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng",
+        "giay": 1
+      },
+      "hinh": "Ngọn đèn lồng xương nhỏ cháy lửa xanh mờ cắm xuống đất rồi ẩn vào sương bán kính 1.6 ô. Kẻ địch giẫm vào sẽ làm đèn vỡ tung ánh sáng xanh trắng gây choáng 1 giây. Nơi nổ còn vòng tro xám tròn."
+    },
+    {
+      "id": "quy_kho_lau_linh_ve",
+      "ten": "Khô Lâu Linh Vệ",
+      "loai": "Bẫy",
+      "ta": "Gọi một âm binh xương canh giữ 5 giây, tự chém kẻ địch bước vào tầm 2.5 ô.",
+      "tamO": 4,
+      "rongO": 2.5,
+      "layDa": 0.55,
+      "hoi": 11,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.78,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Từ vòng lửa xanh dưới đất, một chiến binh xương cầm đao xám đứng dậy canh giữ tại chỗ 5 giây. Hễ địch tiến vào tầm 2.5 ô, âm binh vung đao lửa xanh chém liên tiếp. Hết giờ, bộ xương sụp xuống thành làn sương."
+    },
+    {
+      "id": "quy_hoa_hu",
+      "ten": "Hóa Hư",
+      "loai": "Hộ thân",
+      "ta": "Mờ thân thành sương lạnh trong 0.6 giây, mọi đòn đánh thường xuyên qua người.",
+      "tamO": 1,
+      "rongO": 1,
+      "layDa": 0.15,
+      "hoi": 9,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Toàn thân lập tức nhòe thành bóng sương xám trong suốt viền lửa xanh suốt 0.6 giây. Các đòn đánh thường chém qua chỉ làm làn sương gợn sóng nhẹ mà không trúng thực thể. Khi hiện hình lại, hai đốm lửa xanh lóe ở tay áo."
+    },
+    {
+      "id": "quy_bach_cot_ho_thuan",
+      "ten": "Bạch Cốt Hộ Thuẫn",
+      "loai": "Hộ thân",
+      "ta": "Ghép mảnh xương trắng quay quanh thân tạo khiên đỡ 30 máu trong 3 giây.",
+      "tamO": 1,
+      "rongO": 1.3,
+      "layDa": 0.3,
+      "hoi": 10.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khien": 30,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba tấm thuẫn xương trắng khắc ấn lửa xanh xoay đều quanh thân che chắn 30 máu trong 3 giây. Mỗi lần đỡ đòn, tấm xương phát tia lửa xanh ngọc rồi nứt nhẹ. Khi hết hiệu lực, các mảnh xương tan thành bụi trắng."
+    },
+    {
+      "id": "quy_hon_duong_linh_the",
+      "ten": "Hồn Dưỡng Linh Thể",
+      "loai": "Hộ thân",
+      "ta": "Thu 2 đốm Âm Hồn Hỏa đang có để hồi 22 máu và tỏa sương đẩy lùi địch 0.8 ô.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.35,
+      "hoi": 12,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.35,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "hoiMau": 22,
+      "dayO": 0.8,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai đốm lửa xanh bay xoắn quanh người rồi hòa vào thân tỏa ánh sáng lục nhạt phục hồi 22 máu. Đồng thời một vòng sương xám bung nhẹ đẩy lùi kẻ áp sát 0.8 ô. Quanh người còn vài đốm sáng xanh bay lên."
+    },
+    {
+      "id": "quy_bach_quy_da_hanh",
+      "ten": "Bách Quỷ Dạ Hành",
+      "loai": "Tuyệt kỹ",
+      "ta": "Gọi 3 hàng âm binh rộng 5 ô lần lượt chạy tới xa 7 ô, mỗi hàng có khe để lách.",
+      "tamO": 7,
+      "rongO": 5,
+      "layDa": 0.78,
+      "hoi": 19,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.24,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cổng sương xám lớn mở phía sau lưng, lần lượt thả ba hàng âm binh lửa xanh rộng 5 ô diễu hành lao thẳng 7 ô. Mỗi hàng đều chừa một khe hở rõ ràng để đối thủ lách tránh giữa màn lửa xanh và giáp xương. Cả ba hàng tan thành làn khói lạnh dày đặc ở cuối đường."
+    },
+    {
+      "id": "quy_u_minh_hon_bao",
+      "ten": "U Minh Hồn Bạo",
+      "loai": "Tuyệt kỹ",
+      "ta": "Kích nổ vòng lửa xanh bán kính 3 ô tại điểm ngắm, ăn Âm Hồn Ấn để đánh đau hơn.",
+      "tamO": 6,
+      "rongO": 3,
+      "layDa": 0.72,
+      "hoi": 17,
+      "tieu": 5,
+      "them": 0,
+      "nhan": 1.26,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đốm lửa xanh khổng lồ co rút lại thành lõi trắng chói tại điểm ngắm rồi bùng nổ ngập vòng bán kính 3 ô. Sóng lửa lạnh thổi tung tro xám và đốt cháy toàn bộ Âm Hồn Ấn thành tia sáng ngọc. Mặt đất còn vòng cháy lạnh xanh mờ."
+    },
+    {
+      "id": "quy_van_cot_thien_la",
+      "ten": "Vạn Cốt Thiên La",
+      "loai": "Tuyệt kỹ",
+      "ta": "Triệu mưa thương xương giáng xuống vòng 2.8 ô trong 4 nhịp, khóa đường rút lui.",
+      "tamO": 6,
+      "rongO": 2.8,
+      "layDa": 0.75,
+      "hoi": 18,
+      "tieu": 5,
+      "them": 0,
+      "nhan": 1.18,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hàng chục mũi thương xương trắng viền lửa xanh lơ lửng trên không rồi cắm dồn dập xuống vòng bán kính 2.8 ô suốt bốn nhịp. Mỗi mũi thương cắm xuống làm bắn tóe sương xám và vụn xương. Sau loạt mưa, các thân thương rã thành tro lạnh."
+    },
+    {
+      "id": "quy_minh_vuong_giang_anh",
+      "ten": "Minh Vương Giáng Ảnh",
+      "loai": "Tuyệt kỹ",
+      "ta": "Hóa bóng Minh Vương xương khổng lồ chém quạt rộng 4.5 ô phía trước 2 nhịp nặng.",
+      "tamO": 4.5,
+      "rongO": 3.6,
+      "layDa": 0.76,
+      "hoi": 18,
+      "tieu": 5,
+      "them": 0,
+      "nhan": 1.22,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bóng nửa thân Minh Vương giáp xương xanh ngọc hiện sừng sững sau lưng, vung đại đao sương quét hai nhát quạt rộng 4.5 ô. Vệt đao trắng xanh xé gió tạo tiếng ầm vang trầm lạnh. Hết hai nhát, bóng lớn hóa thành hàng chục đốm lửa nhỏ tan đi."
+    }
+  ]
+}

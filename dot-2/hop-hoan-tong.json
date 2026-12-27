@@ -1,0 +1,626 @@
+{
+  "phai": "hop-hoan-tong",
+  "taiNguyen": {
+    "ten": "Nguyệt Hoa",
+    "max": 4
+  },
+  "dau": {
+    "ten": "Nguyệt Ảnh Ấn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#140d1c",
+    "#2d1c3d",
+    "#5b3678",
+    "#9e589c",
+    "#d88cc4",
+    "#e8d8f0",
+    "#fff4fc"
+  ],
+  "danhThuong": {
+    "ten": "Linh Lăng Tam Vũ",
+    "ta": "Vung dải lụa tiên 3 nhịp uyển chuyển tầm 2.5 ô, nhịp cuối tích 1 phần Nguyệt Hoa."
+  },
+  "luot": {
+    "ten": "Lưu Ảnh Bộ",
+    "ta": "Lướt đi để lại một bóng ảo tại chỗ cũ; bấm lần nữa để quay ngược về vị trí bóng."
+  },
+  "sach": [
+    {
+      "id": "hophoan_linh_lang_xuyen_anh",
+      "ten": "Linh Lăng Xuyên Ảnh",
+      "loai": "Một mục tiêu",
+      "ta": "Phóng đầu dải lụa bạc đâm thẳng một mục tiêu tầm 5.5 ô và gieo Nguyệt Ảnh Ấn.",
+      "tamO": 5.5,
+      "rongO": 0.7,
+      "layDa": 0.36,
+      "hoi": 4,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.02,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải lụa hồng viền bạc duỗi thẳng tắp như mũi kiếm ánh trăng lao vút tới mục tiêu tầm 5.5 ô. Đầu lụa chạm đích làm tóe vòng cánh hoa sáng tím nhạt và in dấu Nguyệt Ảnh Ấn. Dải lụa uốn mềm thu ngược về tay áo."
+    },
+    {
+      "id": "hophoan_nguyet_anh_song_kich",
+      "ten": "Nguyệt Ảnh Song Kích",
+      "loai": "Một mục tiêu",
+      "ta": "Bản thể và bóng ảo đánh kẹp 2 nhịp vào một mục tiêu tầm 4.5 ô, tích 1 Nguyệt Hoa.",
+      "tamO": 4.5,
+      "rongO": 0.9,
+      "layDa": 0.42,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1.06,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một bóng ảo tím nhạt trượt thoáng ra bên hông mục tiêu rồi cùng bản thể vung lụa đánh kẹp hai nhịp liên tiếp. Điểm giao nhau lóe vầng trăng lưỡi liềm màu bạc trắng. Bóng ảo tan thành hạt sáng hồng ngay sau đòn."
+    },
+    {
+      "id": "hophoan_to_lang_nhiep_than",
+      "ten": "Tố Lăng Nhiếp Thân",
+      "loai": "Một mục tiêu",
+      "ta": "Quấn dải lụa quanh một mục tiêu tầm 5 ô rồi giật nhẹ kéo lại 1.3 ô.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.44,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.95,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "dayO": -1.3,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải lụa bạc hồng xoay vòng như vầng sáng quấn quanh mục tiêu ở tầm 5 ô. Cổ tay xoay ngược kéo đối thủ trượt về phía mình 1.3 ô trong ánh trăng tím dịu. Vòng lụa mở ra để lại vệt phấn bạc lấp lánh."
+    },
+    {
+      "id": "hophoan_nguyet_hoa_pha_anh",
+      "ten": "Nguyệt Hoa Phá Ảnh",
+      "loai": "Một mục tiêu",
+      "ta": "Kích sáng trăng bạc trên mục tiêu tầm 5.5 ô, ăn Nguyệt Ảnh Ấn để đánh đau hơn.",
+      "tamO": 5.5,
+      "rongO": 0.9,
+      "layDa": 0.46,
+      "hoi": 6.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 1.14,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chùm tia sáng trăng bạc phóng từ ống tay áo chạm vào mục tiêu ở tầm 5.5 ô. Toàn bộ tầng Nguyệt Ảnh Ấn đồng loạt sáng bừng rồi vỡ thành hoa văn trăng tròn hồng bạc. Những mảnh ánh trăng rơi nhẹ như tuyết sáng."
+    },
+    {
+      "id": "hophoan_kinh_hoa_dinh_bo",
+      "ten": "Kính Hoa Định Bộ",
+      "loai": "Một mục tiêu",
+      "ta": "Chiếu mảnh gương trăng tầm 5 ô làm một kẻ địch choáng nhẹ trong 0.9 giây.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.45,
+      "hoi": 8.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.92,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng",
+        "giay": 0.9
+      },
+      "hinh": "Mảnh gương ánh trăng hình tròn hiện trước mặt mục tiêu tầm 5 ô rồi lóe chớp bạc tím trong suốt. Ánh gương làm đối thủ chững bước choáng 0.9 giây. Mảnh gương vỡ thành những hạt sáng lơ lửng rồi tan."
+    },
+    {
+      "id": "hophoan_phi_hong_diem_thuy",
+      "ten": "Phi Hồng Điểm Thủy",
+      "loai": "Một mục tiêu",
+      "ta": "Lướt mũi lụa gõ nhẹ 2 nhịp tầm 3.5 ô, đẩy lùi mục tiêu 0.7 ô và tích 1 Nguyệt Hoa.",
+      "tamO": 3.5,
+      "rongO": 0.9,
+      "layDa": 0.34,
+      "hoi": 4.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 0.7,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Thân hình xoay nhẹ như chuồn chuồn lướt nước, vung đầu lụa hồng gõ hai nhịp vào mục tiêu tầm 3.5 ô. Gợn sóng trăng bạc tỏa ra đẩy đối thủ lùi 0.7 ô. Vòng sáng nhỏ quanh cổ tay sáng thêm một phần trăng."
+    },
+    {
+      "id": "hophoan_truong_lang_phi_nguyet",
+      "ten": "Trường Lăng Phi Nguyệt",
+      "loai": "Đường thẳng",
+      "ta": "Tung dải lụa dài 6.5 ô quét thẳng xuyên nhiều mục tiêu và gieo Nguyệt Ảnh Ấn.",
+      "tamO": 6.5,
+      "rongO": 1.2,
+      "layDa": 0.42,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải lụa hồng dài uốn sóng mượt mà bay thẳng suốt 6.5 ô xuyên qua hàng mục tiêu. Dọc đường lụa bay, từng vệt ánh trăng bạc lấp lánh như dải ngân hà nhỏ. Khi lụa thu về, không khí còn vài sợi sáng tím nhạt."
+    },
+    {
+      "id": "hophoan_huyen_anh_xuyen_van",
+      "ten": "Huyễn Ảnh Xuyên Vân",
+      "loai": "Đường thẳng",
+      "ta": "Phóng 2 bóng ảo nối tiếp lao thẳng 6 ô cắt qua mục tiêu 2 nhịp liên tiếp.",
+      "tamO": 6,
+      "rongO": 1.3,
+      "layDa": 0.46,
+      "hoi": 6,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.84,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai bóng áo dài tím bạc tách khỏi thân người, nối đuôi nhau lướt thẳng 6 ô như múa giữa mây. Mỗi bóng đi qua đều vung lụa cắt một nhịp sáng bạc. Đến cuối tầm, cả hai bóng hóa thành cánh hoa ánh trăng."
+    },
+    {
+      "id": "hophoan_ngan_quang_truc_chieu",
+      "ten": "Ngân Quang Trực Chiếu",
+      "loai": "Đường thẳng",
+      "ta": "Chiếu tia trăng bạc thẳng 7 ô, ăn Nguyệt Ảnh Ấn để gây sát thương đau hơn.",
+      "tamO": 7,
+      "rongO": 1.1,
+      "layDa": 0.48,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.86,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai bàn tay nâng vầng trăng nhỏ rồi phóng một dải ánh sáng bạc hồng thẳng tắp suốt 7 ô. Tia sáng cắt qua mục tiêu mang Nguyệt Ảnh Ấn sẽ nổ hoa ánh trăng rực rỡ. Đường sáng mờ dần thành làn bụi bạc mịn."
+    },
+    {
+      "id": "hophoan_me_hon_linh",
+      "ten": "Mê Hồn Linh",
+      "loai": "Quạt",
+      "ta": "Lắc chuông bạc tỏa quạt 60 độ xa 4 ô, đối thủ tự bước về phía mình trong 1 giây.",
+      "tamO": 4,
+      "rongO": 2.3,
+      "layDa": 0.48,
+      "hoi": 9.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "mê hoặc",
+        "giay": 1
+      },
+      "hinh": "Chiếc chuông bạc nhỏ nơi cổ tay rung khẽ, tỏa làn sóng âm màu hồng tím hình quạt 60 độ xa 4 ô. Âm vang trong trẻo khiến kẻ địch bị mê hoặc tự bước về phía mình trong 1 giây. Sóng chuông ngân nhẹ rồi tan thành hạt sáng."
+    },
+    {
+      "id": "hophoan_nguyet_phien_van_vu",
+      "ten": "Nguyệt Phiến Vân Vũ",
+      "loai": "Quạt",
+      "ta": "Vung đôi dải lụa quét hình quạt 4 ô gây 2 nhịp sát thương và gieo Nguyệt Ảnh Ấn.",
+      "tamO": 4,
+      "rongO": 2.5,
+      "layDa": 0.42,
+      "hoi": 5.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.8,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai dải lụa hồng bạc vung chéo trước mặt tạo hai vầng sóng ánh trăng hình quạt xa 4 ô. Đôi sóng giao nhau cắt qua mục tiêu hai nhịp nhịp nhàng. Vệt sáng tím hồng còn đọng hình cánh quạt thoáng qua."
+    },
+    {
+      "id": "hophoan_hoa_vu_hoi_phong",
+      "ten": "Hoa Vũ Hồi Phong",
+      "loai": "Quạt",
+      "ta": "Xoay tay áo thổi gió cánh hoa xa 3.5 ô đẩy lùi kẻ địch 1.1 ô về sau.",
+      "tamO": 3.5,
+      "rongO": 2.2,
+      "layDa": 0.4,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.76,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1.1,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ống tay áo rộng phất lên tạo luồng gió bạc cuốn theo cánh hoa đào ánh trăng xa 3.5 ô. Cơn gió đẩy lùi các mục tiêu trước mặt 1.1 ô. Vài cánh hoa sáng còn xoay nhẹ trong không trung rồi tắt."
+    },
+    {
+      "id": "hophoan_nguyet_anh_linh_vuc",
+      "ten": "Nguyệt Ảnh Linh Vực",
+      "loai": "Vùng",
+      "ta": "Trải vòng ánh trăng bán kính 2.2 ô tại điểm ngắm, giáng 3 nhịp tia sáng bạc.",
+      "tamO": 5.5,
+      "rongO": 2.2,
+      "layDa": 0.5,
+      "hoi": 7.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hình ảnh vầng trăng tròn in rõ trên mặt đất tại điểm ngắm bán kính 2.2 ô. Ba đợt tia sáng bạc từ trên cao rọi xuống vòng trăng gây sát thương liên hoàn. Ánh trăng trên đất nhạt dần thành màn sương tím."
+    },
+    {
+      "id": "hophoan_kinh_nguyet_linh_tran",
+      "ten": "Kính Nguyệt Linh Trận",
+      "loai": "Vùng",
+      "ta": "Dựng vòng gương ảo bán kính 2 ô tại điểm ngắm làm chậm kẻ địch trong 1 giây.",
+      "tamO": 5,
+      "rongO": 2,
+      "layDa": 0.52,
+      "hoi": 9,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1
+      },
+      "hinh": "Sáu mảnh gương bạc mỏng hiện lên xếp vòng bán kính 2 ô phản chiếu ánh sáng hồng tím chéo nhau. Kẻ đứng trong vòng bị ánh sáng làm rối bước, chậm lại 1 giây kèm hai nhịp sát thương. Cả vòng gương tan thành bụi ánh trăng."
+    },
+    {
+      "id": "hophoan_lac_anh_lien_vu",
+      "ten": "Lạc Anh Liên Vũ",
+      "loai": "Vùng",
+      "ta": "Gọi mưa cánh hoa và dải lụa rơi xuống vòng 2.4 ô trong 3 nhịp đều.",
+      "tamO": 5.5,
+      "rongO": 2.4,
+      "layDa": 0.52,
+      "hoi": 8,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một dải mây tím hồng hiện phía trên điểm ngắm, thả mưa cánh hoa sáng và sợi lụa bạc xuống bán kính 2.4 ô. Ba đợt hoa rơi xoay tròn tạo hoa văn tròn đẹp mắt trên đất. Khi dứt, cánh hoa bốc sáng rồi biến mất."
+    },
+    {
+      "id": "hophoan_ngan_linh_hoi_am",
+      "ten": "Ngân Linh Hồi Âm",
+      "loai": "Vùng",
+      "ta": "Thả chuông trăng tại điểm ngắm nổ sóng âm bán kính 2.2 ô, đẩy lùi địch 0.8 ô.",
+      "tamO": 5,
+      "rongO": 2.2,
+      "layDa": 0.54,
+      "hoi": 8.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 0.8,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một chiếc chuông bạc ánh trăng rơi lơ lửng tại điểm ngắm rồi ngân vang một tiếng trong vắt. Vòng sóng âm hồng bạc lan rộng bán kính 2.2 ô đẩy kẻ địch ra ngoài 0.8 ô. Chiếc chuông tan thành vòng sáng nhỏ."
+    },
+    {
+      "id": "hophoan_ban_nguyet_vu",
+      "ten": "Bán Nguyệt Vũ",
+      "loai": "Quanh mình",
+      "ta": "Múa lụa xoay 2 vòng quanh mình bán kính 1.5 ô, vừa di chuyển vừa đánh.",
+      "tamO": 1.5,
+      "rongO": 1.5,
+      "layDa": 0.3,
+      "hoi": 5,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0.62,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đôi dải lụa hồng bạc quấn theo bước xoay uyển chuyển tạo hai vầng trăng khuyết bán kính 1.5 ô quanh thân. Nhân vật vừa trượt bước vừa quét hai nhịp sắc gọn vào kẻ đứng quanh. Vệt ánh trăng vẽ vòng cung mượt rồi tan."
+    },
+    {
+      "id": "hophoan_to_lang_hoan_vu",
+      "ten": "Tố Lăng Hoàn Vũ",
+      "loai": "Quanh mình",
+      "ta": "Bung vòng lụa bạc bán kính 2.2 ô quanh mình đẩy lùi kẻ áp sát 1 ô.",
+      "tamO": 2.2,
+      "rongO": 2.2,
+      "layDa": 0.36,
+      "hoi": 6.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "dayO": 1,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải lụa dài trải tròn rồi phồng bung như cánh hoa nở bán kính 2.2 ô quanh người. Sóng lụa ánh bạc đẩy lùi mọi mục tiêu áp sát 1 ô. Vòng ánh sáng tím nhạt lùi gọn vào tay áo."
+    },
+    {
+      "id": "hophoan_anh_nguyet_lien_hoan",
+      "ten": "Ảnh Nguyệt Liên Hoàn",
+      "loai": "Quanh mình",
+      "ta": "Gọi 3 bóng ảo xoay múa quanh mình bán kính 2 ô gây 3 nhịp sát thương đều.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.4,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba bóng ảo mặc đạo bào hồng bạc hiện quanh thân, nối tiếp nhau xoay múa vòng tròn bán kính 2 ô. Dải lụa của ba bóng quét ba nhịp nối đuôi tạo vòng trăng sáng rực. Kết thúc, cả ba bóng hòa ngược vào bản thể."
+    },
+    {
+      "id": "hophoan_huyen_kinh_phuc_anh",
+      "ten": "Huyễn Kính Phục Ảnh",
+      "loai": "Bẫy",
+      "ta": "Đặt bóng gương đứng tại chỗ 5 giây; địch tới gần 1.8 ô sẽ vỡ gây choáng 1 giây.",
+      "tamO": 4.5,
+      "rongO": 1.8,
+      "layDa": 0.46,
+      "hoi": 9.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng",
+        "giay": 1
+      },
+      "hinh": "Một bóng ảo đứng tĩnh trên vòng gương trăng mờ tại điểm đặt trong 5 giây. Hễ đối thủ tiến vào tầm 1.8 ô, bóng vỡ tan thành chớp ánh bạc làm choáng 1 giây. Mặt đất còn vệt cánh hoa hồng nhạt."
+    },
+    {
+      "id": "hophoan_linh_nguyet_luu_anh",
+      "ten": "Linh Nguyệt Lưu Ảnh",
+      "loai": "Bẫy",
+      "ta": "Gọi bóng múa đứng tại điểm chọn 5 giây, tự phóng tia trăng tầm 4 ô vào địch.",
+      "tamO": 4.5,
+      "rongO": 1.2,
+      "layDa": 0.52,
+      "hoi": 11,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.76,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một bóng ảo tay cầm dải lụa hiện lên trên vòng sáng tím nhạt tại điểm chỉ định suốt 5 giây. Cứ mỗi nhịp, bóng xoay tay phóng tia ánh trăng mảnh xa 4 ô về phía kẻ địch gần nhất. Hết giờ, bóng cúi nhẹ rồi tan thành hạt sáng."
+    },
+    {
+      "id": "hophoan_huyen_anh",
+      "ten": "Huyễn Ảnh",
+      "loai": "Hộ thân",
+      "ta": "Gọi một bóng ảo bên kia đối thủ trong tầm 5 ô; bấm lần nữa để đổi chỗ ngay lập tức.",
+      "tamO": 5,
+      "rongO": 1,
+      "layDa": 0.25,
+      "hoi": 9.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một bóng ảo tím bạc hiện ra phía sau lưng đối thủ trong tầm 5 ô, nối với bản thể bằng sợi sáng mảnh. Khi kích hoạt lần hai, hai vị trí lóe vầng trăng nhỏ rồi hoán đổi ngay lập tức. Tại hai chỗ chỉ còn làn cánh hoa ánh trăng bay nhẹ."
+    },
+    {
+      "id": "hophoan_nguyet_sa_ho_the",
+      "ten": "Nguyệt Sa Hộ Thể",
+      "loai": "Hộ thân",
+      "ta": "Phủ màn lụa ánh trăng quanh thân tạo khiên đỡ 25 máu trong 3 giây.",
+      "tamO": 1,
+      "rongO": 1.3,
+      "layDa": 0.28,
+      "hoi": 10,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khien": 25,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải lụa mỏng ánh bạc quấn thành vòm tròn trong suốt quanh người đỡ 25 máu trong 3 giây. Mỗi lần nhận đòn, vòm lụa gợn sóng trăng hồng nhẹ nhàng triệt tiêu lực đánh. Hết thời gian, màn lụa hóa thành bụi sáng."
+    },
+    {
+      "id": "hophoan_nguyet_lo_duong_tam",
+      "ten": "Nguyệt Lộ Dưỡng Tâm",
+      "loai": "Hộ thân",
+      "ta": "Hấp thu ánh trăng hồi 24 máu cho bản thân và tích ngay 1 phần Nguyệt Hoa.",
+      "tamO": 1,
+      "rongO": 1.2,
+      "layDa": 0.4,
+      "hoi": 12,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "hoiMau": 24,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vầng trăng bạc nhỏ hiện ngay trên đỉnh đầu rọi giọt sương sáng dịu xuống thân người phục hồi 24 máu. Quanh chân nở vòng ánh sáng hồng tím thanh nhã đồng thời sáng thêm một phần Nguyệt Hoa. Giọt sáng bay ngược lên không rồi tan."
+    },
+    {
+      "id": "hophoan_nguyet_man_thien_anh",
+      "ten": "Nguyệt Mãn Thiên Ảnh",
+      "loai": "Tuyệt kỹ",
+      "ta": "Chỉ mở khi đủ 4 Nguyệt Hoa; các bóng trên viền vòng 3 ô lần lượt lao vào tâm 4 nhịp.",
+      "tamO": 5.5,
+      "rongO": 3,
+      "layDa": 0.75,
+      "hoi": 19,
+      "tieu": 4,
+      "them": 0,
+      "nhan": 1.28,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vầng trăng tròn bạc rực rỡ trải rộng bán kính 3 ô trên mặt đất cùng sáu bóng ảo đứng đều quanh viền. Từng bóng lần lượt lướt chéo vung lụa lao vào tâm tạo bốn nhịp chém ánh trăng liên hoàn. Khi kết thúc, vầng trăng vỡ thành mưa hoa sáng hồng bạc."
+    },
+    {
+      "id": "hophoan_thien_lang_loan_vu",
+      "ten": "Thiên Lăng Loạn Vũ",
+      "loai": "Tuyệt kỹ",
+      "ta": "Quét màn lụa rộng hình quạt 4.5 ô suốt 3 nhịp, ăn Nguyệt Ảnh Ấn để đánh đau hơn.",
+      "tamO": 4.5,
+      "rongO": 3.4,
+      "layDa": 0.72,
+      "hoi": 17,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 1.24,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hàng loạt dải lụa hồng bạc vươn dài bay múa kín hình quạt 4.5 ô phía trước. Ba đợt lụa quét chéo kích sáng toàn bộ Nguyệt Ảnh Ấn trên mục tiêu thành những đóa hoa ánh trăng rực rỡ. Cuối chiêu, các dải lụa uốn mềm thu về."
+    },
+    {
+      "id": "hophoan_kinh_hoa_thuy_nguyet",
+      "ten": "Kính Hoa Thủy Nguyệt",
+      "loai": "Tuyệt kỹ",
+      "ta": "Mở mặt hồ gương trăng bán kính 2.8 ô, mọi đòn phản chiếu giáng xuống 3 nhịp.",
+      "tamO": 5.5,
+      "rongO": 2.8,
+      "layDa": 0.76,
+      "hoi": 18,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 1.2,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Mặt đất bán kính 2.8 ô biến thành mặt hồ gương phẳng lặng soi bóng trăng tròn tím bạc. Ba đợt cột sáng trăng bật lên từ mặt hồ phản chiếu liên tiếp vào mọi kẻ trong vòng. Mặt hồ gợn sóng bạc rồi mờ dần."
+    },
+    {
+      "id": "hophoan_bach_anh_quy_nguyet",
+      "ten": "Bách Ảnh Quy Nguyệt",
+      "loai": "Tuyệt kỹ",
+      "ta": "Triệu đàn bóng ảo lao thẳng 7 ô rộng 2.4 ô xuyên hàng địch trong 2 nhịp sáng.",
+      "tamO": 7,
+      "rongO": 2.4,
+      "layDa": 0.74,
+      "hoi": 18,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 1.22,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một dòng bóng ảo lụa bạc nối đuôi nhau trượt thẳng 7 ô rộng 2.4 ô như dải sông trăng. Hai nhịp lụa nối tiếp quét sạch mọi mục tiêu trên đường đi kèm cánh hoa hồng bay tung. Cuối đường, đàn bóng hội tụ thành chấm trăng sáng rồi tắt."
+    }
+  ]
+}
