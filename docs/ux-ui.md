@@ -111,7 +111,7 @@ Nhìn từ trên thì không cần nút Nhảy. Phím trên PC là đề xuất,
 - **Vùng đỏ:** không đỡ được, phải ra khỏi vùng.
 - **Màu đầy dần:** vùng trên đất đầy hẳn là lúc đòn trúng.
 - **Người địch loé cùng màu:** nhìn người hay nhìn đất đều hiểu.
-- **Địch đỡ mãi:** cần có một đòn phá đỡ, đề xuất là giữ nút Đánh.
+- **Địch đỡ mãi:** khiên tốn linh lực nên không giữ mãi được, và chiêu loại Phá đỡ đánh vỡ khiên.
 - **Không chỉ dựa vào màu:** thêm hình dấu và tiếng khác nhau, để người khó phân biệt xanh đỏ vẫn chơi được.
 
 ### Thanh trên màn hình và camera
@@ -235,7 +235,7 @@ Sáu ô trang bị quanh nhân vật, ô trống thì mờ đi. Tu vi, khí huy�
 
 ![Màn công pháp](anh/ux-ui/9-cong-phap.png)
 
-Chiêu mang theo được xếp đúng vị trí nút trong trận, nên chọn xong là biết bấm ở đâu. Bên phải là năm bậc thuần thục, từ Sơ khuy môn kính tới Đăng phong tạo cực, và nút Thử chiêu.
+Chiêu mang theo được xếp đúng vị trí nút trong trận, nên chọn xong là biết bấm ở đâu. Bên phải là năm bậc thuần thục, từ Nhập môn tới Viên mãn, và nút Thử chiêu.
 
 ### Đột phá
 

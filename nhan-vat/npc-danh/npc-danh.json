@@ -1,5 +1,5 @@
 {
- "ghi_chu": "khung_trung: khung chạm đòn; tam_voi: đầu vũ khí cách chân bao nhiêu khi quay ngang; khung_phong, diem_phong: khung và chỗ phi tiêu rời tay; giu: các khung lặp lại khi giữ thế; hướng trái là lật của ngang",
+ "ghi_chu": "khung_trung: khung chạm đòn; tam_voi: đầu vũ khí cách chân bao nhiêu khi quay ngang; khung_phong, diem_phong: khung và chỗ phi toa rời tay; giu: các khung lặp lại khi giữ thế; hướng trái là lật của ngang",
  "khung": [
   208,
   176
@@ -101,7 +101,7 @@
    }
   },
   "ho-ve-phi-tieu": {
-   "ten": "Hộ vệ áo đen ném phi tiêu",
+   "ten": "Hộ vệ áo đen phóng phi toa",
    "dong_tac": {
     "dung": {
      "fps": 6,

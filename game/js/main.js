@@ -37,7 +37,7 @@
 
   // ---- trạng thái
   let che = 'tai', truocCach = 'tua', dangTam = false, canh = null, cam = 0, camY = 0, ong = 1, sat = 0, hienKet = 0, hetGio = 0;
-  const vao = { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false, giu: false };
+  const vao = { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false };
   const DS_LOP = ['tai', 'tua', 'chon', 'cach', 'dat', 'nghi', 'ket'];
   function mo(ten) {
     DS_LOP.forEach(l => { $(l).hidden = l !== ten; });
@@ -45,7 +45,7 @@
     $('cham').hidden = !choi; $('dung').hidden = !choi; $('bunhin').hidden = !(choi && Dau.tap);
     if (choi) thaHet();
   }
-  function thaHet() { Object.assign(vao, { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false, giu: false }); ngam = null; Dau.nhamXem = null; $('huy').hidden = true; document.querySelectorAll('.n.bam').forEach(e => e.classList.remove('bam')); datCan(0, 0); }
+  function thaHet() { Object.assign(vao, { trai: 0, phai: 0, len: 0, xuong: 0, can: 0, canZ: 0, do: false }); ngam = null; Dau.nhamXem = null; $('huy').hidden = true; document.querySelectorAll('.n.bam').forEach(e => e.classList.remove('bam')); datCan(0, 0); }
 
   function vaoTran(tap) {
     Dau.batDau({ a: cd.a, b: cd.b, pa: cd.pa, pb: cd.pb, bac: cd.bac, tap });
@@ -81,7 +81,8 @@
   }
 
   // ---- nút bấm
-  const BTS = ['kiem', 'hu-chieu', 'do', 'ne', 'tram-nguyet', 'hoi-phong', 'kiem-quang', 'van-kiem', 'dot-mach', 'vong-dat', 'thien-kiep'], NHAM = ['c1', 'c2', 'c3', 'tuyet'];
+  const BTS = [   // đúng thứ tự ô trong bieu-tuong.png; ô hu-chieu bỏ không
+    'kiem', 'hu-chieu', 'do', 'ne', 'tram-nguyet', 'hoi-phong', 'kiem-quang', 'van-kiem', 'dot-mach', 'vong-dat', 'thien-kiep'], NHAM = ['c1', 'c2', 'c3', 'tuyet'];
   document.documentElement.style.setProperty('--sobt', BTS.length);
   let nutEl = {};
   function dungNut() {
@@ -124,11 +125,10 @@
     if (canh) return ketCanh();
     if (che !== 'dau' || dangTam || Dau.ketThuc) return;
     if (k === 'do') { if (nhip.q < NHIP_DAI) Object.assign(nhip, { chot: nhip.q, t: .4 }); return void (vao.do = true); }
-    if (k === 'danh') vao.giu = true;
     if (!nham && chuot && NHAM.includes(k)) { const dx = chuot[0] - Dau.a.x, dz = chuot[1] - Dau.a.z; nham = { goc: Math.atan2(dz, dx), xa: Math.min(340, Math.hypot(dx, dz)) }; }
     Dau.nhan(Dau.a, k, nham);
   }
-  function tha(k) { if (k === 'do') vao.do = false; if (k === 'danh') vao.giu = false; }
+  function tha(k) { if (k === 'do') vao.do = false; }
 
   // cần điều khiển hiện ở chỗ ngón tay chạm bên trái
   let canId = null, goc = [0, 0];
@@ -218,8 +218,8 @@
   }
   function veCach() {
     const pc = document.body.classList.contains('may-tinh'), d = PHAI[cd.pa];
-    const ds = [['kiem', 'Đánh', 'J hoặc chuột trái', 'chạm liên tiếp ra chuỗi 3 đòn, tự quay về phía địch'], ['hu-chieu', 'Hư chiêu', 'giữ', 'giữ nút đánh, viền tím, chậm nhưng phá thế đỡ'],
-      ['do', 'Đỡ', 'K hoặc chuột phải', 'địch viền màu hệ là đánh thật, đỡ được; bấm lúc vạch vào ô vàng là đỡ hoàn mỹ'], ['ne', 'Né', 'L hoặc Space', 'địch viền tím là hư chiêu, hãy né hoặc đánh ngắt; mỗi lần né tốn một vạch thể lực'],
+    const ds = [['kiem', 'Đánh', 'J hoặc chuột trái', 'chạm liên tiếp ra chuỗi 3 đòn, tự quay về phía địch'],
+      ['do', 'Đỡ', 'K hoặc chuột phải', 'địch viền sáng là sắp đánh, đỡ được; bấm lúc vạch vào ô vàng là đỡ hoàn mỹ'], ['ne', 'Né', 'L hoặc Space', 'mỗi lần né tốn một vạch thể lực'],
       ['tram-nguyet', 'Ba chiêu', 'U I O hoặc Q E R', pc ? 'trỏ chuột để nhắm, tốn linh lực' : 'chạm là tự nhắm, giữ rồi kéo để tự chọn hướng'], ['van-kiem', 'Tuyệt kỹ', 'P hoặc F', 'dùng khi thanh vàng đầy, đánh và chịu đòn đều tích'],
       ['kiem', d.noiTai.ten, '', d.noiTai.ta + ', hiện thành kiếm nhỏ sau vai'],
       ['dot-mach', BI.ten, 'H hoặc C', `đổi ${BI.mau} máu lấy đầy linh lực và đòn mạnh hơn ${BI.dai} giây`], ['vong-dat', 'Hình trên sàn', '', 'đỏ viền đứt là của địch, xanh ngọc viền liền là của bạn, đầy màu là đòn nổ'],
@@ -314,7 +314,7 @@
     if (!(che === 'dau' && dangTam)) {
       Map_.buoc(dt);
       if (che === 'dau') {
-        const a = Dau.a.vao; let x = vao.can + vao.phai - vao.trai, z = vao.canZ + vao.xuong - vao.len; const l = Math.max(1, Math.hypot(x, z)); a.x = Dau.ketThuc ? 0 : x / l; a.z = Dau.ketThuc ? 0 : z / l; a.do = vao.do; a.giu = vao.giu;
+        const a = Dau.a.vao; let x = vao.can + vao.phai - vao.trai, z = vao.canZ + vao.xuong - vao.len; const l = Math.max(1, Math.hypot(x, z)); a.x = Dau.ketThuc ? 0 : x / l; a.z = Dau.ketThuc ? 0 : z / l; a.do = vao.do;
         if (canh) buocCanh(dt);
         du += dt * Dau.he(dt); let n = 0;
         while (du >= DT && n++ < 5) {

@@ -131,7 +131,7 @@ Chưa công cụ nào được cài. Thông tin lấy từ trang giới thiệu 
 
 | Chiêu | Cách hoạt động | Cách né | Gợi từ |
 | --- | --- | --- | --- |
-| Kim Chung Trấn | Chuông rơi xuống, nhốt mục tiêu 1,2 giây; người bị nhốt cũng không nhận sát thương | Bóng chuông hiện trước 0,5 giây | 1860 |
+| Phật Chung Trấn | Chuông rơi xuống, nhốt mục tiêu 1,2 giây; người bị nhốt cũng không nhận sát thương | Bóng chuông hiện trước 0,5 giây | 1860 |
 | Huyết Sát Hoàn | Tụ khí rồi bung vòng đỏ, đẩy lùi quanh mình | Lùi ra khi vòng dưới chân sáng lên | 1860 |
 | Hàn Băng Trận | Gai băng mọc thành vòng, chặn đường 3 giây | Chạy ra trước khi vòng khép | 1858 |
 | Hoả Vũ | Cầu lửa bay cong xuống vùng đã đánh dấu | Rời vòng đỏ | 1858 |

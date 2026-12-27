@@ -56,28 +56,21 @@ Các truyện dùng những từ này lẫn nhau. Bảng dưới là cách tách
 - **Đạt đỉnh thì biến đổi:** cũng truyện đó, cầu lửa viên mãn thì [ngộ ra một chiêu lửa lớn hơn](https://m.qidian.com/book/1023759956/).
 - **Cách tăng trong game:** Tale of Immortal cho tăng bằng cách [dùng chiêu khi đánh, hoặc trả linh thạch và thời gian](https://www.3dmgame.com/gl/3824864_26.html).
 
-### Thang tám bậc bằng thành ngữ
+### Thang năm mức
 
-Thang này do Khang tìm được, đo **độ hiểu và độ quen chiêu**. Người cảnh giới thấp vẫn có thể luyện một chiêu cơ bản tới bậc 6, còn người cảnh giới cao mới học chiêu lạ vẫn ở bậc 1.
+*Khang duyệt đổi tên ngày 27/12/2026, thay thang thành ngữ kiểu võ hiệp (Sơ khuy môn kính...). Cách chơi giữ nguyên.*
 
-| Bậc | Tên | Ý nghĩa |
+Thang này đo độ hiểu một chiêu, tách khỏi cảnh giới. Người cảnh giới thấp vẫn có thể luyện một chiêu cơ bản tới Viên mãn; người cảnh giới cao mới học chiêu lạ vẫn ở Nhập môn.
+
+| Mức | Tên | Ý nghĩa |
 | --- | --- | --- |
-| 1 | Sơ khuy môn kính (初窥门径) | Mới nhìn thấy lối vào |
-| 2 | Lược hữu tiểu thành (略有小成) | Có chút thành tựu, dùng được chiêu |
-| 3 | Đăng đường nhập thất (登堂入室) | Nắm được phần cốt lõi. Gốc từ [lời Khổng Tử nói về Tử Lộ](https://en.5000yan.com/chinese-idioms/enter-hall-enter-chamber.html): đã lên sảnh, chưa vào phòng trong |
-| 4 | Dung hội quán thông (融会贯通) | Nối các chiêu với nhau thành một mạch |
-| 5 | Lô hỏa thuần thanh (炉火纯青) | Chín muồi, thu phát tuỳ ý. Gốc từ [lửa lò luyện đan chuyển xanh](https://hsklord.com/dictionary/%E7%82%89%E7%81%AB%E7%BA%AF%E9%9D%92) khi luyện thành |
-| 6 | Xuất thần nhập hóa (出神入化) | Biến hoá như bản năng, bỏ động tác thừa |
-| 7 | Đăng phong tạo cực (登峰造极) | Chạm đỉnh của môn đó |
-| 8 | Phản phác quy chân (返璞归真) | Trở về mộc mạc mà đòn nào cũng hiểm; hay làm bậc ẩn |
+| 1 | Nhập môn | Dùng được chiêu |
+| 2 | Tinh thông | Quen tay, chiêu ra trọn vẹn |
+| 3 | Tiểu thành | Nắm phần cốt lõi, chọn một trong hai nhánh |
+| 4 | Đại thành | Nối các chiêu với nhau thành một mạch |
+| 5 | Viên mãn | Chạm đỉnh của chiêu đó |
 
-Bậc 6 đến 8 lấy từ ảnh chụp câu trả lời AI của Google. Ảnh không thấy bậc 1 đến 5, nên tên và thứ tự các bậc này được ghép lại từ thang của game bên dưới và bản rút gọn trong ảnh.
-
-Thứ tự không cố định giữa các game:
-
-- Một game chữ võ hiệp cũ có [50 bậc](https://www.cnblogs.com/larack/p/3772475.html), gồm đủ tám tên trên và kết thúc ở Phản phác quy chân. Ở đó Đăng đường nhập thất đứng ngay trước Lược hữu tiểu thành.
-- Một game khác xếp [Lô hỏa thuần thanh trước Dung hội quán thông](https://wap.gamersky.com/sygl/Content-884258_16.html), và Phản phác quy chân ở cấp 1.000.
-- Yên Vũ Giang Hồ (烟雨江湖) dùng [bốn chặng nhỏ trong mỗi trọng](https://game155.com/thread-368690-1-1.html), tổng mười trọng. Võ học càng quý thì càng tốn: đủ mười trọng cần khoảng 2.500 điểm với loại cơ bản và 550.000 điểm với loại thượng thừa.
+Trên Viên mãn có một bậc ẩn, tên tạm là Phản phác quy chân: về lại mộc mạc mà vẫn mạnh.
 
 ### Đề xuất cho game
 
@@ -85,34 +78,35 @@ Thứ tự không cố định giữa các game:
 
 | Mức | Thay đổi thấy được |
 | --- | --- |
-| Sơ khuy môn kính | Một trăng khuyết mảnh, vết rạch ngắn |
-| Đăng đường nhập thất | Vết rạch dài hơn, viền sáng rõ |
-| Lô hỏa thuần thanh | Viền chuyển sang xanh như lửa lò. Chọn một trong hai nhánh: chém hai lần, hoặc bay xa |
-| Xuất thần nhập hóa | Nối thẳng sang chiêu khác, bớt thời gian thu chiêu |
-| Đăng phong tạo cực | Vệt chém và âm thanh riêng, tên chiêu hiện lên |
+| Nhập môn | Một trăng khuyết mảnh, vết rạch ngắn |
+| Tinh thông | Vết rạch dài hơn, viền sáng rõ |
+| Tiểu thành | Viền chuyển sang xanh như lửa lò. Chọn một trong hai nhánh: chém hai lần, hoặc bay xa |
+| Đại thành | Nối thẳng sang chiêu khác, bớt thời gian thu chiêu |
+| Viên mãn | Vệt chém và âm thanh riêng, tên chiêu hiện lên |
 | Phản phác quy chân (bậc ẩn) | Bỏ hết hào quang, chỉ còn một nét chém trắng mảnh |
 
-Năm mức đầu là bản rút gọn trong ảnh Khang gửi, vừa đủ để hiện trên bảng kỹ năng điện thoại. Bậc ẩn mở bằng thử thách, không mở bằng cày điểm.
+Năm mức vừa đủ để hiện trên bảng kỹ năng điện thoại. Bậc ẩn mở bằng thử thách, không mở bằng cày điểm.
 
 Nếu có đấu người với người, các mức chỉ nên đổi hình và mở nhánh, không cộng sát thương. Bậc ẩn trông đơn giản nhưng vẫn phải giữ dấu báo trước để đối thủ kịp né.
 
 ### Học chiêu và luyện thuần thục trong Lịch Luyện
 
-*Đã duyệt ngày 26/12/2026.*
+*Đã duyệt ngày 26/12/2026; thân pháp và khiên đổi ngày 27/12/2026.*
 
 Trong chương 1, chiêu tới dần theo truyện:
 
 | Lúc | Học được |
 | --- | --- |
-| Ở Làng | Đánh thường, đỡ, né |
-| Đài thu đồ ở Thành lớn | Chiêu đầu tiên của phái |
+| Ở Làng (Phàm nhân) | Đánh thường, bước tránh ngắn 1 ô |
+| Đài thu đồ ở Thành lớn (Luyện Khí) | Chiêu đầu tiên và sách thân pháp của phái: né xa, né đúng lúc thì phản kích |
+| Luyện Khí tầng 4 | Linh Khí Tráo: khiên giảm 30%, tốn linh lực |
 | Sơn môn | Hai chiêu còn lại, học từ sư phụ |
-| Lên Trúc Cơ | Tuyệt kỹ của phái |
+| Lên Trúc Cơ | Tuyệt kỹ của phái; độn thuật né xa hơn theo hành; Hộ Thể Linh Quang giảm 55%, đúng nhịp thì phản đòn |
 
 - **Cách tăng thuần thục:** dùng chiêu khi đánh, hoặc bế quan, tốn linh thạch và thời gian. [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_26.html) cũng có hai cách này.
 - **Quái yếu hơn nhiều thì không tính,** để người chơi khỏi phải cày quái nhỏ.
 - **Chiêu hợp linh căn** thì tăng nhanh hơn.
-- **Tới Lô hỏa thuần thanh:** qua một bài thử với sư phụ rồi chọn một trong hai nhánh. Đổi nhánh sau này được, tốn linh thạch.
+- **Tới Tiểu thành:** qua một bài thử với sư phụ rồi chọn một trong hai nhánh. Đổi nhánh sau này được, tốn linh thạch.
 - **Trong PvP:** chỉ khác hình và nhánh, không cộng sát thương.
 
 ## Linh căn và ngũ hành

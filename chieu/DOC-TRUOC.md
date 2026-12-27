@@ -6,6 +6,8 @@ Kiếm tông, Đan tông, Nho môn: mỗi phái 3 chiêu, 1 tuyệt kỹ, đánh
 |---|---|
 | `bo-chieu.js` | Luật và hiệu ứng của 12 chiêu, `taoBoChieu({ K, kiem, chan, dich, vaCham })`. `vaCham` là phần vật lý của map (`va`, `dat`): chiêu tính vùng trúng ở đâu thì tự báo vùng đó; trang không có vật lý thì bỏ trống. Không phụ thuộc trang nào. `K` là độ dẹt của sàn: 0,5 cho map góc chéo, 0,48 cho trận góc thẳng |
 | `choi-chieu.js` | Gắn vào trang đi thử: người có động tác đánh, hình nộm, nút bấm, tự nhắm. Tạo ra `window.Chieu` |
+| `ky-nang.js` | Cách đánh của chiêu lấy từ gói kỹ năng (Kiếm tông, Đan tông, Đạo môn) |
+| `nho-mon.js` | Cách đánh 28 cuốn Nho môn. Nạp trước `ky-nang.js` |
 | `chieu.css` | Nút |
 | `icon/` | Hình nút Né và Đỡ, lấy từ `giao-dien/nhiem-vu/trang/icon/` |
 | `ma-ve/ghep_nguoi.py` | Ghép `nhan-vat/dong-tac/` thành các tấm trong `nguoi/` |
@@ -37,11 +39,19 @@ Né tốn 1 trong 3 vạch thể lực, mỗi vạch hồi khoảng 2,2 giây. M
 |---|---|---|
 | Kiếm tông | Yến Ảnh Bộ: lướt 2,5 ô, bấm Đánh lúc đang lướt thì đâm nhẹ, không đâm thì khựng 0,2 giây | Lướt xuyên người, đứng sau lưng, thêm 1 kiếm ý |
 | Đan tông | Đan Yên Bộ: lướt 1,8 ô, bỏ lại đám khói 1,5 giây làm chậm | Búng lửa vào khói, nổ 1,5 ô, đẩy lùi và cháy 2 giây |
-| Nho môn | Chữ Di: tan thành mực, hiện ra ở chữ cách 3 ô, chậm hơn 0,1 giây. Chưa cho đi xuyên tường và cột trên map | Áp lại vừa tầm bút rồi quét mực 120°, xa 2,5 ô. Chính khí chưa làm |
+| Nho môn | Chữ Di: tan thành mực, hiện ra ở chữ cách 3 ô, chậm hơn 0,1 giây. Chưa cho đi xuyên tường và cột trên map | Áp lại vừa tầm bút rồi quét mực 120°, xa 2,5 ô. |
 
 Theo mục "Cách né riêng của từng phái" trong tài liệu Bộ chiêu thức. Tên và số liệu còn chờ Khang duyệt.
 
-Đỡ che nửa vòng phía trước, giảm 55% sát thương, chỉ đỡ được đòn xanh. Bấm Đỡ trong 0,2 giây cuối trước lúc đòn chạm (ô vàng trên thanh nhịp) là phản đòn: không mất máu, kẻ đánh choáng 1,6 giây. Bấm liên tục thì không được phản đòn.
+**Theo cảnh giới (Khang duyệt 27/12/2026):** `Chieu.doiCanh('pham' | 'luyen' | 'truc')`, mặc định `luyen`, nhớ trong máy. Bảng số ở `CANH` trong `bo-chieu.js`.
+
+| Cảnh giới | Né | Khiên |
+|---|---|---|
+| Phàm nhân | Bước tránh 1 ô, không phản kích | Chưa có; đòn đỏ của quái báo trước lâu hơn |
+| Luyện Khí | Thân pháp của phái, né đúng lúc thì phản kích | Linh Khí Tráo giảm 30%, tốn linh lực, không phản đòn |
+| Trúc Cơ | Độn thuật theo hành, xa gấp 1,4 | Hộ Thể Linh Quang giảm 55%, đúng nhịp thì phản đòn |
+
+Khiên che nửa vòng phía trước, chỉ đỡ được đòn xanh. Ở Trúc Cơ, bấm Đỡ trong 0,2 giây cuối trước lúc đòn chạm (ô vàng trên thanh nhịp) là phản đòn: không mất máu, kẻ đánh choáng 1,6 giây. Bấm liên tục thì không được phản đòn.
 
 Hình nộm cuối danh sách `hinhNom` cầm gậy và đánh lại khi có người trong 3 ô: hai đòn xanh rồi một đòn đỏ.
 
@@ -54,6 +64,8 @@ Hình nộm cuối danh sách `hinhNom` cầm gậy và đánh lại khi có ng�
 | Nho môn | Bút | 6 ô | Hai nét mực bay; nhát ba là hai nét chéo. Chậm nhất, mỗi nhát nhẹ hơn |
 
 Tầm theo bảng vũ khí trong `docs/toc-phai-kieu-tu.md`.
+
+Đánh thường, Xuyên Vân, Khiêu Nguyệt của Kiếm tông bay thêm kiếm khí ra khỏi lưỡi (`khiKiem`), chỉ trúng kẻ chưa bị lưỡi kiếm chạm.
 
 ## Bấm
 

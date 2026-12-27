@@ -339,5 +339,175 @@ window.GOI_SACH = {
    "Tuyệt kỹ",
    3
   ]
+ ],
+ "nho-mon": [
+  [
+   "Điểm Mặc Bút",
+   "Chấm đầu bút, bắn một giọt mực đậm vào kẻ đầu tiên trên đường, gieo Mực Ấn.",
+   "Một mục tiêu",
+   1
+  ],
+  [
+   "Bút Phong Truy",
+   "Đâm ba mũi bút khí nối đuôi vào một kẻ, tích thêm Chính Khí.",
+   "Một mục tiêu",
+   1
+  ],
+  [
+   "Chữ Phá",
+   "Viết chữ Phá (破) ấn sập vào một kẻ, nổ hết Mực Ấn trên người đó, mỗi dấu thêm 30 sát thương.",
+   "Một mục tiêu",
+   2
+  ],
+  [
+   "Ngọc Giản Kích",
+   "Phóng thẻ tre ngọc xoay ngang xuyên thẳng một mục tiêu và đẩy giật nhẹ bước chân.",
+   "Một mục tiêu",
+   1
+  ],
+  [
+   "Chữ Định",
+   "Đóng chữ Định (定) lên một kẻ, giữ chân tại chỗ 1 giây.",
+   "Một mục tiêu",
+   1
+  ],
+  [
+   "Phán Bút Trọng Kích",
+   "Gọi phán bút khổng lồ bổ xuống kẻ đứng gần, đánh văng 1 ô.",
+   "Một mục tiêu",
+   2
+  ],
+  [
+   "Chữ Trảm",
+   "Viết chữ Trảm (斬) rồi phóng đi 6 ô, vệt rộng 3 ô, gieo một Mực Ấn.",
+   "Đường thẳng",
+   1
+  ],
+  [
+   "Trường Quyển Triển",
+   "Tung cuộn tranh thủy mặc trải dài 6 ô trên đất, quét sát thương và gieo Mực Ấn.",
+   "Đường thẳng",
+   1
+  ],
+  [
+   "Mực Long Trục",
+   "Kéo một nét bút rồng mực lao thẳng 7 ô, xuyên qua nhiều mục tiêu trên một đường.",
+   "Đường thẳng",
+   2
+  ],
+  [
+   "Quạt Phiến Phong",
+   "Quạt gió hình quạt 90°, xa 3,5 ô, đẩy lùi 1,5 ô.",
+   "Quạt",
+   1
+  ],
+  [
+   "Bách Hoa Phong Văn",
+   "Vẩy quạt tung cánh chữ nhỏ hình quạt 4 ô, đánh ba nhịp, gieo Mực Ấn.",
+   "Quạt",
+   1
+  ],
+  [
+   "Mực Vũ Phiến",
+   "Vẩy sóng mực hình quạt 4,5 ô, nổ hết Mực Ấn trên kẻ trúng, mỗi dấu thêm 18 sát thương.",
+   "Quạt",
+   2
+  ],
+  [
+   "Chữ Cấm",
+   "Viết chữ Cấm (禁) lên đất, giữ 5 giây: ai đứng trong đó không lướt được.",
+   "Vùng",
+   2
+  ],
+  [
+   "Mực Trì Thiên Hạ",
+   "Rót nghiên mực xuống điểm ngắm tạo hồ mực bán kính 2,2 ô gây sát thương theo từng nhịp.",
+   "Vùng",
+   2
+  ],
+  [
+   "Văn Khế Giáng",
+   "Thả tờ khế ước chữ ngọc rơi xuống điểm ngắm, nổ lan vòng 2 ô gây sát thương đều.",
+   "Vùng",
+   2
+  ],
+  [
+   "Thanh Âm Văn Chương",
+   "Đọc câu thơ chấn động vùng 2,4 ô hai nhịp, làm chậm nhẹ.",
+   "Vùng",
+   1
+  ],
+  [
+   "Văn Quyển Tường Vân",
+   "Bốn cuốn sách bay quanh mình, đánh văng kẻ áp sát.",
+   "Quanh mình",
+   1
+  ],
+  [
+   "Hạo Nhiên Chấn",
+   "Phóng vòng chính khí tròn 2 ô quanh thân đẩy giật địch cận chiến và tích Chính Khí.",
+   "Quanh mình",
+   1
+  ],
+  [
+   "Bút Trận Hoàn Vũ",
+   "Vẽ một vòng tròn mực kín quanh mình bán kính 2,2 ô chém quét mọi địch xung quanh.",
+   "Quanh mình",
+   2
+  ],
+  [
+   "Mực Phù Phục",
+   "Đặt bùa mực dưới đất, nằm chờ 20 giây; kẻ địch giẫm vào thì nổ.",
+   "Bẫy",
+   1
+  ],
+  [
+   "Nghiên Bút Linh",
+   "Dựng một cây linh bút đứng 4 giây, tự bắn tia mực vào kẻ trong 2,5 ô.",
+   "Bẫy",
+   2
+  ],
+  [
+   "Văn Tâm Hộ Thể",
+   "Trang sách ngọc quấn quanh thân, khiên chịu được 25 sát thương trong 3 giây.",
+   "Hộ thân",
+   2
+  ],
+  [
+   "Tĩnh Tâm Diễn Bút",
+   "Thu bút định thần hồi ngay 3 Chính Khí và xóa bỏ hiệu ứng làm chậm trên bản thân.",
+   "Hộ thân",
+   2
+  ],
+  [
+   "Không Thành Kế",
+   "Mở quạt chờ 0,5 giây. Trúng đòn lúc đó thì không mất máu, hất mực trả lại.",
+   "Hộ thân",
+   2
+  ],
+  [
+   "Ngôn Xuất Pháp Tùy",
+   "Đọc một đạo lệnh xuống điểm ngắm, ai còn trong vòng 3 ô bị khoá một chiêu 4 giây.",
+   "Tuyệt kỹ",
+   3
+  ],
+  [
+   "Thiên Thư Giáng Thế",
+   "Mở quyển thiên thư lớn trên không trút mưa chữ ngọc xuống vòng 2,5 ô trong 4 nhịp.",
+   "Tuyệt kỹ",
+   3
+  ],
+  [
+   "Sơn Hà Xã Tắc Đồ",
+   "Trải tranh núi sông lên đất, làm chậm kẻ bên trong, rồi hai vách núi mực ép vào giữa.",
+   "Tuyệt kỹ",
+   3
+  ],
+  [
+   "Vạn Tự Quy Tông",
+   "Năm đợt chữ chụm vào một kẻ, đợt cuối nổ hết Mực Ấn, mỗi dấu thêm 30 sát thương.",
+   "Tuyệt kỹ",
+   3
+  ]
  ]
 };

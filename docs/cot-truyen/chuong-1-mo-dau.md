@@ -14,7 +14,7 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Làn
 
 - **Lục Tiểu Mãn:** Tới đây! Hôm nay ta quyết không nương tay.
 
-*Trận tập dạy đánh, đỡ, né. Thắng hay thua đều đi tiếp.*
+*Trận tập dạy đánh và bước tránh. Thắng hay thua đều đi tiếp.*
 
 - **Lục Tiểu Mãn** (bạn thắng): Khá lắm! Ngày mai tái đấu. Kẻ thua gánh nước một tháng!
 - **Lục Tiểu Mãn** (bạn thua): Ha ha! Ngày mai tái đấu. Kẻ thua gánh nước một tháng!

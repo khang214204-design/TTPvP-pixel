@@ -88,7 +88,7 @@ Kiểu tu quyết định bộ chiêu chính. Bảng xếp theo lối đánh, b�
 | Kiếm tu | Combo nhanh, ngự kiếm, kiếm khí | [Kết thúc trận trước khi đối thủ kịp thủ](https://pathtoimmortal.com/glossary/sword-cultivator/) | [Ít phương án khác, kỵ trận pháp và đòn tinh thần](https://pathtoimmortal.com/glossary/sword-cultivator/) |
 | Đao tu | Đòn chậm, nặng, chém phá thế đỡ | Một đòn trúng là đổi cục diện | Hụt đòn thì hở lâu |
 | Thể tu | Quyền cước, chịu đòn để đánh trả | [Dồn lực vào thân xác](https://ai-hay.vn/cac-loai-tu-luyen-trong-tu-tien-pN1UmHFNjpy), khó bị ngắt đòn | Bị thả diều, kỵ hồn tu |
-| Ám tu | Ẩn thân, phi tiêu, đâm sau lưng | Mở màn bất ngờ | Yếu khi bị lộ, sợ thần thức |
+| Ám tu | Ẩn thân thuật, phi châm tẩm độc, độn ra sau lưng | Mở màn bất ngờ | Yếu khi bị lộ, sợ thần thức |
 | **Đánh xa** |  |  |  |
 | Pháp tu | Cầu lửa, băng, sét theo linh căn | Giữ khoảng cách, đánh vùng | Niệm chú dễ bị ngắt |
 | Phù tu | Ném bùa nổ, bùa khiên, bùa trói | Ra chiêu tức thì | Bùa có số lượng, hết là yếu |

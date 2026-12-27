@@ -26,7 +26,7 @@ Blade & Soul cũng [chuẩn hoá chỉ số, bỏ ảnh hưởng của trang b�
 
 | Loại | Ai dùng được | Học ở đâu | Gồm những gì |
 | --- | --- | --- | --- |
-| Chung | Mọi người | Học đường trong thành, nhiệm vụ, đánh quái | Đánh thường theo vũ khí, đỡ, né, vài chiêu giang hồ |
+| Chung | Mọi người | Học đường trong thành, nhiệm vụ, đánh quái | Đánh thường theo vũ khí, bước tránh, khiên linh lực, vài pháp thuật cơ bản như Hỏa Đạn Thuật |
 | Chiêu phái | Đệ tử phái đó. Phái khác học được nhưng khó hơn | Tông môn. Người ngoài phải học trộm, đấu giá hoặc làm nhiệm vụ | Ba chiêu của mỗi phái |
 | Bí truyền | Chỉ đệ tử phái đó | Tông môn, khi đủ cống hiến (gợi ý) | Tuyệt kỹ và cơ chế riêng của phái |
 

@@ -99,7 +99,7 @@ Các cảnh 1, 2, 4, 5, 6 giống nhau ở cả ba nơi. Chỉ cảnh 3 là riê
 
 **Trận 1v1, hai chặng:**
 
-1. Hắn đánh đẹp nhưng dễ đoán. Đỡ đúng ba lần thì hắn mất nhịp.
+1. Hắn đánh đẹp nhưng dễ đoán. Né đúng lúc hoặc dựng khiên linh lực chặn được ba lần thì hắn mất nhịp.
 2. Còn nửa máu, hắn lén nuốt một viên đan. Đòn nhanh hơn hẳn, nhưng sau mỗi loạt đòn phải đứng thở.
 
 **Thua cũng không kẹt.** Bạn đấu lại được ngay. Mỗi lần đấu lại, nắng trên sân ngả thêm một chút.
