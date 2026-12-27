@@ -27,9 +27,9 @@ Cập nhật 27/12/2026.
 | Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã nhận (PR #28), kiểm đạt, chờ ghép |
 | Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Khang bảo chờ: gửi sau khi đợt 1 ghép và chơi thử xong |
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
-| ChatGPT | Ảnh Đạo môn | Phiên code đã đưa Khang, chờ hàng về |
+| ChatGPT | Ảnh Đạo môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
 | ChatGPT | [5 tiếng động và 2 bài nhạc nghe thử](prompt-chatgpt-am-thanh.txt) | Đã viết lại, chờ Khang gửi |
-| ChatGPT | Ảnh Nho môn, Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm sau ảnh Đạo môn |
+| ChatGPT | Ảnh Nho môn, Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Nho môn trước |
 
 ## Cách giao nhận
 1. Mỗi lần một đợt nhỏ. Xong đợt này, Claude ghép và Khang chơi thử rồi mới giao đợt sau.
