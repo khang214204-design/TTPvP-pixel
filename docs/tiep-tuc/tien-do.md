@@ -22,6 +22,7 @@ Cập nhật lần cuối: 27/12/2026, 23:34. Giờ Việt Nam.
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Khiên và né theo cảnh giới: đánh thấy sao | trang đi thử, nút Thử, ba nút Phàm nhân, Luyện Khí, Trúc Cơ |
 | Nho môn đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
+| 7 tiếng động và 8 bài nhạc của ChatGPT: nghe được không, bài nào đổi (chưa gắn vào game) | `am-thanh/`, [bản kiểm](kiem-chatgpt-am-thanh.md) |
 | Màn Tông môn bản thử 3, theo luật lần 3 | [trang thử](https://claude.ai/artifact/BXQk9BXaYtT2Sa4bNYNGYH) |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
@@ -40,6 +41,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chưa làm:** 5 khu còn lại của Trung Châu là Kiếm tông, Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
 - **Khang nói "tạm ổn" 27/12:** người qua đường ở Thanh Hà thành: 16 người đi lại theo buổi, trò chuyện, chào, nhờ việc (dấu ? rồi dấu !). Mã `choi/dan.js`, dữ liệu `choi/dan-thanh.js`, vẽ hình `bo-ve/xuat_dan.js`, thử `bo-ve/thu_dan.js`. Chưa thử trên điện thoại thật; giúp xong được 3 linh thạch, 5 danh tiếng (`choi/danh-tieng.js`, nhớ trong máy). Số điểm, tên năm mức danh tiếng chờ duyệt; giảm giá theo mức làm khi có cửa hàng; linh thạch rơi từ quái chưa cộng vào.
 - **Kiếm tông:** đã có ảnh mẫu ChatGPT (`map/trung-chau/kiem-tong/anh-goc/ngay.webp`). Ảnh góc thẳng, vẽ lại bằng mã sang góc chéo như Làng và Thành lớn; chưa vẽ.
+- **Đạo môn, Nho môn:** đã có ảnh mẫu ChatGPT (`map/trung-chau/dao-mon/anh-goc/`, `map/trung-chau/nho-mon/anh-goc/`), chưa vẽ map.
 - **Việc kế:** Khang duyệt Ruộng và Hang thì phác khu tiếp theo, kèm prompt xin một ảnh ban ngày.
 
 ### Nhân vật, NPC, quái (`nhan-vat/`)
