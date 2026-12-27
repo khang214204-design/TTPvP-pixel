@@ -1,0 +1,7536 @@
+[
+  {
+    "id": "sect_kiem_thanh_nguyen_kiem_khi",
+    "name": "Thanh Nguyên Kiếm Khí",
+    "source": "sect",
+    "sect": "thai_huyen_kiem_tong",
+    "weapon": "sword",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "kim",
+    "desc": "Chém liên hoàn 3 nhịp phóng kiếm khí ngọc bích xuyên mục tiêu, mỗi nhát trúng đích tích tầng Kiếm Ý.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.35,
+      "hits": 3,
+      "aoeRadius": 65,
+      "status": "armor_break",
+      "statusChance": 0.35,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Nhịp thứ 3 phóng kiếm khí xuyên thẳng, cộng +2 tầng Kiếm Ý",
+      "Xuyên 15% phòng ngự nếu mục tiêu đang bị Phá Giáp"
+    ],
+    "vfx": {
+      "fxId": "xianxia/thuy-mac-kiem-vu",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.09,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.22,
+      "mobileEcoMs": 3.79,
+      "maxFrameMs": 7.69
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_kiem_kiem_anh_phan_quang",
+    "name": "Kiếm Ảnh Phân Quang",
+    "source": "sect",
+    "sect": "thai_huyen_kiem_tong",
+    "weapon": "sword",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Tiêu hao Kiếm Ý phân hóa loạt phi kiếm truy đuổi mục tiêu, đồng thời tạo vòng kiếm quang hộ thân.",
+    "cost": {
+      "qi": 35,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 4.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.35,
+      "hits": 5,
+      "aoeRadius": 95,
+      "status": "bleeding",
+      "statusChance": 0.5,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Mỗi tầng Kiếm Ý dư cộng thêm +12% sát thương phi kiếm",
+      "Tự động chuyển mục tiêu nếu hạ gục kẻ địch đầu tiên"
+    ],
+    "vfx": {
+      "fxId": "xianxia/phi-kiem-ho-than",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.01,
+      "mobileEcoMs": 2.65,
+      "maxFrameMs": 9.68
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_kiem_ngu_kiem_don",
+    "name": "Ngự Kiếm Độn · Nhân Kiếm Hợp Nhất",
+    "source": "sect",
+    "sect": "thai_huyen_kiem_tong",
+    "weapon": "sword",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Hóa thành tia kiếm quang lao xuyên chiến trường với tàn ảnh ngọc bích, né đòn và chém chí mạng khi xuất hiện.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.85,
+      "hits": 2,
+      "aoeRadius": 80,
+      "status": "haste",
+      "statusChance": 0.7,
+      "healPct": 0,
+      "shieldPct": 0.06
+    },
+    "affixes": [
+      "Vô địch khung ngắn (i-frame 0.45s) suốt quá trình hóa kiếm",
+      "Để lại tàn ảnh chém nối gây sát thương Phong-Kim"
+    ],
+    "vfx": {
+      "fxId": "moves/dash-strike",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.88,
+      "mobileEcoMs": 3.25,
+      "maxFrameMs": 12.46
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_kiem_van_kiem_quy_tong",
+    "name": "Vạn Kiếm Quy Tông · Tru Tiên Trận",
+    "source": "sect",
+    "sect": "thai_huyen_kiem_tong",
+    "weapon": "sword",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "kim",
+    "desc": "Cắm trận kiếm khai mở pháp trận cổ ngữ dưới chân, triệu hồi vạn đạo phi kiếm từ thương khung giáng xuống hủy diệt.",
+    "cost": {
+      "qi": 120,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 5,
+      "cooldown": 16
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.6,
+      "hits": 9,
+      "aoeRadius": 160,
+      "status": "bleeding",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Mỗi tầng Kiếm Ý dư cộng thêm +1 thanh phi kiếm giáng xuống",
+      "Giảm 25% hồi chiêu nếu kích hoạt phản ứng Lôi Kiếm Chấn"
+    ],
+    "vfx": {
+      "fxId": "xianxia/van-kiem-quy-tong",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.03,
+      "mobileEcoMs": 7.21,
+      "maxFrameMs": 11.32
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_kiem_thanh_truc_kiem_hap",
+    "name": "Thanh Trúc Phong Vân Kiếm Hạp",
+    "source": "sect",
+    "sect": "thai_huyen_kiem_tong",
+    "weapon": "sword",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "loi",
+    "desc": "Bản Mệnh Pháp Bảo phóng xuất 9 thanh Thanh Trúc Phong Vân Kiếm mang Tịch Tà Thần Lôi xoay quanh hộ giá và công kích.",
+    "cost": {
+      "qi": 60,
+      "hpPct": 0,
+      "resourceGain": 3,
+      "resourceConsume": 0,
+      "cooldown": 10
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.9,
+      "hits": 6,
+      "aoeRadius": 115,
+      "status": "electrified",
+      "statusChance": 0.7,
+      "healPct": 0,
+      "shieldPct": 0.15
+    },
+    "affixes": [
+      "Tự động gán ấn Lôi để kích hoạt Lôi Kiếm Chấn với kiếm chiêu hệ Kim",
+      "Phá hủy đạn phép bay vào vòng hộ giá"
+    ],
+    "vfx": {
+      "fxId": "xianxia/phi-kiem-ho-than",
+      "chain": [
+        {
+          "fx": "xianxia/phi-kiem-ho-than",
+          "t": 0,
+          "until": 2.05
+        },
+        {
+          "fx": "lightning/spark-arc",
+          "t": 0.72,
+          "until": 1.75,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.08,
+      "mobileEcoMs": 3.07,
+      "maxFrameMs": 10.88
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_kiem_hien_te_kiem_tam",
+    "name": "Hiến Tế Kiếm Tâm",
+    "source": "sect",
+    "sect": "thai_huyen_kiem_tong",
+    "weapon": "sword",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Tông Môn",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "kim",
+    "desc": "Đốt tinh huyết nuôi dưỡng Kiếm Tâm, lập tức đầy thanh Kiếm Ý và bộc phát 100% tỷ lệ chí mạng cho chuỗi chiêu kế tiếp.",
+    "cost": {
+      "qi": 25,
+      "hpPct": 0.18,
+      "resourceGain": 6,
+      "resourceConsume": 0,
+      "cooldown": 14
+    },
+    "risk": "Đốt 18% HP tối đa ngay lập tức và giảm 20% phòng ngự nhục thân trong 6 giây.",
+    "combat": {
+      "dmgMult": 2.6,
+      "hits": 2,
+      "aoeRadius": 90,
+      "status": "armor_break",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Lập tức hồi +6 tầng Kiếm Ý & tăng +45% bạo kích trong 6s",
+      "Hóa giải hiệu ứng Làm Chậm & Trói Buộc"
+    ],
+    "vfx": {
+      "fxId": "status/rage",
+      "chain": [
+        {
+          "fx": "status/rage",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "impacts/crit-hit",
+          "t": 0.25,
+          "until": 1.2,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.15,
+        "shakeAmp": 2,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.39,
+      "mobileEcoMs": 3.28,
+      "maxFrameMs": 8.73
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phap_linh_dan_ngu_hanh",
+    "name": "Linh Đạn Ngũ Hành",
+    "source": "sect",
+    "sect": "cuu_tieu_phap_cac",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "hoa",
+    "desc": "Kết ấn phóng Hỏa Cầu Ngũ Hành tầm xa, nổ tung gắn ấn Hỏa và tích tụ Linh Ấn Ngũ Hành.",
+    "cost": {
+      "qi": 10,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.45,
+      "hits": 1,
+      "aoeRadius": 75,
+      "status": "burning",
+      "statusChance": 0.65,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Gắn ấn Hỏa chuẩn bị kích hoạt Nhiên Mộc Bạo / Hỏa Long Quyển",
+      "Tích +1 Linh Ấn Ngũ Hành mỗi lần trúng đích"
+    ],
+    "vfx": {
+      "fxId": "moves/fireball-throw",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.08,
+        "shakeAmp": 2,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.46,
+      "mobileEcoMs": 3.51,
+      "maxFrameMs": 15.25
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phap_ngu_hanh_bao_pha",
+    "name": "Ngũ Hành Bạo Phá",
+    "source": "sect",
+    "sect": "cuu_tieu_phap_cac",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "bang",
+    "desc": "Tiêu hao Linh Ấn bùng nổ sóng Hàn Băng kết hợp Lôi Chấn, đóng băng và làm vỡ phòng ngự kẻ địch.",
+    "cost": {
+      "qi": 42,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.45,
+      "hits": 3,
+      "aoeRadius": 120,
+      "status": "frozen",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Sát thương tăng +30% nếu mục tiêu đã mang sẵn ấn nguyên tố khác",
+      "Tạo vùng sương băng làm chậm 40% trong 3s"
+    ],
+    "vfx": {
+      "fxId": "ice/frost-nova",
+      "chain": [
+        {
+          "fx": "ice/frost-nova",
+          "t": 0,
+          "until": 2.2,
+          "atTarget": true
+        },
+        {
+          "fx": "lightning/thunderclap",
+          "t": 0.45,
+          "until": 1.9,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.42,
+      "mobileEcoMs": 5.82,
+      "maxFrameMs": 14.42
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phap_loi_quang_thiem",
+    "name": "Lôi Quang Thiểm",
+    "source": "sect",
+    "sect": "cuu_tieu_phap_cac",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "loi",
+    "desc": "Hóa thành tia tử lôi thuấn di khoảng ngắn, để lại vòng hồ quang điện giật tê liệt kẻ bám đuôi.",
+    "cost": {
+      "qi": 32,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.5,
+      "hits": 2,
+      "aoeRadius": 85,
+      "status": "electrified",
+      "statusChance": 0.65,
+      "healPct": 0,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Xóa hiệu ứng Trói Chân và né hoàn toàn đòn đánh trong 0.5s",
+      "Để lại hồ quang điện gán ấn Lôi lên địch gần đó"
+    ],
+    "vfx": {
+      "fxId": "arcane/blink-out",
+      "chain": [
+        {
+          "fx": "arcane/blink-out",
+          "t": 0,
+          "until": 1.2
+        },
+        {
+          "fx": "lightning/spark-arc",
+          "t": 0.25,
+          "until": 1.4,
+          "atTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "arcane/blink-in",
+          "t": 0.55,
+          "until": 1.9
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.08,
+        "shakeAmp": 1,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.38,
+      "mobileEcoMs": 2.99,
+      "maxFrameMs": 7.65
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phap_than_kiem_ngu_loi",
+    "name": "Thần Kiếm Ngự Lôi Chân Quyết",
+    "source": "sect",
+    "sect": "cuu_tieu_phap_cac",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "loi",
+    "desc": "Dẫn động Cửu Thiên Huyền Sát hóa thành Tử Tiêu Thần Lôi giáng thẳng từ mây kiếp, đánh nát mọi khiên hộ thể.",
+    "cost": {
+      "qi": 135,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 17
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.9,
+      "hits": 5,
+      "aoeRadius": 170,
+      "status": "electrified",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Gây thêm +50% sát thương lên mục tiêu đang có Khiên hoặc thuộc Ma Đạo",
+      "Kích nổ liên hoàn dư chấn lôi điện trong 2 giây"
+    ],
+    "vfx": {
+      "fxId": "moves/lightning-call",
+      "chain": [
+        {
+          "fx": "lightning/charge-up",
+          "t": 0,
+          "until": 1.4
+        },
+        {
+          "fx": "lightning/storm-cloud",
+          "t": 0.15,
+          "until": 3,
+          "atTarget": true,
+          "y": -92
+        },
+        {
+          "fx": "lightning/lightning-strike",
+          "t": 0.65,
+          "until": 2.9,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.55,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 8.98,
+      "mobileEcoMs": 9.57,
+      "maxFrameMs": 39.26
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phap_ngu_hanh_luan",
+    "name": "Ngũ Hành Luân · Lôi Công Chùy",
+    "source": "sect",
+    "sect": "cuu_tieu_phap_cac",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "thuy",
+    "desc": "Tế xuất Ngũ Hành Luân xoay chuyển liên tục sinh ra thủy khí & lôi cầu cộng hưởng, tạo chuỗi Cảm Điện Lan.",
+    "cost": {
+      "qi": 65,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 11
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.85,
+      "hits": 4,
+      "aoeRadius": 130,
+      "status": "slowed",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Tự sinh +2 Linh Ấn Ngũ Hành và làm ướt mục tiêu để dẫn Lôi/Băng",
+      "Hồi 10% Linh Lực nếu gây phản ứng Ngũ Hành"
+    ],
+    "vfx": {
+      "fxId": "xianxia/bat-quai-dao-phu",
+      "chain": [
+        {
+          "fx": "xianxia/bat-quai-dao-phu",
+          "t": 0,
+          "until": 2.3
+        },
+        {
+          "fx": "lightning/ball-lightning",
+          "t": 0.25,
+          "until": 1.5,
+          "flyToTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.94,
+      "mobileEcoMs": 3,
+      "maxFrameMs": 5.14
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phap_dan_loi_nhap_the",
+    "name": "Dẫn Lôi Nhập Thể",
+    "source": "sect",
+    "sect": "cuu_tieu_phap_cac",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Tông Môn",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "loi",
+    "desc": "Chủ động dẫn Thiên Lôi nhập vào kinh mạch để quá tải Linh Lực, nhân đôi uy lực pháp thuật Lôi kế tiếp.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0.15,
+      "resourceGain": 3,
+      "resourceConsume": 0,
+      "cooldown": 13
+    },
+    "risk": "Tự chịu 15% HP sát thương phản chấn sét và tăng 15% sát thương nhận vào trong 6 giây.",
+    "combat": {
+      "dmgMult": 2.4,
+      "hits": 3,
+      "aoeRadius": 100,
+      "status": "electrified",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Cộng +3 Linh Ấn Ngũ Hành tức thì",
+      "Pháp thuật kế tiếp chắc chắn chí mạng và bỏ qua 25% kháng phép"
+    ],
+    "vfx": {
+      "fxId": "lightning/electrified",
+      "chain": [
+        {
+          "fx": "lightning/charge-up",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "lightning/electrified",
+          "t": 0.25,
+          "until": 2
+        },
+        {
+          "fx": "lightning/zap-hit",
+          "t": 0.5,
+          "until": 1.3,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.62,
+      "mobileEcoMs": 1.99,
+      "maxFrameMs": 4.79
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_the_ba_vuong_khai_son",
+    "name": "Bá Vương Khai Sơn",
+    "source": "sect",
+    "sect": "co_than_the_dien",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "tho",
+    "desc": "Chuỗi quyền cước nặng như thái sơn áp đỉnh, đập vỡ phòng ngự và tích lũy Chiến Ý cùng Khiên Khí Huyết.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 18,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.4,
+      "hits": 2,
+      "aoeRadius": 60,
+      "status": "petrified",
+      "statusChance": 0.3,
+      "healPct": 0,
+      "shieldPct": 0.05
+    },
+    "affixes": [
+      "Mỗi đòn trúng hồi +18 Chiến Ý và tạo Khiên bằng 5% HP tối đa",
+      "Gây thêm sát thương phá băng nếu địch đang bị Đóng Băng"
+    ],
+    "vfx": {
+      "fxId": "melee/uppercut",
+      "chain": [
+        {
+          "fx": "melee/uppercut",
+          "t": 0,
+          "until": 0.9
+        },
+        {
+          "fx": "impacts/blunt-hit",
+          "t": 0.18,
+          "until": 0.95,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.09,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.5,
+      "mobileEcoMs": 2.93,
+      "maxFrameMs": 9.1
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_the_chan_nhac_bang_son",
+    "name": "Chấn Nhạc Băng Sơn",
+    "source": "sect",
+    "sect": "co_than_the_dien",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "tho",
+    "desc": "Giậm nát mặt đất đẩy sóng chấn động và gai đá nhô lên hất tung kẻ địch, phá hủy hoàn toàn thế thủ.",
+    "cost": {
+      "qi": 25,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 30,
+      "cooldown": 5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.55,
+      "hits": 2,
+      "aoeRadius": 115,
+      "status": "stunned",
+      "statusChance": 0.65,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Hất tung và Choáng mục tiêu 1.5s",
+      "Gây +40% sát thương lên mục tiêu có Giáp hoặc đang Đóng Băng"
+    ],
+    "vfx": {
+      "fxId": "moves/earth-stomp",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.38,
+        "hitStop": 0.14,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.53,
+      "mobileEcoMs": 4.97,
+      "maxFrameMs": 23.03
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_the_long_tuong_bon_tap",
+    "name": "Long Tượng Bôn Tập",
+    "source": "sect",
+    "sect": "co_than_the_dien",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "hoa",
+    "desc": "Bật nhảy với thân hình Long Tượng không thể bị cản phá, giáng xuống gây chấn động toàn khu vực.",
+    "cost": {
+      "qi": 22,
+      "hpPct": 0,
+      "resourceGain": 15,
+      "resourceConsume": 0,
+      "cooldown": 6.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.1,
+      "hits": 2,
+      "aoeRadius": 120,
+      "status": "burning",
+      "statusChance": 0.55,
+      "healPct": 0,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Trạng thái Bá Thể (miễn khống chế) trong suốt thời gian lao tới",
+      "Tạo khiên khí huyết 12% HP tối đa khi chạm đất"
+    ],
+    "vfx": {
+      "fxId": "moves/ground-pound",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.16,
+        "shakeAmp": 3,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.19,
+      "mobileEcoMs": 3.65,
+      "maxFrameMs": 9.13
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_the_phap_thien_tuong_dia",
+    "name": "Pháp Thiên Tượng Địa · Kim Thân",
+    "source": "sect",
+    "sect": "co_than_the_dien",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "tho",
+    "desc": "Kích phát Cổ Thần huyết mạch hóa thân cự nhân chấn nát địa mạch, mọi đòn đập đều kèm sóng xung kích trời long đất lở.",
+    "cost": {
+      "qi": 110,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 60,
+      "cooldown": 18
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.1,
+      "hits": 4,
+      "aoeRadius": 175,
+      "status": "stunned",
+      "statusChance": 0.9,
+      "healPct": 0.12,
+      "shieldPct": 0.25
+    },
+    "affixes": [
+      "Giảm 50% sát thương nhận vào và tạo Khiên 25% HP tối đa",
+      "Gây địa chấn liên hoàn phá tan mọi trận pháp địch"
+    ],
+    "vfx": {
+      "fxId": "xianxia/phap-thien-tuong-dia",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.45,
+        "hitStop": 0.2,
+        "shakeAmp": 4,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 7.32,
+      "mobileEcoMs": 7.89,
+      "maxFrameMs": 13.28
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_the_huyen_trong_xich",
+    "name": "Huyền Trọng Xích · Trấn Sơn Ấn",
+    "source": "sect",
+    "sect": "co_than_the_dien",
+    "weapon": "blade",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "tho",
+    "desc": "Vung Huyền Trọng Xích đập xuống tạo trường trọng lực trấn sơn, làm chậm 60% kẻ địch và nghiền nát giáp.",
+    "cost": {
+      "qi": 55,
+      "hpPct": 0,
+      "resourceGain": 20,
+      "resourceConsume": 0,
+      "cooldown": 10.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.05,
+      "hits": 2,
+      "aoeRadius": 125,
+      "status": "petrified",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0.15
+    },
+    "affixes": [
+      "Làm chậm 60% tốc độ của mục tiêu trong 4 giây",
+      "Đập nát trạng thái Đóng Băng gây phản ứng Vỡ Băng Phá Giáp"
+    ],
+    "vfx": {
+      "fxId": "xianxia/phap-thien-tuong-dia",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.15,
+        "shakeAmp": 3,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 7.06,
+      "mobileEcoMs": 7.18,
+      "maxFrameMs": 11.85
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_the_nhien_huyet_ba_the",
+    "name": "Nhiên Huyết Bá Thể",
+    "source": "sect",
+    "sect": "co_than_the_dien",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Tông Môn",
+    "slot": "secret",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "hoa",
+    "desc": "Đốt cháy tinh huyết Cổ Thần để xóa bỏ mọi hiệu ứng khống chế, bộc phát vòng lửa huyết khí và tăng cuồng nộ.",
+    "cost": {
+      "qi": 15,
+      "hpPct": 0.2,
+      "resourceGain": 45,
+      "resourceConsume": 0,
+      "cooldown": 14
+    },
+    "risk": "Đốt 20% HP tối đa và rơi vào Suy Nhược (-20% phòng ngự) sau khi Bá Thể kết thúc.",
+    "combat": {
+      "dmgMult": 2.2,
+      "hits": 2,
+      "aoeRadius": 110,
+      "status": "burning",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0.2
+    },
+    "affixes": [
+      "Hồi +45 Chiến Ý & tạo Khiên Khí Huyết 20% HP",
+      "Miễn tử 4 giây và giải trừ toàn bộ hiệu ứng khống chế"
+    ],
+    "vfx": {
+      "fxId": "fire/fire-ring",
+      "chain": [
+        {
+          "fx": "status/rage",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "fire/fire-ring",
+          "t": 0.15,
+          "until": 2.6
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.12,
+        "shakeAmp": 3,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.92,
+      "mobileEcoMs": 4.54,
+      "maxFrameMs": 8.44
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_ma_huyet_sat_trao",
+    "name": "Huyết Sát Trảo",
+    "source": "sect",
+    "sect": "u_minh_huyet_ma_giao",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "am_huyet",
+    "desc": "Cào xé sinh cơ đối phương bằng trảo khí đỏ thẫm, gây Chảy Máu, hút trực tiếp sinh lực và thu thập Oán Hồn.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.38,
+      "hits": 3,
+      "aoeRadius": 65,
+      "status": "bleeding",
+      "statusChance": 0.65,
+      "healPct": 0.06,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hút 6% HP tối đa khi trúng mục tiêu đang Chảy Máu",
+      "Thu thập +2 Oán Hồn mỗi lần thi triển"
+    ],
+    "vfx": {
+      "fxId": "shadow/life-steal",
+      "chain": [
+        {
+          "fx": "melee/claw-swipe",
+          "t": 0,
+          "until": 0.9
+        },
+        {
+          "fx": "shadow/life-steal",
+          "t": 0.12,
+          "until": 2.2
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.26,
+        "hitStop": 0.08,
+        "shakeAmp": 1,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.22,
+      "mobileEcoMs": 3.82,
+      "maxFrameMs": 9.27
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_ma_van_quy_phe_tam",
+    "name": "Vạn Quỷ Phệ Tâm",
+    "source": "sect",
+    "sect": "u_minh_huyet_ma_giao",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "am_huyet",
+    "desc": "Trói chân địch bằng quỷ thủ U Minh rồi thả bầy Oán Hồn cắn xé, gắn ấn Nguyền Rủa làm tăng sát thương nhận vào.",
+    "cost": {
+      "qi": 38,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.45,
+      "hits": 4,
+      "aoeRadius": 110,
+      "status": "cursed",
+      "statusChance": 0.85,
+      "healPct": 0.08,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Gắn Nguyền Rủa khiến địch chịu thêm +20% sát thương",
+      "Mỗi Oán Hồn tiêu hao hồi thêm 2% HP"
+    ],
+    "vfx": {
+      "fxId": "shadow/necro-skulls",
+      "chain": [
+        {
+          "fx": "shadow/grasping-hands",
+          "t": 0,
+          "until": 2,
+          "atTarget": true
+        },
+        {
+          "fx": "shadow/necro-skulls",
+          "t": 0.35,
+          "until": 2.4,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.36,
+      "mobileEcoMs": 5.62,
+      "maxFrameMs": 12.31
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_ma_huyet_anh_don",
+    "name": "Huyết Ảnh Độn · Ma Tông",
+    "source": "sect",
+    "sect": "u_minh_huyet_ma_giao",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "am_huyet",
+    "desc": "Hóa thân thành sương máu vô định lướt đi trong 0.5s bất tử, bùng nổ huyết sát khi hiện hình trở lại.",
+    "cost": {
+      "qi": 20,
+      "hpPct": 0.06,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.8,
+      "hits": 2,
+      "aoeRadius": 95,
+      "status": "bleeding",
+      "statusChance": 0.7,
+      "healPct": 0.05,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Miễn nhiễm mọi sát thương trong 0.5s khi hóa huyết sương",
+      "Nổ máu gây Chảy Máu diện rộng quanh mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "shadow/dark-explosion",
+      "chain": [
+        {
+          "fx": "arcane/blink-out",
+          "t": 0,
+          "until": 1.2
+        },
+        {
+          "fx": "shadow/dark-explosion",
+          "t": 0.45,
+          "until": 2.1,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.66,
+      "mobileEcoMs": 5.75,
+      "maxFrameMs": 24.49
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_ma_huyet_hai_tu_la",
+    "name": "Huyết Hải Tu La · Hắc Động Thôn Phệ",
+    "source": "sect",
+    "sect": "u_minh_huyet_ma_giao",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "am_huyet",
+    "desc": "Mở lĩnh vực Huyết Hải triệu hồi Hắc Động U Minh kéo hút mọi sinh linh, cướp đoạt sinh khí và kích nổ sát khí tận diệt.",
+    "cost": {
+      "qi": 125,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 6,
+      "cooldown": 17.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.85,
+      "hits": 7,
+      "aoeRadius": 175,
+      "status": "cursed",
+      "statusChance": 1,
+      "healPct": 0.18,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Hút 18% HP tối đa chuyển thành sinh lực & Huyết Khiên",
+      "Kéo cưỡng chế kẻ địch vào tâm hố đen và cấm hồi máu"
+    ],
+    "vfx": {
+      "fxId": "xianxia/quy-vuong-huyet-sat",
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.36,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.8,
+      "mobileEcoMs": 5.84,
+      "maxFrameMs": 14.05
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_ma_van_hon_phien",
+    "name": "Vạn Hồn Phiên · Huyết Hồn Châu",
+    "source": "sect",
+    "sect": "u_minh_huyet_ma_giao",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "am_huyet",
+    "desc": "Phất động Vạn Hồn Phiên rút cạn thần hồn kẻ địch, phóng quỷ hỏa U Minh thiêu đốt liên tục và tích Oán Hồn.",
+    "cost": {
+      "qi": 58,
+      "hpPct": 0,
+      "resourceGain": 4,
+      "resourceConsume": 0,
+      "cooldown": 10.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.95,
+      "hits": 5,
+      "aoeRadius": 120,
+      "status": "cursed",
+      "statusChance": 0.8,
+      "healPct": 0.1,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hút +4 Oán Hồn và hồi 10% HP trực tiếp",
+      "Triệu hồi Quỷ Hỏa bám lấy địch đốt thêm sát thương Ám"
+    ],
+    "vfx": {
+      "fxId": "shadow/soul-drain",
+      "chain": [
+        {
+          "fx": "shadow/soul-drain",
+          "t": 0,
+          "until": 2.2,
+          "atTarget": true
+        },
+        {
+          "fx": "shadow/shadow-flames",
+          "t": 0.3,
+          "until": 2.3,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.27,
+      "mobileEcoMs": 3.74,
+      "maxFrameMs": 10.34
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_ma_thien_ma_giai_the",
+    "name": "Thiên Ma Giải Thể Đại Pháp",
+    "source": "sect",
+    "sect": "u_minh_huyet_ma_giao",
+    "weapon": "claw",
+    "weaponRank": null,
+    "secretGroup": "Cấm Thuật Ma Đạo",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "am_huyet",
+    "desc": "Cấm thuật trấn giáo của Ma Đạo: tự hủy kinh mạch giải phóng lực lượng Thiên Ma, tăng 80% tốc độ và sát thương trong 8 giây.",
+    "cost": {
+      "qi": 20,
+      "hpPct": 0.3,
+      "resourceGain": 6,
+      "resourceConsume": 0,
+      "cooldown": 16
+    },
+    "risk": "Hy sinh 30% HP tối đa ngay lập tức, tăng mạnh Tâm Ma và giảm 30% hồi phục nhận vào trong 10 giây.",
+    "combat": {
+      "dmgMult": 3.4,
+      "hits": 3,
+      "aoeRadius": 130,
+      "status": "cursed",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Tăng +80% uy lực công kích & nạp +6 Oán Hồn tức thì",
+      "Triệu hồi Nhật Thực Ma Khí áp chế hồi máu của địch"
+    ],
+    "vfx": {
+      "fxId": "xianxia/quy-vuong-huyet-sat",
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.36,
+        "hitStop": 0.15,
+        "shakeAmp": 3,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.7,
+      "mobileEcoMs": 5.44,
+      "maxFrameMs": 10.63
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_doc_thanh_dang_tien",
+    "name": "Thanh Đằng Tiên · Độc Châm",
+    "source": "sect",
+    "sect": "van_duoc_doc_coc",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "moc",
+    "desc": "Quất roi dây leo tẩm kịch độc kèm tia axit dược cổ, tích tầng Trúng Độc và sinh Dược Khí.",
+    "cost": {
+      "qi": 8,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.75
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.32,
+      "hits": 2,
+      "aoeRadius": 75,
+      "status": "poisoned",
+      "statusChance": 0.8,
+      "healPct": 0.03,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Gắn Trúng Độc cộng dồn và chuẩn bị kích hoạt Nhiên Mộc Bạo",
+      "Tích +2 Độc Cổ / Dược Khí mỗi lần quất trúng"
+    ],
+    "vfx": {
+      "fxId": "nature/vine-whip",
+      "chain": [
+        {
+          "fx": "nature/vine-whip",
+          "t": 0,
+          "until": 1
+        },
+        {
+          "fx": "nature/acid-splash",
+          "t": 0.28,
+          "until": 1.3,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "van_doc",
+      "act": {
+        "windup": 0.25,
+        "hitStop": 0.07,
+        "shakeAmp": 1,
+        "targetSkin": "poison"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.83,
+      "mobileEcoMs": 3.04,
+      "maxFrameMs": 8.9
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_doc_bach_doc_bao_phat",
+    "name": "Bách Độc Bạo Phát",
+    "source": "sect",
+    "sect": "van_duoc_doc_coc",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "moc",
+    "desc": "Tiêu hao Độc Cổ kích nổ toàn bộ sương độc và bào tử cổ trùng trên người địch, gây sát thương độc bùng phát.",
+    "cost": {
+      "qi": 36,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.4,
+      "hits": 4,
+      "aoeRadius": 120,
+      "status": "poisoned",
+      "statusChance": 0.95,
+      "healPct": 0.05,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Nếu địch đang Trúng Độc, sát thương tăng thêm +35%",
+      "Lan truyền bào tử sang mọi mục tiêu trong bán kính 120px"
+    ],
+    "vfx": {
+      "fxId": "nature/spore-burst",
+      "chain": [
+        {
+          "fx": "nature/poison-cloud",
+          "t": 0,
+          "until": 2.2,
+          "atTarget": true
+        },
+        {
+          "fx": "nature/spore-burst",
+          "t": 0.3,
+          "until": 2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "van_doc",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "poison"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.6,
+      "mobileEcoMs": 6.16,
+      "maxFrameMs": 12.61
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_doc_hoa_diep_tan_huong",
+    "name": "Hóa Điệp Tán Hương",
+    "source": "sect",
+    "sect": "van_duoc_doc_coc",
+    "weapon": "staff",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "moc",
+    "desc": "Lướt thoát thân trong cơn bão lá thuốc, tỏa màn hương mê hồn làm Chậm và Mê Hoặc kẻ địch truy đuổi.",
+    "cost": {
+      "qi": 26,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.45,
+      "hits": 2,
+      "aoeRadius": 100,
+      "status": "charmed",
+      "statusChance": 0.7,
+      "healPct": 0.08,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hồi 8% HP và giải trừ mọi trạng thái bất lợi hệ Độc/Bỏng",
+      "Để lại vùng phấn hương làm giảm tốc kẻ địch"
+    ],
+    "vfx": {
+      "fxId": "nature/leaf-storm",
+      "chain": [
+        {
+          "fx": "nature/leaf-storm",
+          "t": 0,
+          "until": 2
+        },
+        {
+          "fx": "status/charmed",
+          "t": 0.35,
+          "until": 2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "van_doc",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.07,
+        "shakeAmp": 1,
+        "targetSkin": "poison"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.04,
+      "mobileEcoMs": 4.26,
+      "maxFrameMs": 10.41
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_doc_van_doc_phe_thien",
+    "name": "Vạn Độc Phệ Thiên Trận",
+    "source": "sect",
+    "sect": "van_duoc_doc_coc",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "moc",
+    "desc": "Trói chặt kẻ địch bằng rễ cổ thụ rồi biến toàn bộ chiến trường thành đầm lầy Vạn Độc ăn mòn linh thể không ngừng nghỉ.",
+    "cost": {
+      "qi": 115,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 5,
+      "cooldown": 16.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.5,
+      "hits": 8,
+      "aoeRadius": 170,
+      "status": "poisoned",
+      "statusChance": 1,
+      "healPct": 0.14,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Trói chân địch 2.5s và gây sát thương Độc liên hoàn 8 nhịp",
+      "Nếu kết hợp Hỏa Pháp sẽ lập tức kích nổ Nhiên Mộc Bạo diện rộng"
+    ],
+    "vfx": {
+      "fxId": "nature/toxic-puddle",
+      "chain": [
+        {
+          "fx": "nature/root-snare",
+          "t": 0,
+          "until": 2.5,
+          "atTarget": true
+        },
+        {
+          "fx": "nature/toxic-puddle",
+          "t": 0.35,
+          "until": 2.9,
+          "atTarget": true
+        },
+        {
+          "fx": "nature/poison-cloud",
+          "t": 0.65,
+          "until": 3,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "van_doc",
+      "act": {
+        "windup": 0.48,
+        "hitStop": 0.16,
+        "shakeAmp": 3,
+        "targetSkin": "poison"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.26,
+      "mobileEcoMs": 4.14,
+      "maxFrameMs": 8.35
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_doc_than_nong_duoc_dinh",
+    "name": "Thần Nông Dược Đỉnh",
+    "source": "sect",
+    "sect": "van_duoc_doc_coc",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "hoa",
+    "desc": "Tế xuất Thần Nông Dược Đỉnh luyện linh khí thành Cửu Chuyển Linh Đan ngay trong trận, hồi lượng lớn HP và tỏa Thanh Liên Đan Hỏa.",
+    "cost": {
+      "qi": 55,
+      "hpPct": 0,
+      "resourceGain": 3,
+      "resourceConsume": 0,
+      "cooldown": 11
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.15,
+      "hits": 2,
+      "aoeRadius": 125,
+      "status": "burning",
+      "statusChance": 0.7,
+      "healPct": 0.28,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Hồi ngay 28% HP tối đa & tạo Khiên Dược Khí 12%",
+      "Ngọn Thanh Liên Hỏa kích hoạt Nhiên Mộc Bạo lên mục tiêu Trúng Độc"
+    ],
+    "vfx": {
+      "fxId": "nature/healing-bloom",
+      "chain": [
+        {
+          "fx": "nature/healing-bloom",
+          "t": 0,
+          "until": 2.2
+        },
+        {
+          "fx": "holy/heal-aoe",
+          "t": 0.2,
+          "until": 2.3
+        },
+        {
+          "fx": "fire/spirit-flame",
+          "t": 0.45,
+          "until": 2.1,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.1,
+        "shakeAmp": 1,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.27,
+      "mobileEcoMs": 3.81,
+      "maxFrameMs": 8.67
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_doc_dan_doc_cong_tam",
+    "name": "Dĩ Độc Công Tâm · Cổ Thần Chú",
+    "source": "sect",
+    "sect": "van_duoc_doc_coc",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Độc Đạo",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "moc",
+    "desc": "Chủ động dẫn Đan Độc vào kinh mạch bản thân để kích phát cổ trùng tối thượng, nhân 3 uy lực sát thương Độc.",
+    "cost": {
+      "qi": 25,
+      "hpPct": 0.14,
+      "resourceGain": 5,
+      "resourceConsume": 0,
+      "cooldown": 13.5
+    },
+    "risk": "Tự nhiễm Đan Độc mất 14% HP tối đa và giảm 25% hiệu quả hồi máu trong 8 giây.",
+    "combat": {
+      "dmgMult": 3.1,
+      "hits": 4,
+      "aoeRadius": 115,
+      "status": "poisoned",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Nạp +5 Độc Cổ tức thì và nhân mạnh sát thương DoT",
+      "Xuyên qua mọi trạng thái miễn nhiễm độc cấp thấp"
+    ],
+    "vfx": {
+      "fxId": "status/poisoned",
+      "chain": [
+        {
+          "fx": "status/poisoned",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "nature/spore-burst",
+          "t": 0.3,
+          "until": 2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "van_doc",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "poison"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.38,
+      "mobileEcoMs": 2.45,
+      "maxFrameMs": 8.08
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_tran_phong_linh_phu",
+    "name": "Phóng Linh Phù",
+    "source": "sect",
+    "sect": "thien_co_tran_cac",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "kim",
+    "desc": "Ném liên hoàn Linh Phù sắc bén tầm xa, tự động khắc dấu Phù Văn và nạp Phù Lực / Trận Nhãn.",
+    "cost": {
+      "qi": 8,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.36,
+      "hits": 2,
+      "aoeRadius": 70,
+      "status": "armor_break",
+      "statusChance": 0.45,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Tích +1 Trận Nhãn cho mỗi lá Linh Phù trúng mục tiêu",
+      "Khi đã có ≥ 2 Trận Nhãn, bắn kèm tia kiếm phù phụ"
+    ],
+    "vfx": {
+      "fxId": "projectiles/magic-missile",
+      "chain": [
+        {
+          "fx": "arcane/spell-charge",
+          "t": 0,
+          "until": 0.55
+        },
+        {
+          "fx": "projectiles/magic-missile",
+          "t": 0.25,
+          "until": 0.9,
+          "flyToTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "impacts/hit-spark",
+          "t": 0.85,
+          "until": 1.4,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.25,
+        "hitStop": 0.07,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.42,
+      "mobileEcoMs": 1.73,
+      "maxFrameMs": 4.37
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_tran_bat_quai_toa_linh",
+    "name": "Bát Quái Tỏa Linh Trận",
+    "source": "sect",
+    "sect": "thien_co_tran_cac",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "loi",
+    "desc": "Kích hoạt Trận Nhãn nối liền lưới tia linh quang cắt xuyên mọi kẻ địch trong trận, khóa chân và gây tê liệt.",
+    "cost": {
+      "qi": 40,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.5,
+      "hits": 4,
+      "aoeRadius": 130,
+      "status": "electrified",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Giam cầm kẻ địch trong lưới Bát Quái 2s",
+      "Kích hoạt phản ứng Lôi Kiếm Chấn nếu địch đang mang ấn Kim"
+    ],
+    "vfx": {
+      "fxId": "xianxia/bat-quai-dao-phu",
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.36,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.47,
+      "mobileEcoMs": 2.27,
+      "maxFrameMs": 4.49
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_tran_di_hinh_hoan_vi",
+    "name": "Di Hình Hoán Vị",
+    "source": "sect",
+    "sect": "thien_co_tran_cac",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "quang_phat",
+    "desc": "Mở Không Gian Trận Môn hoán đổi vị trí tức thì với Trận Nhãn, né tránh tuyệt đối và tạo Khiên Linh Phù.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.4,
+      "hits": 1,
+      "aoeRadius": 90,
+      "status": "blessing",
+      "statusChance": 0.7,
+      "healPct": 0,
+      "shieldPct": 0.15
+    },
+    "affixes": [
+      "Mở không gian môn vô địch 0.6s và tạo Khiên 15% HP",
+      "Đặt lại 1 Trận Nhãn tại vị trí cũ"
+    ],
+    "vfx": {
+      "fxId": "arcane/portal",
+      "chain": [
+        {
+          "fx": "arcane/blink-out",
+          "t": 0,
+          "until": 1.2
+        },
+        {
+          "fx": "arcane/portal",
+          "t": 0.25,
+          "until": 2.2
+        },
+        {
+          "fx": "arcane/blink-in",
+          "t": 0.65,
+          "until": 2
+        }
+      ],
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.08,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.83,
+      "mobileEcoMs": 6.58,
+      "maxFrameMs": 15.97
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_tran_chu_thien_tinh_dau",
+    "name": "Chu Thiên Tinh Đấu · Thời Không Tĩnh Chỉ",
+    "source": "sect",
+    "sect": "thien_co_tran_cac",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "tien",
+    "minRealm": "luyen_hu",
+    "element": "quang_phat",
+    "desc": "Bố trí Đại Trận cổ ngữ ngưng đọng hoàn toàn thời gian chiến trường, rồi phóng chùm Tinh Quang hủy diệt xuyên thấu.",
+    "cost": {
+      "qi": 145,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 19
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.4,
+      "hits": 6,
+      "aoeRadius": 185,
+      "status": "stunned",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.18
+    },
+    "affixes": [
+      "Đóng băng thời gian toàn màn hình (Time-Stop) vô hiệu hóa mọi hành động địch",
+      "Chùm Tinh Quang xuyên mọi loại khiên hộ thể"
+    ],
+    "vfx": {
+      "fxId": "arcane/time-stop",
+      "chain": [
+        {
+          "fx": "arcane/magic-circle-cast",
+          "t": 0,
+          "until": 2.6
+        },
+        {
+          "fx": "arcane/time-stop",
+          "t": 0.35,
+          "until": 2.2,
+          "atTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "arcane/arcane-beam",
+          "t": 0.9,
+          "until": 2.8
+        }
+      ],
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.6,
+        "hitStop": 0.2,
+        "shakeAmp": 4,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.06,
+      "mobileEcoMs": 5.78,
+      "maxFrameMs": 14.65
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_tran_thien_co_tran_ban",
+    "name": "Thiên Cơ Trận Bàn · Thái Ất Khôi Lỗi",
+    "source": "sect",
+    "sect": "thien_co_tran_cac",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "kim",
+    "desc": "Tế xuất Thiên Cơ Trận Bàn xoay quanh trục Thái Cực, phóng Linh Cầu tự động oanh kích và che chắn đạn phép.",
+    "cost": {
+      "qi": 58,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 10.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.8,
+      "hits": 3,
+      "aoeRadius": 120,
+      "status": "armor_break",
+      "statusChance": 0.7,
+      "healPct": 0,
+      "shieldPct": 0.18
+    },
+    "affixes": [
+      "Tự động nạp +2 Trận Nhãn và dựng Khiên Thái Cực 18% HP",
+      "Tăng +15% sát thương cho toàn bộ chiêu Trận Pháp kế tiếp"
+    ],
+    "vfx": {
+      "fxId": "xianxia/bat-quai-dao-phu",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.88,
+      "mobileEcoMs": 2.38,
+      "maxFrameMs": 5.88
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_tran_ngu_phu_bao_pha",
+    "name": "Ngự Phù Bạo Phá",
+    "source": "sect",
+    "sect": "thien_co_tran_cac",
+    "weapon": "talisman",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Phù Lục",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "hoa",
+    "desc": "Kích nổ đồng loạt toàn bộ Phù Lực và dự trữ Linh Khí tạo vụ nổ sát thương chuẩn bỏ qua phòng ngự.",
+    "cost": {
+      "qi": 95,
+      "hpPct": 0.1,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 14
+    },
+    "risk": "Tiêu sạch Trận Nhãn đang dựng, hao 95 Linh Lực và chịu 10% HP phản chấn phù trận.",
+    "combat": {
+      "dmgMult": 3.55,
+      "hits": 3,
+      "aoeRadius": 145,
+      "status": "burning",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Gây sát thương chuẩn xuyên qua 100% giáp",
+      "Xóa bỏ mọi bùa chú tăng cường trên người mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "explosions/plasma-explosion",
+      "chain": [
+        {
+          "fx": "arcane/mana-burst",
+          "t": 0,
+          "until": 1.3
+        },
+        {
+          "fx": "explosions/plasma-explosion",
+          "t": 0.3,
+          "until": 2.1,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.15,
+        "shakeAmp": 3,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.02,
+      "mobileEcoMs": 5.58,
+      "maxFrameMs": 17.8
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phat_kim_cang_chuong",
+    "name": "Kim Cang Chưởng · Hàng Ma Xử",
+    "source": "sect",
+    "sect": "dai_loi_am_co_tu",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "quang_phat",
+    "desc": "Đánh xuất chưởng ấn hoàng kim đẩy lùi kẻ địch, gây thêm +30% sát thương lên Ma/Yêu và tích tụ Phật Quang.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 18,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.38,
+      "hits": 2,
+      "aoeRadius": 75,
+      "status": "blessing",
+      "statusChance": 0.5,
+      "healPct": 0.03,
+      "shieldPct": 0.06
+    },
+    "affixes": [
+      "Tích +18 Phật Quang và tạo Khiên Kim Cang 6% HP",
+      "+30% sát thương khi đánh mục tiêu thuộc Ám / Huyết Ma"
+    ],
+    "vfx": {
+      "fxId": "holy/smite",
+      "chain": [
+        {
+          "fx": "impacts/blunt-hit",
+          "t": 0,
+          "until": 0.85,
+          "atTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "holy/smite",
+          "t": 0.12,
+          "until": 1.4,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.08,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.67,
+      "mobileEcoMs": 3.11,
+      "maxFrameMs": 5.99
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phat_su_tu_hong",
+    "name": "Sư Tử Hống · Kim Chung Tráo",
+    "source": "sect",
+    "sect": "dai_loi_am_co_tu",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "quang_phat",
+    "desc": "Bật Kim Chung Tráo hoàng kim phản sát thương, đồng thời phát Sư Tử Hống sóng âm chấn Choáng toàn bộ địch quanh thân.",
+    "cost": {
+      "qi": 36,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 25,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.3,
+      "hits": 2,
+      "aoeRadius": 125,
+      "status": "stunned",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0.22
+    },
+    "affixes": [
+      "Tạo Kim Chung Khiên bằng 22% HP tối đa phản 40% sát thương",
+      "Gây Choáng diện rộng và cắt đứt pháp thuật đang niệm"
+    ],
+    "vfx": {
+      "fxId": "holy/divine-shield",
+      "chain": [
+        {
+          "fx": "holy/divine-shield",
+          "t": 0,
+          "until": 2.2
+        },
+        {
+          "fx": "holy/sunburst",
+          "t": 0.25,
+          "until": 1.9,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.04,
+      "mobileEcoMs": 5.76,
+      "maxFrameMs": 12.87
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phat_bach_lien_bo",
+    "name": "Bạch Liên Bộ · Kim Quang Độn",
+    "source": "sect",
+    "sect": "dai_loi_am_co_tu",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "quang_phat",
+    "desc": "Đạp đài sen lướt nhẹ trong kim quang, lập tức thanh tẩy toàn bộ hiệu ứng xấu và hồi sinh lực.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 15,
+      "resourceConsume": 0,
+      "cooldown": 6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.35,
+      "hits": 1,
+      "aoeRadius": 90,
+      "status": "blessing",
+      "statusChance": 0.85,
+      "healPct": 0.14,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Thanh tẩy 100% Độc, Nguyền Rủa, Chảy Máu trên bản thân",
+      "Hồi 14% HP và tăng +15 Phật Quang"
+    ],
+    "vfx": {
+      "fxId": "holy/feather-burst",
+      "chain": [
+        {
+          "fx": "holy/feather-burst",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "holy/heal",
+          "t": 0.15,
+          "until": 1.9
+        }
+      ],
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.07,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.39,
+      "mobileEcoMs": 3.88,
+      "maxFrameMs": 9.13
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phat_nhu_lai_than_chuong",
+    "name": "Như Lai Thần Chưởng · Đại Nhật Hàng Ma",
+    "source": "sect",
+    "sect": "dai_loi_am_co_tu",
+    "weapon": "fist",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "quang_phat",
+    "desc": "Triệu hồi Đại Nhật Như Lai cột thánh quang từ cửu thiên giáng xuống thanh tẩy tà ma và nghiền nát chiến trường.",
+    "cost": {
+      "qi": 125,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 60,
+      "cooldown": 17
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.95,
+      "hits": 5,
+      "aoeRadius": 175,
+      "status": "stunned",
+      "statusChance": 0.95,
+      "healPct": 0.15,
+      "shieldPct": 0.2
+    },
+    "affixes": [
+      "Gây phản ứng Thánh Quang Phục Ma cực mạnh lên Ma/Ám",
+      "Hồi 15% HP & tạo Kim Thân Khiên 20% HP cho bản thân"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nhu-lai-than-chuong",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.45,
+        "hitStop": 0.18,
+        "shakeAmp": 4,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.83,
+      "mobileEcoMs": 4.01,
+      "maxFrameMs": 5.93
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phat_tu_kim_bat",
+    "name": "Tử Kim Bát · Phục Ma Xử",
+    "source": "sect",
+    "sect": "dai_loi_am_co_tu",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "kim",
+    "desc": "Tế xuất Tử Kim Bát tỏa phật quang phong ấn kỹ năng địch, hấp thụ đạn phép và củng cố Kim Cang hộ thể.",
+    "cost": {
+      "qi": 52,
+      "hpPct": 0,
+      "resourceGain": 25,
+      "resourceConsume": 0,
+      "cooldown": 10.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.75,
+      "hits": 3,
+      "aoeRadius": 115,
+      "status": "stunned",
+      "statusChance": 0.7,
+      "healPct": 0.08,
+      "shieldPct": 0.22
+    },
+    "affixes": [
+      "Phong ấn kỹ năng chủ động của địch trong 2.5 giây",
+      "Chuyển sát thương chặn được thành +25 Phật Quang"
+    ],
+    "vfx": {
+      "fxId": "xianxia/hon-don-chung",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.38,
+        "hitStop": 0.14,
+        "shakeAmp": 3,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.78,
+      "mobileEcoMs": 4.85,
+      "maxFrameMs": 11.14
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_phat_xa_loi_niet_ban",
+    "name": "Xá Lợi Niết Bàn",
+    "source": "sect",
+    "sect": "dai_loi_am_co_tu",
+    "weapon": "vessel",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Phật Môn",
+    "slot": "secret",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "quang_phat",
+    "desc": "Thiêu đốt Xá Lợi Công Đức bùng nổ thánh quang Niết Bàn, hồi sinh 50% sinh lực và tịnh hóa toàn bộ tà khí quanh thân.",
+    "cost": {
+      "qi": 110,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 50,
+      "cooldown": 24
+    },
+    "risk": "Tiêu hao 50 Công Đức Phật Quang & 110 Linh Lực, thời gian hồi chiêu cực dài (24s).",
+    "combat": {
+      "dmgMult": 3.2,
+      "hits": 3,
+      "aoeRadius": 150,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.5,
+      "shieldPct": 0.25
+    },
+    "affixes": [
+      "Hồi tức thì 50% HP tối đa & Khiên Phật Quang 25%",
+      "Thanh tẩy toàn chiến trường, gây bạo phát ánh sáng lên Ma Đạo"
+    ],
+    "vfx": {
+      "fxId": "holy/resurrection",
+      "chain": [
+        {
+          "fx": "holy/resurrection",
+          "t": 0,
+          "until": 3
+        },
+        {
+          "fx": "holy/heal-aoe",
+          "t": 0.4,
+          "until": 2.6
+        }
+      ],
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.45,
+        "hitStop": 0.16,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.53,
+      "mobileEcoMs": 4.56,
+      "maxFrameMs": 7.76
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_am_phuong_cau_hoang",
+    "name": "Phượng Cầu Hoàng · Yêu Trảo Âm",
+    "source": "sect",
+    "sect": "tien_am_van_yeu_dien",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "phong",
+    "desc": "Khảy cổ cầm phóng đĩa sóng âm cắt xuyên vật cản, cộng dồn nốt Ngũ Âm (Cung–Thương–Giác–Chủy–Vũ).",
+    "cost": {
+      "qi": 6,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.34,
+      "hits": 2,
+      "aoeRadius": 80,
+      "status": "haste",
+      "statusChance": 0.45,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Sóng âm xuyên vật cản và tích +1 nốt Âm Luật",
+      "Mỗi lần tung chiêu tăng nhẹ tốc độ xuất chiêu"
+    ],
+    "vfx": {
+      "fxId": "xianxia/tien-am-lien-hoa",
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.09,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.33,
+      "mobileEcoMs": 3,
+      "maxFrameMs": 6.89
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_am_thap_dien_mai_phuc",
+    "name": "Thập Diện Mai Phục · Huyễn Ảnh",
+    "source": "sect",
+    "sect": "tien_am_van_yeu_dien",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "thuy",
+    "desc": "Khúc nhạc sát khí tạo vòng xoáy huyễn hải, gọi phân thân quấy nhiễu gây Mê Hoặc và Hỗn Loạn liên tục.",
+    "cost": {
+      "qi": 38,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.35,
+      "hits": 4,
+      "aoeRadius": 120,
+      "status": "confused",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Gây Hỗn Loạn & Mê Hoặc khiến địch tự giảm 25% phòng ngự",
+      "Gắn ấn Thủy để phối hợp Lôi/Băng tạo phản ứng"
+    ],
+    "vfx": {
+      "fxId": "water/whirlpool",
+      "chain": [
+        {
+          "fx": "water/whirlpool",
+          "t": 0,
+          "until": 2.3,
+          "atTarget": true
+        },
+        {
+          "fx": "status/confused",
+          "t": 0.3,
+          "until": 2.1,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.34,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 8.08,
+      "mobileEcoMs": 7.14,
+      "maxFrameMs": 18.49
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_am_lang_ba_huyen_bo",
+    "name": "Lăng Ba Huyễn Bộ · Yêu Phong Độn",
+    "source": "sect",
+    "sect": "tien_am_van_yeu_dien",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Hòa thân vào cơn mưa hoa đào và yêu phong ẩn thân 1.5s, tăng vọt tốc độ và tích nốt Âm Luật.",
+    "cost": {
+      "qi": 25,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.45,
+      "hits": 2,
+      "aoeRadius": 100,
+      "status": "haste",
+      "statusChance": 0.9,
+      "healPct": 0.05,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Tàng hình ngắn 1.5s trong gió hoa đào & né đòn",
+      "Tăng +35% tốc độ đánh và nạp +2 Âm Luật"
+    ],
+    "vfx": {
+      "fxId": "weather/cherry-blossoms",
+      "chain": [
+        {
+          "fx": "weather/cherry-blossoms",
+          "t": 0,
+          "until": 2.2
+        },
+        {
+          "fx": "status/haste",
+          "t": 0.15,
+          "until": 1.8
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.06,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.57,
+      "mobileEcoMs": 5.75,
+      "maxFrameMs": 29.41
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_am_tu_hai_trieu_am",
+    "name": "Tứ Hải Triều Âm · Yêu Thần Hàng Lâm",
+    "source": "sect",
+    "sect": "tien_am_van_yeu_dien",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "thuy",
+    "desc": "Hòa tấu toàn bộ Ngũ Âm dẫn động sóng triều tứ hải cuộn trào, nhấn chìm kẻ địch và đưa vào giấc ngủ sâu.",
+    "cost": {
+      "qi": 120,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 16.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.65,
+      "hits": 6,
+      "aoeRadius": 170,
+      "status": "sleep",
+      "statusChance": 0.9,
+      "healPct": 0.1,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Gây Trầm Miêu (Ngủ) diện rộng & dội thủy triều liên hoàn",
+      "Tự động kích hoạt Đóng Băng Cực Hàn nếu địch có ấn Băng"
+    ],
+    "vfx": {
+      "fxId": "xianxia/tien-am-lien-hoa",
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.38,
+        "hitStop": 0.16,
+        "shakeAmp": 3,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.41,
+      "mobileEcoMs": 3.29,
+      "maxFrameMs": 6.59
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_am_phuc_hi_co_cam",
+    "name": "Phục Hi Cổ Cầm · Sơn Hà Phiến",
+    "source": "sect",
+    "sect": "tien_am_van_yeu_dien",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "phong",
+    "desc": "Tế xuất Phục Hi Cổ Cầm thổi bùng lốc xoáy Phong Linh cuốn phăng kẻ địch và khuếch đại mọi nguyên tố trên sàn.",
+    "cost": {
+      "qi": 55,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 10
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.85,
+      "hits": 4,
+      "aoeRadius": 135,
+      "status": "haste",
+      "statusChance": 0.8,
+      "healPct": 0.06,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Khuếch tán ấn Hỏa thành Hỏa Long Quyển ngay lập tức",
+      "Tăng tốc độ đánh +25% và nạp +2 Âm Luật"
+    ],
+    "vfx": {
+      "fxId": "nature/tornado",
+      "chain": [
+        {
+          "fx": "nature/tornado",
+          "t": 0,
+          "until": 2.4,
+          "atTarget": true
+        },
+        {
+          "fx": "holy/blessing",
+          "t": 0.25,
+          "until": 2
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 8.56,
+      "mobileEcoMs": 9.07,
+      "maxFrameMs": 24.25
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "sect_am_doan_huyen_tuyet_khuc",
+    "name": "Đoạn Huyền Tuyệt Khúc",
+    "source": "sect",
+    "sect": "tien_am_van_yeu_dien",
+    "weapon": "instrument",
+    "weaponRank": null,
+    "secretGroup": "Bí Pháp Âm Luật",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "phong",
+    "desc": "Giật đứt dây cầm cổ phát ra âm sát chí mạng xuyên thấu Thần Thức, nhân đôi tốc độ tung chiêu trong 6 giây.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0.12,
+      "resourceGain": 3,
+      "resourceConsume": 0,
+      "cooldown": 13
+    },
+    "risk": "Phá bỏ toàn bộ Khiên hộ thể đang có và tự chịu 12% HP tổn thương Thần Thức phản phệ.",
+    "combat": {
+      "dmgMult": 3.15,
+      "hits": 3,
+      "aoeRadius": 110,
+      "status": "confused",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Nhân đôi tốc độ thi triển và nạp +3 Âm Luật tức thì",
+      "Cắt ngang mọi tuyệt kỹ đang tụ lực của mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "impacts/crit-hit",
+      "chain": [
+        {
+          "fx": "status/haste",
+          "t": 0,
+          "until": 1.6
+        },
+        {
+          "fx": "water/splash",
+          "t": 0.2,
+          "until": 1.8,
+          "atTarget": true
+        },
+        {
+          "fx": "impacts/crit-hit",
+          "t": 0.35,
+          "until": 1.3,
+          "atTarget": true,
+          "y": -28
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.23,
+      "mobileEcoMs": 3.44,
+      "maxFrameMs": 12.53
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_sword_b1_thanh_phong_tam_thuc",
+    "name": "Thanh Phong Tam Thức",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "sword",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "pham",
+    "minRealm": "pham_nhan",
+    "element": "kim",
+    "desc": "Kiếm pháp nhập môn 3 đường chém nhanh gọn như gió nhẹ, nền tảng để tích Kiếm Ý.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.15,
+      "hits": 1,
+      "aoeRadius": 58,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: ra chiêu nhanh, không tiêu hao Linh Lực"
+    ],
+    "vfx": {
+      "fxId": "melee/sword-slash",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.26,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.11,
+      "mobileEcoMs": 2.36,
+      "maxFrameMs": 5.73
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_sword_b2_ngu_kiem_phi_thu",
+    "name": "Ngự Kiếm Phi Thứ",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "sword",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Phóng phi kiếm xuyên thẳng hai chiều chém chữ thập, thu kiếm cắt ngược gây xuất huyết.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 2,
+      "cooldown": 4
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.95,
+      "hits": 2,
+      "aoeRadius": 76,
+      "status": "bleeding",
+      "statusChance": 0.45,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: 2 nhịp cắt chéo, xuyên 15% phòng ngự"
+    ],
+    "vfx": {
+      "fxId": "xianxia/phi-kiem-ho-than",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.62,
+      "mobileEcoMs": 2.39,
+      "maxFrameMs": 4.51
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_sword_b3_kiem_khi_hoa_long",
+    "name": "Kiếm Khí Hóa Long",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "sword",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "phong",
+    "desc": "Tiêu hao Kiếm Ý ngưng tụ trường kiếm khí hóa thành Thanh Long gầm thét quét ngang chiến trường.",
+    "cost": {
+      "qi": 60,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.1,
+      "hits": 4,
+      "aoeRadius": 125,
+      "status": "armor_break",
+      "statusChance": 0.7,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: kiếm khí hóa rồng xuyên hàng dài kẻ địch",
+      "Tăng +25% chí mạng khi đủ 5 tầng Kiếm Ý"
+    ],
+    "vfx": {
+      "fxId": "xianxia/kiem-khi-hoa-long",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.36,
+        "hitStop": 0.14,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.91,
+      "mobileEcoMs": 4.83,
+      "maxFrameMs": 9.06
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_sword_b4_van_kiem_quy_tong",
+    "name": "Vạn Kiếm Quy Tông (Kiếm Đạo Cực Cảnh)",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "sword",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "kim",
+    "desc": "Đỉnh cao Kiếm Đạo: vạn đạo phi kiếm ngưng tụ giữa hư không khóa cứng toàn chiến trường rồi đồng loạt giáng xuống.",
+    "cost": {
+      "qi": 115,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 5,
+      "cooldown": 15
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.8,
+      "hits": 9,
+      "aoeRadius": 165,
+      "status": "bleeding",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Bậc 4 · Nguyên Anh+: mưa phi kiếm 9 nhịp bạo phát",
+      "Để lại Kiếm Trận cộng hưởng sát thương hệ Kim"
+    ],
+    "vfx": {
+      "fxId": "xianxia/van-kiem-quy-tong",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.1,
+      "mobileEcoMs": 5.98,
+      "maxFrameMs": 12.97
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_blade_b1_pha_phong_tram",
+    "name": "Phá Phong Trảm",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "blade",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "pham",
+    "minRealm": "pham_nhan",
+    "element": "kim",
+    "desc": "Nhát trọng đao bổ mạnh từ trên xuống tạo vết thương sâu gây Chảy Máu và tích Đao Thế.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.75
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.25,
+      "hits": 1,
+      "aoeRadius": 66,
+      "status": "bleeding",
+      "statusChance": 0.4,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: vòng chém rộng, gây Chảy Máu nhẹ"
+    ],
+    "vfx": {
+      "fxId": "melee/heavy-cleave",
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.34,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.94,
+      "mobileEcoMs": 3.86,
+      "maxFrameMs": 10.75
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_blade_b2_huyet_nguyet_lien_tram",
+    "name": "Huyết Nguyệt Liên Trảm",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "blade",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "am_huyet",
+    "desc": "Chém 2 nhát hình chữ X đỏ rực như huyết nguyệt, hút sinh lực theo lượng máu đã mất.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 4.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.1,
+      "hits": 2,
+      "aoeRadius": 84,
+      "status": "bleeding",
+      "statusChance": 0.7,
+      "healPct": 0.08,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: hồi 8% HP và tăng mạnh uy lực khi HP thấp"
+    ],
+    "vfx": {
+      "fxId": "xianxia/thuy-mac-kiem-vu",
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.52,
+      "mobileEcoMs": 4.2,
+      "maxFrameMs": 7.92
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_blade_b3_liet_dia_ba_dao",
+    "name": "Liệt Địa Bá Đao",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "blade",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "hoa",
+    "desc": "Nhảy lên bổ đôi mặt đất bằng bá đao rực lửa, đẩy sóng địa liệt và cột hỏa diệm thiêu rụi kẻ địch.",
+    "cost": {
+      "qi": 62,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 8.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.3,
+      "hits": 3,
+      "aoeRadius": 130,
+      "status": "burning",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: xé nứt sàn gây Dung Nham khi phối Thổ",
+      "Phá hủy 40% giá trị khiên của mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "melee/heavy-cleave",
+      "chain": [
+        {
+          "fx": "melee/heavy-cleave",
+          "t": 0,
+          "until": 1.6
+        },
+        {
+          "fx": "nature/earth-spike",
+          "t": 0.45,
+          "until": 2.2,
+          "atTarget": true
+        },
+        {
+          "fx": "fire/flame-pillar",
+          "t": 0.55,
+          "until": 2.3,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.44,
+        "hitStop": 0.15,
+        "shakeAmp": 3,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.04,
+      "mobileEcoMs": 5.14,
+      "maxFrameMs": 10.44
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_blade_b4_khai_thien_tich_dia",
+    "name": "Khai Thiên Tịch Địa Trảm",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "blade",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "tien",
+    "minRealm": "luyen_hu",
+    "element": "hoa",
+    "desc": "Một đao cực hạn chém rách cả không gian, kéo theo impact-frame chói lòa và vụ nổ hủy thiên diệt địa.",
+    "cost": {
+      "qi": 140,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 6,
+      "cooldown": 18
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.4,
+      "hits": 3,
+      "aoeRadius": 180,
+      "status": "burning",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 4 · Tiên Giai: xé không gian kèm impact-frame 0.20s",
+      "Sát thương tăng thêm 1% với mỗi 2% HP đã mất của bản thân"
+    ],
+    "vfx": {
+      "fxId": "xianxia/quy-vuong-huyet-sat",
+      "chain": [
+        {
+          "fx": "xianxia/quy-vuong-huyet-sat",
+          "t": 0,
+          "until": 2.15
+        },
+        {
+          "fx": "transitions/slash-wipe",
+          "t": 0.44,
+          "until": 1.7
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.2,
+        "shakeAmp": 4,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 7.34,
+      "mobileEcoMs": 8.01,
+      "maxFrameMs": 16.33
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_spear_b1_hoi_ma_thuong",
+    "name": "Hồi Mã Thương",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "spear",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "pham",
+    "minRealm": "pham_nhan",
+    "element": "kim",
+    "desc": "Đâm trường thương thẳng tắp xuyên thấu 2 mục tiêu trên một đường thẳng, tích tầng Thương Mang.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 0.6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.2,
+      "hits": 1,
+      "aoeRadius": 80,
+      "status": "armor_break",
+      "statusChance": 0.3,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: tầm cận chiến xa nhất, xuyên thẳng mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "melee/thrust",
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.25,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.14,
+      "mobileEcoMs": 1.65,
+      "maxFrameMs": 4.18
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_spear_b2_toan_phong_tao_diep",
+    "name": "Toàn Phong Tảo Diệp",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "spear",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Quay thương quét vòng 360 độ tạo cuồng phong đẩy lùi mọi kẻ địch áp sát và phá giáp.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 4.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2,
+      "hits": 2,
+      "aoeRadius": 96,
+      "status": "armor_break",
+      "statusChance": 0.6,
+      "healPct": 0,
+      "shieldPct": 0.06
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: quét 360° phá thế thủ và đẩy lùi kẻ địch"
+    ],
+    "vfx": {
+      "fxId": "melee/spear-sweep",
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.58,
+      "mobileEcoMs": 3.62,
+      "maxFrameMs": 11.76
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_spear_b3_du_long_xuat_hai",
+    "name": "Du Long Xuất Hải",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "spear",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "loi",
+    "desc": "Lao vút như rồng lôi rẽ biển kéo xuyên mục tiêu theo mũi thương, kết liễu bằng nhát đâm chí mạng.",
+    "cost": {
+      "qi": 55,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.15,
+      "hits": 3,
+      "aoeRadius": 120,
+      "status": "electrified",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: áp sát siêu tốc để lại tàn ảnh sét tím",
+      "Tự động kích hoạt Lôi Kiếm Chấn nếu mục tiêu có ấn Kim"
+    ],
+    "vfx": {
+      "fxId": "xianxia/kiem-khi-hoa-long",
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.14,
+        "shakeAmp": 3,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.31,
+      "mobileEcoMs": 4.07,
+      "maxFrameMs": 6.43
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_spear_b4_ba_vuong_pha_quan",
+    "name": "Bá Vương Phá Quân Kích",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "spear",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "loi",
+    "desc": "Triệu hồi thương ảnh Lôi Kích khổng lồ giáng thẳng từ không trung, phá nát toàn quân địch trong chấn động.",
+    "cost": {
+      "qi": 115,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 5,
+      "cooldown": 15.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.7,
+      "hits": 4,
+      "aoeRadius": 160,
+      "status": "electrified",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Bậc 4 · Nguyên Anh+: thương ảnh thiên lôi xuyên giáp tuyệt đối",
+      "Gây Choáng & Tê Liệt diện rộng khi chạm đất"
+    ],
+    "vfx": {
+      "fxId": "lightning/lightning-strike",
+      "chain": [
+        {
+          "fx": "lightning/lightning-strike",
+          "t": 0,
+          "until": 2.2,
+          "atTarget": true
+        },
+        {
+          "fx": "impacts/ground-slam",
+          "t": 0.55,
+          "until": 2.4,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.48,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.87,
+      "mobileEcoMs": 9.73,
+      "maxFrameMs": 19.61
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_fist_b1_thong_boi_quyen",
+    "name": "Thông Bối Quyền",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "fist",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "pham",
+    "minRealm": "pham_nhan",
+    "element": "tho",
+    "desc": "Đấm liên hoàn cận chiến với kình lực dồn từ lưng vai, tốc độ nhanh và tích Cương Kình.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 15,
+      "resourceConsume": 0,
+      "cooldown": 0.55
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.1,
+      "hits": 3,
+      "aoeRadius": 54,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0.03
+    },
+    "affixes": [
+      "Bậc 1 · Phàm Phẩm: combo quyền nhanh, hồi +15 Cương Kình"
+    ],
+    "vfx": {
+      "fxId": "melee/uppercut",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.94,
+      "mobileEcoMs": 2.8,
+      "maxFrameMs": 8.18
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_fist_b2_bat_cuc_bang_son",
+    "name": "Bát Cực Băng Sơn Chưởng",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "fist",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "tho",
+    "desc": "Đẩy nội kình xuyên thấu ngực địch rồi bộc phát sóng khí nổ tung sau lưng, phá vỡ khiên bảo hộ.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 25,
+      "cooldown": 4.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.95,
+      "hits": 2,
+      "aoeRadius": 95,
+      "status": "stunned",
+      "statusChance": 0.55,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: kình lực xuyên giáp nổ sau lưng địch"
+    ],
+    "vfx": {
+      "fxId": "impacts/blunt-hit",
+      "chain": [
+        {
+          "fx": "impacts/blunt-hit",
+          "t": 0,
+          "until": 0.9,
+          "atTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "impacts/ground-slam",
+          "t": 0.18,
+          "until": 1.8,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.6,
+      "mobileEcoMs": 6.39,
+      "maxFrameMs": 12.31
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_fist_b3_thien_canh_chan_dia",
+    "name": "Thiên Canh Chấn Địa Quyền",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "fist",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "tho",
+    "desc": "Nhảy lên giáng quyền lực Thiên Canh đập vỡ sàn đá, hất tung toàn bộ địch và giảm mạnh phòng ngự.",
+    "cost": {
+      "qi": 55,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 40,
+      "cooldown": 8.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.2,
+      "hits": 3,
+      "aoeRadius": 135,
+      "status": "petrified",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: hất tung & giảm 30% phòng ngự trong 5s"
+    ],
+    "vfx": {
+      "fxId": "moves/ground-pound",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.4,
+        "hitStop": 0.15,
+        "shakeAmp": 3,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 1.95,
+      "mobileEcoMs": 4.14,
+      "maxFrameMs": 7.66
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_fist_b4_dai_hoang_tu_thien",
+    "name": "Đại Hoang Tù Thiên Chỉ · Thần Chưởng",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "fist",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "tho",
+    "desc": "Ngưng tụ pháp tướng bàn tay khổng lồ từ thương khung áp xuống nghiền nát cả một phương thiên địa.",
+    "cost": {
+      "qi": 120,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 60,
+      "cooldown": 16.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5,
+      "hits": 4,
+      "aoeRadius": 175,
+      "status": "stunned",
+      "statusChance": 0.95,
+      "healPct": 0,
+      "shieldPct": 0.18
+    },
+    "affixes": [
+      "Bậc 4 · Hóa Thần: bàn tay cự nhân trấn áp toàn màn hình",
+      "Đập nát trạng thái Băng tạo sát thương Vỡ Băng cực đại"
+    ],
+    "vfx": {
+      "fxId": "xianxia/nhu-lai-than-chuong",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.48,
+        "hitStop": 0.18,
+        "shakeAmp": 4,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.97,
+      "mobileEcoMs": 5.16,
+      "maxFrameMs": 7.67
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_claw_b1_linh_te_nhat_chi",
+    "name": "Linh Tê Nhất Chỉ",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "claw",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "am_huyet",
+    "desc": "Phóng liên hoàn chỉ khí tầm trung đâm thẳng kinh mạch, đốt Linh Lực đối phương và tích Ám Ấn.",
+    "cost": {
+      "qi": 5,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.6
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.3,
+      "hits": 3,
+      "aoeRadius": 62,
+      "status": "bleeding",
+      "statusChance": 0.45,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: 3 hit cực nhanh, đốt Linh Lực mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "melee/dagger-flurry",
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.06,
+        "shakeAmp": 1,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.95,
+      "mobileEcoMs": 3.2,
+      "maxFrameMs": 5.21
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_claw_b2_toai_hon_lien_trao",
+    "name": "Toái Hồn Liên Trảo",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "claw",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "am_huyet",
+    "desc": "3 vết trảo xé rách hồn phách chồng lớp Chảy Máu và Nguyền Rủa liên tiếp.",
+    "cost": {
+      "qi": 30,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 4.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.1,
+      "hits": 3,
+      "aoeRadius": 74,
+      "status": "bleeding",
+      "statusChance": 0.8,
+      "healPct": 0.05,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: chồng hiệu ứng Chảy Máu & tăng +20% chí mạng"
+    ],
+    "vfx": {
+      "fxId": "melee/claw-swipe",
+      "chain": [
+        {
+          "fx": "melee/claw-swipe",
+          "t": 0,
+          "until": 0.95
+        },
+        {
+          "fx": "status/bleeding",
+          "t": 0.2,
+          "until": 1.8,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.26,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.24,
+      "mobileEcoMs": 3.45,
+      "maxFrameMs": 8.06
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_claw_b3_doat_menh_tan_anh",
+    "name": "Đoạt Mệnh Tàn Ảnh",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "claw",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "movement",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "am_huyet",
+    "desc": "Biến mất vào bóng tối rồi hiện ra sau lưng kẻ địch tung nhát trảo đoạt mệnh chắc chắn chí mạng.",
+    "cost": {
+      "qi": 56,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.35,
+      "hits": 3,
+      "aoeRadius": 85,
+      "status": "cursed",
+      "statusChance": 0.85,
+      "healPct": 0.06,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: độn sau lưng địch, tỷ lệ chí mạng +50%"
+    ],
+    "vfx": {
+      "fxId": "impacts/crit-hit",
+      "chain": [
+        {
+          "fx": "arcane/blink-out",
+          "t": 0,
+          "until": 1
+        },
+        {
+          "fx": "melee/claw-swipe",
+          "t": 0.35,
+          "until": 1.25,
+          "atTarget": true
+        },
+        {
+          "fx": "impacts/crit-hit",
+          "t": 0.5,
+          "until": 1.4,
+          "atTarget": true,
+          "y": -28
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.96,
+      "mobileEcoMs": 4.3,
+      "maxFrameMs": 12.42
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_claw_b4_nhat_chi_pha_thuong_khung",
+    "name": "Nhất Chỉ Phá Thương Khung",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "claw",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "am_huyet",
+    "desc": "Tụ toàn bộ Ám Ấn thành một đạo chỉ quang xuyên giáp tuyệt đối, kích nổ nội thương từ bên trong mục tiêu.",
+    "cost": {
+      "qi": 115,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 15.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.9,
+      "hits": 4,
+      "aoeRadius": 150,
+      "status": "cursed",
+      "statusChance": 1,
+      "healPct": 0.1,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 4 · Nguyên Anh+: xuyên 100% phòng ngự & nổ nội thương",
+      "Kết liễu lập tức mục tiêu dưới 15% HP"
+    ],
+    "vfx": {
+      "fxId": "arcane/arcane-beam",
+      "chain": [
+        {
+          "fx": "arcane/arcane-beam",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "impacts/impact-frame",
+          "t": 0.5,
+          "until": 0.95,
+          "atTarget": true,
+          "y": -28
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.45,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.89,
+      "mobileEcoMs": 5.95,
+      "maxFrameMs": 10.55
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_bow_b1_xuyen_van_tien",
+    "name": "Xuyên Vân Tiễn",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "bow",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "pham",
+    "minRealm": "pham_nhan",
+    "element": "phong",
+    "desc": "Kéo cung bắn mũi tên linh lực tầm xa xé gió đẩy lùi kẻ địch, tích tụ Ưng Nhãn.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.15,
+      "hits": 1,
+      "aoeRadius": 60,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Phàm Phẩm: tầm bắn xa, đẩy lùi mục tiêu áp sát"
+    ],
+    "vfx": {
+      "fxId": "moves/arrow-shot",
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 1.62,
+      "mobileEcoMs": 1.58,
+      "maxFrameMs": 5.1
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_bow_b2_lien_chau_tam_tien",
+    "name": "Liên Châu Tam Tiễn",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "bow",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "bang",
+    "desc": "Bắn liên hoàn chùm tên Hàn Băng xuyên phá làm chậm và kết tinh băng giá trên mục tiêu.",
+    "cost": {
+      "qi": 32,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 4.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2,
+      "hits": 3,
+      "aoeRadius": 90,
+      "status": "frozen",
+      "statusChance": 0.65,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: 3 mũi băng tiễn gán ấn Băng liên tiếp"
+    ],
+    "vfx": {
+      "fxId": "moves/ice-lance-throw",
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.34,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.35,
+      "mobileEcoMs": 2.55,
+      "maxFrameMs": 5.81
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_bow_b3_luu_tinh_vu",
+    "name": "Lưu Tinh Vũ",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "bow",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "bang",
+    "desc": "Bắn mũi tên dẫn đường lên trời gọi mưa băng tiễn và lưu tinh dày đặc phủ kín vùng chiến sự.",
+    "cost": {
+      "qi": 64,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 9
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.2,
+      "hits": 6,
+      "aoeRadius": 145,
+      "status": "frozen",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: mưa tên diện rộng 6 nhịp",
+      "Tự động kích hoạt Đóng Băng Cực Hàn nếu địch đang Ẩm Ướt"
+    ],
+    "vfx": {
+      "fxId": "ice/icicle-fall",
+      "chain": [
+        {
+          "fx": "ice/icicle-fall",
+          "t": 0,
+          "until": 2.3,
+          "atTarget": true
+        },
+        {
+          "fx": "arcane/star-fall",
+          "t": 0.25,
+          "until": 2.5,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.4,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.57,
+      "mobileEcoMs": 3.7,
+      "maxFrameMs": 8.5
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_bow_b4_hau_nghe_xa_nhat",
+    "name": "Hậu Nghệ Xạ Nhật Tiễn",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "bow",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "hoa",
+    "desc": "Tụ lực Thái Dương Chân Hỏa kéo căng thần cung, bắn xuất chùm quang tiễn xuyên bản đồ thiêu rụi mọi vật cản.",
+    "cost": {
+      "qi": 125,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 16.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.1,
+      "hits": 4,
+      "aoeRadius": 170,
+      "status": "burning",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 4 · Nguyên Anh+: chùm tia xuyên toàn bản đồ + nổ Thái Dương",
+      "Gây +40% sát thương chí mạng khi đủ 5 tầng Ưng Nhãn"
+    ],
+    "vfx": {
+      "fxId": "arcane/arcane-beam",
+      "chain": [
+        {
+          "fx": "arcane/arcane-beam",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "fire/flame-pillar",
+          "t": 0.35,
+          "until": 2.4,
+          "atTarget": true
+        },
+        {
+          "fx": "explosions/big-explosion",
+          "t": 0.65,
+          "until": 2.6,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.55,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.75,
+      "mobileEcoMs": 8.74,
+      "maxFrameMs": 22.83
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_staff_b1_ngu_hanh_linh_cau",
+    "name": "Ngũ Hành Linh Cầu",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "staff",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "hoa",
+    "desc": "Vung pháp trượng phóng linh cầu Tam Muội Hỏa cơ bản, nổ nhỏ gây Thiêu Đốt và tích Linh Vận.",
+    "cost": {
+      "qi": 10,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.35,
+      "hits": 1,
+      "aoeRadius": 72,
+      "status": "burning",
+      "statusChance": 0.55,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: phóng linh cầu Hỏa, tích +1 Linh Vận"
+    ],
+    "vfx": {
+      "fxId": "fire/fireball",
+      "chain": [
+        {
+          "fx": "fire/fireball",
+          "t": 0,
+          "until": 0.72,
+          "flyToTarget": true,
+          "y": -24
+        },
+        {
+          "fx": "explosions/small-explosion",
+          "t": 0.68,
+          "until": 1.5,
+          "atTarget": true,
+          "y": -24
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.07,
+        "shakeAmp": 1,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3,
+      "mobileEcoMs": 5.34,
+      "maxFrameMs": 9.32
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_staff_b2_tu_tuong_toan_qua",
+    "name": "Tứ Tượng Toàn Qua",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "staff",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "hoa",
+    "desc": "Vẽ vòng pháp trận triệu hồi lốc xoáy Tứ Tượng Hỏa Long đẩy lùi kẻ địch và đốt cháy liên tục.",
+    "cost": {
+      "qi": 38,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.15,
+      "hits": 4,
+      "aoeRadius": 115,
+      "status": "burning",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: tạo vùng lốc lửa duy trì, kích hoạt Hỏa Long Quyển"
+    ],
+    "vfx": {
+      "fxId": "xianxia/kiem-khi-hoa-long",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.36,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.22,
+      "mobileEcoMs": 4.19,
+      "maxFrameMs": 6.91
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_staff_b3_ho_phong_hoan_vu",
+    "name": "Hô Phong Hoán Vũ",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "staff",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "bang",
+    "desc": "Gọi mây bão và lốc tuyết cực hàn phủ xuống chiến trường suốt 5 giây, đóng băng và giật tê liệt địch.",
+    "cost": {
+      "qi": 70,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 9.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.4,
+      "hits": 6,
+      "aoeRadius": 150,
+      "status": "frozen",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: dị tượng thời tiết duy trì gây sát thương liên hoàn"
+    ],
+    "vfx": {
+      "fxId": "ice/blizzard-vortex",
+      "chain": [
+        {
+          "fx": "lightning/storm-cloud",
+          "t": 0,
+          "until": 2.6,
+          "atTarget": true,
+          "y": -90
+        },
+        {
+          "fx": "ice/blizzard-vortex",
+          "t": 0.25,
+          "until": 2.6,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 10.45,
+      "mobileEcoMs": 10.95,
+      "maxFrameMs": 21.88
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_staff_b4_thien_dia_dong_luc",
+    "name": "Thiên Địa Đồng Lực · Thiên Vẫn Tinh Hà",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "staff",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "tien",
+    "minRealm": "luyen_hu",
+    "element": "hoa",
+    "desc": "Mượn uy năng thiên địa triệu hồi thiên thạch hủy diệt giữa cơn giông tố, san bằng toàn bộ bản đồ chiến đấu.",
+    "cost": {
+      "qi": 150,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 5,
+      "cooldown": 19
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.5,
+      "hits": 6,
+      "aoeRadius": 190,
+      "status": "burning",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 4 · Tiên Giai: đổi bầu trời dông bão + giáng Thiên Thạch",
+      "Kích hoạt đồng thời mọi ấn nguyên tố trên mục tiêu"
+    ],
+    "vfx": {
+      "fxId": "moves/meteor-call",
+      "chain": [
+        {
+          "fx": "lightning/storm-cloud",
+          "t": 0,
+          "until": 2.9,
+          "atTarget": true,
+          "y": -90
+        },
+        {
+          "fx": "arcane/magic-circle-cast",
+          "t": 0.05,
+          "until": 2
+        },
+        {
+          "fx": "fire/meteor",
+          "t": 0.65,
+          "until": 3.2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.6,
+        "hitStop": 0.2,
+        "shakeAmp": 4,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 9.42,
+      "mobileEcoMs": 10.23,
+      "maxFrameMs": 13.32
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_inst_b1_thanh_phong_phien_nhan",
+    "name": "Thanh Phong Phiến Nhẫn",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "instrument",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "phong",
+    "desc": "Phất quạt phóng lưỡi gió hình cung kèm lá hoa cuốn quanh, tích tụ Âm Vận.",
+    "cost": {
+      "qi": 8,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.25,
+      "hits": 2,
+      "aoeRadius": 78,
+      "status": "haste",
+      "statusChance": 0.4,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: 2 lưỡi phong nhận xuyên vật cản"
+    ],
+    "vfx": {
+      "fxId": "projectiles/energy-disc",
+      "chain": [
+        {
+          "fx": "nature/leaf-storm",
+          "t": 0,
+          "until": 1.2
+        },
+        {
+          "fx": "projectiles/energy-disc",
+          "t": 0.15,
+          "until": 0.9,
+          "flyToTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.24,
+        "hitStop": 0.06,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.38,
+      "mobileEcoMs": 3.75,
+      "maxFrameMs": 6.01
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_inst_b2_pha_tran_khuc",
+    "name": "Phá Trận Khúc",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "instrument",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "thuy",
+    "desc": "Gảy âm ba gợn sóng đánh rối loạn tâm thần địch, gây Giảm Công và Hỗn Loạn.",
+    "cost": {
+      "qi": 34,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2,
+      "hits": 3,
+      "aoeRadius": 115,
+      "status": "confused",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0.06
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: vòng sóng âm gây Hỗn Loạn & giảm 20% công địch"
+    ],
+    "vfx": {
+      "fxId": "water/ripples",
+      "chain": [
+        {
+          "fx": "water/ripples",
+          "t": 0,
+          "until": 2,
+          "atTarget": true
+        },
+        {
+          "fx": "status/confused",
+          "t": 0.2,
+          "until": 2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.46,
+      "mobileEcoMs": 4.15,
+      "maxFrameMs": 10.19
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_inst_b3_huyen_hai_trieu_sinh",
+    "name": "Huyễn Hải Triều Sinh",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "instrument",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "thuy",
+    "desc": "Thổi sáo dâng sóng nước kết hợp mưa hoa đào gây Mê Hoặc sâu và đẩy lùi diện rộng.",
+    "cost": {
+      "qi": 62,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 9
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.1,
+      "hits": 4,
+      "aoeRadius": 145,
+      "status": "charmed",
+      "statusChance": 0.85,
+      "healPct": 0.08,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: sóng triều hoa đào vừa Mê Hoặc vừa hồi 8% HP"
+    ],
+    "vfx": {
+      "fxId": "water/wave-crash",
+      "chain": [
+        {
+          "fx": "weather/cherry-blossoms",
+          "t": 0,
+          "until": 2.4
+        },
+        {
+          "fx": "water/wave-crash",
+          "t": 0.2,
+          "until": 2.5,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.38,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.37,
+      "mobileEcoMs": 4.22,
+      "maxFrameMs": 5.95
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_inst_b4_quang_lang_tuyet_huong",
+    "name": "Quảng Lăng Tuyệt Hưởng",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "instrument",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "phong",
+    "desc": "Hòa tấu tuyệt khúc Ngũ Âm cộng hưởng xung kích hủy diệt Thần Thức toàn bộ kẻ địch trong Đạo Vực.",
+    "cost": {
+      "qi": 120,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 4,
+      "cooldown": 16
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 4.75,
+      "hits": 5,
+      "aoeRadius": 180,
+      "status": "sleep",
+      "statusChance": 0.95,
+      "healPct": 0.1,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Bậc 4 · Hóa Thần: sóng âm xung kích xuyên giáp đánh thẳng Thần Thức",
+      "Gây Trầm Miêu & hồi phục đồng đội"
+    ],
+    "vfx": {
+      "fxId": "xianxia/tien-am-lien-hoa",
+      "chain": [
+        {
+          "fx": "xianxia/tien-am-lien-hoa",
+          "t": 0,
+          "until": 2.3
+        },
+        {
+          "fx": "status/sleep",
+          "t": 0.65,
+          "until": 2.4,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.17,
+        "shakeAmp": 3,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.99,
+      "mobileEcoMs": 3.55,
+      "maxFrameMs": 6.02
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_tali_b1_hoa_loi_phu_tien",
+    "name": "Hỏa Lôi Phù Tiễn",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "talisman",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "loi",
+    "desc": "Phất bút vẽ nhanh đạo bùa Lôi Quang bắn thẳng mục tiêu, giật điện và tích Trận Văn.",
+    "cost": {
+      "qi": 9,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.3,
+      "hits": 1,
+      "aoeRadius": 70,
+      "status": "electrified",
+      "statusChance": 0.55,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: xuất phù tức thì, tích +1 Trận Văn"
+    ],
+    "vfx": {
+      "fxId": "projectiles/magic-missile",
+      "chain": [
+        {
+          "fx": "projectiles/magic-missile",
+          "t": 0,
+          "until": 0.65,
+          "flyToTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "lightning/zap-hit",
+          "t": 0.6,
+          "until": 1.3,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.24,
+        "hitStop": 0.07,
+        "shakeAmp": 1,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 1.85,
+      "mobileEcoMs": 1.83,
+      "maxFrameMs": 4.02
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_tali_b2_kim_quang_ho_tran",
+    "name": "Kim Quang Hộ Trận",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "talisman",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "quang_phat",
+    "desc": "Triển khai vòng trận cổ ngữ quanh thân dựng khiên Kim Quang chặn đạn và phản chấn kẻ địch tới gần.",
+    "cost": {
+      "qi": 32,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 1,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.85,
+      "hits": 2,
+      "aoeRadius": 105,
+      "status": "blessing",
+      "statusChance": 0.75,
+      "healPct": 0,
+      "shieldPct": 0.24
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: dựng Khiên Hộ Trận 24% HP & chặn đạn phép"
+    ],
+    "vfx": {
+      "fxId": "xianxia/bat-quai-dao-phu",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.6,
+      "mobileEcoMs": 2.8,
+      "maxFrameMs": 4.25
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_tali_b3_cuu_cung_khon_long",
+    "name": "Cửu Cung Khốn Long Trận",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "talisman",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "loi",
+    "desc": "Nhốt chặt mục tiêu vào lồng phù Cửu Cung rồi kích phát liên hoàn lôi điện giật nát hộ thể.",
+    "cost": {
+      "qi": 65,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 9.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.25,
+      "hits": 5,
+      "aoeRadius": 140,
+      "status": "electrified",
+      "statusChance": 0.9,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: giam cầm mục tiêu trong lồng phù & giật sét liên chuỗi"
+    ],
+    "vfx": {
+      "fxId": "lightning/chain-lightning",
+      "chain": [
+        {
+          "fx": "shadow/hex-sigil",
+          "t": 0,
+          "until": 2.4,
+          "atTarget": true
+        },
+        {
+          "fx": "lightning/chain-lightning",
+          "t": 0.25,
+          "until": 2.1
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.4,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.32,
+      "mobileEcoMs": 3.11,
+      "maxFrameMs": 5.32
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_tali_b4_chu_thien_phong_than",
+    "name": "Chu Thiên Phong Thần Trận",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "talisman",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "tien",
+    "minRealm": "luyen_hu",
+    "element": "quang_phat",
+    "desc": "Vẽ đại trận cổ ngữ Phong Thần khóa cứng thời không, xóa sạch mọi trạng thái cường hóa của địch rồi giáng cột thánh quang.",
+    "cost": {
+      "qi": 140,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 18.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.3,
+      "hits": 6,
+      "aoeRadius": 185,
+      "status": "stunned",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.2
+    },
+    "affixes": [
+      "Bậc 4 · Tiên Giai: xóa sạch buff địch, cấm chiêu 3s & đóng băng thời gian"
+    ],
+    "vfx": {
+      "fxId": "xianxia/bat-quai-dao-phu",
+      "chain": [
+        {
+          "fx": "xianxia/bat-quai-dao-phu",
+          "t": 0,
+          "until": 2.35
+        },
+        {
+          "fx": "arcane/time-stop",
+          "t": 0.35,
+          "until": 2,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.5,
+        "hitStop": 0.2,
+        "shakeAmp": 3,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.69,
+      "mobileEcoMs": 5.35,
+      "maxFrameMs": 8.34
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_ves_b1_tran_hon_chung_minh",
+    "name": "Trấn Hồn Chung Minh",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "vessel",
+    "weaponRank": 1,
+    "secretGroup": null,
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "kim",
+    "desc": "Gõ chuông pháp bảo tạo sóng chấn động đánh bật kẻ địch áp sát và tích Pháp Ấn.",
+    "cost": {
+      "qi": 8,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 0.8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.25,
+      "hits": 1,
+      "aoeRadius": 85,
+      "status": "stunned",
+      "statusChance": 0.35,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Bậc 1 · Luyện Khí: đánh văng địch quanh thân & cộng 8% Khiên"
+    ],
+    "vfx": {
+      "fxId": "xianxia/hon-don-chung",
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.32,
+        "hitStop": 0.08,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.49,
+      "mobileEcoMs": 5.51,
+      "maxFrameMs": 8.11
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_ves_b2_luyen_yeu_dinh_hap",
+    "name": "Luyện Yêu Đỉnh Hấp",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "vessel",
+    "weaponRank": 2,
+    "secretGroup": null,
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "hoa",
+    "desc": "Mở miệng Luyện Yêu Đỉnh hút chặt kẻ địch và đạn phép vào trong rồi bùng nổ chân hỏa ngược ra ngoài.",
+    "cost": {
+      "qi": 38,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 2,
+      "cooldown": 5.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.1,
+      "hits": 3,
+      "aoeRadius": 115,
+      "status": "burning",
+      "statusChance": 0.75,
+      "healPct": 0.05,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Bậc 2 · Trúc Cơ: kéo hút mục tiêu vào tâm đỉnh rồi nổ ngược"
+    ],
+    "vfx": {
+      "fxId": "explosions/implosion",
+      "chain": [
+        {
+          "fx": "explosions/implosion",
+          "t": 0,
+          "until": 1.8,
+          "atTarget": true,
+          "y": -24
+        },
+        {
+          "fx": "fire/spirit-flame",
+          "t": 0.65,
+          "until": 2.2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.98,
+      "mobileEcoMs": 4.75,
+      "maxFrameMs": 8.19
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_ves_b3_van_hon_phien_trieu",
+    "name": "Vạn Hồn Phiên Triệu",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "vessel",
+    "weaponRank": 3,
+    "secretGroup": null,
+    "slot": "artifact",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "am_huyet",
+    "desc": "Phất cờ Vạn Hồn triệu hồi đại quân âm hồn và đầu lâu quỷ hỏa vây công truy sát mục tiêu.",
+    "cost": {
+      "qi": 68,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 3,
+      "cooldown": 10
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 3.35,
+      "hits": 6,
+      "aoeRadius": 145,
+      "status": "cursed",
+      "statusChance": 0.85,
+      "healPct": 0.08,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Bậc 3 · Kim Đan: triệu hồi bầy âm hồn tấn công liên hoàn 6 nhịp"
+    ],
+    "vfx": {
+      "fxId": "shadow/necro-skulls",
+      "chain": [
+        {
+          "fx": "spawn/summon-rise",
+          "t": 0,
+          "until": 2
+        },
+        {
+          "fx": "shadow/necro-skulls",
+          "t": 0.3,
+          "until": 2.5,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.8,
+      "mobileEcoMs": 5.27,
+      "maxFrameMs": 8.05
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "wpn_ves_b4_hon_don_chung_tran_thien",
+    "name": "Hỗn Độn Chung Trấn Thiên",
+    "source": "weapon",
+    "sect": null,
+    "weapon": "vessel",
+    "weaponRank": 4,
+    "secretGroup": null,
+    "slot": "ultimate",
+    "tier": "tien",
+    "minRealm": "dai_thua",
+    "element": "quang_phat",
+    "desc": "Tế xuất Tiên Thiên Chí Bảo Hỗn Độn Chung úp xuống giam cầm và nghiền nát toàn bộ chiến trường trong chấn nổ tuyệt đối.",
+    "cost": {
+      "qi": 160,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 5,
+      "cooldown": 20
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 5.8,
+      "hits": 5,
+      "aoeRadius": 200,
+      "status": "stunned",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.3
+    },
+    "affixes": [
+      "Bậc 4 · Độ Kiếp Tiên Bảo: trấn áp toàn màn + Khiên Hỗn Độn 30% HP",
+      "Xuyên mọi miễn nhiễm khống chế của mục tiêu dưới cảnh giới"
+    ],
+    "vfx": {
+      "fxId": "xianxia/hon-don-chung",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.42,
+        "hitStop": 0.2,
+        "shakeAmp": 4,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.2,
+      "mobileEcoMs": 5.34,
+      "maxFrameMs": 8.22
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_huyet_anh_don",
+    "name": "Huyết Ảnh Độn",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Độn Thuật",
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "am_huyet",
+    "desc": "Bí thuật độn tẩu kinh điển (Phàm Nhân Tu Tiên): hóa thành tia huyết quang bay siêu tốc xuyên mọi trận pháp cấp thấp, vô địch 0.8s.",
+    "cost": {
+      "qi": 18,
+      "hpPct": 0.15,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 9
+    },
+    "risk": "Tổn hao 15% HP hiện tại ngay khi phát động và giảm 10% công kích trong 5 giây.",
+    "combat": {
+      "dmgMult": 1.4,
+      "hits": 1,
+      "aoeRadius": 90,
+      "status": "bleeding",
+      "statusChance": 0.65,
+      "healPct": 0,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "Xuyên qua mọi lồng trận & vùng trói cấp Trúc Cơ–Kim Đan",
+      "Vô địch 0.8s, thích hợp thoát vây sinh tử"
+    ],
+    "vfx": {
+      "fxId": "arcane/blink-out",
+      "chain": [
+        {
+          "fx": "arcane/blink-out",
+          "t": 0,
+          "until": 1.4
+        },
+        {
+          "fx": "status/bleeding",
+          "t": 0.15,
+          "until": 1.8
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.18,
+        "hitStop": 0.08,
+        "shakeAmp": 1,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.18,
+      "mobileEcoMs": 1.97,
+      "maxFrameMs": 7.8
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_suc_dia_thanh_thon",
+    "name": "Súc Địa Thành Thốn · Hành Tự Bí",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Độn Thuật",
+    "slot": "movement",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "phong",
+    "desc": "Cửu Bí chi tốc (Già Thiên): bước một bước vượt ngàn dặm, thuấn di tức thời và xóa bỏ mọi hiệu ứng trói buộc.",
+    "cost": {
+      "qi": 120,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 15
+    },
+    "risk": "Tiêu hao lượng lớn Linh Lực (25% Linh Lực chuẩn Nguyên Anh) và hồi chiêu 15 giây.",
+    "combat": {
+      "dmgMult": 1.9,
+      "hits": 2,
+      "aoeRadius": 100,
+      "status": "haste",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.12
+    },
+    "affixes": [
+      "Xóa 100% Trói, Đóng Băng, Làm Chậm ngay lập tức",
+      "Tăng 60% tốc độ hành động trong 4 giây sau thuấn di"
+    ],
+    "vfx": {
+      "fxId": "arcane/blink-in",
+      "chain": [
+        {
+          "fx": "arcane/blink-out",
+          "t": 0,
+          "until": 1.1
+        },
+        {
+          "fx": "arcane/blink-in",
+          "t": 0.4,
+          "until": 1.7
+        },
+        {
+          "fx": "status/haste",
+          "t": 0.5,
+          "until": 2
+        }
+      ],
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.15,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.18,
+      "mobileEcoMs": 2.41,
+      "maxFrameMs": 4.45
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_phong_loi_si_don",
+    "name": "Phong Lôi Sí Độn",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Độn Thuật",
+    "slot": "movement",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "loi",
+    "desc": "Kích phát đôi cánh Phong Lôi sau lưng, bùng nổ lông vũ lôi điện tăng 60% tốc độ di chuyển và để lại vệt sét.",
+    "cost": {
+      "qi": 75,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 11
+    },
+    "risk": "Hút Linh Lực liên tục mỗi giây trong suốt thời gian duy trì Phong Lôi Sí.",
+    "combat": {
+      "dmgMult": 2.25,
+      "hits": 3,
+      "aoeRadius": 110,
+      "status": "electrified",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0.08
+    },
+    "affixes": [
+      "Gán ấn Lôi dọc đường bay và tăng tốc cực hạn",
+      "Lướt qua mục tiêu đang Ẩm Ướt lập tức nổ Cảm Điện Lan"
+    ],
+    "vfx": {
+      "fxId": "holy/feather-burst",
+      "chain": [
+        {
+          "fx": "holy/feather-burst",
+          "t": 0,
+          "until": 1.9
+        },
+        {
+          "fx": "lightning/spark-arc",
+          "t": 0.2,
+          "until": 1.8,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.22,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.52,
+      "mobileEcoMs": 4.19,
+      "maxFrameMs": 10.23
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_dai_dien_than_thuc",
+    "name": "Đại Diễn Quyết · Thần Thức Hóa Châm",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Thần Thức",
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "quang_phat",
+    "desc": "Ngưng luyện thần niệm vô hình thành mũi kim đâm thẳng vào Thần Hồn kẻ địch, gây Choáng và cắt đứt pháp thuật.",
+    "cost": {
+      "qi": 55,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 10
+    },
+    "risk": "Nếu cảnh giới hoặc Thần Thức địch cao hơn mình, bản thân bị phản chấn mất 8% HP và Choáng 1 giây.",
+    "combat": {
+      "dmgMult": 2.9,
+      "hits": 1,
+      "aoeRadius": 90,
+      "status": "stunned",
+      "statusChance": 0.95,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Đánh thẳng Thần Hồn, bỏ qua 100% giáp vật lý",
+      "Cắt ngang chiêu đang niệm và Choáng mục tiêu 1.5s"
+    ],
+    "vfx": {
+      "fxId": "impacts/crit-hit",
+      "chain": [
+        {
+          "fx": "arcane/mana-burst",
+          "t": 0,
+          "until": 1.4
+        },
+        {
+          "fx": "impacts/crit-hit",
+          "t": 0.22,
+          "until": 1.2,
+          "atTarget": true,
+          "y": -32
+        },
+        {
+          "fx": "status/stunned",
+          "t": 0.35,
+          "until": 2.2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.5,
+      "mobileEcoMs": 4.43,
+      "maxFrameMs": 15.75
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_suu_hon_cam_hon",
+    "name": "Sưu Hồn Thuật · Cấm Hồn Ấn",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Thần Thức",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "am_huyet",
+    "desc": "Cấm thuật Tiên Nghịch: đóng ấn Cấm Hồn rút trích ký ức và thần hồn kẻ địch, gây Nguyền Rủa nặng và đánh cắp Linh Lực.",
+    "cost": {
+      "qi": 50,
+      "hpPct": 0.06,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 12
+    },
+    "risk": "Tăng Tâm Ma và Nghiệp Lực — khiến Thiên Kiếp khi đột phá đại cảnh giới sau này khắc nghiệt hơn.",
+    "combat": {
+      "dmgMult": 2.75,
+      "hits": 3,
+      "aoeRadius": 105,
+      "status": "cursed",
+      "statusChance": 1,
+      "healPct": 0.08,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Trích xuất ký ức học trộm mảnh công pháp khi hạ gục mục tiêu",
+      "Gắn Cấm Hồn Ấn làm địch nhận thêm +25% sát thương phép"
+    ],
+    "vfx": {
+      "fxId": "shadow/soul-drain",
+      "chain": [
+        {
+          "fx": "shadow/hex-sigil",
+          "t": 0,
+          "until": 2.2,
+          "atTarget": true
+        },
+        {
+          "fx": "shadow/soul-drain",
+          "t": 0.25,
+          "until": 2.4,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.36,
+        "hitStop": 0.13,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.41,
+      "mobileEcoMs": 2.75,
+      "maxFrameMs": 5.48
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_giai_tu_bi",
+    "name": "Giai Tự Bí · Thập Bội Chiến Lực",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Luyện Thể",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "kim",
+    "desc": "Cửu Bí chi công (Già Thiên): kích phát tiềm năng thượng cổ tạo cơ hội bộc phát sát thương gấp ×3–×5 trong khoảnh khắc.",
+    "cost": {
+      "qi": 60,
+      "hpPct": 0.08,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 14
+    },
+    "risk": "Nếu kích phát trượt (tỷ lệ bạo phát đặc biệt), toàn bộ kỹ năng đang dùng chịu cộng thêm +2s hồi chiêu và tổn hao 8% HP.",
+    "combat": {
+      "dmgMult": 3.8,
+      "hits": 1,
+      "aoeRadius": 120,
+      "status": "armor_break",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Có xác suất kích phát Bạo Kích Thượng Cổ nhân ×3 sát thương",
+      "Mở khóa hào quang Thái Dương kèm impact-frame"
+    ],
+    "vfx": {
+      "fxId": "holy/sunburst",
+      "chain": [
+        {
+          "fx": "status/rage",
+          "t": 0,
+          "until": 1.6
+        },
+        {
+          "fx": "holy/sunburst",
+          "t": 0.2,
+          "until": 1.8,
+          "atTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "impacts/impact-frame",
+          "t": 0.35,
+          "until": 0.8,
+          "atTarget": true,
+          "y": -26
+        }
+      ],
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.18,
+        "shakeAmp": 3,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.65,
+      "mobileEcoMs": 3.88,
+      "maxFrameMs": 5.42
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_gia_tu_bi",
+    "name": "Giả Tự Bí · Bất Diệt Kinh",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Luyện Thể",
+    "slot": "secret",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "moc",
+    "desc": "Cửu Bí chi sinh (Già Thiên): nhỏ máu trùng sinh, hồi phục tức thì 55% HP và tái tạo nhục thân trong 2 giây.",
+    "cost": {
+      "qi": 180,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 25
+    },
+    "risk": "Tiêu hao gần như toàn bộ thanh Linh Lực hiện có và chỉ có thể kích hoạt tối đa 1 lần trong trận sinh tử (CD 25s).",
+    "combat": {
+      "dmgMult": 1.6,
+      "hits": 1,
+      "aoeRadius": 120,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.55,
+      "shieldPct": 0.25
+    },
+    "affixes": [
+      "Hồi tức thì 55% HP tối đa + Khiên Sinh Cơ 25%",
+      "Thanh tẩy toàn bộ hiệu ứng trọng thương & độc tố"
+    ],
+    "vfx": {
+      "fxId": "holy/resurrection",
+      "chain": [
+        {
+          "fx": "holy/heal",
+          "t": 0,
+          "until": 1.9
+        },
+        {
+          "fx": "nature/healing-bloom",
+          "t": 0.15,
+          "until": 2.2
+        },
+        {
+          "fx": "holy/resurrection",
+          "t": 0.35,
+          "until": 3
+        }
+      ],
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.07,
+      "mobileEcoMs": 3.31,
+      "maxFrameMs": 7.69
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_nhien_huyet_bi_phap",
+    "name": "Nhiên Huyết Bí Pháp",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Cấm Thuật",
+    "slot": "secret",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "hoa",
+    "desc": "Cấm thuật vượt cấp đánh Boss: đốt tinh huyết kích phát +50% Công kích và +30% Tốc đánh trong 10 giây.",
+    "cost": {
+      "qi": 20,
+      "hpPct": 0.22,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 15
+    },
+    "risk": "Đốt 22% HP hiện tại, giảm 1 năm Thọ Nguyên và rơi vào Suy Nhược (-30% mọi chỉ số) trong 15 giây sau khi hết tác dụng.",
+    "combat": {
+      "dmgMult": 2.45,
+      "hits": 2,
+      "aoeRadius": 110,
+      "status": "burning",
+      "statusChance": 0.85,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Tăng +50% Công kích giúp tu sĩ Trúc Cơ đánh ngang Kim Đan",
+      "Vòng lửa tinh huyết đốt cháy mọi mục tiêu áp sát"
+    ],
+    "vfx": {
+      "fxId": "fire/fire-ring",
+      "chain": [
+        {
+          "fx": "status/rage",
+          "t": 0,
+          "until": 1.8
+        },
+        {
+          "fx": "fire/fire-ring",
+          "t": 0.15,
+          "until": 2.6
+        }
+      ],
+      "paletteId": "huyet_ma",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "red"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.95,
+      "mobileEcoMs": 5.09,
+      "maxFrameMs": 7.61
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_bao_dan_dong_quy",
+    "name": "Bạo Đan Đồng Quy Vu Tận",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Cấm Thuật",
+    "slot": "ultimate",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "hoa",
+    "desc": "Tự kích nổ Kim Đan trong Đan Điền giải phóng toàn bộ tu vi tích lũy cả trăm năm, tạo vụ nổ hạt nhân linh lực hủy diệt toàn màn.",
+    "cost": {
+      "qi": 200,
+      "hpPct": 0.55,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 30
+    },
+    "risk": "Tự tổn 55% HP tối đa, cạn kiệt Linh Lực và có nguy cơ RỚT 1 ĐẠI CẢNH GIỚI (về Trúc Cơ) nếu không có bảo vật hộ đan!",
+    "combat": {
+      "dmgMult": 6.2,
+      "hits": 3,
+      "aoeRadius": 210,
+      "status": "burning",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Gây sát thương chuẩn hủy diệt bỏ qua 100% phòng ngự & khiên",
+      "Kéo hút vào tâm rồi bộc phát vụ nổ toàn màn hình"
+    ],
+    "vfx": {
+      "fxId": "explosions/nuke",
+      "chain": [
+        {
+          "fx": "explosions/implosion",
+          "t": 0,
+          "until": 1.35,
+          "atTarget": true,
+          "y": -26
+        },
+        {
+          "fx": "explosions/nuke",
+          "t": 0.85,
+          "until": 3.4,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.5,
+        "hitStop": 0.2,
+        "shakeAmp": 4,
+        "targetSkin": "char"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.07,
+      "mobileEcoMs": 11.41,
+      "maxFrameMs": 33.52
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_nguyen_anh_xuat_khieu",
+    "name": "Nguyên Anh Xuất Khiếu · Đoạt Xá",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Cấm Thuật",
+    "slot": "secret",
+    "tier": "thien",
+    "minRealm": "nguyen_anh",
+    "element": "am_huyet",
+    "desc": "Bỏ lại nhục thân tan rã để Nguyên Anh bay vút thoát ly, bất tử trong 4 giây và phản kích thần hồn.",
+    "cost": {
+      "qi": 140,
+      "hpPct": 0.35,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 22
+    },
+    "risk": "Hy sinh nhục thân (tự đốt 35% HP & giảm mạnh HP tối đa cho tới khi luyện lại thân xác bằng đan dược).",
+    "combat": {
+      "dmgMult": 3.1,
+      "hits": 2,
+      "aoeRadius": 120,
+      "status": "cursed",
+      "statusChance": 0.9,
+      "healPct": 0.2,
+      "shieldPct": 0.3
+    },
+    "affixes": [
+      "Nguyên Anh thoát xác miễn nhiễm sát thương vật lý 4 giây",
+      "Bảo toàn tu vi tránh vẫn lạc trước đòn chí tử"
+    ],
+    "vfx": {
+      "fxId": "spawn/soul-rise",
+      "chain": [
+        {
+          "fx": "spawn/disintegrate",
+          "t": 0,
+          "until": 2.2
+        },
+        {
+          "fx": "spawn/soul-rise",
+          "t": 0.2,
+          "until": 2.9
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.14,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.21,
+      "mobileEcoMs": 2.93,
+      "maxFrameMs": 7.68
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_phan_thanh_chan_ma",
+    "name": "Phạn Thánh Chân Ma Biến",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Cấm Thuật",
+    "slot": "ultimate",
+    "tier": "thien",
+    "minRealm": "hoa_than",
+    "element": "am_huyet",
+    "desc": "Thượng cổ Ma Công (Phàm Nhân Tu Tiên): hóa thân Phạn Thánh tam đầu lục tý, phóng xúc tu ma khí và cột ma hỏa hủy diệt.",
+    "cost": {
+      "qi": 160,
+      "hpPct": 0.25,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 20
+    },
+    "risk": "Đốt 25% HP tối đa, tiêu hao tuổi thọ và làm tăng cực mạnh Ma Tính / Tâm Ma.",
+    "combat": {
+      "dmgMult": 5.3,
+      "hits": 5,
+      "aoeRadius": 175,
+      "status": "cursed",
+      "statusChance": 1,
+      "healPct": 0.1,
+      "shieldPct": 0.18
+    },
+    "affixes": [
+      "Bá Thể hoàn toàn & tăng +60% sức mạnh cận chiến",
+      "Xúc tu ma khí trói địch trước khi cột ma hỏa thiêu đốt"
+    ],
+    "vfx": {
+      "fxId": "xianxia/quy-vuong-huyet-sat",
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.4,
+        "hitStop": 0.18,
+        "shakeAmp": 4,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.71,
+      "mobileEcoMs": 7.08,
+      "maxFrameMs": 11.21
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "bi_truong_sinh_nghich_menh",
+    "name": "Nghịch Thiên Cải Mệnh Ấn",
+    "source": "secret",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Cấm Thuật",
+    "slot": "secret",
+    "tier": "tien",
+    "minRealm": "luyen_hu",
+    "element": "quang_phat",
+    "desc": "Cấm thuật Pháp Tắc Thời Gian: nghịch chuyển nhân quả đặt lại toàn bộ hồi chiêu kỹ năng, hồi sinh lực và mở cánh cổng thái hư.",
+    "cost": {
+      "qi": 220,
+      "hpPct": 0.28,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 28
+    },
+    "risk": "Chịu thiên đạo phản phệ đốt 28% HP tối đa và rước Thiên Kiếp gia tăng uy lực ở lần đột phá tới.",
+    "combat": {
+      "dmgMult": 4.2,
+      "hits": 3,
+      "aoeRadius": 170,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.35,
+      "shieldPct": 0.25
+    },
+    "affixes": [
+      "Đặt lại hồi chiêu (Reset CD) toàn bộ 5 ô kỹ năng khác",
+      "Đóng băng thời không và hồi 35% HP tức thì"
+    ],
+    "vfx": {
+      "fxId": "arcane/time-stop",
+      "chain": [
+        {
+          "fx": "arcane/time-stop",
+          "t": 0,
+          "until": 2.2
+        },
+        {
+          "fx": "arcane/portal",
+          "t": 0.25,
+          "until": 2.6,
+          "atTarget": true
+        },
+        {
+          "fx": "holy/resurrection",
+          "t": 0.55,
+          "until": 3.2
+        }
+      ],
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.45,
+        "hitStop": 0.2,
+        "shakeAmp": 3,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 8.02,
+      "mobileEcoMs": 12.82,
+      "maxFrameMs": 22.33
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "canh_dot_pha_linh_quang",
+    "name": "Đột Phá Cảnh Giới · Linh Khí Quán Đỉnh",
+    "source": "realm",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Cảnh Giới",
+    "slot": "secret",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "quang_phat",
+    "desc": "Dẫn động thiên địa linh khí quán đỉnh phá vỡ bình cảnh, nâng cấp toàn diện HP, Linh Lực và khai mở hệ thống chiêu thức mới.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 8
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.8,
+      "hits": 1,
+      "aoeRadius": 140,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.4,
+      "shieldPct": 0.2
+    },
+    "affixes": [
+      "Hồi phục 40% HP & dựng Hộ Thể Linh Quang 20%",
+      "Đẩy lùi mọi kẻ địch có ý đồ quấy nhiễu lúc đột phá"
+    ],
+    "vfx": {
+      "fxId": "ui/level-up",
+      "chain": [
+        {
+          "fx": "arcane/rune-circle",
+          "t": 0,
+          "until": 2.5
+        },
+        {
+          "fx": "holy/divine-shield",
+          "t": 0.2,
+          "until": 2.2
+        },
+        {
+          "fx": "arcane/mana-burst",
+          "t": 0.35,
+          "until": 1.9
+        },
+        {
+          "fx": "ui/level-up",
+          "t": 0.15,
+          "until": 3.1
+        }
+      ],
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.35,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 8.53,
+      "mobileEcoMs": 8.95,
+      "maxFrameMs": 15.39
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "canh_cuu_trong_thien_kiep",
+    "name": "Cửu Trọng Thiên Kiếp · Độ Kiếp Phi Thăng",
+    "source": "realm",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Thiên Kiếp",
+    "slot": "ultimate",
+    "tier": "tien",
+    "minRealm": "dai_thua",
+    "element": "loi",
+    "desc": "Nghênh đón Cửu Trọng Thiên Kiếp: mây kiếp đen kịt, thời không ngưng đọng, thiên lôi giáng liên hoàn rồi bùng sáng Phi Thăng Tiên Giới!",
+    "cost": {
+      "qi": 180,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 22
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 6.5,
+      "hits": 9,
+      "aoeRadius": 220,
+      "status": "electrified",
+      "statusChance": 1,
+      "healPct": 0.35,
+      "shieldPct": 0.3
+    },
+    "affixes": [
+      "Cửu Trọng Thiên Lôi giáng 9 nhịp thanh tẩy & hủy diệt toàn màn",
+      "Vượt kiếp thành công hồi 35% HP & nhận Tiên Quang Hộ Thể"
+    ],
+    "vfx": {
+      "fxId": "moves/lightning-call",
+      "chain": [
+        {
+          "fx": "lightning/storm-cloud",
+          "t": 0,
+          "until": 3.5,
+          "atTarget": true,
+          "y": -94
+        },
+        {
+          "fx": "arcane/time-stop",
+          "t": 0.2,
+          "until": 1.8
+        },
+        {
+          "fx": "lightning/lightning-strike",
+          "t": 0.55,
+          "until": 2.4,
+          "atTarget": true
+        },
+        {
+          "fx": "lightning/lightning-strike",
+          "t": 1.15,
+          "until": 2.9,
+          "atTarget": true
+        },
+        {
+          "fx": "holy/resurrection",
+          "t": 1.75,
+          "until": 3.8
+        }
+      ],
+      "paletteId": "tu_tieu_loi",
+      "act": {
+        "windup": 0.65,
+        "hitStop": 0.22,
+        "shakeAmp": 4,
+        "targetSkin": "shock"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 9.27,
+      "mobileEcoMs": 11.95,
+      "maxFrameMs": 28.76
+    },
+    "activationType": "active"
+  },
+  {
+    "id": "chung_tu_khi_quyet",
+    "name": "Tụ Khí Quyết",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "secret",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "quang_phat",
+    "desc": "Công pháp phổ thông kinh điển: vận chuyển linh mạch Bát Quái lập tức hồi 30% Linh Lực tối đa và tăng mạnh tốc độ hồi khí trong 6 giây.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 9
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 90,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.06,
+      "qiRestorePct": 0.3
+    },
+    "affixes": [
+      "Hồi tức thì 30% Linh Lực tối đa cho mọi Tông Môn",
+      "Tăng +40% tốc độ hồi Linh Lực trong 6 giây"
+    ],
+    "vfx": {
+      "fxId": "xianxia/bat-quai-dao-phu",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.06,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.02,
+      "mobileEcoMs": 3.56,
+      "maxFrameMs": 9.38
+    }
+  },
+  {
+    "id": "chung_ho_the_linh_quang",
+    "name": "Linh Quang Hộ Thể",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "artifact",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "tho",
+    "desc": "Triệu hồi Hộ Thể Kim Chung bao bọc quanh thân hấp thụ lượng sát thương lớn bằng 22% Max HP và kháng khống chế ngắn.",
+    "cost": {
+      "qi": 24,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 10
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0.9,
+      "hits": 1,
+      "aoeRadius": 95,
+      "status": "blessing",
+      "statusChance": 0.8,
+      "healPct": 0,
+      "shieldPct": 0.22
+    },
+    "affixes": [
+      "Dựng Khiên Hộ Thể 22% Max HP cho bất kỳ lưu phái nào",
+      "Phản chấn đẩy lùi mục tiêu đứng gần"
+    ],
+    "vfx": {
+      "fxId": "xianxia/hon-don-chung",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.08,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.33,
+      "mobileEcoMs": 6.05,
+      "maxFrameMs": 10.11
+    }
+  },
+  {
+    "id": "chung_hoi_xuan_quyet",
+    "name": "Hồi Xuân Quyết",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "secret",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "moc",
+    "desc": "Thuật hồi thương cơ bản của giới tu chân: dẫn sinh cơ Mộc Linh hồi tức thì 22% HP tối đa và cầm máu vết thương.",
+    "cost": {
+      "qi": 28,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 10.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 80,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.22,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Hồi 22% HP tối đa, dùng được cho mọi Tông Môn & Vũ Khí",
+      "Giảm 50% thời gian Suy Nhược đang mang"
+    ],
+    "vfx": {
+      "fxId": "nature/healing-bloom",
+      "chain": [
+        {
+          "fx": "nature/healing-bloom",
+          "t": 0,
+          "until": 2
+        },
+        {
+          "fx": "holy/heal",
+          "t": 0.15,
+          "until": 1.9
+        }
+      ],
+      "paletteId": "van_doc",
+      "act": {
+        "windup": 0.25,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.46,
+      "mobileEcoMs": 3.55,
+      "maxFrameMs": 6
+    }
+  },
+  {
+    "id": "chung_thanh_tam_tinh_hoa",
+    "name": "Thanh Tâm Tịnh Hóa",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "secret",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "quang_phat",
+    "desc": "Tâm pháp tịnh hóa phổ thông: gột rửa sạch Suy Nhược, Độc, Chảy Máu, Choáng và giảm ngay 1 tầng Tâm Ma tích tụ.",
+    "cost": {
+      "qi": 32,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 12
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.25,
+      "hits": 1,
+      "aoeRadius": 110,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.1,
+      "shieldPct": 0.08,
+      "cleanseAll": true
+    },
+    "affixes": [
+      "Xóa sạch Suy Nhược & giảm 1 tầng Tâm Ma ngay lập tức",
+      "Hồi 10% HP & 8% Khiên Thanh Tâm"
+    ],
+    "vfx": {
+      "fxId": "xianxia/tien-am-lien-hoa",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.28,
+        "hitStop": 0.08,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.18,
+      "mobileEcoMs": 3.34,
+      "maxFrameMs": 7.09
+    }
+  },
+  {
+    "id": "chung_pha_giap_trung_kich",
+    "name": "Phá Giáp Trùng Kích",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Chiêu phá thủ kinh điển PVTK: vung 2 nhát thủy mặc xuyên giáp làm mục tiêu chịu thêm +30% sát thương từ mọi đòn đánh trong 6 giây.",
+    "cost": {
+      "qi": 26,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 7
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.95,
+      "hits": 2,
+      "aoeRadius": 72,
+      "status": "armor_break",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0,
+      "applyArmorBreakSec": 6
+    },
+    "affixes": [
+      "Gắn Phá Giáp (+30% sát thương nhận vào) lên Mộc Nhân trong 6 giây",
+      "Mọi phái đều có thể mở combo dồn sát thương"
+    ],
+    "vfx": {
+      "fxId": "xianxia/thuy-mac-kiem-vu",
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.26,
+        "hitStop": 0.11,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.98,
+      "mobileEcoMs": 4.17,
+      "maxFrameMs": 7.26
+    }
+  },
+  {
+    "id": "chung_thien_ly_khinh_cong",
+    "name": "Thiên Lý Khinh Công",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Thân pháp phổ thông cực tốc: lướt né đòn với tàn ảnh, tăng +25% Xuất Thủ và giảm 25% hồi chiêu mọi kỹ năng trong 6 giây.",
+    "cost": {
+      "qi": 22,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 7.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.55,
+      "hits": 2,
+      "aoeRadius": 85,
+      "status": "haste",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.06,
+      "applyHasteSec": 6
+    },
+    "affixes": [
+      "Tăng +25% Xuất Thủ & giảm 25% hồi chiêu trong 6 giây",
+      "Thay thế linh hoạt cho ô Thân Pháp của mọi phái"
+    ],
+    "vfx": {
+      "fxId": "moves/dash-strike",
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.82,
+      "mobileEcoMs": 3.04,
+      "maxFrameMs": 7.96
+    }
+  },
+  {
+    "id": "chung_ngu_vat_phi_khi",
+    "name": "Ngự Vật Phi Khí",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "lmb",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "kim",
+    "desc": "Pháp môn ngự vật căn bản của tu sĩ: điều khiển linh khí xoay quanh hộ thân rồi phóng liên hoàn công kích kẻ địch từ xa.",
+    "cost": {
+      "qi": 12,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 2.5
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 1.65,
+      "hits": 4,
+      "aoeRadius": 95,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "Cho phép cả Thể Tu / cận chiến sở hữu chiêu cấu rỉa tầm xa",
+      "Tích tài nguyên lưu phái theo tỷ lệ chuẩn"
+    ],
+    "vfx": {
+      "fxId": "xianxia/phi-kiem-ho-than",
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.25,
+        "hitStop": 0.09,
+        "shakeAmp": 2,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.61,
+      "mobileEcoMs": 2.58,
+      "maxFrameMs": 6.03
+    }
+  },
+  {
+    "id": "chung_hap_tinh_hoa_cong",
+    "name": "Hấp Tinh Hóa Công",
+    "source": "universal",
+    "activationType": "active",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Chủ Động Chung (PVTK)",
+    "slot": "rmb",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "am_huyet",
+    "desc": "Tuyệt học hút công lực kiểu PVTK: đánh ra sóng hút rút đồng thời 12% Sinh Lực và 20% Linh Lực từ mục tiêu về bản thân.",
+    "cost": {
+      "qi": 20,
+      "hpPct": 0,
+      "resourceGain": 2,
+      "resourceConsume": 0,
+      "cooldown": 11
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 2.25,
+      "hits": 3,
+      "aoeRadius": 100,
+      "status": "cursed",
+      "statusChance": 0.7,
+      "healPct": 0.12,
+      "shieldPct": 0,
+      "qiRestorePct": 0.2
+    },
+    "affixes": [
+      "Vừa gây sát thương, vừa hồi 12% HP + 20% Linh Lực tức thì",
+      "Bền bỉ trong mọi trận chiến kéo dài trên PC & Mobile"
+    ],
+    "vfx": {
+      "fxId": "shadow/life-steal",
+      "chain": [
+        {
+          "fx": "shadow/life-steal",
+          "t": 0,
+          "until": 2.2
+        },
+        {
+          "fx": "shadow/soul-drain",
+          "t": 0.25,
+          "until": 2,
+          "atTarget": true
+        }
+      ],
+      "paletteId": "u_minh",
+      "act": {
+        "windup": 0.3,
+        "hitStop": 0.12,
+        "shakeAmp": 2,
+        "targetSkin": "shadow"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.74,
+      "mobileEcoMs": 3.4,
+      "maxFrameMs": 6.42
+    }
+  },
+  {
+    "id": "chung_auto_tien_thien_ho_nguyen",
+    "name": "Tiên Thiên Hộ Nguyên",
+    "source": "universal",
+    "activationType": "auto",
+    "triggerCondition": "battle_start",
+    "triggerLabel": "Tự động kích hoạt Đầu Trận",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Tự Động Kích Hoạt (PVTK)",
+    "slot": "artifact",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "quang_phat",
+    "desc": "Tự động khai mở Khiên Hộ Nguyên bằng +18% Max HP ngay khi vào trận hoặc dựng lại Mộc Nhân mà không cần bấm tay.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 20
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 80,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0.18
+    },
+    "affixes": [
+      "AUTO đầu trận: +18% Max HP Khiên Hộ Nguyên miễn phí",
+      "Giảm thao tác bấm tay khi chơi trên điện thoại"
+    ],
+    "vfx": {
+      "fxId": "holy/divine-shield",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 7.58,
+      "mobileEcoMs": 7.17,
+      "maxFrameMs": 34.36
+    }
+  },
+  {
+    "id": "chung_auto_than_hanh_xuat_thu",
+    "name": "Thần Hành Xuất Thủ",
+    "source": "universal",
+    "activationType": "auto",
+    "triggerCondition": "battle_start",
+    "triggerLabel": "Tự động kích hoạt Đầu Trận",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Tự Động Kích Hoạt (PVTK)",
+    "slot": "movement",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Tự động gia tốc đầu trận kiểu PVTK: cộng +25% Xuất Thủ và giảm 15% thời gian hồi chiêu trong 8 giây đầu giao tranh.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 1,
+      "resourceConsume": 0,
+      "cooldown": 22
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 70,
+      "status": "haste",
+      "statusChance": 1,
+      "healPct": 0,
+      "shieldPct": 0,
+      "applyHasteSec": 8
+    },
+    "affixes": [
+      "AUTO đầu trận: +25% Xuất Thủ & -15% hồi chiêu trong 8s",
+      "Giúp tung trọn bộ combo áp đảo ngay nhịp mở màn"
+    ],
+    "vfx": {
+      "fxId": "status/haste",
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 4.57,
+      "mobileEcoMs": 3.23,
+      "maxFrameMs": 12.35
+    }
+  },
+  {
+    "id": "chung_auto_phan_chan_cuong_khi",
+    "name": "Phản Chấn Cương Khí",
+    "source": "universal",
+    "activationType": "auto",
+    "triggerCondition": "on_cast",
+    "triggerLabel": "Tự động khi tung đòn sát thương",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Tự Động Kích Hoạt (PVTK)",
+    "slot": "rmb",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Mỗi khi tung chiêu tấn công, tự động bùng phát sóng cương khí phụ cộng thêm +20% sát thương đòn đánh và hồi +4% Khiên (CD 4s).",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 4
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0.2,
+      "hits": 1,
+      "aoeRadius": 75,
+      "status": null,
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0.04
+    },
+    "affixes": [
+      "AUTO khi ra chiêu: +20% sát thương phản chấn + 4% Khiên",
+      "Hồi chiêu nội bộ 4s, hoàn toàn tự động"
+    ],
+    "vfx": {
+      "fxId": "impacts/parry",
+      "paletteId": "thai_cuc",
+      "act": {
+        "windup": 0.18,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 1.91,
+      "mobileEcoMs": 1.7,
+      "maxFrameMs": 3.77
+    }
+  },
+  {
+    "id": "chung_auto_linh_chau_ho_chu",
+    "name": "Linh Châu Hộ Chủ",
+    "source": "universal",
+    "activationType": "auto",
+    "triggerCondition": "hp_below_35",
+    "triggerLabel": "Tự động cứu mạng khi HP < 35%",
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Tự Động Kích Hoạt (PVTK)",
+    "slot": "secret",
+    "tier": "dia",
+    "minRealm": "kim_dan",
+    "element": "quang_phat",
+    "desc": "Bảo vật hộ mệnh PVTK: ngay khi HP tụt xuống dưới 35% (như sau khi đốt máu dùng Cấm Thuật), tự động kích hoạt hồi 25% HP + 15% Khiên (CD 30s).",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 30
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 110,
+      "status": "blessing",
+      "statusChance": 1,
+      "healPct": 0.25,
+      "shieldPct": 0.15
+    },
+    "affixes": [
+      "AUTO khi HP < 35%: cứu mạng hồi 25% HP + 15% Khiên ngay lập tức",
+      "Kết hợp cực mạnh với Bạo Đan & Nhiên Huyết Bí Pháp"
+    ],
+    "vfx": {
+      "fxId": "holy/resurrection",
+      "paletteId": "phat_quang",
+      "act": {
+        "windup": 0.25,
+        "hitStop": 0.1,
+        "shakeAmp": 2,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 5.22,
+      "mobileEcoMs": 6.64,
+      "maxFrameMs": 16.07
+    }
+  },
+  {
+    "id": "chung_pas_cuong_the_can_cot",
+    "name": "Cường Thể Cân Cốt",
+    "source": "universal",
+    "activationType": "passive",
+    "maxLevel": 20,
+    "passiveBonus": {
+      "maxHpPct": 0.15,
+      "riskResistPct": 0.12,
+      "perLevelScale": 0.015
+    },
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Bị Động Chung (PVTK · Lv 1–20)",
+    "slot": "secret",
+    "tier": "pham",
+    "minRealm": "pham_nhan",
+    "element": "tho",
+    "desc": "Bị động tôi luyện kinh mạch: tăng vĩnh viễn +15% Max HP và giảm 12% tổn hao HP phản phệ từ Bí Pháp / Cấm Thuật (tăng thêm mỗi cấp).",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 0
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 60,
+      "status": "blessing",
+      "statusChance": 0,
+      "healPct": 0.05,
+      "shieldPct": 0.1
+    },
+    "affixes": [
+      "PASSIVE vĩnh viễn: +15% Max HP & -12% sát thương phản phệ",
+      "Mỗi cấp nâng cấp (Lv 1–20) tăng thêm +1.5% Max HP"
+    ],
+    "vfx": {
+      "fxId": "holy/blessing",
+      "paletteId": "tam_muoi_hoa",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "holy"
+      }
+    },
+    "perf": {
+      "strategy": "prebake_atlas",
+      "badge": "Nên Bake Atlas",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 6.39,
+      "mobileEcoMs": 5.8,
+      "maxFrameMs": 12.22
+    }
+  },
+  {
+    "id": "chung_pas_thong_huyen_tu_linh",
+    "name": "Thông Huyền Tụ Linh",
+    "source": "universal",
+    "activationType": "passive",
+    "maxLevel": 20,
+    "passiveBonus": {
+      "maxQiPct": 0.2,
+      "qiRegenPct": 0.3,
+      "perLevelScale": 0.02
+    },
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Bị Động Chung (PVTK · Lv 1–20)",
+    "slot": "secret",
+    "tier": "hoang",
+    "minRealm": "luyen_khi",
+    "element": "thuy",
+    "desc": "Bị động mở rộng Đan Điền: tăng vĩnh viễn +20% Max Linh Lực và +30% tốc độ hồi Linh Lực mỗi giây (tăng thêm mỗi cấp).",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 0
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 60,
+      "status": "blessing",
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0,
+      "qiRestorePct": 0.15
+    },
+    "affixes": [
+      "PASSIVE vĩnh viễn: +20% Max Linh Lực & +30% Hồi Khí/s",
+      "Mỗi cấp nâng cấp (Lv 1–20) tăng thêm +2% Max Linh Lực"
+    ],
+    "vfx": {
+      "fxId": "arcane/mana-burst",
+      "paletteId": "han_bang",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "ice"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.65,
+      "mobileEcoMs": 3.55,
+      "maxFrameMs": 6.29
+    }
+  },
+  {
+    "id": "chung_pas_linh_nhan_hoi_tam",
+    "name": "Linh Nhãn Hội Tâm",
+    "source": "universal",
+    "activationType": "passive",
+    "maxLevel": 20,
+    "passiveBonus": {
+      "critRate": 0.12,
+      "critDmg": 0.25,
+      "perLevelScale": 0.01
+    },
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Bị Động Chung (PVTK · Lv 1–20)",
+    "slot": "secret",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "kim",
+    "desc": "Bị động tinh luyện nhãn lực: tăng vĩnh viễn +12% Tỷ lệ Chí Mạng và +25% Sát thương Bạo Kích cho mọi chiêu thức.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 0
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 60,
+      "status": "armor_break",
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "PASSIVE vĩnh viễn: +12% Chí Mạng & +25% Sát Thương Bạo Kích",
+      "Mỗi cấp nâng cấp (Lv 1–20) tăng thêm +1% Chí Mạng"
+    ],
+    "vfx": {
+      "fxId": "impacts/crit-hit",
+      "paletteId": "thanh_nguyen",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.05,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 2.25,
+      "mobileEcoMs": 2.12,
+      "maxFrameMs": 4.59
+    }
+  },
+  {
+    "id": "chung_pas_than_toc_bo_phap",
+    "name": "Thần Tốc Bộ Pháp",
+    "source": "universal",
+    "activationType": "passive",
+    "maxLevel": 20,
+    "passiveBonus": {
+      "speedPct": 0.2,
+      "cdrPct": 0.12,
+      "perLevelScale": 0.015
+    },
+    "sect": null,
+    "weapon": null,
+    "weaponRank": null,
+    "secretGroup": "Bị Động Chung (PVTK · Lv 1–20)",
+    "slot": "secret",
+    "tier": "huyen",
+    "minRealm": "truc_co",
+    "element": "phong",
+    "desc": "Bị động Xuất Thủ PVTK: tăng vĩnh viễn +20% Xuất Thủ và giảm 12% hồi chiêu cho toàn bộ kỹ năng.",
+    "cost": {
+      "qi": 0,
+      "hpPct": 0,
+      "resourceGain": 0,
+      "resourceConsume": 0,
+      "cooldown": 0
+    },
+    "risk": "",
+    "combat": {
+      "dmgMult": 0,
+      "hits": 1,
+      "aoeRadius": 60,
+      "status": "haste",
+      "statusChance": 0,
+      "healPct": 0,
+      "shieldPct": 0
+    },
+    "affixes": [
+      "PASSIVE vĩnh viễn: +20% Xuất Thủ & -12% Hồi Chiêu toàn bộ chiêu",
+      "Mỗi cấp nâng cấp (Lv 1–20) tăng thêm +1.5% Xuất Thủ"
+    ],
+    "vfx": {
+      "fxId": "status/haste",
+      "paletteId": "thanh_lien_hoa",
+      "act": {
+        "windup": 0.2,
+        "hitStop": 0.04,
+        "shakeAmp": 1,
+        "targetSkin": "flash"
+      }
+    },
+    "perf": {
+      "strategy": "live_procedural",
+      "badge": "Live OK",
+      "pcBudgetMs": 4,
+      "mobileBudgetMs": 8,
+      "pcBenchmarkMs": 3.07,
+      "mobileEcoMs": 3.1,
+      "maxFrameMs": 4.57
+    }
+  }
+]

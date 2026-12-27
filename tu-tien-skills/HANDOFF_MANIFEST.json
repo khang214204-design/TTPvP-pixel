@@ -1,0 +1,246 @@
+{
+  "package": "tu-tien-skills",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-27T11:09:13Z",
+  "entrypoint": "AI_HANDOFF.md",
+  "promptFile": "PROMPT_CHO_AI_GAME.txt",
+  "masterSpec": "docs/MASTER_SPEC.md",
+  "interactiveStudio": "dist/tu-tien-skill-studio.html",
+  "upstreamDependency": {
+    "name": "pixelfx",
+    "repo": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "testedCommit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "expectedRelativePath": "../pixelfx"
+  },
+  "counts": {
+    "totalSkills": 118,
+    "bySource": {
+      "sect": 48,
+      "weapon": 40,
+      "secret": 12,
+      "realm": 2,
+      "universal": 16
+    },
+    "byActivationType": {
+      "active": 110,
+      "auto": 4,
+      "passive": 4
+    },
+    "byPerfStrategy": {
+      "live_procedural": 32,
+      "prebake_atlas": 86
+    },
+    "bespokeXianxiaVfx": 10,
+    "sciFiVfx": 0,
+    "qaSuiteAssertions": "46/46 PASS"
+  },
+  "commands": {
+    "renderPreviews": "node tools/render-xianxia-previews.mjs",
+    "buildStudio": "node tools/build-studio.mjs",
+    "runQa": "node tests/qa-suite.mjs"
+  },
+  "fileCount": 40,
+  "files": [
+    {
+      "path": "AI_HANDOFF.md",
+      "bytes": 19544,
+      "sha256": "564fbe6161bb90f2668c3c5d6c16c2541a8e3a0299951d7c8bd29f8ffaa2e6eb"
+    },
+    {
+      "path": "PROMPT_CHO_AI_GAME.txt",
+      "bytes": 2308,
+      "sha256": "bfe01ce5994ccce86b524b111c674c636f684c1b8dfc4c696329d746a37aaa8d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2511,
+      "sha256": "1101579563cd48501368444639abb28527f3396eb00293e6cf18d3561565e558"
+    },
+    {
+      "path": "data/elements.json",
+      "bytes": 7611,
+      "sha256": "a6141e951debecfb45965fa0a9f7d5e14435f970c270886a8539f6c4a7804e27"
+    },
+    {
+      "path": "data/palettes.json",
+      "bytes": 2958,
+      "sha256": "4b1c29b93eb7fc806595c3bd82cd0376f951f5904893eb05577ce1c9325641ff"
+    },
+    {
+      "path": "data/realms.json",
+      "bytes": 5869,
+      "sha256": "3169a23c9326ca2204b541ab17e900a234360fe2d86c60c7e0431de7920cda7c"
+    },
+    {
+      "path": "data/sects.json",
+      "bytes": 10069,
+      "sha256": "39ea4daca8877a6e26527ecb4880d0555072c578ff0602c2b40c27d076e948be"
+    },
+    {
+      "path": "data/skills.json",
+      "bytes": 191557,
+      "sha256": "fba207bcfae810b94cb8bbf4e41df66665ad5c96575c47fc40c95783f17e8558"
+    },
+    {
+      "path": "data/tiers.json",
+      "bytes": 2143,
+      "sha256": "53bccf318274d0442c4d373a677673226a1f4646981a76955823fda50cc1c314"
+    },
+    {
+      "path": "data/weapons.json",
+      "bytes": 5317,
+      "sha256": "d34dfe85a3695ae8ca50295018d7c53d87e939d49b096081cebf3ba35c03034c"
+    },
+    {
+      "path": "dist/tu-tien-skill-studio.html",
+      "bytes": 1497619,
+      "sha256": "4f2ec3291ac59e0b40e3bf0eb378eeb4568aab1c0bcfdd1f689b554a2102d0f4"
+    },
+    {
+      "path": "docs/MASTER_SPEC.md",
+      "bytes": 47014,
+      "sha256": "4deb753e47aef5f2710d0c2d4f5e1c9fe838162d0ecc6f27f3b3876377a2da4c"
+    },
+    {
+      "path": "previews/bat-quai-dao-phu.png",
+      "bytes": 99522,
+      "sha256": "662a110645eec504df6b341d702f03087e517ddb5ed3b245fafce34bcc07bff9"
+    },
+    {
+      "path": "previews/hon-don-chung.png",
+      "bytes": 113593,
+      "sha256": "a345f8d8873dd1e9c27727784ef815b35afe23c76e0dab77a127ba72e53d000e"
+    },
+    {
+      "path": "previews/kiem-khi-hoa-long.png",
+      "bytes": 66703,
+      "sha256": "2caeba88620b183026940fb002566341823c24e3dfc4810068ebae851dadd76a"
+    },
+    {
+      "path": "previews/nhu-lai-than-chuong.png",
+      "bytes": 120599,
+      "sha256": "b4f4ba295fc4fa736e99f9da61d05dfa8e74f6cc5b1719a042938f235fad26f2"
+    },
+    {
+      "path": "previews/phap-thien-tuong-dia.png",
+      "bytes": 125494,
+      "sha256": "74e68df07954abfea6ae6058db3ce0218aaec460f5d47e3a58953beb7ba20813"
+    },
+    {
+      "path": "previews/phi-kiem-ho-than.png",
+      "bytes": 61851,
+      "sha256": "139b896ba3a5721d6cd8eed86ce534e81ea6d27405995768b8e70f2ac39203e4"
+    },
+    {
+      "path": "previews/quy-vuong-huyet-sat.png",
+      "bytes": 85002,
+      "sha256": "90e036845659eec86baa9c67fd5f8d3806384fe2eef75fdbe6036ac622f0a4cf"
+    },
+    {
+      "path": "previews/thuy-mac-kiem-vu.png",
+      "bytes": 46901,
+      "sha256": "5c3822f4ad3ec20facc5a4df91c0b7130a43f0f0bb25bf4d61df9e11620559c0"
+    },
+    {
+      "path": "previews/tien-am-lien-hoa.png",
+      "bytes": 76263,
+      "sha256": "392291c2c573348e304555a39706c3574713c3d35f387f262493c6b85729e6cc"
+    },
+    {
+      "path": "previews/van-kiem-quy-tong.png",
+      "bytes": 153599,
+      "sha256": "bdb57e4feb7239ea2d38b98dd56f0fd13b68e265ea97b1b47bcd04208078626f"
+    },
+    {
+      "path": "src/combat-sim.js",
+      "bytes": 32112,
+      "sha256": "f5f42e0f9f86a29e94e15689224ab5343572abea79bdc4fea182d10bae4e5d1a"
+    },
+    {
+      "path": "src/perf-config.js",
+      "bytes": 9780,
+      "sha256": "44297044eb383f1e16c88cee3d08f7a9ede0710cf6c93ee28f9dd8b0652ca42b"
+    },
+    {
+      "path": "src/studio-app.js",
+      "bytes": 90734,
+      "sha256": "8f371fbc5bba94e73babc2a819a37209791cf81e88719d94795b2a06dbfa884e"
+    },
+    {
+      "path": "src/xianxia-fx.js",
+      "bytes": 21539,
+      "sha256": "af5b6dff3d8b7d953fd414be645083d03c5717828356e42150894685985a45c7"
+    },
+    {
+      "path": "src/fx-xianxia/_xianxia-lib.js",
+      "bytes": 13275,
+      "sha256": "24789f237e906d9479a9333e51d3f338c9e2bdc400f385416b393cdcdd13fe75"
+    },
+    {
+      "path": "src/fx-xianxia/bat-quai-dao-phu.js",
+      "bytes": 6316,
+      "sha256": "17d57d13825be36e891d5915db98cb08feadb6ef3308d9ff03d9b3ea61e16397"
+    },
+    {
+      "path": "src/fx-xianxia/hon-don-chung.js",
+      "bytes": 10057,
+      "sha256": "a384d45c5ef9c156be79f715e9f1e93cd198b2182e011340b30f728750f46ca6"
+    },
+    {
+      "path": "src/fx-xianxia/kiem-khi-hoa-long.js",
+      "bytes": 12556,
+      "sha256": "20045c56062a1b8da190171049c2a8b202a0d28f2a0117db8ee81bce701581db"
+    },
+    {
+      "path": "src/fx-xianxia/nhu-lai-than-chuong.js",
+      "bytes": 11025,
+      "sha256": "d52586006f1636e4516fda4a2d42166533dcf922fac046aba69cec0315eb084b"
+    },
+    {
+      "path": "src/fx-xianxia/phap-thien-tuong-dia.js",
+      "bytes": 18529,
+      "sha256": "0fc7f08f614b9efd965364221834116fb5aa23c8ec880a549167a898e5467795"
+    },
+    {
+      "path": "src/fx-xianxia/phi-kiem-ho-than.js",
+      "bytes": 7191,
+      "sha256": "c1a424ab0bdd5416287ebcb4424a416719d7dbdcdb76382708a8f6e0347edd1b"
+    },
+    {
+      "path": "src/fx-xianxia/quy-vuong-huyet-sat.js",
+      "bytes": 8232,
+      "sha256": "d977ac3e309c0b6fcb20a5c5544cd7817bcd43ed3e09258e587dc5d7298df6a3"
+    },
+    {
+      "path": "src/fx-xianxia/thuy-mac-kiem-vu.js",
+      "bytes": 5567,
+      "sha256": "d51607d68343ae744a42a58fd75aa01dd59a87cf2b3b4f1d1888b29a718ccb29"
+    },
+    {
+      "path": "src/fx-xianxia/tien-am-lien-hoa.js",
+      "bytes": 8132,
+      "sha256": "514c5bcc8547e2406e831390ebef8975452930b0080273b813eea842db42c0eb"
+    },
+    {
+      "path": "src/fx-xianxia/van-kiem-quy-tong.js",
+      "bytes": 10466,
+      "sha256": "00f0e6772b866ef824f01642e1aa1b8827b9f683f652a78b6e94aab69d0903fc"
+    },
+    {
+      "path": "tests/qa-suite.mjs",
+      "bytes": 112890,
+      "sha256": "744dab311062ab8fded653a9bbf0a4667b2761a325b4419c3baf2066f94a9d83"
+    },
+    {
+      "path": "tools/build-studio.mjs",
+      "bytes": 17368,
+      "sha256": "2a164ed3d0cfd1902ce205d56f9c201ae143f91cd1095e1dbaf2faf473edf416"
+    },
+    {
+      "path": "tools/render-xianxia-previews.mjs",
+      "bytes": 4073,
+      "sha256": "e5976e54f6df2372401a12f0ba4bfe5643756c03b8f8bb560326b57697d99a48"
+    }
+  ]
+}
