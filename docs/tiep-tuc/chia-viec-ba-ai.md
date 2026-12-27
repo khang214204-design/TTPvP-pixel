@@ -25,13 +25,13 @@ Cập nhật 27/12/2026.
 |---|---|---|
 | Gemini | Đợt 1: Nho môn, Ngự thú tông, Khí tông | Đã nhận, [kiểm xong](kiem-gemini-dot-1.md) |
 | Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã nhận (PR #28), kiểm đạt. Nho môn đã ghép, chờ Khang chơi thử |
-| Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Khang bảo chờ: gửi sau khi đợt 1 ghép và chơi thử xong |
+| Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Đã nhận (PR #29), [kiểm đạt](kiem-gemini-dot-2.md), chờ ghép |
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
 | ChatGPT | Ảnh Đạo môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
 | ChatGPT | [Tiếng động nghe thử và 8 bài nhạc](prompt-chatgpt-am-thanh.txt) | Đã nhận, [đo đạt](kiem-chatgpt-am-thanh.md), chờ Khang nghe |
 | ChatGPT | Ảnh Nho môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
 | ChatGPT | Ảnh Phường thị biên | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
-| ChatGPT | [Vẽ lại Kiếm tông, Đạo môn, Nho môn](prompt-chatgpt-anh-sua.txt) | Đã viết, chờ Khang gửi |
+| ChatGPT | [Vẽ lại Kiếm tông, Đạo môn, Nho môn](prompt-chatgpt-anh-sua.txt) | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md). Làng, Ruộng, Thành lớn, Hang để sau khu mới |
 | ChatGPT | Ảnh Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Hẻm Phong Ấn trước |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.

@@ -18,3 +18,10 @@ Kiểm ngày 27/12/2026. Ảnh ở `map/trung-chau/phuong-thi-bien/anh-goc/ngay.
 - Góc chéo, không người, không chữ. Sông, cầu, chợ người bờ trên, chợ yêu bờ dưới; ba lối ra đúng như phác.
 - Nhiều chi tiết, mỗi bờ một nét riêng. Lấy ảnh này làm mức chuẩn cho các khu khác.
 - Nhiều đồ nhỏ, khi dựng map cần để ý độ nặng trên điện thoại.
+
+## Bản vẽ lại Kiếm tông, Đạo môn, Nho môn: đạt
+Kiểm ngày 27/12/2026, thay ảnh cũ ở `anh-goc/ngay.webp`. Cả ba góc chéo, không người, không chữ, đường đi rộng.
+- **Kiếm tông:** có lò rèn, thác, vách có vết chém, kiếm trủng, khu đệ tử. Chính điện chuyển sang bên phải (ảnh cũ ở trên). Chưa có kiếm đá khổng lồ ở cổng.
+- **Đạo môn:** có bát quái giữa sân, chuông, lò đan, mỗi núi một nét riêng.
+- **Nho môn:** có bàn cờ, rừng mai, giá phơi sách, hành lang, tường bao. Chưa có đài bút nghiên.
+- Chi tiết dày, khi dựng map cần để ý độ nặng trên điện thoại.
