@@ -14,7 +14,7 @@ window.Tao = (() => {
     if (nho[loai]?.khoa !== khoa) { const c = ham(m); nho[loai] = { khoa, c }; c.catch(() => { if (nho[loai]?.c === c) delete nho[loai]; }); }
     return nho[loai].c;
   }
-  const hinhDanh = ao => hinh('danh', m => D.tamDanh(m), ao);
+  const hinhDanh = ao => hinh('danh', m => D.tamDanh(m), ao), hinhMuot = ao => hinh('muot', m => D.tamMuot(m), ao); // hinhMuot: ba nhát đánh thường mượt
   const hinhBay = async ao => { const c = await hinh('bay', m => D.tamBay(m), ao); return { c, cho: D.CHO_BAY }; }; // tư thế gọi vật bay và đứng bay
   async function hinhDi(ao) {
     const c = await hinh('di', m => D.tam(m), ao); tam = c; n = G.sua({ ...n, ao });
@@ -49,5 +49,5 @@ window.Tao = (() => {
       const q = $('xem').getContext('2d'), k = khungXem++; q.clearRect(0, 0, 128, 150); q.drawImage(tam, (k % 8) * 208 + 40, (3 + Math.floor(k / 16) % 3) * 176, 128, 150, 0, 0, 128, 150);
     }, 110);
   }
-  return { mo, doi, hinhDi, hinhDanh, hinhBay, lay: () => n, dat: m => san.then(() => { n = G.sua({ ...n, ...m }); }) };
+  return { mo, doi, hinhDi, hinhDanh, hinhMuot, hinhBay, lay: () => n, dat: m => san.then(() => { n = G.sua({ ...n, ...m }); }) };
 })();
