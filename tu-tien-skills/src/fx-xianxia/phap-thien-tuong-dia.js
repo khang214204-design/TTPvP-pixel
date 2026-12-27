@@ -1,8 +1,6 @@
-// xianxia/phap-thien-tuong-dia — Pháp Thiên Tượng Địa / Minh Vương Pháp Tướng
-// A TOWERING PHANTOM DHARMA AVATAR (~82px tall) rises behind the hero (drawBack):
-// crowned/horned luminous spirit head with blazing white eyes, broad armored spectral shoulders,
-// rotating radiant Halo behind the crown, and TWO COLOSSAL GLOWING SPECTRAL FISTS/ARMS that wind up
-// high and SLAM DOWN onto the target, triggering ground shockwaves, jagged earth pillars & aura flames!
+// xianxia/phap-thien-tuong-dia — Pháp Thiên Tượng Địa / Minh Vương Pháp Tướng (v2.1 8-dir oblique, zero-GC)
+// Towering ethereal Minh Vương Dharma Avatar rises behind caster oriented toward `aim` (flips cleanly when cos(aim) < 0),
+// slams its colossal armored gauntlet onto (tx, ty), erupting jagged earth pillars & oblique floorK shockwave rings!
 
 import {
   Particles,
@@ -14,7 +12,6 @@ import {
   fit,
   band,
   crystal,
-  sparkle,
   flare,
   clamp,
   smooth,
@@ -23,7 +20,7 @@ import {
   WHITE,
   READY,
 } from "../../../pixelfx/src/core/index.js";
-import { DEEP_INK, drawInkSlash } from "./_xianxia-lib.js";
+import { DEEP_INK, KEEP_FAR, KEEP_NEAR, drawInkSlash, makeBuf, setPt, makeObliqueState, resolveObliqueParams } from "./_xianxia-lib.js";
 
 const TX = 114;
 const SLAM = 0.68;
@@ -31,8 +28,8 @@ const D = 2.5;
 
 export const meta = {
   name: "Pháp Thiên Tượng Địa",
-  desc: "A towering 82px luminous Dharma Avatar rises behind the cultivator with a radiant crown halo and slams colossal spectral fists onto the target, erupting earth pillars and shockwaves.",
-  tags: ["xianxia", "avatar", "body", "ultimate", "slam", "one-shot"],
+  desc: "A towering luminous Dharma Avatar rises behind the caster oriented along 8 oblique aim directions and slams its armored gauntlet onto (tx, ty), erupting earth pillars & shockwaves.",
+  tags: ["xianxia", "avatar", "body", "ultimate", "slam", "oblique", "one-shot"],
   size: [280, 180],
   origin: [74, 152],
   duration: D,
@@ -40,9 +37,16 @@ export const meta = {
   fps: 30,
   bg: "ground",
   actor: 2,
+  attachTo: "caster",
+  layers: { drawBack: "Dharma Avatar halo/torso/ribbons, far earth pillars & far shockwaves", draw: "colossal slamming fist, calligraphic downswing arc, near pillars & shockwaves" },
   options: {
     palette: ["#240808", "#66140c", "#b82a12", "#f26018", "#ffa828", "#ffe87a", "#ffffff"],
     seed: 149,
+    floorK: 0.22,
+    aim: 0,
+    tx: undefined,
+    ty: undefined,
+    noActor: false,
   },
 };
 
@@ -69,284 +73,289 @@ export const act = {
   dust: [{ t: SLAM, x: 16, n: 10, dir: 1 }],
 };
 
-/** Draw the towering ~82px ethereal Minh Vương / Cổ Thần Dharma Avatar with sacred mandala halo, spectral mist armor, winged pauldrons, celestial ribbons & sculpted deity helm! */
-function drawAvatarTorso(p, cx, riseY, t, C, alpha) {
-  if (alpha <= 0.02) return;
-  const headY = -74 + riseY;
-  const shY = -52 + riseY;
+// Pre-allocated scratch buffers (zero-GC)
+const _p3 = makeBuf(3);
+const _p4 = makeBuf(4);
+const _p4b = makeBuf(4);
+const _p5 = makeBuf(5);
+const _p6 = makeBuf(6);
+const _p7 = makeBuf(7);
+const _p8 = makeBuf(8);
+const _p11 = makeBuf(11);
+const _p11b = makeBuf(11);
+const _p7b = makeBuf(7);
 
-  // 1) Sacred Mandala Halo behind deity helm: crisp thin concentric rings + 8 rotating lotus-flame rays
-  const haloR = 26;
-  p.glow(cx, headY - 2, 38, C[3], 0.34 * alpha);
-  p.ring(cx, headY - 2, haloR, 1.4, C[5], alpha * 0.92);
-  p.ring(cx, headY - 2, haloR * 0.72, 1.0, WHITE, alpha * 0.85);
+function drawAvatarTorso(p, cx, baseY, riseY, t, C, alpha, sc, flip) {
+  if (alpha <= 0.02) return;
+  const f = flip ? -1 : 1;
+  const px = (lx) => cx + lx * sc * f;
+  const py = (ly) => baseY + ly * sc + riseY * sc;
+  const headY = -70;
+  const shY = -50;
+
+  // 1) Sacred Mandala Halo
+  const haloR = 23 * sc;
+  const hcy = py(headY - 2);
+  p.glow(cx, hcy, 34 * sc, C[3], 0.34 * alpha);
+  p.ring(cx, hcy, haloR, Math.max(1, 1.3 * sc), C[5], alpha * 0.92);
+  p.ring(cx, hcy, haloR * 0.72, 1.0, WHITE, alpha * 0.85);
   for (let k = 0; k < 8; k++) {
     const a = t * 0.85 + (k * TAU) / 8;
     const ca = Math.cos(a), sa = Math.sin(a);
     const nx = -sa, ny = ca;
-    const r0 = haloR * 0.74, r1 = haloR + 5.5;
-    p.poly([
-      [cx + ca * r0 - nx * 2.1, headY - 2 + sa * r0 - ny * 2.1],
-      [cx + ca * r1, headY - 2 + sa * r1],
-      [cx + ca * r0 + nx * 2.1, headY - 2 + sa * r0 + ny * 2.1],
-    ], C[4], alpha * 0.85);
-    p.line(cx + ca * r0, headY - 2 + sa * r0, cx + ca * r1, headY - 2 + sa * r1, WHITE, alpha * 0.9);
+    const r0 = haloR * 0.74, r1 = haloR + 5 * sc;
+    setPt(_p3, 0, cx + ca * r0 - nx * 2 * sc, hcy + sa * r0 - ny * 2 * sc);
+    setPt(_p3, 1, cx + ca * r1, hcy + sa * r1);
+    setPt(_p3, 2, cx + ca * r0 + nx * 2 * sc, hcy + sa * r0 + ny * 2 * sc);
+    p.poly(_p3, C[4], alpha * 0.85);
+    p.line(cx + ca * r0, hcy + sa * r0, cx + ca * r1, hcy + sa * r1, WHITE, alpha * 0.9);
   }
 
-  // 2) Two fluttering celestial silk ribbons (Tiên Đái) arcing behind the shoulders!
-  for (const sgn of [-1, 1]) {
-    const rPts = [];
+  // 2) Celestial silk ribbons (Tiên Đái)
+  for (let ri = 0; ri < 2; ri++) {
+    const sgn = ri === 0 ? -1 : 1;
     for (let i = 0; i <= 10; i++) {
       const u = i / 10;
-      const rx = cx + sgn * (12 + Math.sin(u * 2.5) * 20 + u * 16);
-      const ry = shY - 12 - Math.sin(u * Math.PI * 1.15) * 20 + u * 42 + Math.sin(t * 5.2 + u * 4 + sgn) * 3.0;
-      rPts.push([rx, ry]);
+      const rx = px(sgn * (12 + Math.sin(u * 2.5) * 18 + u * 14));
+      const ry = py(shY - 10 - Math.sin(u * Math.PI * 1.15) * 16 + u * 38 + Math.sin(t * 5.2 + u * 4 + sgn) * 2.6);
+      setPt(_p11, i, rx, ry);
+      setPt(_p11b, i, rx, ry - 1);
+      if (i < 7) setPt(_p7b, i, rx, ry - 2);
     }
-    p.polyline(rPts, DEEP_INK, alpha * 0.75);
-    p.polyline(rPts.map(([x, y]) => [x, y - 1]), C[5], alpha * 0.88);
-    p.polyline(rPts.slice(0, 7).map(([x, y]) => [x, y - 2]), C[6], alpha * 0.72);
-    p.glow(rPts[4][0], rPts[4][1], 10, C[4], 0.2 * alpha);
+    p.polyline(_p11, DEEP_INK, alpha * 0.75);
+    p.polyline(_p11b, C[5], alpha * 0.88);
+    p.polyline(_p7b, C[6], alpha * 0.72);
+    p.glow(_p11[4][0], _p11[4][1], 9 * sc, C[4], 0.2 * alpha);
   }
 
-  // 3) Spectral Layered Armor Torso (deep shadowed core dissolving into rising feathered spirit mist)
+  // 3) Spectral armored torso & sternum seal
   for (let i = -3; i <= 3; i++) {
-    const mx = cx + i * 5.5;
-    const my = shY + 34 + Math.abs(i) * 1.2 + Math.sin(t * 7 + i * 1.3) * 3;
-    p.disc(mx, my, 9.5, i % 2 === 0 ? C[1] : C[2], (d) => (1 - d * d) * 0.24 * alpha);
-    p.line(mx, shY + 38, mx + Math.sin(t * 8 + i) * 2, shY + 20 + (i & 1) * 4, C[4], 0.35 * alpha);
+    const mx = px(i * 5.2);
+    const my = py(shY + 32 + Math.abs(i) * 1.1 + Math.sin(t * 7 + i * 1.3) * 2.6);
+    p.disc(mx, my, 8.5 * sc, i % 2 === 0 ? C[1] : C[2], (d) => (1 - d * d) * 0.24 * alpha);
+  }
+  setPt(_p7, 0, px(-23), py(shY));
+  setPt(_p7, 1, px(23), py(shY));
+  setPt(_p7, 2, px(15), py(shY + 25));
+  setPt(_p7, 3, px(8), py(shY + 36));
+  setPt(_p7, 4, px(0), py(shY + 31));
+  setPt(_p7, 5, px(-8), py(shY + 36));
+  setPt(_p7, 6, px(-15), py(shY + 25));
+  p.poly(_p7, DEEP_INK, alpha * 0.92);
+
+  setPt(_p5, 0, px(-19), py(shY + 2));
+  setPt(_p5, 1, px(19), py(shY + 2));
+  setPt(_p5, 2, px(13), py(shY + 23));
+  setPt(_p5, 3, px(0), py(shY + 29));
+  setPt(_p5, 4, px(-13), py(shY + 23));
+  p.poly(_p5, C[0], alpha * 0.9);
+
+  setPt(_p5, 0, px(-16), py(shY + 4));
+  setPt(_p5, 1, px(16), py(shY + 4));
+  setPt(_p5, 2, px(9), py(shY + 21));
+  setPt(_p5, 3, px(0), py(shY + 25));
+  setPt(_p5, 4, px(-9), py(shY + 21));
+  p.poly(_p5, C[1], alpha * 0.85);
+
+  p.line(px(-21), py(shY + 1), px(-7), py(shY + 5), C[5], alpha);
+  p.line(px(21), py(shY + 1), px(7), py(shY + 5), C[5], alpha);
+  for (let ri = 0; ri < 3; ri++) {
+    const ry = 10 + ri * 6;
+    const hw = 14 - ri * 2;
+    p.line(px(-hw), py(shY + ry), px(-5), py(shY + ry + 3), C[4], alpha * 0.9);
+    p.line(px(5), py(shY + ry + 3), px(hw), py(shY + ry), C[4], alpha * 0.9);
+  }
+  setPt(_p4, 0, px(0), py(shY + 6));
+  setPt(_p4, 1, px(5.2), py(shY + 13));
+  setPt(_p4, 2, px(0), py(shY + 20));
+  setPt(_p4, 3, px(-5.2), py(shY + 13));
+  p.poly(_p4, DEEP_INK, alpha);
+  p.polyline(_p4, C[5], alpha);
+  setPt(_p4, 0, px(0), py(shY + 9.5));
+  setPt(_p4, 1, px(2.6), py(shY + 13));
+  setPt(_p4, 2, px(0), py(shY + 16.5));
+  setPt(_p4, 3, px(-2.6), py(shY + 13));
+  p.poly(_p4, WHITE, alpha);
+
+  // 4) Winged armored pauldrons
+  for (let si = 0; si < 2; si++) {
+    const sgn = si === 0 ? -1 : 1;
+    const sx = sgn * 20;
+    setPt(_p6, 0, px(sx - sgn * 5), py(shY - 2));
+    setPt(_p6, 1, px(sx + sgn * 7), py(shY - 11));
+    setPt(_p6, 2, px(sx + sgn * 15), py(shY - 7));
+    setPt(_p6, 3, px(sx + sgn * 10), py(shY + 2));
+    setPt(_p6, 4, px(sx + sgn * 4), py(shY + 7));
+    setPt(_p6, 5, px(sx - sgn * 4), py(shY + 4));
+    p.poly(_p6, DEEP_INK, alpha * 0.95);
+    setPt(_p4, 0, px(sx - sgn * 3), py(shY));
+    setPt(_p4, 1, px(sx + sgn * 7), py(shY - 8));
+    setPt(_p4, 2, px(sx + sgn * 12), py(shY - 5));
+    setPt(_p4, 3, px(sx + sgn * 4), py(shY + 4));
+    p.poly(_p4, C[1], alpha * 0.9);
+    p.line(_p6[1][0], _p6[1][1], _p6[2][0], _p6[2][1], WHITE, alpha);
   }
 
-  // Dark spectral body silhouette dissolving softly at waist
-  const torsoOuter = [
-    [cx - 24, shY],
-    [cx + 24, shY],
-    [cx + 16, shY + 26],
-    [cx + 9, shY + 38],
-    [cx, shY + 33],
-    [cx - 9, shY + 38],
-    [cx - 16, shY + 26],
-  ];
-  p.poly(torsoOuter, DEEP_INK, alpha * 0.92);
-  p.poly([[cx - 21, shY + 2], [cx + 21, shY + 2], [cx + 14, shY + 24], [cx, shY + 31], [cx - 14, shY + 24]], C[0], alpha * 0.9);
-  p.poly([[cx - 17, shY + 4], [cx + 17, shY + 4], [cx + 10, shY + 22], [cx, shY + 27], [cx - 10, shY + 22]], C[1], alpha * 0.85);
-  // Crisp luminous rim lines & rib/collar armor etchings (lines + light, not flat fill!)
-  p.polyline([[cx - 24, shY], [cx - 16, shY + 26], [cx - 9, shY + 38]], C[4], alpha * 0.85);
-  p.polyline([[cx + 24, shY], [cx + 16, shY + 26], [cx + 9, shY + 38]], C[4], alpha * 0.85);
-  p.line(cx - 22, shY + 1, cx - 7, shY + 5, C[5], alpha);
-  p.line(cx + 22, shY + 1, cx + 7, shY + 5, C[5], alpha);
-  for (const ry of [11, 17, 23]) {
-    const hw = 15 - (ry - 11) * 0.35;
-    p.line(cx - hw, shY + ry, cx - 6, shY + ry + 3, C[4], alpha * 0.9);
-    p.line(cx + 6, shY + ry + 3, cx + hw, shY + ry, C[4], alpha * 0.9);
+  // Rear guard arm
+  p.beam(px(-22), py(shY + 2), px(-30), py(shY + 12), 6.8 * sc, DEEP_INK, alpha * 0.9);
+  p.beam(px(-22), py(shY + 2), px(-30), py(shY + 12), 4.6 * sc, C[1], alpha * 0.85);
+  p.beam(px(-30), py(shY + 12), px(-25), py(shY - 3), 7.2 * sc, DEEP_INK, alpha * 0.9);
+  p.beam(px(-30), py(shY + 12), px(-25), py(shY - 3), 5.0 * sc, C[1], alpha * 0.85);
+
+  // 5) Deity helm, flame crown & blazing slanted eyes
+  setPt(_p8, 0, px(-8), py(headY - 7));
+  setPt(_p8, 1, px(0), py(headY - 10));
+  setPt(_p8, 2, px(8), py(headY - 7));
+  setPt(_p8, 3, px(8.8), py(headY + 1));
+  setPt(_p8, 4, px(5), py(headY + 8));
+  setPt(_p8, 5, px(0), py(headY + 11));
+  setPt(_p8, 6, px(-5), py(headY + 8));
+  setPt(_p8, 7, px(-8.8), py(headY + 1));
+  p.poly(_p8, DEEP_INK, alpha);
+  setPt(_p8, 0, px(-6.4), py(headY - 6));
+  setPt(_p8, 1, px(0), py(headY - 8.5));
+  setPt(_p8, 2, px(6.4), py(headY - 6));
+  setPt(_p8, 3, px(6.4), py(headY + 1));
+  setPt(_p8, 4, px(3.5), py(headY + 6.5));
+  setPt(_p8, 5, px(0), py(headY + 8.5));
+  setPt(_p8, 6, px(-3.5), py(headY + 6.5));
+  setPt(_p8, 7, px(-6.4), py(headY + 1));
+  p.poly(_p8, C[1], alpha);
+
+  setPt(_p3, 0, px(-7.8), py(headY - 4));
+  setPt(_p3, 1, px(0), py(headY - 1.5));
+  setPt(_p3, 2, px(7.8), py(headY - 4));
+  p.polyline(_p3, C[5], alpha);
+  p.line(px(0), py(headY - 8), px(0), py(headY + 4), C[4], alpha * 0.9);
+
+  // Crown horns + central spire
+  for (let si = 0; si < 2; si++) {
+    const sgn = si === 0 ? -1 : 1;
+    setPt(_p3, 0, px(sgn * 7), py(headY - 7));
+    setPt(_p3, 1, px(sgn * 13.5), py(headY - 19));
+    setPt(_p3, 2, px(sgn * 3.2), py(headY - 10));
+    p.poly(_p3, DEEP_INK, alpha);
+    p.polyline(_p3, C[5], alpha);
   }
-  // Radiant Ancient Dharma Seal diamond on sternum
-  p.poly([[cx, shY + 6], [cx + 5.5, shY + 14], [cx, shY + 22], [cx - 5.5, shY + 14]], DEEP_INK, alpha);
-  p.polyline([[cx, shY + 6], [cx + 5.5, shY + 14], [cx, shY + 22], [cx - 5.5, shY + 14], [cx, shY + 6]], C[5], alpha);
-  p.poly([[cx, shY + 10], [cx + 2.8, shY + 14], [cx, shY + 18], [cx - 2.8, shY + 14]], WHITE, alpha);
-  p.glow(cx, shY + 14, 14, C[5], 0.32 * alpha);
+  setPt(_p5, 0, px(-4), py(headY - 8));
+  setPt(_p5, 1, px(-1.4), py(headY - 15));
+  setPt(_p5, 2, px(0), py(headY - 22));
+  setPt(_p5, 3, px(1.4), py(headY - 15));
+  setPt(_p5, 4, px(4), py(headY - 8));
+  p.poly(_p5, C[5], alpha);
+  p.line(px(0), py(headY - 22), px(0), py(headY - 8), WHITE, alpha);
 
-  // 4) Winged armored pauldrons + left ethereal guard arm
-  for (const sgn of [-1, 1]) {
-    const sx = cx + sgn * 21;
-    const plate = [
-      [sx - sgn * 5, shY - 2],
-      [sx + sgn * 7, shY - 12],
-      [sx + sgn * 16, shY - 8],
-      [sx + sgn * 11, shY + 2],
-      [sx + sgn * 4, shY + 8],
-      [sx - sgn * 4, shY + 5],
-    ];
-    p.poly(plate, DEEP_INK, alpha * 0.95);
-    p.poly([
-      [sx - sgn * 3, shY],
-      [sx + sgn * 7, shY - 9],
-      [sx + sgn * 13, shY - 6],
-      [sx + sgn * 5, shY + 5],
-    ], C[1], alpha * 0.9);
-    // Razor bright outer rim
-    p.polyline([plate[0], plate[1], plate[2], plate[3]], C[5], alpha);
-    p.line(plate[1][0], plate[1][1], plate[2][0], plate[2][1], WHITE, alpha);
-  }
-  // Left ethereal guard sleeve & gauntleted fist raised beside shoulder
-  const lElbX = cx - 32, lElbY = shY + 12;
-  const lFistX = cx - 26, lFistY = shY - 4;
-  p.beam(cx - 23, shY + 2, lElbX, lElbY, 7.5, DEEP_INK, alpha * 0.9);
-  p.beam(cx - 23, shY + 2, lElbX, lElbY, 5.2, C[1], alpha * 0.85);
-  p.line(cx - 24, shY - 1, lElbX - 2, lElbY - 2, C[5], alpha * 0.85);
-  p.beam(lElbX, lElbY, lFistX, lFistY, 8.2, DEEP_INK, alpha * 0.9);
-  p.beam(lElbX, lElbY, lFistX, lFistY, 5.6, C[1], alpha * 0.85);
-  p.line(lElbX - 3, lElbY - 1, lFistX - 3, lFistY - 1, C[5], alpha * 0.9);
-  p.poly([[lFistX - 5, lFistY - 5], [lFistX + 4, lFistY - 5], [lFistX + 5, lFistY + 2], [lFistX - 4, lFistY + 3]], DEEP_INK, alpha);
-  p.line(lFistX - 5, lFistY - 5, lFistX + 4, lFistY - 5, C[6], alpha);
-  p.line(lFistX - 4, lFistY - 2, lFistX + 3, lFistY - 2, C[4], alpha);
-
-  // 5) Majestic chiselled Deity Head/Helm (angular face 9×14px + jaw guard, tall flame crown, blazing slit eyes!)
-  const helmOuter = [
-    [cx - 8.5, headY - 7],
-    [cx, headY - 11],
-    [cx + 8.5, headY - 7],
-    [cx + 9.2, headY + 1],
-    [cx + 5.2, headY + 9],
-    [cx, headY + 12],
-    [cx - 5.2, headY + 9],
-    [cx - 9.2, headY + 1],
-  ];
-  p.poly(helmOuter, DEEP_INK, alpha);
-  p.poly([
-    [cx - 6.8, headY - 6],
-    [cx, headY - 9],
-    [cx + 6.8, headY - 6],
-    [cx + 6.8, headY + 1],
-    [cx + 3.8, headY + 7.5],
-    [cx, headY + 9.5],
-    [cx - 3.8, headY + 7.5],
-    [cx - 6.8, headY + 1],
-  ], C[1], alpha);
-  // Crisp luminous brow guard, nose bridge & cheek armor rims
-  p.polyline([[cx - 8.2, headY - 4], [cx, headY - 1.5], [cx + 8.2, headY - 4]], C[5], alpha);
-  p.line(cx, headY - 8, cx, headY + 4, C[4], alpha * 0.9);
-  p.polyline([[cx - 8.8, headY + 1], [cx - 5, headY + 8.8], [cx, headY + 11.4], [cx + 5, headY + 8.8], [cx + 8.8, headY + 1]], C[4], alpha * 0.9);
-
-  // Tall tiered Daoist / Minh Vương Flame Crown & twin swept crown horns
-  p.poly([[cx - 7.5, headY - 7], [cx - 14.5, headY - 20], [cx - 3.5, headY - 11]], DEEP_INK, alpha);
-  p.polyline([[cx - 7.5, headY - 7], [cx - 14.5, headY - 20], [cx - 3.5, headY - 11]], C[5], alpha);
-  p.poly([[cx + 7.5, headY - 7], [cx + 14.5, headY - 20], [cx + 3.5, headY - 11]], DEEP_INK, alpha);
-  p.polyline([[cx + 7.5, headY - 7], [cx + 14.5, headY - 20], [cx + 3.5, headY - 11]], C[5], alpha);
-  p.poly([[cx - 4.5, headY - 8.5], [cx - 1.5, headY - 17], [cx, headY - 25], [cx + 1.5, headY - 17], [cx + 4.5, headY - 8.5]], C[5], alpha);
-  p.line(cx, headY - 25, cx, headY - 9, WHITE, alpha);
-  p.px(cx, headY - 6, C[6]); // third-eye forehead seal
-
-  // Fierce narrow V-slanted blazing white eyes with small trailing flame wisps
-  for (const sgn of [-1, 1]) {
-    const ex = cx + sgn * 3.8;
-    const ey = headY - 0.5;
-    p.line(ex - sgn * 2.2, ey + 0.8, ex + sgn * 2.5, ey - 1.2, WHITE, alpha);
-    p.line(ex + sgn * 2.5, ey - 1.2, ex + sgn * 6.5, ey - 2.6 - Math.sin(t * 14 + sgn) * 0.8, C[5], alpha * 0.8);
+  for (let si = 0; si < 2; si++) {
+    const sgn = si === 0 ? -1 : 1;
+    const ex = px(sgn * 3.6);
+    const ey = py(headY - 0.5);
+    p.line(px(sgn * 1.6), py(headY + 0.3), px(sgn * 6.0), py(headY - 1.5), WHITE, alpha);
     p.px(ex, ey, WHITE);
-    p.glow(ex, ey, 5, WHITE, 0.45 * alpha);
+    p.glow(ex, ey, 4.5 * sc, WHITE, 0.45 * alpha);
   }
 }
 
-/** Draw a sweeping colossal spectral arm & sculpted angular armored gauntlet slamming down! */
-function drawColossalFist(p, shX, shY, fx, fy, t, tx, C, alpha) {
-  if (alpha <= 0.02) return;
+function drawSeg(p, ax, ay, bx, by, w0, w1, C, alpha) {
+  const ang = Math.atan2(by - ay, bx - ax);
+  const nx = -Math.sin(ang), ny = Math.cos(ang);
+  setPt(_p4, 0, ax - nx * w0, ay - ny * w0);
+  setPt(_p4, 1, bx - nx * w1, by - ny * w1);
+  setPt(_p4, 2, bx + nx * w1, by + ny * w1);
+  setPt(_p4, 3, ax + nx * w0, ay + ny * w0);
+  p.poly(_p4, DEEP_INK, alpha * 0.94);
 
-  // Dramatic sweeping calligraphic motion arc hugging the gauntlet downswing path!
+  setPt(_p4b, 0, ax - nx * (w0 - 1.3), ay - ny * (w0 - 1.3));
+  setPt(_p4b, 1, bx - nx * (w1 - 1.3), by - ny * (w1 - 1.3));
+  setPt(_p4b, 2, bx + nx * (w1 - 1.3), by + ny * (w1 - 1.3));
+  setPt(_p4b, 3, ax + nx * (w0 - 1.3), ay + ny * (w0 - 1.3));
+  p.poly(_p4b, C[1], alpha * 0.9);
+  p.line(_p4[0][0], _p4[0][1], _p4[1][0], _p4[1][1], C[5], alpha);
+  p.line(_p4[2][0], _p4[2][1], _p4[3][0], _p4[3][1], C[4], alpha * 0.85);
+}
+
+function drawColossalFist(p, shX, shY, fx, fy, t, ob, C, alpha, sc, flip) {
+  if (alpha <= 0.02) return;
+  const f = flip ? -1 : 1;
+
+  // Dramatic sweeping motion arc hugging downswing
   if (t >= 0.46 && t <= SLAM + 0.16) {
     const swingU = ease.inQuad(clamp((t - 0.46) / (SLAM - 0.46)));
     const arcAge = t > SLAM ? clamp((t - SLAM) / 0.18) : 0;
-    const aStart = -1.62;
-    const aEnd = aStart + swingU * 1.88;
-    drawInkSlash(p, tx - 56, -34, 62, 68, -0.06, aStart + arcAge * 1.15, aEnd, 18 * (1 - arcAge * 0.5), arcAge * 0.65, C, {
+    const aStart = flip ? -1.52 : -1.62;
+    const span = (flip ? -1.85 : 1.85) * swingU;
+    drawInkSlash(p, ob.tx - f * 38 * sc, ob.ty - 26 * sc, 44 * sc, 48 * sc, flip ? 0.06 : -0.06, aStart + (flip ? -1 : 1) * arcAge * 1.1, aStart + span, 14 * sc * (1 - arcAge * 0.5), arcAge * 0.65, C, {
       inkCol: DEEP_INK,
       alpha: alpha * (1 - arcAge * 0.85),
-      glowK: 0.55,
+      glowK: 0.5,
     });
   }
 
-  // Natural arched elbow joint
   const midX = (shX + fx) * 0.5;
-  const midY = Math.min(shY, fy) - 18;
+  const midY = Math.min(shY, fy) - 14 * sc;
+  drawSeg(p, shX, shY, midX, midY, 5.2 * sc, 4.6 * sc, C, alpha);
+  drawSeg(p, midX, midY, fx, fy, 4.8 * sc, 6.2 * sc, C, alpha);
 
-  // Tapered ethereal armored sleeve/forearm (dark spectral core + glowing edge rims, angular bracer fins!)
-  p.glowLine(shX, shY, midX, midY, 10, C[3], 0.22 * alpha);
-  p.glowLine(midX, midY, fx, fy, 12, C[4], 0.28 * alpha);
+  // Angular giant armored gauntlet fist
+  setPt(_p6, 0, fx - 9 * sc, fy - 6.5 * sc);
+  setPt(_p6, 1, fx + 9 * sc, fy - 6.5 * sc);
+  setPt(_p6, 2, fx + 10.5 * sc, fy + 1.2 * sc);
+  setPt(_p6, 3, fx + 8 * sc, fy + 8 * sc);
+  setPt(_p6, 4, fx - 7.5 * sc, fy + 8 * sc);
+  setPt(_p6, 5, fx - 10.5 * sc, fy + 2 * sc);
+  p.poly(_p6, DEEP_INK, alpha);
 
-  const drawSeg = (ax, ay, bx, by, w0, w1) => {
-    const ang = Math.atan2(by - ay, bx - ax);
-    const nx = -Math.sin(ang), ny = Math.cos(ang);
-    const pts = [
-      [ax - nx * w0, ay - ny * w0],
-      [bx - nx * w1, by - ny * w1],
-      [bx + nx * w1, by + ny * w1],
-      [ax + nx * w0, ay + ny * w0],
-    ];
-    p.poly(pts, DEEP_INK, alpha * 0.94);
-    const inPts = [
-      [ax - nx * (w0 - 1.4), ay - ny * (w0 - 1.4)],
-      [bx - nx * (w1 - 1.4), by - ny * (w1 - 1.4)],
-      [bx + nx * (w1 - 1.4), by + ny * (w1 - 1.4)],
-      [ax + nx * (w0 - 1.4), ay + ny * (w0 - 1.4)],
-    ];
-    p.poly(inPts, C[1], alpha * 0.9);
-    // Glowing outer rims & dorsal highlight ridge
-    p.line(pts[0][0], pts[0][1], pts[1][0], pts[1][1], C[5], alpha);
-    p.line(pts[2][0], pts[2][1], pts[3][0], pts[3][1], C[4], alpha * 0.85);
-    p.line(ax - nx * (w0 * 0.35), ay - ny * (w0 * 0.35), bx - nx * (w1 * 0.35), by - ny * (w1 * 0.35), WHITE, alpha * 0.72);
-    return { nx, ny };
-  };
+  setPt(_p6, 0, fx - 7.6 * sc, fy - 5.2 * sc);
+  setPt(_p6, 1, fx + 7.6 * sc, fy - 5.2 * sc);
+  setPt(_p6, 2, fx + 9 * sc, fy + 1 * sc);
+  setPt(_p6, 3, fx + 6.8 * sc, fy + 6.4 * sc);
+  setPt(_p6, 4, fx - 6.2 * sc, fy + 6.4 * sc);
+  setPt(_p6, 5, fx - 8.6 * sc, fy + 1.4 * sc);
+  p.poly(_p6, C[2], alpha);
 
-  drawSeg(shX, shY, midX, midY, 6.0, 5.4);
-  const fore = drawSeg(midX, midY, fx, fy, 5.6, 7.2);
+  setPt(_p4, 0, fx - 8 * sc, fy - 5.5 * sc);
+  setPt(_p4, 1, fx + 8 * sc, fy - 5.5 * sc);
+  setPt(_p4, 2, fx + 6.6 * sc, fy - 1.2 * sc);
+  setPt(_p4, 3, fx - 6.6 * sc, fy - 1.2 * sc);
+  p.poly(_p4, C[4], alpha);
 
-  // Angular elbow & wrist bracer fins
-  p.poly([
-    [midX - 4, midY - 4],
-    [midX + 2, midY - 10],
-    [midX + 6, midY - 1],
-    [midX - 2, midY + 4],
-  ], DEEP_INK, alpha);
-  p.polyline([[midX - 4, midY - 4], [midX + 2, midY - 10], [midX + 6, midY - 1]], C[5], alpha);
-  const wx = fx - (fx - midX) * 0.28, wy = fy - (fy - midY) * 0.28;
-  p.line(wx - fore.nx * 7.5, wy - fore.ny * 7.5, wx + fore.nx * 7.5, wy + fore.ny * 7.5, C[6], alpha);
-
-  // Sculpted angular giant armored gauntlet fist (NOT a round lightbulb circle!)
-  const gaunt = [
-    [fx - 10.5, fy - 7.5],
-    [fx + 10.5, fy - 7.5],
-    [fx + 12.5, fy + 1.5],
-    [fx + 9.5, fy + 9.5],
-    [fx - 8.5, fy + 9.5],
-    [fx - 12.5, fy + 2.5],
-  ];
-  p.poly(gaunt, DEEP_INK, alpha);
-  p.poly([
-    [fx - 9, fy - 6],
-    [fx + 9, fy - 6],
-    [fx + 10.8, fy + 1.2],
-    [fx + 8, fy + 7.5],
-    [fx - 7.2, fy + 7.5],
-    [fx - 10.2, fy + 1.8],
-  ], C[2], alpha);
-  // Top armor cuff bevel + tucked thumb plate on left side
-  p.poly([[fx - 9.5, fy - 6.5], [fx + 9.5, fy - 6.5], [fx + 8, fy - 1.5], [fx - 8, fy - 1.5]], C[4], alpha);
-  p.poly([[fx - 12.8, fy + 1.2], [fx - 6.5, fy - 0.5], [fx - 5.2, fy + 5.8], [fx - 10.8, fy + 6.4]], C[3], alpha);
-  p.line(fx - 12.8, fy + 1.2, fx - 6.5, fy - 0.5, C[6], alpha);
-
-  // 4 crisp faceted knuckle/finger ridges facing downward
   for (let k = 0; k < 4; k++) {
-    const kx = fx - 5.4 + k * 4.2;
-    p.poly([
-      [kx - 1.5, fy + 0.5],
-      [kx + 1.5, fy + 0.5],
-      [kx + 1.8, fy + 7.8],
-      [kx - 1.2, fy + 7.8],
-    ], k === 1 || k === 2 ? C[5] : C[4], alpha);
-    p.line(kx - 1.2, fy + 7.6, kx + 1.6, fy + 7.6, WHITE, alpha);
-    p.px(kx, fy + 1.6, C[6]);
+    const kx = fx + (-4.6 + k * 3.2) * sc;
+    setPt(_p4, 0, kx - 1.2 * sc, fy + 0.4 * sc);
+    setPt(_p4, 1, kx + 1.2 * sc, fy + 0.4 * sc);
+    setPt(_p4, 2, kx + 1.4 * sc, fy + 6.5 * sc);
+    setPt(_p4, 3, kx - 1.0 * sc, fy + 6.5 * sc);
+    p.poly(_p4, k === 1 || k === 2 ? C[5] : C[4], alpha);
+    p.line(kx - 1.0 * sc, fy + 6.3 * sc, kx + 1.3 * sc, fy + 6.3 * sc, WHITE, alpha);
   }
-  // Restrained glowing aura framing the gauntlet
-  p.polyline([[fx - 10.5, fy - 7.5], [fx + 10.5, fy - 7.5], [fx + 12.5, fy + 1.5], [fx + 9.5, fy + 9.5]], C[5], alpha * 0.9);
-  p.glow(fx, fy + 2, 18, C[4], 0.42 * alpha);
+  p.glow(fx, fy + 2, 15 * sc, C[4], 0.4 * alpha);
 }
 
 export function create(o) {
   const C = fit(o.palette, 7);
   const R = new Rng(o.seed);
-  const tx = o.tx ?? TX;
-  const floor = () => 0;
+  const ob = resolveObliqueParams(o, TX, 0.22, 42, makeObliqueState());
+  const compact = ob.noActor;
+  const sc = compact ? 0.72 : 1.0;
+  const flip = ob.gx < -0.05;
+  const f = flip ? -1 : 1;
+  const avX = compact ? -ob.dx * 10 : 8 * f;
+  const avBaseY = compact ? -ob.dy * 6 : 0;
+  const floor = () => ob.ty;
   const ps = new Particles({ rng: R, ground: floor, sparks: [WHITE, C[6], C[5], C[3]] });
   const bits = new Bits({ ground: floor });
   const lights = new Lights();
 
-  // 5 jagged earth/spirit pillars erupting around the target on slam!
   const pillars = [
-    { x: tx - 34, h: 28, w: 7, lean: -5, far: true },
-    { x: tx - 14, h: 42, w: 9, lean: -2, far: true },
-    { x: tx + 18, h: 38, w: 8, lean: 3, far: true },
-    { x: tx + 36, h: 24, w: 6, lean: 6, far: false },
-    { x: tx - 4, h: 34, w: 8, lean: 1, far: false },
+    { ox: -24 * sc, oy: -4 * sc, h: 24 * sc, w: 6 * sc, lean: -4 * sc, far: true },
+    { ox: -10 * sc, oy: -6 * sc, h: 34 * sc, w: 7.5 * sc, lean: -2 * sc, far: true },
+    { ox: 14 * sc, oy: -5 * sc, h: 30 * sc, w: 7 * sc, lean: 2.5 * sc, far: true },
+    { ox: 26 * sc, oy: 4 * sc, h: 20 * sc, w: 5.5 * sc, lean: 4.5 * sc, far: false },
+    { ox: -4 * sc, oy: 5 * sc, h: 28 * sc, w: 6.5 * sc, lean: 1 * sc, far: false },
   ];
+  const crystalPal = [C[0], C[1], C[2], C[4], C[5], C[6], WHITE];
+  const crystalOpts = { a: 1, white: 0, glint: false };
+  const shockPal = [WHITE, C[6], C[5], C[3]];
+  const shockPal2 = [C[6], C[4], C[2]];
 
   let t = 0;
   let slamDone = false;
@@ -354,73 +363,71 @@ export function create(o) {
   function drawLayer(p, far) {
     if (t >= D) return;
     const avatarAlpha = smooth(0, 0.24, t) * (1 - smooth(1.65, D - 0.05, t));
-    const riseY = (1 - ease.outBack(clamp(t / 0.34))) * 24;
+    const riseY = (1 - ease.outBack(clamp(t / 0.34))) * 18;
 
-    // Towering Dharma Avatar rises behind hero on drawBack!
     if (far && avatarAlpha > 0.02) {
-      drawAvatarTorso(p, 8, riseY, t, C, avatarAlpha);
-      // Soft rising golden-crimson flame aura wisps around hero base (feathered alpha, no flat brown circles!)
+      drawAvatarTorso(p, avX, avBaseY, riseY, t, C, avatarAlpha, sc, flip);
       for (let k = -2; k <= 2; k++) {
-        const fx = 8 + k * 10;
-        const fh = 18 + Math.sin(t * 14 + k * 2.1) * 6;
-        p.disc(fx, -fh * 0.45, 9, C[4], (d) => (1 - d * d) * 0.24 * avatarAlpha);
-        p.line(fx, -2, fx + Math.sin(t * 12 + k) * 2, -fh, C[5], 0.45 * avatarAlpha);
+        const fx = avX + k * 8 * sc;
+        const fh = (14 + Math.sin(t * 14 + k * 2.1) * 5) * sc;
+        p.disc(fx, avBaseY - fh * 0.45, 7 * sc, C[4], (d) => (1 - d * d) * 0.22 * avatarAlpha);
+        p.line(fx, avBaseY - 2, fx + Math.sin(t * 12 + k) * 2, avBaseY - fh, C[5], 0.45 * avatarAlpha);
       }
     }
 
-    // Erupting jagged earth/spirit pillars around target on SLAM!
     if (t >= SLAM) {
       const since = t - SLAM;
       const pFade = 1 - smooth(1.05, D - SLAM - 0.05, since);
       const grow = ease.outBack(clamp(since / 0.16));
       if (pFade > 0.02) {
-        for (const pl of pillars) {
+        crystalOpts.a = pFade;
+        crystalOpts.white = since < 0.2 ? 1 - since / 0.2 : 0;
+        crystalOpts.glint = since < 0.35;
+        for (let i = 0; i < pillars.length; i++) {
+          const pl = pillars[i];
           if (pl.far !== far) continue;
-          crystal(p, pl.x, 1, pl.h * grow, pl.w, pl.lean, [C[0], C[1], C[2], C[4], C[5], C[6], WHITE], {
-            a: pFade,
-            white: since < 0.2 ? 1 - since / 0.2 : 0,
-            glint: since < 0.35,
-          });
+          crystal(p, ob.tx + pl.ox, ob.ty + pl.oy * ob.floorK, pl.h * grow, pl.w, pl.lean, crystalPal, crystalOpts);
         }
       }
-      // Expanding earth shockwaves
       if (since < 0.72) {
         const u = since / 0.72;
-        const keep = far ? (g) => Math.sin(g) < 0 : (g) => Math.sin(g) >= 0;
-        band(p, tx, 0, 14 + ease.outExpo(u) * 72, 0.22, 5.5 * (1 - u), (1 - u), [WHITE, C[6], C[5], C[3]], keep, u < 0.25);
+        const keep = far ? KEEP_FAR : KEEP_NEAR;
+        band(p, ob.tx, ob.ty, (compact ? 10 : 14) + ease.outExpo(u) * (compact ? 26 : 72), ob.floorK, 4.5 * sc * (1 - u), 1 - u, shockPal, keep, u < 0.25);
         if (u > 0.12) {
           const u2 = clamp((u - 0.12) / 0.8);
-          band(p, tx, 0, 10 + ease.outQuad(u2) * 50, 0.22, 3.2 * (1 - u2), (1 - u2) * 0.8, [C[6], C[4], C[2]], keep, false);
+          band(p, ob.tx, ob.ty, (compact ? 6 : 10) + ease.outQuad(u2) * (compact ? 18 : 50), ob.floorK, 2.8 * sc * (1 - u2), (1 - u2) * 0.8, shockPal2, keep, false);
         }
       }
     }
 
     if (far) return;
 
-    // ---- FRONT LAYER: Colossal Spectral Avatar Fist winding up & SLAMMING onto target! ----
     if (avatarAlpha > 0.02) {
-      let fx = 36;
-      let fy = -82;
+      const shX = avX + f * 20 * sc;
+      const shY = avBaseY + (-46 + riseY) * sc;
+      let fx, fy;
       if (t < 0.46) {
         const u = ease.outQuad(clamp(t / 0.46));
-        fx = 32 + u * 26;
-        fy = -58 - u * 44;
+        fx = avX + f * (24 + u * 18) * sc;
+        fy = avBaseY - (52 + u * 34) * sc;
       } else if (t < SLAM) {
         const u = ease.inQuad((t - 0.46) / (SLAM - 0.46));
-        fx = 58 + u * (tx - 58);
-        fy = -102 + u * 88;
+        const sx0 = avX + f * 42 * sc;
+        const sy0 = avBaseY - 86 * sc;
+        fx = sx0 + u * (ob.tx - sx0);
+        fy = sy0 + u * (ob.ty - 10 * sc - sy0);
       } else {
         const since = t - SLAM;
         const recoil = Math.min(1, since / 0.22);
-        fx = tx;
-        fy = -14 + Math.sin(recoil * Math.PI) * 3;
+        fx = ob.tx;
+        fy = ob.ty - 10 * sc + Math.sin(recoil * Math.PI) * 3;
       }
-      drawColossalFist(p, 30, -46 + riseY, fx, fy, t, tx, C, avatarAlpha);
+      drawColossalFist(p, shX, shY, fx, fy, t, ob, C, avatarAlpha, sc, flip);
     }
 
     if (t >= SLAM && t < SLAM + 0.26) {
       const u = (t - SLAM) / 0.26;
-      flare(p, tx, -14, 54 * (1 - u * 0.6), (1 - u), [WHITE, C[6], C[5], C[3]]);
+      flare(p, ob.tx, ob.ty - 10 * sc, (compact ? 30 : 54) * (1 - u * 0.6), 1 - u, shockPal);
     }
 
     bits.draw(p);
@@ -433,29 +440,28 @@ export function create(o) {
       t += dt;
       if (!slamDone && t >= SLAM) {
         slamDone = true;
-        lights.add(tx, -12, 88, WHITE, 1.3, 0.42);
-        for (let k = 0; k < 30; k++) {
+        lights.add(ob.tx, ob.ty - 10 * sc, compact ? 52 : 88, WHITE, 1.2, 0.4);
+        const nSp = compact ? 16 : 30;
+        for (let k = 0; k < nSp; k++) {
           const a = R.range(-Math.PI, 0);
-          const sp = R.range(70, 235);
-          ps.spawn(P.SPARK, tx + R.range(-16, 16), -4, Math.cos(a) * sp, Math.sin(a) * sp - 35, R.range(0.22, 0.56));
+          const sp = R.range(50, compact ? 130 : 235);
+          ps.spawn(P.SPARK, ob.tx + R.range(-10, 10), ob.ty - 4, Math.cos(a) * sp, Math.sin(a) * sp - 25, R.range(0.2, 0.5));
         }
-        for (let k = 0; k < 14; k++) {
+        const nCh = compact ? 8 : 14;
+        for (let k = 0; k < nCh; k++) {
           bits.add({
             kind: B.CHUNK,
-            x: tx + R.range(-20, 20),
-            y: -2,
-            vx: R.range(-150, 150),
-            vy: R.range(-190, -60),
+            x: ob.tx + R.range(-14, 14),
+            y: ob.ty - 2,
+            vx: R.range(-110, 110),
+            vy: R.range(-145, -50),
             a: R.range(0, TAU),
             va: R.range(-10, 10),
-            s: R.range(1.8, 3.2),
+            s: R.range(1.4, 2.6),
             c: C[2],
-            life: R.range(0.55, 1.05),
+            life: R.range(0.5, 0.9),
             bounce: 0.35,
           });
-        }
-        for (let k = 0; k < 12; k++) {
-          ps.spawn(P.DUST, tx + R.range(-22, 22), -2, R.range(-110, 110), R.range(-38, -8), R.range(0.4, 0.78), C[3], R.range(5, 9));
         }
       }
       ps.update(dt);

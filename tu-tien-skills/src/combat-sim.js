@@ -495,6 +495,17 @@ export class CombatSim {
       this.player.hasteTimer = Math.max(this.player.hasteTimer, sk.combat.applyHasteSec);
       logLines.push(`💨 Khinh Công Xuất Thủ: +25% Xuất Thủ & giảm CD trong ${sk.combat.applyHasteSec}s!`);
     }
+    // Đợt 1 new sect mechanics logs (Nho Môn, Ngự Thú Tông, Khí Tông)
+    if (sk.id === "sect_nho_chu_cam") {
+      logLines.push("墨 Chữ Cấm (禁): Vùng cấm ấn dưới đất — kẻ địch đứng trong không thể lướt!");
+    } else if (sk.id === "sect_nho_ngon_xuat_phap_tuy") {
+      logLines.push("📜 Ngôn Xuất Pháp Tùy (令): Khóa 1 kỹ năng đối thủ trong 4 giây!");
+    } else if (sk.id === "sect_nguthu_nhan_thu_hop_nhat") {
+      this.player.dmgBuffTimer = Math.max(this.player.dmgBuffTimer, 6.0);
+      logLines.push("🐾 Nhân Thú Hợp Nhất (6s): Đòn thường quạt 150°, xa 3 ô!");
+    } else if (sk.id === "sect_khi_phi_hoan") {
+      logLines.push("⭕ Phi Hoàn: Lượn cung 6 ô rồi quay về từ phía sau — trúng 2 lần!");
+    }
 
     // Secret / Risk-Reward penalty (amplified by Tâm Ma, mitigated by Cường Thể Cân Cốt passive!)
     let riskTriggered = null;

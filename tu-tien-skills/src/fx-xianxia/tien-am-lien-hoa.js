@@ -1,8 +1,6 @@
-// xianxia/tien-am-lien-hoa — Phượng Cầu Hoàng / Quảng Lăng Tuyệt Hưởng / Hợp Hoan Nguyệt Hoa
-// Pure Eastern musical & illusory beauty (ZERO sci-fi EMP!):
-// - Sweeping crescent moon-blade ribbons & ink-jade concentric musical shockwaves expanding gracefully from caster to target.
-// - A Blooming Multi-Petal Spirit Lotus opening beneath the target, floating luminous Eastern musical wave ripples &
-//   crescent glints, and a shower of drifting glowing cherry/lotus petals swirling in figure-eight wind currents!
+// xianxia/tien-am-lien-hoa — Phượng Cầu Hoàng / Quảng Lăng Tuyệt Hưởng / Hợp Hoan Nguyệt Hoa (v2.1 8-dir oblique, zero-GC)
+// Sweeping crescent moon-blade ribbons oriented along `aim`, blooming multi-petal spirit lotus at (tx, ty) using `floorK`,
+// harmonic ripple rings at caster & target, and swirling luminous cherry/lotus petals along the oblique corridor.
 
 import {
   Particles,
@@ -11,7 +9,6 @@ import {
   Rng,
   fit,
   band,
-  sparkle,
   flare,
   clamp,
   smooth,
@@ -20,7 +17,7 @@ import {
   WHITE,
   READY,
 } from "../../../pixelfx/src/core/index.js";
-import { drawLotus, DEEP_INK } from "./_xianxia-lib.js";
+import { drawLotus, DEEP_INK, KEEP_FAR, KEEP_NEAR, makeBuf, setPt, makeObliqueState, resolveObliqueParams } from "./_xianxia-lib.js";
 
 const TX = 114;
 const HIT1 = 0.36;
@@ -29,8 +26,8 @@ const D = 2.3;
 
 export const meta = {
   name: "Tiên Âm Liên Hoa",
-  desc: "Sweeping crescent moon-blade ribbons, concentric jade musical ripples, a blooming spirit lotus under the target, and swirling luminous cherry/lotus petals.",
-  tags: ["xianxia", "music", "lotus", "illusion", "petals", "one-shot"],
+  desc: "Crescent moon-blade ribbons gliding along 8 oblique aim directions, concentric jade ripples, blooming spirit lotus at (tx, ty), and swirling petals (floorK=0.5 ready, zero-GC).",
+  tags: ["xianxia", "music", "lotus", "illusion", "petals", "oblique", "one-shot"],
   size: [272, 168],
   origin: [68, 142],
   duration: D,
@@ -38,9 +35,16 @@ export const meta = {
   fps: 30,
   bg: "ground",
   actor: 2,
+  attachTo: "caster",
+  layers: { drawBack: "far lotus petals & far ripple arcs", draw: "crescent moon-blades, silk ribbons, near lotus, petals & sparks" },
   options: {
     palette: ["#04181a", "#0a444a", "#107c7e", "#1ec2b4", "#70f2d8", "#d8fff6", "#ffffff"],
     seed: 103,
+    floorK: 0.25,
+    aim: 0,
+    tx: undefined,
+    ty: undefined,
+    noActor: false,
   },
 };
 
@@ -68,13 +72,15 @@ export const act = {
   dust: [{ t: 0.12, x: 10, n: 5, dir: 1 }],
 };
 
-/** Crisp pixel-art Eastern Crescent Moon Blade gliding through the air. */
+// Pre-allocated scratch buffers (zero-GC)
+const _wavePts = makeBuf(17);
+const _ribPts = makeBuf(8);
+const _WAVE_TS = [0.12, HIT1, HIT2];
+
 function drawCrescentMoon(p, cx, cy, r, rot, C, alpha) {
   if (alpha <= 0.02 || r < 3) return;
-  p.glow(cx, cy, r * 1.6, C[4], 0.55 * alpha);
-  // Swept crescent moon arc: thick glowing center tapering to sharp horns
+  p.glow(cx, cy, r * 1.5, C[4], 0.52 * alpha);
   p.arc(cx, cy, r, (u) => r * 0.42 * Math.sin(u * Math.PI), rot - 1.35, rot + 1.35, (u, v) => (v > 0.72 ? WHITE : v > 0.38 ? C[5] : C[3]), alpha);
-  // Crisp outer white razor glint + inner dark ink contour
   p.arc(cx, cy, r + 0.5, 1.0, rot - 1.2, rot + 1.2, WHITE, alpha * 0.9);
   p.arc(cx, cy, r - r * 0.38, 0.9, rot - 1.05, rot + 1.05, DEEP_INK, alpha * 0.65);
 }
@@ -82,120 +88,127 @@ function drawCrescentMoon(p, cx, cy, r, rot, C, alpha) {
 export function create(o) {
   const C = fit(o.palette, 7);
   const R = new Rng(o.seed);
-  const tx = o.tx ?? TX;
-  const floor = () => 0;
+  const ob = resolveObliqueParams(o, TX, 0.25, 44, makeObliqueState());
+  const compact = ob.noActor;
+  const sc = compact ? 0.72 : 1.0;
+  const scrAng = Math.atan2(ob.dy, ob.dx);
+  const floor = () => ob.ty;
   const ps = new Particles({ rng: R, ground: floor, sparks: [WHITE, C[6], C[5], C[4]] });
   const lights = new Lights();
+  const ringPal = [WHITE, C[6], C[5], C[3]];
 
-  // 24 luminous drifting spirit/cherry petals swirling in graceful figure-eight wind currents!
-  const petals = [];
-  for (let i = 0; i < 24; i++) {
-    petals.push({
-      x0: R.range(10, tx + 32),
-      y0: -R.range(10, 74),
+  const petals = new Array(22);
+  for (let i = 0; i < petals.length; i++) {
+    const frac = R.range(0.08, 1.08);
+    const lat = R.range(-18, 18) * sc;
+    petals[i] = {
+      x0: ob.tx * frac + ob.px * lat,
+      y0: ob.ty * frac + ob.py * lat - R.range(8, compact ? 42 : 70),
       phase: R.range(0, TAU),
-      freq: R.range(2.2, 4.2),
-      ampX: R.range(12, 26),
-      ampY: R.range(6, 15),
+      freq: R.range(2.2, 4.0),
+      ampX: R.range(6, compact ? 11 : 22),
+      ampY: R.range(4, compact ? 7 : 13),
       startT: R.range(0.05, 0.7),
-      life: R.range(1.1, 1.75),
+      life: R.range(1.0, 1.6),
       big: R.chance(0.45),
-    });
+    };
   }
 
-  // 2 Crescent Moon-Blade Waves sent from hero -> target
   const moons = [
-    { launchT: 0.1, hitT: HIT1, yOff: -28, rad: 15, hitDone: false },
-    { launchT: 0.46, hitT: HIT2, yOff: -24, rad: 20, hitDone: false },
+    { launchT: 0.1, hitT: HIT1, zLift: 22 * sc, rad: compact ? 11 : 15, hitDone: false },
+    { launchT: 0.46, hitT: HIT2, zLift: 19 * sc, rad: compact ? 14 : 20, hitDone: false },
   ];
 
   let t = 0;
 
   function drawLayer(p, far) {
     if (t >= D) return;
+    const keep = far ? KEEP_FAR : KEEP_NEAR;
 
-    // Blooming Multi-Petal Spirit Lotus unfolding gracefully beneath target!
+    // Blooming Spirit Lotus under (tx, ty) using floorK
     if (t >= HIT1 - 0.06) {
       const since = t - (HIT1 - 0.06);
       const lFade = smooth(0, 0.25, since) * (1 - smooth(1.35, D - HIT1, since));
       if (lFade > 0.02) {
         const open = ease.outBack(clamp(since / 0.42));
-        drawLotus(p, tx, 2, 44, 0.25, open, since * 0.85, C, far, lFade);
+        drawLotus(p, ob.tx, ob.ty + 1, compact ? 26 : 44, ob.floorK, open, since * 0.85, C, far, lFade);
       }
     }
 
-    // Concentric musical shockwave ripples expanding from hero & target!
-    for (const waveT of [0.12, HIT1, HIT2]) {
-      if (t >= waveT && t < waveT + 0.85) {
-        const u = (t - waveT) / 0.85;
-        const cx = waveT === 0.12 ? 12 : tx;
-        const keep = far ? (g) => Math.sin(g) < 0 : (g) => Math.sin(g) >= 0;
-        const r = 10 + ease.outQuad(u) * (waveT === HIT2 ? 64 : 44);
-        band(p, cx, 0, r, 0.23, 3.0 * (1 - u), (1 - u) * 0.9, [WHITE, C[6], C[5], C[3]], keep, u < 0.25);
-        // Translucent musical harmonic sine wave ribbon arcing across the air!
-        if (!far && waveT !== 0.12) {
-          const pts = [];
-          const span = 38 + u * 30;
-          for (let k = -8; k <= 8; k++) {
-            const frac = k / 8;
-            const wx = tx + frac * span;
-            const wy = -28 - u * 18 + Math.sin(frac * Math.PI * 2.5 + t * 14) * (7 * (1 - u));
-            pts.push([wx, wy]);
-          }
-          p.polyline(pts, u < 0.35 ? WHITE : C[5], (1 - u) * 0.85);
+    // Concentric musical ripple rings at caster (0,0) and target (tx, ty)
+    for (let wi = 0; wi < _WAVE_TS.length; wi++) {
+      const waveT = _WAVE_TS[wi];
+      if (t < waveT || t >= waveT + 0.85) continue;
+      const u = (t - waveT) / 0.85;
+      const cx = wi === 0 ? 0 : ob.tx;
+      const cy = wi === 0 ? 0 : ob.ty;
+      const maxR = wi === 2 ? (compact ? 30 : 64) : (compact ? 22 : 44);
+      const r = (compact ? 6 : 10) + ease.outQuad(u) * maxR;
+      band(p, cx, cy, r, ob.floorK, 2.8 * (1 - u), (1 - u) * 0.9, ringPal, keep, u < 0.25);
+      if (!far && wi > 0) {
+        const span = (compact ? 20 : 38) + u * (compact ? 14 : 30);
+        for (let k = -8; k <= 8; k++) {
+          const frac = k / 8;
+          const wx = ob.tx + ob.px * frac * span;
+          const wy = ob.ty - 20 * sc - u * 12 * sc + ob.py * frac * span + Math.sin(frac * Math.PI * 2.5 + t * 14) * (5 * sc * (1 - u));
+          setPt(_wavePts, k + 8, wx, wy);
         }
+        p.polyline(_wavePts, u < 0.35 ? WHITE : C[5], (1 - u) * 0.85);
       }
     }
 
     if (far) return;
 
-    // ---- FRONT LAYER: Sweeping Crescent Moon-Blades + Silk Ribbons ----
-    for (const m of moons) {
-      if (t < m.launchT || t > m.hitT + 0.32) continue;
+    // Crescent Moon-Blades & twin silk ribbons traveling along (dx, dy) -> (tx, ty)
+    for (let mi = 0; mi < moons.length; mi++) {
+      const m = moons[mi];
+      if (t < m.launchT || t > m.hitT + 0.3) continue;
       const u = (t - m.launchT) / (m.hitT - m.launchT);
-      const x = 18 + ease.outQuad(Math.min(1.25, u)) * (tx - 16);
-      const y = m.yOff - Math.sin(Math.min(1, u) * Math.PI) * 10;
-      const fade = u > 1 ? 1 - clamp((t - m.hitT) / 0.32) : clamp((t - m.launchT) / 0.08);
+      const frac = ease.outQuad(Math.min(1.18, u));
+      const sx = ob.dx * 10 * sc;
+      const sy = ob.dy * 10 * sc - m.zLift;
+      const ex = ob.tx;
+      const ey = ob.ty - m.zLift;
+      const x = sx + (ex - sx) * frac;
+      const y = sy + (ey - sy) * frac - Math.sin(Math.min(1, u) * Math.PI) * 8 * sc;
+      const fade = u > 1 ? 1 - clamp((t - m.hitT) / 0.3) : clamp((t - m.launchT) / 0.08);
 
-      // Graceful twin silk/musical ribbon trails behind crescent blade
-      for (const sgn of [-1, 1]) {
-        const rPts = [];
+      for (let s = 0; s < 2; s++) {
+        const sgn = s === 0 ? -1 : 1;
         for (let k = 0; k <= 7; k++) {
-          const frac = k / 7;
-          const rx = x - frac * 38;
-          const ry = y + sgn * Math.sin(frac * 5 + t * 14) * 6 * (1 - frac * 0.4);
-          rPts.push([rx, ry]);
+          const rf = k / 7;
+          const wave = sgn * Math.sin(rf * 5 + t * 14) * 5 * sc * (1 - rf * 0.35);
+          setPt(_ribPts, k, x - ob.dx * rf * 28 * sc + ob.px * wave, y - ob.dy * rf * 28 * sc + ob.py * wave);
         }
-        p.polyline(rPts, sgn < 0 ? C[6] : C[4], fade * 0.78);
+        p.polyline(_ribPts, sgn < 0 ? C[6] : C[4], fade * 0.78);
       }
-
-      drawCrescentMoon(p, x, y, m.rad, 0, C, fade);
+      drawCrescentMoon(p, x, y, m.rad, scrAng, C, fade);
     }
 
-    // Drifting glowing cherry/lotus petals swirling in figure-eight wind currents!
-    for (const pt of petals) {
+    // Swirling glowing petals
+    for (let i = 0; i < petals.length; i++) {
+      const pt = petals[i];
       const age = t - pt.startT;
       if (age < 0 || age >= pt.life) continue;
       const u = age / pt.life;
       const a = smooth(0, 0.18, u) * (1 - smooth(0.68, 1, u));
       const ang = age * pt.freq + pt.phase;
-      // Figure-8 Lissajous swirl drifting gracefully right & slightly down
-      const px = pt.x0 + Math.sin(ang) * pt.ampX + age * 14;
-      const py = pt.y0 + Math.sin(ang * 2) * pt.ampY + age * 6;
+      const px = pt.x0 + Math.sin(ang) * pt.ampX + ob.dx * age * 6 * sc;
+      const py = pt.y0 + Math.sin(ang * 2) * pt.ampY + age * 4 * sc;
       const flip = Math.cos(ang * 2) > 0;
       p.dot(px, py, WHITE, a);
       p.dot(px + (flip ? 1 : -1), py, C[5], a * 0.9);
       if (pt.big) {
         p.dot(px, py + 1, C[4], a * 0.85);
-        p.glow(px, py, 5, C[5], 0.32 * a);
+        p.glow(px, py, 4.5, C[5], 0.3 * a);
       }
     }
 
-    // Impact crescent glints
-    for (const m of moons) {
+    for (let mi = 0; mi < moons.length; mi++) {
+      const m = moons[mi];
       if (t >= m.hitT && t < m.hitT + 0.24) {
         const u = (t - m.hitT) / 0.24;
-        flare(p, tx, m.yOff, 34 * (1 - u * 0.55), (1 - u) * 0.9, [WHITE, C[6], C[5], C[3]]);
+        flare(p, ob.tx, ob.ty - m.zLift, (compact ? 22 : 34) * (1 - u * 0.55), (1 - u) * 0.9, ringPal);
       }
     }
 
@@ -206,17 +219,19 @@ export function create(o) {
   return {
     update(dt) {
       t += dt;
-      for (const m of moons) {
+      for (let mi = 0; mi < moons.length; mi++) {
+        const m = moons[mi];
         if (!m.hitDone && t >= m.hitT) {
           m.hitDone = true;
-          lights.add(tx, m.yOff, 54, C[5], 0.9, 0.32);
-          for (let k = 0; k < 16; k++) {
+          lights.add(ob.tx, ob.ty - m.zLift, compact ? 36 : 54, C[5], 0.88, 0.3);
+          const nSp = compact ? 10 : 16;
+          for (let k = 0; k < nSp; k++) {
             const a = R.range(0, TAU);
-            const sp = R.range(45, 155);
-            ps.spawn(P.SPARK, tx, m.yOff, Math.cos(a) * sp, Math.sin(a) * sp - 20, R.range(0.18, 0.42));
+            const sp = R.range(38, compact ? 100 : 155);
+            ps.spawn(P.SPARK, ob.tx, ob.ty - m.zLift, Math.cos(a) * sp, Math.sin(a) * sp - 15, R.range(0.18, 0.38));
           }
-          for (let k = 0; k < 6; k++) {
-            ps.spawn(P.STAR, tx + R.range(-18, 18), m.yOff + R.range(-16, 16), R.range(-12, 12), -R.range(18, 42), 0.45, WHITE);
+          for (let k = 0; k < 5; k++) {
+            ps.spawn(P.STAR, ob.tx + R.range(-12, 12), ob.ty - m.zLift + R.range(-10, 10), R.range(-10, 10), -R.range(14, 34), 0.42, WHITE);
           }
         }
       }

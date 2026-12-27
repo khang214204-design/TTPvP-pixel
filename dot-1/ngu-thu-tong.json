@@ -1,0 +1,619 @@
+{
+  "phai": "ngu-thu-tong",
+  "taiNguyen": {
+    "ten": "Thú Hồn",
+    "max": 10
+  },
+  "dau": {
+    "ten": "Dấu Săn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#102014",
+    "#284d22",
+    "#527d32",
+    "#8f6a38",
+    "#c8a248",
+    "#f0dc8c",
+    "#ffffff"
+  ],
+  "danhThuong": {
+    "ten": "Linh Tiên Tam Thức",
+    "ta": "Quất roi thú 3 nhịp liên hoàn dẫn đường; nhịp cuối linh thú cắn bồi từ hướng khác."
+  },
+  "luot": {
+    "ten": "Thừa Thú Độn",
+    "ta": "Huýt sáo gọi linh thú chạy tới cõng chủ nhân lướt nhanh một đoạn thoát vòng vây."
+  },
+  "sach": [
+    {
+      "id": "thu_phoc_sat",
+      "ten": "Phốc Sát",
+      "loai": "Một mục tiêu",
+      "ta": "Linh thú lao thẳng từ chỗ nó đứng tới điểm ngắm để vồ xé mục tiêu, tầm tối đa 6 ô.",
+      "tamO": 6,
+      "rongO": 1.1,
+      "layDa": 0.24,
+      "hoi": 4.8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.1,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Linh thú hạ thấp thân rồi phóng vút một vệt bụi nâu vàng thẳng tới điểm ngắm. Khi tiếp đích, ba đường móng vuốt vàng đất xé chéo trước mục tiêu kèm vòng bụi tròn trên đất. Vệt chạy của thú tan nhanh sau cú vồ."
+    },
+    {
+      "id": "thu_roi_quyet_truy",
+      "ten": "Roi Quyết Truy",
+      "loai": "Một mục tiêu",
+      "ta": "Quất mũi roi dài 4.5 ô đánh dấu mục tiêu bằng Dấu Săn và tích thêm Thú Hồn.",
+      "tamO": 4.5,
+      "rongO": 0.7,
+      "layDa": 0.2,
+      "hoi": 3.5,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 0.95,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ngọn roi màu nâu đồng vươn thẳng 4.5 ô búng tách một tia sáng vàng đất lên thân địch. Chỗ trúng hiện dấu móng thú màu xanh rừng nhấp nháy báo hiệu cho linh thú. Không để lại hiệu ứng đất."
+    },
+    {
+      "id": "thu_song_nha_can",
+      "ten": "Song Nha Cắn",
+      "loai": "Một mục tiêu",
+      "ta": "Linh thú cắn kẹp hai nhịp liên tiếp vào mục tiêu, ăn Dấu Săn để gây sát thương nặng.",
+      "tamO": 3.5,
+      "rongO": 0.9,
+      "layDa": 0.26,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.2,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai hàm răng ánh vàng đất khép mạnh hai lần liên tiếp quanh thân kẻ địch từ phía linh thú đứng. Nếu mục tiêu có Dấu Săn, dấu ấn vỡ tung thành tia lá xanh rừng tăng độ sắc của cú ngoạm. Vết móng mờ nhạt biến mất ngay."
+    },
+    {
+      "id": "thu_khien_trao_pha",
+      "ten": "Khiên Trảo Phá",
+      "loai": "Một mục tiêu",
+      "ta": "Linh thú vung cú vả nặng phá thế đỡ của một đối thủ trước mặt trong tầm 2.5 ô.",
+      "tamO": 2.5,
+      "rongO": 1,
+      "layDa": 0.44,
+      "hoi": 7.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.1,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bàn chân thú tụ ánh vàng đất đậm rồi vả ngang mạnh một đường dày sắc nét. Lúc chạm địch đang đỡ, tia sáng trắng bật vỡ kèm mảnh lá khô bắn ra sau. Nền đất rung nhẹ dưới chân mục tiêu."
+    },
+    {
+      "id": "thu_loi_roi_keo",
+      "ten": "Lôi Roi Kéo",
+      "loai": "Một mục tiêu",
+      "ta": "Quấn roi quanh một kẻ địch ở tầm 5 ô rồi giật mạnh kéo về phía linh thú trong 0.8 giây.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.36,
+      "hoi": 10,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.9,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "kéo lại",
+        "giay": 0.8
+      },
+      "hinh": "Sợi roi da viền sáng xanh rừng phóng thẳng quấn hai vòng quanh eo mục tiêu rồi giật căng về phía chủ. Kẻ địch trượt một đoạn ngắn kéo theo vệt bụi nâu trên mặt đất. Dây roi thu nhanh về tay sau cú giật."
+    },
+    {
+      "id": "thu_tuyet_menh_vo",
+      "ten": "Tuyệt Mệnh Vồ",
+      "loai": "Một mục tiêu",
+      "ta": "Chủ đánh dấu, thú vọt từ bên hông bổ xuống mục tiêu; ăn Dấu Săn để tăng lực chí mạng.",
+      "tamO": 5.5,
+      "rongO": 1,
+      "layDa": 0.38,
+      "hoi": 8,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 1.25,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Linh thú bật cao để lại bóng vàng đất rồi bổ chéo xuống mục tiêu theo đường cong nhanh. Cú chạm đất nổ vòng bụi nâu và dấu chém chữ X màu vàng rực khi tiêu hóa Dấu Săn. Mặt đất in vết trầy ngắn."
+    },
+    {
+      "id": "thu_roi_quang_song",
+      "ten": "Roi Quăng Sóng",
+      "loai": "Đường thẳng",
+      "ta": "Vung roi dài đập thẳng xuống đất tạo đường sóng đất đá chạy xa 5.5 ô, gieo Dấu Săn.",
+      "tamO": 5.5,
+      "rongO": 1.2,
+      "layDa": 0.28,
+      "hoi": 5.2,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải roi da vút cao rồi quất thẳng xuống nền đất, bật lên một hàng gai đất và lá rừng nối tiếp dài 5.5 ô. Mỗi cụm đất nhô lên kèm tia bụi vàng lóe nhanh. Hàng vết nứt mảnh khép lại sau nửa giây."
+    },
+    {
+      "id": "thu_ma_thu_xung",
+      "ten": "Mãnh Thú Xung",
+      "loai": "Đường thẳng",
+      "ta": "Linh thú húc thẳng một đường 6 ô xuyên qua hàng địch, hất lệch hướng ngắm đối thủ.",
+      "tamO": 6,
+      "rongO": 1.5,
+      "layDa": 0.3,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.85,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đầu linh thú phủ luồng khí xanh rừng viền vàng đất rồi ủi thẳng 6 ô như mũi tên phá trận. Hai bên đường chạy tung bụi nâu và lá xanh cuộn xoáy. Cuối đường dừng lại với vòng sóng bụi gọn."
+    },
+    {
+      "id": "thu_linh_ti_ban",
+      "ten": "Linh Tiễn Bắn",
+      "loai": "Đường thẳng",
+      "ta": "Linh thú vẩy đuôi phóng ba gai linh mộc bay thẳng 6.5 ô, xuyên qua mục tiêu đầu tiên.",
+      "tamO": 6.5,
+      "rongO": 1,
+      "layDa": 0.24,
+      "hoi": 5.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba mũi gai mộc ánh vàng nối đuôi nhau bắn ra từ đuôi linh thú bay vút dọc đường ngắm. Mỗi gai trúng mục tiêu bật tia sáng xanh và dăm gỗ nhỏ. Không lưu dấu trên mặt đất."
+    },
+    {
+      "id": "thu_trao_phong_quat",
+      "ten": "Trảo Phong Quạt",
+      "loai": "Quạt",
+      "ta": "Linh thú vung hai cú cào tạo luồng gió vuốt hình quạt 3.5 ô phía trước mặt nó.",
+      "tamO": 3.5,
+      "rongO": 2.4,
+      "layDa": 0.24,
+      "hoi": 5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai chùm ba đường cào ánh vàng đất quét rộng hình quạt từ phía trước linh thú tỏa ra 3.5 ô. Lá rừng và tia sáng xanh bay theo chiều cào tạo nhịp đánh rõ ràng. Nền đất có vệt cào mảnh mờ đi nhanh."
+    },
+    {
+      "id": "thu_gam_rung_son",
+      "ten": "Gầm Rung Sơn",
+      "loai": "Quạt",
+      "ta": "Linh thú gầm vang một hình quạt 4 ô làm chậm kẻ địch trong 1 giây và tích Thú Hồn.",
+      "tamO": 4,
+      "rongO": 2.6,
+      "layDa": 0.32,
+      "hoi": 9.5,
+      "tieu": 1,
+      "them": 2,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "làm chậm",
+        "giay": 1
+      },
+      "hinh": "Ba vòng sóng âm hình cung màu vàng đất viền xanh phóng mở rộng từ miệng linh thú. Kẻ địch trúng sóng âm rung nhẹ người và bụi dưới chân bị thổi dạt ra sau. Sóng tan dần ở mép 4 ô."
+    },
+    {
+      "id": "thu_song_huong_quet",
+      "ten": "Song Hướng Quét",
+      "loai": "Quạt",
+      "ta": "Chủ quất roi vòng phải, thú cào vòng trái hợp thành quạt kẹp sát thương toàn diện.",
+      "tamO": 4,
+      "rongO": 2.5,
+      "layDa": 0.28,
+      "hoi": 7,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.85,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vệt roi nâu từ chủ và ba tia vuốt vàng từ linh thú cùng quét chụm thành hình chữ V trước mục tiêu. Điểm giao nhau lóe sáng trắng xanh và làm vỡ dấu Dấu Săn nếu có. Lá rừng rơi nhẹ quanh điểm chạm."
+    },
+    {
+      "id": "thu_ap_che",
+      "ten": "Áp Chế",
+      "loai": "Vùng",
+      "ta": "Linh thú giáng thân đè người đang đỡ trong vòng 1 ô quanh thú, phá đỡ và choáng 1 giây.",
+      "tamO": 4,
+      "rongO": 1,
+      "layDa": 0.45,
+      "hoi": 9,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng phá đỡ",
+        "giay": 1
+      },
+      "hinh": "Vòng cảnh báo đỏ đất hiện gọn 1 ô dưới chân linh thú khi nó nhún mình rồi dậm mạnh toàn thân xuống. Cú đè làm nứt mặt đất hình sao và bắn bụi vàng nâu hất tung thế đỡ của đối thủ. Vết nứt mờ dần sau 1 giây."
+    },
+    {
+      "id": "thu_tram_dia_giang",
+      "ten": "Trầm Địa Giáng",
+      "loai": "Vùng",
+      "ta": "Linh thú nhảy bổ vào điểm ngắm bán kính 2 ô gây chấn động mặt đất hai nhịp liên tiếp.",
+      "tamO": 5,
+      "rongO": 2,
+      "layDa": 0.62,
+      "hoi": 9.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng bóng bầu dục lớn hiện trước trên điểm ngắm khi linh thú rơi từ trên cao xuống dậm mạnh. Hai vòng sóng đất màu nâu vàng nối tiếp nhau loang rộng 2 ô đẩy tung sỏi nhỏ. Mặt đất lưu lại vết lún tròn nhạt."
+    },
+    {
+      "id": "thu_moc_vien_bao",
+      "ten": "Mộc Viên Bão",
+      "loai": "Vùng",
+      "ta": "Gọi cơn lốc lá rừng tại điểm ngắm bán kính 2.2 ô quét sát thương đều 3 nhịp.",
+      "tamO": 5,
+      "rongO": 2.2,
+      "layDa": 0.65,
+      "hoi": 10,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng lá xanh rừng và bụi vàng xoay tít thành cột gió thấp tại điểm ngắm theo góc nghiêng. Lá sắc xoáy quanh kẻ đứng bên trong tạo ba nhịp chém nhẹ liên tục. Cơn lốc tan thành những chiếc lá rơi chậm."
+    },
+    {
+      "id": "thu_thien_la_san",
+      "ten": "Thiên La Săn",
+      "loai": "Vùng",
+      "ta": "Chủ và thú khoanh vòng săn bán kính 2.4 ô ở điểm ngắm, đánh dấu làm lộ kẻ lẩn trốn.",
+      "tamO": 5.5,
+      "rongO": 2.4,
+      "layDa": 0.6,
+      "hoi": 11,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.58,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Sợi dây linh khí xanh vàng quét thành vòng tròn 2.4 ô dưới mặt đất rồi thu nhẹ vào tâm. Các dấu chân phát sáng hiện rõ quanh mọi kẻ địch đứng trong vòng kèm cú nổ bụi nhỏ. Vòng sáng tắt êm sau khi đánh dấu."
+    },
+    {
+      "id": "thu_roi_xoay_hoan",
+      "ten": "Roi Xoay Hoàn",
+      "loai": "Quanh mình",
+      "ta": "Chủ quay tròn roi dài 2 ô quanh người đánh lùi kẻ áp sát và tích thêm Thú Hồn.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.22,
+      "hoi": 6,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Sợi roi da viền sáng vàng xoay tít hai vòng quanh thân người đánh tạo quỹ đạo bầu dục sắc nét. Tia bụi và lá xanh văng đều ra xung quanh khi roi lướt qua mục tiêu. Dây roi thu gọn về tay ngay sau nhịp hai."
+    },
+    {
+      "id": "thu_thu_vuong_xoay",
+      "ten": "Thú Vương Xoay",
+      "loai": "Quanh mình",
+      "ta": "Linh thú xoay đuôi lửa mộc một vòng 2 ô quanh chính nó quét sạch kẻ địch vây quanh.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.26,
+      "hoi": 6.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đuôi linh thú bùng vệt sáng vàng đất quét tròn 360 độ quanh vị trí của thú. Kẻ địch trúng đòn bật tia sáng vàng và bụi nâu bay tung. Mặt đất quanh thú còn vòng vệt trầy mờ."
+    },
+    {
+      "id": "thu_song_hiep_chan",
+      "ten": "Song Hiệp Chấn",
+      "loai": "Quanh mình",
+      "ta": "Cả chủ và linh thú cùng phát vòng chấn 1.8 ô quanh mỗi người để phá vây đồng thời.",
+      "tamO": 1.8,
+      "rongO": 1.8,
+      "layDa": 0.3,
+      "hoi": 8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Sợi dây liên kết ánh xanh lóe lên giữa chủ và thú rồi hai vòng chấn vàng đất đồng loạt bung nở quanh hai vị trí. Bụi rừng và ánh sáng tỏa tròn tạo lực đẩy gọn. Vòng chấn tan nhanh không để lại dấu."
+    },
+    {
+      "id": "thu_bay_day_rung",
+      "ten": "Bẫy Dây Rừng",
+      "loai": "Bẫy",
+      "ta": "Cài bẫy dây leo trên đất; địch giẫm vào bị dây trói chân 1.1 giây tạo cơ hội cho thú vồ.",
+      "tamO": 4,
+      "rongO": 1.2,
+      "layDa": 0.32,
+      "hoi": 12,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.68,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói chân",
+        "giay": 1.1
+      },
+      "hinh": "Vòng dây leo màu xanh sẫm nằm gọn trên mặt đất như bụi cỏ nhỏ. Khi kẻ địch bước vào, bốn nhánh dây bật lên quấn chặt cổ chân kèm lá rừng tung bay. Dây leo héo rụng ngay khi hết thời gian trói."
+    },
+    {
+      "id": "thu_goi_linh_thu",
+      "ten": "Gọi Linh Thú",
+      "loai": "Bẫy",
+      "ta": "Triệu gọi lại Thanh Mộc Linh Báo khi thú gục hoặc gọi thú nhảy ngay về điểm chỉ định.",
+      "tamO": 4.5,
+      "rongO": 1.4,
+      "layDa": 0.4,
+      "hoi": 8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.55,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng dấu chân thú màu vàng đất xoay sáng tại điểm gọi rồi cột lá xanh cuốn lên hiện hình Thanh Mộc Linh Báo. Lúc linh thú tiếp đất tạo vòng bụi nhỏ gây sát thương nhẹ kẻ đứng sát. Vòng triệu hồi phai dần sau 1 giây."
+    },
+    {
+      "id": "thu_linh_thu_ho_chu",
+      "ten": "Linh Thú Hộ Chủ",
+      "loai": "Hộ thân",
+      "ta": "Linh thú lao vào đứng chắn giữa chủ và đối thủ, dựng linh thuẫn hấp thụ đòn thay chủ.",
+      "tamO": 2.5,
+      "rongO": 1.6,
+      "layDa": 0.18,
+      "hoi": 14,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Linh thú phóng nhanh đứng chắn ngay trước mặt chủ, dựng tấm thuẫn ánh xanh rừng viền vàng đất. Một sợi dây linh khí nối từ lưng thú về chủ giúp chuyển sát thương sang thanh máu của thú. Thuẫn sáng lên mỗi khi chắn đòn rồi tắt dần."
+    },
+    {
+      "id": "thu_duong_thu_quyet",
+      "ten": "Dưỡng Thú Quyết",
+      "loai": "Hộ thân",
+      "ta": "Truyền linh khí hồi máu cho linh thú và cộng ngay 2 Thú Hồn để duy trì thế gọng kìm.",
+      "tamO": 5,
+      "rongO": 1.2,
+      "layDa": 0.24,
+      "hoi": 12,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Tia sáng xanh lá nối từ roi của chủ sang thân linh thú tạo vòng lá nhỏ xoay bay quanh thú. Các đốm sáng vàng ấm nổi lên giúp linh thú rũ bỏ bụi đất và đứng vững trở lại. Hiệu ứng kết thúc êm ái."
+    },
+    {
+      "id": "thu_da_thu_ban_nang",
+      "ten": "Dã Thú Bản Năng",
+      "loai": "Hộ thân",
+      "ta": "Tăng tốc chạy cho cả chủ và linh thú trong 2.5 giây để dễ vòng ra đánh từ hai hướng.",
+      "tamO": 1,
+      "rongO": 1.5,
+      "layDa": 0.15,
+      "hoi": 11,
+      "tieu": 1,
+      "them": 1,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai vệt gió xanh rừng viền vàng bùng lên dưới chân cả chủ nhân và linh thú cùng lúc. Dọc bước chạy của cả hai để lại đốm sáng nhỏ như đom đóm rừng. Hết 2.5 giây vệt gió tự tan."
+    },
+    {
+      "id": "thu_nhan_thu_hop_nhat",
+      "ten": "Nhân Thú Hợp Nhất",
+      "loai": "Tuyệt kỹ",
+      "ta": "Khoác hình thú 6 giây; mọi đòn đánh thường hóa quạt rộng 150 độ, tầm xa 3 ô.",
+      "tamO": 3,
+      "rongO": 3,
+      "layDa": 0.76,
+      "hoi": 20,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.35,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Linh thú hóa luồng sáng vàng xanh hòa nhập vào người chủ, hiện bóng áo choàng đầu báo và đôi móng vuốt rực sáng. Ngay lúc hợp nhất bung một cú quét rộng 150 độ xa 3 ô kèm sóng bụi nâu. Trong 6 giây tiếp theo quanh vai chủ luôn tỏa hào quang thú vương."
+    },
+    {
+      "id": "thu_van_thu_bon_tap",
+      "ten": "Vạn Thú Bôn Tập",
+      "loai": "Tuyệt kỹ",
+      "ta": "Gọi đàn bóng linh thú lao thành đợt rộng 3 ô dài 6 ô càn quét toàn bộ tuyến trước.",
+      "tamO": 6,
+      "rongO": 3,
+      "layDa": 0.8,
+      "hoi": 21,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.3,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Năm bóng linh thú ánh xanh rừng viền vàng hiện sau lưng người đánh rồi phóng thành hàng rộng 3 ô tiến tới 6 ô. Bước chân đàn thú cuốn lên mây bụi nâu vàng che kín lối chạy. Khi kết thúc, bóng thú nhảy vọt tan thành lá sáng."
+    },
+    {
+      "id": "thu_song_hon_sat_tran",
+      "ten": "Song Hồn Sát Trận",
+      "loai": "Tuyệt kỹ",
+      "ta": "Chủ và thú lao chéo qua tâm ngắm ba lượt liên tiếp, cắt nát kẻ trong vòng 2.5 ô.",
+      "tamO": 5,
+      "rongO": 2.5,
+      "layDa": 0.78,
+      "hoi": 20,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.4,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng săn vàng đất mở rộng 2.5 ô trên mặt đất rồi hai vệt sáng nâu và xanh đan chéo cắt qua tâm ba lượt liên tiếp. Mỗi nhịp cắt lóe ánh trắng và bắn tia vuốt ra mép vòng. Nền đất lưu vết cắt chéo hình sao nhạt dần."
+    },
+    {
+      "id": "thu_son_lam_chi_no",
+      "ten": "Sơn Lâm Chi Nộ",
+      "loai": "Tuyệt kỹ",
+      "ta": "Linh thú hóa lớn gầm vang giáng cú cào toàn lực xuống mục tiêu, ăn Dấu Săn kết liễu.",
+      "tamO": 5,
+      "rongO": 1.5,
+      "layDa": 0.82,
+      "hoi": 21,
+      "tieu": 7,
+      "them": 0,
+      "nhan": 1.55,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bóng linh thú khổng lồ màu xanh ngọc viền vàng đất hiện phía sau mục tiêu rồi bổ mạnh hai vuốt khổng lồ xuống. Nếu địch đang mang Dấu Săn, toàn bộ dấu bùng nổ thành cột sáng vàng đất làm rung mặt đất. Bóng thú tản thành lá rừng bay đi."
+    }
+  ]
+}

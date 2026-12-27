@@ -1,0 +1,619 @@
+{
+  "phai": "nho-mon",
+  "taiNguyen": {
+    "ten": "Chính Khí",
+    "max": 10
+  },
+  "dau": {
+    "ten": "Mực Ấn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#0d111a",
+    "#1c2638",
+    "#2d6b58",
+    "#48b08e",
+    "#a2e8c8",
+    "#f0ebd8",
+    "#ffffff"
+  ],
+  "danhThuong": {
+    "ten": "Bút Mặc Tam Thức",
+    "ta": "Vung bút lông phóng ba vệt mực liên hoàn giữ khoảng cách, mỗi nhịp trúng tích Chính Khí."
+  },
+  "luot": {
+    "ten": "Đạp Mặc",
+    "ta": "Lướt nhanh trên dải mực đen huyền, để lại vệt mực làm chậm nhẹ kẻ địch giẫm lên."
+  },
+  "sach": [
+    {
+      "id": "nho_diem_mac_but",
+      "ten": "Điểm Mặc Bút",
+      "loai": "Một mục tiêu",
+      "ta": "Chấm đầu bút ngưng một giọt mực đậm bắn thẳng vào mục tiêu, gieo Mực Ấn.",
+      "tamO": 5,
+      "rongO": 0.7,
+      "layDa": 0.2,
+      "hoi": 3.2,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một giọt mực đen viền ngọc bích ngưng tụ trước ngọn bút rồi lao nhanh như mũi tên dọc đường ngắm. Khi chạm đích, giọt mực vỡ tung thành chấm tròn thư pháp in lên thân mục tiêu. Dưới chân địch lưu lại vết mực nhỏ nhạt dần sau nửa giây."
+    },
+    {
+      "id": "nho_but_phong_truy",
+      "ten": "Bút Phong Truy",
+      "loai": "Một mục tiêu",
+      "ta": "Đâm ba mũi bút khí liên tiếp cực nhanh vào một kẻ địch, tích thêm Chính Khí.",
+      "tamO": 3.5,
+      "rongO": 0.8,
+      "layDa": 0.18,
+      "hoi": 4,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 1.05,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba mũi lông bút ánh ngọc nối đuôi nhau đâm chớp nhoáng theo hướng nhắm, đầu mũi lóe tia giấy ngà. Mỗi mũi trúng bật ra vòng gợn mực mảnh và tia sáng trắng sắc gọn. Không để lại vùng đất tồn dư."
+    },
+    {
+      "id": "nho_chu_pha",
+      "ten": "Chữ Phá",
+      "loai": "Một mục tiêu",
+      "ta": "Viết chữ Phá (破) đập mạnh vào mục tiêu, tiêu hao toàn bộ Mực Ấn để nổ sát thương lớn.",
+      "tamO": 4.5,
+      "rongO": 0.9,
+      "layDa": 0.3,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.15,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chữ Phá màu ngà viền mực đậm hiện nhanh ngay trước mặt mục tiêu rồi ép sập vào tâm điểm. Nếu mục tiêu có Mực Ấn, các dấu mực đồng loạt nứt sáng màu ngọc và nổ tung thành mảnh giấy bay tán loạn. Mặt đất lưu lại vết nứt mực nhạt trong giây lát."
+    },
+    {
+      "id": "nho_ngoc_gian_kich",
+      "ten": "Ngọc Giản Kích",
+      "loai": "Một mục tiêu",
+      "ta": "Phóng thẻ tre ngọc xoay ngang xuyên thẳng một mục tiêu và đẩy giật nhẹ bước chân.",
+      "tamO": 6,
+      "rongO": 0.7,
+      "layDa": 0.25,
+      "hoi": 5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 1,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một thẻ trúc khắc chữ ngọc quay ngang vút đi kéo theo dải ánh sáng xanh nhạt. Lúc trúng đích, thẻ ngọc lóe sáng bật ngược lên rồi tan thành tro giấy ngà. Không để lại bẫy trên mặt đất."
+    },
+    {
+      "id": "nho_chu_dinh",
+      "ten": "Chữ Định",
+      "loai": "Một mục tiêu",
+      "ta": "Đóng chữ Định (定) lên thân một kẻ địch, giữ chân mục tiêu tại chỗ trong 1 giây.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.35,
+      "hoi": 9.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.9,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói chân",
+        "giay": 1
+      },
+      "hinh": "Một vòng tròn mực mảnh xuất hiện quanh chân đối thủ khi chữ Định màu vàng ngà hạ xuống giữa ngực. Lúc trúng, bốn nét mực khóa chéo quanh bóng nhân vật tạo cảm giác ghim chặt xuống đất. Khi hết trói, chữ tan thành hạt sáng ngọc."
+    },
+    {
+      "id": "nho_phan_but_trung_kich",
+      "ten": "Phán Bút Trọng Kích",
+      "loai": "Một mục tiêu",
+      "ta": "Xoay cổ tay vung ngược cán bút giáng đòn mạnh từ cự ly gần, dồn lực đánh văng đối thủ.",
+      "tamO": 4,
+      "rongO": 0.9,
+      "layDa": 0.42,
+      "hoi": 7.5,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 1.2,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một cây phán bút khổng lồ màu gỗ mực viền ngọc hiện thẳng đứng trên đầu mục tiêu rồi cắm bổ xuống. Cú đập tạo sóng tròn màu ngà và bắn tung giọt mực đen quanh điểm rơi. Mặt đất in dấu ấn tròn mảnh mờ dần."
+    },
+    {
+      "id": "nho_chu_tram",
+      "ten": "Chữ Trảm",
+      "loai": "Đường thẳng",
+      "ta": "Chữ Trảm (斬) bay tới theo đường ngắm, vệt rộng 3 ô, bay xa 6 ô chém xuyên tuyến trước.",
+      "tamO": 6,
+      "rongO": 3,
+      "layDa": 0.28,
+      "hoi": 4.8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.85,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Nét mực vẽ nhanh chữ Trảm sáng màu giấy ngà trước người đánh rồi đẩy chữ lao thẳng 6 ô trên dải mực rộng 3 ô. Đầu chữ mang theo lưỡi sóng ngọc sắc bén chém ngang kẻ địch trên đường bay. Sau khi đi qua, hai vệt mực song song tan dần trên nền đất."
+    },
+    {
+      "id": "nho_truong_quyen_trien",
+      "ten": "Trường Quyển Triển",
+      "loai": "Đường thẳng",
+      "ta": "Tung cuộn tranh thủy mặc trải dài 6 ô trên đất, quét sát thương và gieo Mực Ấn.",
+      "tamO": 6,
+      "rongO": 1.6,
+      "layDa": 0.26,
+      "hoi": 5.5,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cuộn giấy ngà viền trục gỗ lăn mở thẳng dọc mặt đất theo góc chiếu chéo 0.5, hiện dần nét sơn thủy mực đen. Hai đợt sóng mực nối tiếp nhau cuộn qua thân kẻ địch đứng trên mặt tranh. Cuộn tranh thu lại thành làn bụi giấy trắng sau cú quét."
+    },
+    {
+      "id": "nho_mac_long_truc",
+      "ten": "Mực Long Trục",
+      "loai": "Đường thẳng",
+      "ta": "Kéo một nét bút rồng mực lao thẳng 7 ô, xuyên qua nhiều mục tiêu trên một đường.",
+      "tamO": 7,
+      "rongO": 1.2,
+      "layDa": 0.32,
+      "hoi": 6.8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Dải mực đen uốn lượn nhẹ hình thân rồng mảnh vút thẳng 7 ô từ đầu bút, mắt rồng ánh ngọc bích. Khi xuyên qua mục tiêu, tia mực bắn ngang hai bên kèm ánh sáng trắng lóe nhanh. Đuôi nét mực để lại vài chấm tròn rải rác rồi biến mất."
+    },
+    {
+      "id": "nho_quat_phien_phong",
+      "ten": "Quạt Phiến Phong",
+      "loai": "Quạt",
+      "ta": "Mở quạt phiến quét luồng gió đẩy lùi kẻ địch và thổi ngược đạn bay về phía đối thủ.",
+      "tamO": 3.5,
+      "rongO": 2.4,
+      "layDa": 0.24,
+      "hoi": 8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.78,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "đẩy lùi",
+        "giay": 0.5
+      },
+      "hinh": "Cánh quạt giấy ngà nan ngọc mở bung trước mặt người đánh, quạt ra ba lớp sóng gió xanh ngọc hình quạt 90 độ. Đạn địch chạm sóng gió lập tức đổi chiều bay ngược lại, còn đối thủ bị hất lùi kèm xoáy lá trúc. Mặt đất hiện vệt gió quét mờ."
+    },
+    {
+      "id": "nho_bach_hoa_phong_van",
+      "ten": "Bách Hoa Phong Văn",
+      "loai": "Quạt",
+      "ta": "Vẩy quạt tung loạt cánh chữ nhỏ bay tỏa hình quạt 4 ô, đánh nhiều nhịp và gieo Mực Ấn.",
+      "tamO": 4,
+      "rongO": 2.6,
+      "layDa": 0.22,
+      "hoi": 5.2,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 3,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hàng chục mảnh chữ nhỏ màu đen ngà bay tỏa đều ra trước như cánh hoa trúc theo góc quạt rộng. Mỗi mảnh chạm địch lóe đốm ngọc nhỏ tạo ba nhịp đánh liên tiếp. Không lưu lại dấu vết trên đất."
+    },
+    {
+      "id": "nho_mac_vu_phien",
+      "ten": "Mực Vũ Phiến",
+      "loai": "Quạt",
+      "ta": "Gập rồi mở mạnh quạt giấy quét sóng mực dày hình quạt 4.5 ô, ăn Mực Ấn để tăng lực.",
+      "tamO": 4.5,
+      "rongO": 2.8,
+      "layDa": 0.3,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.85,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vệt mực đen viền trắng quét thành hình bán nguyệt rộng phủ kín vùng quạt phía trước. Nếu địch đang mang Mực Ấn, các nét chữ bật sáng nổ tia ngọc làm dày thêm sóng quét. Vết mực rìa quạt mờ đi nhanh sau cú vẩy."
+    },
+    {
+      "id": "nho_chu_cam",
+      "ten": "Chữ Cấm",
+      "loai": "Vùng",
+      "ta": "Viết chữ Cấm (禁) xuống đất; ai đứng trong vòng 2 ô đều không thể dùng chiêu lướt.",
+      "tamO": 4.5,
+      "rongO": 2,
+      "layDa": 0.6,
+      "hoi": 14,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "cấm lướt",
+        "giay": 1.2
+      },
+      "hinh": "Vòng bầu dục viền ngọc hiện cảnh báo trước trên mặt đất rồi nét bút vẽ nhanh chữ Cấm cỡ lớn màu giấy ngà. Kẻ địch đứng trong vòng bị sợi chỉ mực quấn quanh cổ chân ngăn mọi bước lướt. Ấn chữ sáng nhấp nháy trên nền đất rồi phai dần."
+    },
+    {
+      "id": "nho_mac_tri_thien_ha",
+      "ten": "Mực Trì Thiên Hạ",
+      "loai": "Vùng",
+      "ta": "Rót nghiên mực xuống điểm ngắm tạo hồ mực bán kính 2.2 ô gây sát thương theo từng nhịp.",
+      "tamO": 5,
+      "rongO": 2.2,
+      "layDa": 0.62,
+      "hoi": 9,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bóng nghiên đá nghiêng phía trên điểm ngắm trút dòng mực đen loang thành vòng bầu dục trên mặt đất. Ba đợt gợn sóng mực nổi lên nối tiếp kèm bọt sáng xanh ngọc. Hồ mực thu hẹp dần về tâm sau nhịp thứ ba."
+    },
+    {
+      "id": "nho_van_khe_giang",
+      "ten": "Văn Khế Giáng",
+      "loai": "Vùng",
+      "ta": "Thả tờ khế ước chữ ngọc rơi xuống điểm ngắm, nổ lan vòng 2 ô gây sát thương đều.",
+      "tamO": 5.5,
+      "rongO": 2,
+      "layDa": 0.65,
+      "hoi": 8.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.65,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Tờ giấy ngà lớn viền mực từ trên cao xoay nhẹ hạ xuống đúng vòng cảnh báo dưới đất. Chạm mặt đất, chữ trên khế bừng sáng trắng rồi nổ tỏa làn sóng mực tròn. Các mảnh giấy sáng bay lên rồi tan biến."
+    },
+    {
+      "id": "nho_thanh_am_van_chuong",
+      "ten": "Thanh Âm Văn Chương",
+      "loai": "Vùng",
+      "ta": "Đọc câu thơ chấn động vùng 2.4 ô quanh điểm ngắm, ép địch mất thăng bằng nhẹ.",
+      "tamO": 5,
+      "rongO": 2.4,
+      "layDa": 0.68,
+      "hoi": 10.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bốn dòng chữ cổ xoay vòng quanh tâm điểm ngắm rồi rơi xuống tạo hai vòng sóng âm màu ngọc bích. Kẻ đứng trong vùng bị ánh sáng giấy ngà rung chấn hai nhịp liên tiếp. Vệt sóng tắt gọn sau cú vang cuối."
+    },
+    {
+      "id": "nho_van_quyen_tuong_van",
+      "ten": "Văn Quyển Tường Vân",
+      "loai": "Quanh mình",
+      "ta": "Gọi bốn cuốn sách bay xoay quanh mình bán kính 1.8 ô, đánh văng kẻ địch áp sát.",
+      "tamO": 1.8,
+      "rongO": 1.8,
+      "layDa": 0.24,
+      "hoi": 6.5,
+      "tieu": 1,
+      "them": 1,
+      "nhan": 0.62,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bốn quyển cổ thư mở cánh bay xoay nhanh hai vòng quanh thân người đánh trên quỹ đạo bầu dục. Mỗi trang sách lướt qua kéo vệt mực xanh ngọc sáng trắng. Khi dừng, sách gập lại hóa thành đốm sáng thu về tay."
+    },
+    {
+      "id": "nho_hao_nhien_chan",
+      "ten": "Hạo Nhiên Chấn",
+      "loai": "Quanh mình",
+      "ta": "Phóng vòng chính khí tròn 2 ô quanh thân đẩy giật địch cận chiến và tích Chính Khí.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.28,
+      "hoi": 7.5,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 0.58,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một vòng sáng màu giấy ngà viền ngọc bùng nở từ chân người đánh quét tròn 2 ô. Địch đứng sát bị ánh sáng hất lùi nửa bước kèm bụi mực bay tỏa. Vòng sáng mờ dần ngay sau khi chạm mép."
+    },
+    {
+      "id": "nho_but_tran_hoan_vu",
+      "ten": "Bút Trận Hoàn Vũ",
+      "loai": "Quanh mình",
+      "ta": "Vẽ một vòng tròn mực kín quanh mình bán kính 2.2 ô chém quét mọi địch xung quanh.",
+      "tamO": 2.2,
+      "rongO": 2.2,
+      "layDa": 0.3,
+      "hoi": 7,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.65,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Đầu bút vạch nhanh một vòng mực đen sắc nét khép kín quanh nhân vật theo mặt đất nghiêng. Nét mực bừng ánh trắng chém xoay một lượt trước khi hóa thành sương mực tan nhẹ. Rìa vòng để lại vết chổi khô trong tích tắc."
+    },
+    {
+      "id": "nho_mac_phu_phuc",
+      "ten": "Mực Phù Phục",
+      "loai": "Bẫy",
+      "ta": "Đặt bùa mực ẩn trên mặt đất; kẻ địch giẫm vào sẽ kích nổ mực đen gây sát thương.",
+      "tamO": 4,
+      "rongO": 1.2,
+      "layDa": 0.32,
+      "hoi": 11,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.72,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một lá giấy ngà vẽ dấu mực nhỏ nằm sát mặt đất, chỉ phát ánh viền mờ cho đồng đội thấy. Khi đối thủ bước vào, bùa bật dựng lên rồi nổ tung làn mực đen ngọc bám quanh chân. Chỗ bùa nổ còn vết loang mờ vài nhịp."
+    },
+    {
+      "id": "nho_nghiem_but_linh",
+      "ten": "Nghiên Bút Linh",
+      "loai": "Bẫy",
+      "ta": "Gọi một cây linh bút lơ lửng tại chỗ trong 4 giây, tự bắn tia mực vào địch lại gần.",
+      "tamO": 4.5,
+      "rongO": 1.5,
+      "layDa": 0.36,
+      "hoi": 13,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 0.7,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một cây bút lông ánh ngọc dựng đứng xoay chậm trên vòng mực nhỏ tại điểm đặt. Mỗi khi địch tiến vào tầm 2.5 ô, bút nghiêng đầu bắn tia mực mảnh lóe trắng. Hết thời gian, bút vẽ vòng tròn nhỏ rồi tan thành bụi giấy."
+    },
+    {
+      "id": "nho_van_tam_ho_the",
+      "ten": "Văn Tâm Hộ Thể",
+      "loai": "Hộ thân",
+      "ta": "Dựng lớp trang sách ngọc xoay quanh thân tạo lá chắn hấp thụ sát thương trong 3 giây.",
+      "tamO": 1,
+      "rongO": 1.2,
+      "layDa": 0.18,
+      "hoi": 10,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba dải chữ cổ ánh ngọc bích quấn ngang quanh người đánh như lớp áo giáp giấy mỏng. Khi đỡ trúng đòn, mặt chữ lóe sáng trắng rồi rung nhẹ giảm lực đánh. Hết thời gian, dải chữ tự cuộn lại biến mất."
+    },
+    {
+      "id": "nho_tinh_tam_dien_but",
+      "ten": "Tĩnh Tâm Diễn Bút",
+      "loai": "Hộ thân",
+      "ta": "Thu bút định thần hồi ngay 3 Chính Khí và xóa bỏ hiệu ứng làm chậm trên bản thân.",
+      "tamO": 1,
+      "rongO": 1,
+      "layDa": 0.2,
+      "hoi": 11.5,
+      "tieu": 0,
+      "them": 3,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một vòng thái cực mực nhạt xoay êm dưới chân người đánh khi các hạt ánh sáng ngà tụ vào đầu bút. Làn khói xanh mảnh bốc lên từ vai cuốn sạch dấu làm chậm. Vòng đất tắt nhẹ sau một nhịp thở."
+    },
+    {
+      "id": "nho_khong_thanh_ke",
+      "ten": "Không Thành Kế",
+      "loai": "Hộ thân",
+      "ta": "Mở quạt che mặt 0.5 giây; nếu đỡ đúng đòn sẽ hất mực phản công và hồi Chính Khí.",
+      "tamO": 1.5,
+      "rongO": 1.2,
+      "layDa": 0.1,
+      "hoi": 12,
+      "tieu": 1,
+      "them": 2,
+      "nhan": 0.55,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cánh quạt giấy ngà mở tròn trước ngực phát ánh sáng trắng như tấm gương phản đòn. Nếu bị đánh trúng trong khoảnh khắc thủ thế, quạt bung sóng mực xanh đẩy ngược tia đánh ra trước. Không để lại vết trên mặt đất."
+    },
+    {
+      "id": "nho_ngon_xuat_phap_tuy",
+      "ten": "Ngôn Xuất Pháp Tùy",
+      "loai": "Tuyệt kỹ",
+      "ta": "Đọc một đạo lệnh vàng ngọc; kẻ trong vòng 3 ô bị khóa một chiêu ngẫu nhiên trong 4 giây.",
+      "tamO": 4.5,
+      "rongO": 3,
+      "layDa": 0.78,
+      "hoi": 19,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.25,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "khóa 1 chiêu",
+        "giay": 1.2
+      },
+      "hinh": "Vòng ấn màu giấy ngà viền vàng hiện rõ bán kính 3 ô trên mặt đất rồi chữ Lệnh (令) khổng lồ giáng thẳng xuống tâm. Ánh sáng trắng ngọc tỏa ra đóng ấn phong khóa lên một ô kỹ năng của kẻ địch trong vòng. Vòng chữ mờ dần sau khi lệnh vang dứt."
+    },
+    {
+      "id": "nho_thien_thu_giang_the",
+      "ten": "Thiên Thư Giáng Thế",
+      "loai": "Tuyệt kỹ",
+      "ta": "Mở quyển thiên thư lớn trên không trút mưa chữ ngọc xuống vòng 2.5 ô trong 4 nhịp.",
+      "tamO": 5.5,
+      "rongO": 2.5,
+      "layDa": 0.8,
+      "hoi": 20,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.3,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cuốn sách giấy ngà khổng lồ mở rộng phía trên điểm ngắm, từng trang lật nhanh thả loạt chữ mực phát sáng rơi thẳng xuống. Mỗi đợt chữ chạm đất bật tia ngọc và sóng tròn nhỏ liên tiếp 4 nhịp. Tàn chữ tan thành đốm sáng trắng."
+    },
+    {
+      "id": "nho_son_ha_xa_tac_do",
+      "ten": "Sơn Hà Xã Tắc Đồ",
+      "loai": "Tuyệt kỹ",
+      "ta": "Trải bức họa núi sông rộng 3 ô trước mặt rồi ép gập tranh nghiền sát thương kẻ bên trong.",
+      "tamO": 5,
+      "rongO": 3,
+      "layDa": 0.82,
+      "hoi": 21,
+      "tieu": 7,
+      "them": 0,
+      "nhan": 1.35,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bức tranh thủy mặc lớn trải phẳng trên mặt đất nghiêng, hai bên nổi bóng núi mực đen cao vút. Sau nhịp lấy đà, hai vách núi mực sập vào tâm tranh tạo vụ nổ sóng giấy ngà sắc nét. Bức họa cuộn tròn biến mất."
+    },
+    {
+      "id": "nho_van_tu_quy_tong",
+      "ten": "Vạn Tự Quy Tông",
+      "loai": "Tuyệt kỹ",
+      "ta": "Hội tụ hàng loạt chữ cổ bắn dồn vào một mục tiêu, tiêu hao sạch Mực Ấn để kết liễu.",
+      "tamO": 6,
+      "rongO": 1.2,
+      "layDa": 0.76,
+      "hoi": 20,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.55,
+      "so": 5,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng hào quang chữ mực hiện sau lưng người đánh rồi phóng liên hoàn năm đợt chữ sáng lao chụm vào đúng một mục tiêu. Mỗi chữ chạm vào đều bùng tia ngọc bích, riêng đòn cuối nổ tung dấu Mực Ấn cực mạnh. Mặt đất chỉ còn vài chấm mực nhạt."
+    }
+  ]
+}

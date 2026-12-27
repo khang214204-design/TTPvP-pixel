@@ -1,9 +1,4 @@
-// xianxia/hon-don-chung — Hỗn Độn Chung Trấn Thiên / Thần Nông Đỉnh
-// A MASSIVE, ORNATE ANCIENT BRONZE-GOLD SPIRIT BELL (~44×46px dome + flared lip + top dragon handle +
-// glowing Daoist rune bands + top-left specular highlight & dark ink contour) drops down over the target
-// from golden clouds, slams the floor kicking up stone chunks & dust, tolls TWICE emitting expanding
-// golden sonic shock rings & shimmering rune glyphs, then ascends into golden mist!
-
+// xianxia/hon-don-chung — Hỗn Độn Chung Trấn Thiên / Thần Nông Đỉnh (v2.1 oblique-ready, zero-GC)
 import {
   Particles,
   Bits,
@@ -22,7 +17,7 @@ import {
   WHITE,
   READY,
 } from "../../../pixelfx/src/core/index.js";
-import { DEEP_INK } from "./_xianxia-lib.js";
+import { DEEP_INK, KEEP_FAR, KEEP_NEAR, makeBuf, setPt, makeObliqueState, resolveObliqueParams } from "./_xianxia-lib.js";
 
 const TX = 114;
 const LAND = 0.48;
@@ -32,8 +27,8 @@ const D = 2.5;
 
 export const meta = {
   name: "Hỗn Độn Chung Trấn Thiên",
-  desc: "A colossal ancient bronze-gold spirit bell drops over the target, slams the earth, tolls twice with visible expanding golden sonic rings and Daoist runes, then ascends into spirit mist.",
-  tags: ["xianxia", "bell", "artifact", "sonic", "ultimate", "one-shot"],
+  desc: "Ancient bronze-gold spirit bell drops over (tx, ty), slams the earth, tolls twice with oblique sonic shock rings, then ascends (floorK=0.5 ready, zero-GC).",
+  tags: ["xianxia", "bell", "artifact", "sonic", "ultimate", "oblique", "one-shot"],
   size: [280, 180],
   origin: [74, 152],
   duration: D,
@@ -41,9 +36,16 @@ export const meta = {
   fps: 30,
   bg: "ground",
   actor: 2,
+  attachTo: "target",
+  layers: { drawBack: "parting clouds & far sonic shockwaves", draw: "bronze-gold spirit bell, near sonic shockwaves, rune dots & sparks" },
   options: {
     palette: ["#241604", "#5c3a0a", "#a36c14", "#e6a824", "#ffdc54", "#fff6b8", "#ffffff"],
     seed: 79,
+    floorK: 0.22,
+    aim: 0,
+    tx: undefined,
+    ty: undefined,
+    noActor: false,
   },
 };
 
@@ -70,11 +72,14 @@ export const act = {
   dust: [{ t: LAND, x: 12, n: 7, dir: 1 }],
 };
 
-/**
- * Draw an ornate colossal Ancient Bronze-Gold Spirit Bell (~44×46px) resting at base (cx, baseY).
- * `tollGlow` (0..1) lights up the etched ancient Daoist bands & rim on each toll!
- */
-function drawChaosBell(p, cx, baseY, sc, tollGlow, vibX, C, alpha) {
+// Pre-allocated scratch buffers (zero-GC)
+const _bellPts = makeBuf(9);
+const _inkPts = makeBuf(9);
+const _TOLLS = [TOLL1, TOLL2];
+const _FLASH_TS = [LAND, TOLL2];
+const _CLOUDS = [[-22, -78, 13], [-9, -82, 16], [7, -82, 16], [22, -78, 13], [0, -76, 14]];
+
+function drawChaosBell(p, cx, baseY, sc, floorK, tollGlow, vibX, C, alpha) {
   if (alpha <= 0.02 || sc <= 0.1) return;
   const x = cx + vibX;
   const y = baseY;
@@ -82,44 +87,32 @@ function drawChaosBell(p, cx, baseY, sc, tollGlow, vibX, C, alpha) {
   const wBot = 22 * sc;
   const h = 40 * sc;
 
-  // Bell silhouette points (rounded crown dome + waist + flared bronze lip)
-  const bellPts = [
-    [x - wBot, y],
-    [x - wBot * 0.86, y - h * 0.22],
-    [x - wTop * 1.15, y - h * 0.72],
-    [x - wTop * 0.78, y - h * 0.94],
-    [x, y - h],
-    [x + wTop * 0.78, y - h * 0.94],
-    [x + wTop * 1.15, y - h * 0.72],
-    [x + wBot * 0.86, y - h * 0.22],
-    [x + wBot, y],
-  ];
+  setPt(_bellPts, 0, x - wBot, y);
+  setPt(_bellPts, 1, x - wBot * 0.86, y - h * 0.22);
+  setPt(_bellPts, 2, x - wTop * 1.15, y - h * 0.72);
+  setPt(_bellPts, 3, x - wTop * 0.78, y - h * 0.94);
+  setPt(_bellPts, 4, x, y - h);
+  setPt(_bellPts, 5, x + wTop * 0.78, y - h * 0.94);
+  setPt(_bellPts, 6, x + wTop * 1.15, y - h * 0.72);
+  setPt(_bellPts, 7, x + wBot * 0.86, y - h * 0.22);
+  setPt(_bellPts, 8, x + wBot, y);
 
-  // Soft spirit aura around bell
-  p.glow(x, y - h * 0.5, 36 * sc + tollGlow * 14, C[4], (0.45 + tollGlow * 0.5) * alpha);
+  for (let i = 0; i < 9; i++) {
+    const px = _bellPts[i][0], py = _bellPts[i][1];
+    setPt(_inkPts, i, px + (px < x ? -1.4 : px > x ? 1.4 : 0), py + (py < y - h * 0.5 ? -1.2 : 0.8));
+  }
 
-  // 1) Top dragon-loop suspension handle (Bồ Lao dragon knob)
-  p.ring(x, y - h - 4.5 * sc, 5.5 * sc, 2.6 * sc, DEEP_INK, alpha);
-  p.ring(x, y - h - 4.5 * sc, 4.5 * sc, 1.6 * sc, C[4], alpha);
-  p.dot(x - 2 * sc, y - h - 8 * sc, WHITE, alpha);
+  p.glow(x, y - h * 0.5, 32 * sc + tollGlow * 12, C[4], (0.42 + tollGlow * 0.45) * alpha);
+  p.ring(x, y - h - 4.5 * sc, 5.2 * sc, 2.4 * sc, DEEP_INK, alpha);
+  p.ring(x, y - h - 4.5 * sc, 4.2 * sc, 1.5 * sc, C[4], alpha);
+  p.poly(_inkPts, DEEP_INK, alpha);
 
-  // 2) Dark ink outer bell contour (shifted +/-1px)
-  const inkPts = bellPts.map(([px, py]) => [px + (px < x ? -1.4 : px > x ? 1.4 : 0), py + (py < y - h * 0.5 ? -1.2 : 0.8)]);
-  p.poly(inkPts, DEEP_INK, alpha);
-
-  // 3) Bronze-gold 3D cylindrical shaded body (left sunlit, center warm gold, right deep bronze)
-  p.poly(bellPts, (lx, ly) => {
-    const nx = (lx - x) / Math.max(1, wBot); // -1 left .. +1 right
-    const ny = (y - ly) / Math.max(1, h); // 0 bottom .. 1 top
-    // Glowing Daoist rune band at mid-height & upper shoulder!
-    const inBand1 = Math.abs(ny - 0.34) < 0.085;
-    const inBand2 = Math.abs(ny - 0.68) < 0.065;
-    if (inBand1 || inBand2) {
-      const glyphOn = (((Math.round((lx - x) * 0.8) + Math.round(ly * 0.6)) & 3) !== 0);
-      if (glyphOn) return tollGlow > 0.35 ? WHITE : C[6];
-      return C[1];
+  p.poly(_bellPts, (lx, ly) => {
+    const nx = (lx - x) / Math.max(1, wBot);
+    const ny = (y - ly) / Math.max(1, h);
+    if (Math.abs(ny - 0.34) < 0.085 || Math.abs(ny - 0.68) < 0.065) {
+      return (((Math.round((lx - x) * 0.8) + Math.round(ly * 0.6)) & 3) !== 0) ? (tollGlow > 0.35 ? WHITE : C[6]) : C[1];
     }
-    // Cylindrical lighting ramp (bright specular column on left-center at nx = -0.35)
     const spec = Math.exp(-(((nx + 0.35) / 0.26) ** 2));
     if (spec > 0.72 || tollGlow > 0.72) return C[6];
     if (spec > 0.35 || nx < 0.05) return C[4];
@@ -127,17 +120,15 @@ function drawChaosBell(p, cx, baseY, sc, tollGlow, vibX, C, alpha) {
     return C[1];
   }, alpha);
 
-  // 4) Flattened perspective bronze bell lip & dark inner mouth (NO circular hang!)
-  p.ellipse(x, y, wBot, 3.8 * sc, DEEP_INK, alpha);
-  for (let i = 0; i <= 28; i++) {
-    const g = (i / 28) * Math.PI;
+  const lipRy = Math.max(2.6, Math.min(7.5, wBot * floorK * 0.48));
+  p.ellipse(x, y, wBot, lipRy, DEEP_INK, alpha);
+  for (let i = 0; i <= 24; i++) {
+    const g = (i / 24) * Math.PI;
     const rx = x + Math.cos(g) * wBot;
-    const ry = y + Math.sin(g) * 3.8 * sc;
+    const ry = y + Math.sin(g) * lipRy;
     p.dot(rx, ry, tollGlow > 0.35 ? WHITE : C[5], alpha);
     p.dot(rx, ry - 1, C[6], alpha * 0.85);
   }
-
-  // 5) Crisp decorative rivets/bosses across upper bell shoulder & left specular edge
   for (let k = -2; k <= 2; k++) {
     const rx = x + k * 5.2 * sc;
     const ry = y - h * 0.52;
@@ -145,114 +136,103 @@ function drawChaosBell(p, cx, baseY, sc, tollGlow, vibX, C, alpha) {
     p.px(rx - 0.5, ry - 0.5, tollGlow > 0.3 ? WHITE : C[6]);
   }
   p.line(x - wTop * 0.85, y - h * 0.76, x - wBot * 0.76, y - h * 0.18, WHITE, alpha * 0.85);
-
-  if (tollGlow > 0.15) {
-    sparkle(p, x, y - h * 0.34, 8 * tollGlow * sc, WHITE, C[5], tollGlow * alpha);
-  }
+  if (tollGlow > 0.15) sparkle(p, x, y - h * 0.34, 8 * tollGlow * sc, WHITE, C[5], tollGlow * alpha);
 }
 
 export function create(o) {
   const C = fit(o.palette, 7);
   const R = new Rng(o.seed);
-  const tx = o.tx ?? TX;
-  const floor = () => 0;
+  const ob = resolveObliqueParams(o, TX, 0.22, 24, makeObliqueState());
+  const compact = ob.noActor;
+  const sc = compact ? 0.60 : 1.0;
+  const floor = () => ob.ty;
   const ps = new Particles({ rng: R, ground: floor, sparks: [WHITE, C[6], C[5], C[3]] });
   const bits = new Bits({ ground: floor });
   const lights = new Lights();
+  const shockPal = [WHITE, C[6], C[5], C[3]];
 
   let t = 0;
   let landDone = false;
   let toll2Done = false;
 
   const spawnTollBurst = (power) => {
-    lights.add(tx, -18, 76 * power, WHITE, 1.15 * power, 0.38);
-    const nSp = Math.round(24 * power);
-    for (let k = 0; k < nSp; k++) {
+    lights.add(ob.tx, ob.ty - 16 * sc, 72 * power * sc, WHITE, 1.15 * power, 0.36);
+    for (let k = 0; k < Math.round((compact ? 14 : 24) * power); k++) {
       const a = R.range(-Math.PI, 0);
-      const sp = R.range(55, 195 * power);
-      ps.spawn(P.SPARK, tx + R.range(-18, 18), -4, Math.cos(a) * sp, Math.sin(a) * sp - 24, R.range(0.22, 0.52));
-    }
-    for (let k = 0; k < 10; k++) {
-      ps.spawn(P.DUST, tx + R.range(-22, 22), -2, R.range(-100, 100), R.range(-30, -6), R.range(0.4, 0.7), C[4], R.range(5, 8));
+      const sp = R.range(compact ? 26 : 48, (compact ? 102 : 185) * power) * sc;
+      ps.spawn(P.SPARK, ob.tx + R.range(-10, 10) * sc, ob.ty - 4, Math.cos(a) * sp, Math.sin(a) * sp - 16, R.range(0.18, compact ? 0.36 : 0.48));
     }
   };
 
   function drawLayer(p, far) {
     if (t >= D) return;
+    const keep = far ? KEEP_FAR : KEEP_NEAR;
 
-    // Expanding golden sonic shockwaves on BOTH Tolls (TOLL1 & TOLL2)!
-    for (const tollT of [TOLL1, TOLL2]) {
-      if (t >= tollT && t < tollT + 0.75) {
-        const u = (t - tollT) / 0.75;
-        const keep = far ? (g) => Math.sin(g) < 0 : (g) => Math.sin(g) >= 0;
-        const rFloor = 18 + ease.outExpo(u) * 72;
-        band(p, tx, 0, rFloor, 0.22, 4.5 * (1 - u), (1 - u), [WHITE, C[6], C[5], C[3]], keep, u < 0.25);
-        // Volumetric mid-air spherical golden sonic wave rings!
-        if (!far) {
-          const rAir = 20 + ease.outQuad(u) * 58;
-          p.glowRing(tx, -22, rAir, 5, C[5], (1 - u) * 0.7);
-          p.ring(tx, -22, rAir, 1.5, u < 0.3 ? WHITE : C[6], (1 - u) * 0.9);
-          // Shimmering floating rune dots riding the sonic wave
-          for (let k = 0; k < 8; k++) {
-            const a = u * 1.4 + (k * TAU) / 8;
-            p.dot(tx + Math.cos(a) * rAir, -22 + Math.sin(a) * rAir * 0.65, WHITE, (1 - u) * 0.9);
-          }
+    for (let ti = 0; ti < _TOLLS.length; ti++) {
+      const tollT = _TOLLS[ti];
+      if (t < tollT || t >= tollT + 0.75) continue;
+      const u = (t - tollT) / 0.75;
+      band(p, ob.tx, ob.ty, (14 + ease.outExpo(u) * 58) * sc, ob.floorK, 4.2 * sc * (1 - u), 1 - u, shockPal, keep, u < 0.25);
+      if (!far) {
+        const rAir = (16 + ease.outQuad(u) * 44) * sc;
+        p.glowRing(ob.tx, ob.ty - 18 * sc, rAir, 4, C[5], (1 - u) * 0.65);
+        p.ring(ob.tx, ob.ty - 18 * sc, rAir, 1.4, u < 0.3 ? WHITE : C[6], (1 - u) * 0.85);
+        for (let k = 0; k < 8; k++) {
+          const a = u * 1.4 + (k * TAU) / 8;
+          p.dot(ob.tx + Math.cos(a) * rAir, ob.ty - 18 * sc + Math.sin(a) * rAir * Math.max(0.45, ob.floorK), WHITE, (1 - u) * 0.9);
         }
       }
     }
 
     if (far) {
-      // Soft feathered golden clouds parting high overhead as the bell descends
       if (t < 0.72) {
         const cf = smooth(0, 0.16, t) * (1 - smooth(0.45, 0.72, t));
-        for (const [ox, oy, rr] of [[-24, -84, 15], [-10, -88, 18], [8, -88, 19], [24, -84, 15], [0, -82, 16]]) {
-          p.disc(tx + ox, oy, rr, C[5], (d) => (1 - d * d) * 0.22 * cf);
+        for (let i = 0; i < _CLOUDS.length; i++) {
+          const cl = _CLOUDS[i];
+          p.disc(ob.tx + cl[0] * sc, ob.ty + cl[1] * sc, cl[2] * sc, C[5], (d) => (1 - d * d) * 0.22 * cf);
         }
-        p.glow(tx, -86, 44, C[5], 0.35 * cf);
+        p.glow(ob.tx, ob.ty - 78 * sc, 40 * sc, C[5], 0.32 * cf);
       }
       return;
     }
 
-    // ---- FRONT LAYER: Colossal Ancient Spirit Bell ----
     if (t >= 0.06 && t < D - 0.05) {
-      let by = -86;
-      let sc = 1.0;
+      let by = ob.ty - 78 * sc;
+      let bsc = sc;
       let alpha = clamp((t - 0.06) / 0.18);
       let vibX = 0;
       let tollGlow = 0;
 
       if (t < LAND) {
         const u = ease.inQuad(clamp((t - 0.06) / (LAND - 0.06)));
-        by = -86 + u * 86;
-        sc = 0.85 + u * 0.2;
+        by = ob.ty - 78 * sc + u * 78 * sc;
+        bsc = (0.84 + u * 0.2) * sc;
       } else if (t < 1.85) {
-        by = 0;
-        sc = 1.05;
-        for (const tollT of [TOLL1, TOLL2]) {
-          const dtT = t - tollT;
+        by = ob.ty;
+        bsc = 1.04 * sc;
+        for (let ti = 0; ti < _TOLLS.length; ti++) {
+          const dtT = t - _TOLLS[ti];
           if (dtT >= 0 && dtT < 0.42) {
             const k = 1 - dtT / 0.42;
-            vibX += Math.sin(dtT * 110) * k * 2.5;
+            vibX += Math.sin(dtT * 110) * k * 2.4;
             tollGlow = Math.max(tollGlow, k);
           }
         }
       } else {
-        // Ascending back into golden spirit mist!
         const u = clamp((t - 1.85) / (D - 1.9));
-        by = -ease.inQuad(u) * 48;
-        sc = 1.05 - u * 0.15;
+        by = ob.ty - ease.inQuad(u) * 40 * sc;
+        bsc = (1.04 - u * 0.15) * sc;
         alpha = 1 - u;
-        p.disc(tx, by - 14, 24 * u, C[5], 0.25 * (1 - u));
+        p.disc(ob.tx, by - 14 * sc, 20 * sc * u, C[5], 0.25 * (1 - u));
       }
-
-      drawChaosBell(p, tx, by, sc, tollGlow, vibX, C, alpha);
+      drawChaosBell(p, ob.tx, by, bsc, ob.floorK, tollGlow, vibX, C, alpha);
     }
 
-    // Impact flash on slam & second toll
-    for (const tollT of [LAND, TOLL2]) {
-      if (t >= tollT && t < tollT + 0.2) {
-        const u = (t - tollT) / 0.2;
-        flare(p, tx, -16, 44 * (1 - u * 0.6), (1 - u) * 0.9, [WHITE, C[6], C[5], C[3]]);
+    for (let fi = 0; fi < _FLASH_TS.length; fi++) {
+      const fT = _FLASH_TS[fi];
+      if (t >= fT && t < fT + 0.2) {
+        const u = (t - fT) / 0.2;
+        flare(p, ob.tx, ob.ty - 14 * sc, 40 * sc * (1 - u * 0.6), (1 - u) * 0.9, shockPal);
       }
     }
 
@@ -267,19 +247,12 @@ export function create(o) {
       if (!landDone && t >= LAND) {
         landDone = true;
         spawnTollBurst(1.0);
-        for (let k = 0; k < 12; k++) {
+        for (let k = 0; k < (compact ? 7 : 12); k++) {
           bits.add({
-            kind: B.CHUNK,
-            x: tx + R.range(-20, 20),
-            y: -2,
-            vx: R.range(-135, 135),
-            vy: R.range(-165, -55),
-            a: R.range(0, TAU),
-            va: R.range(-9, 9),
-            s: R.range(1.6, 2.8),
-            c: C[2],
-            life: R.range(0.55, 1.0),
-            bounce: 0.35,
+            kind: B.CHUNK, x: ob.tx + R.range(-16, 16) * sc, y: ob.ty - 2,
+            vx: R.range(-115, 115) * sc, vy: R.range(-145, -50) * sc,
+            a: R.range(0, TAU), va: R.range(-9, 9), s: R.range(1.4, 2.5), c: C[2],
+            life: R.range(0.5, 0.95), bounce: 0.35,
           });
         }
       }
@@ -291,11 +264,7 @@ export function create(o) {
       bits.update(dt);
       lights.update(dt);
     },
-    drawBack(p) {
-      drawLayer(p, true);
-    },
-    draw(p) {
-      drawLayer(p, false);
-    },
+    drawBack(p) { drawLayer(p, true); },
+    draw(p) { drawLayer(p, false); },
   };
 }

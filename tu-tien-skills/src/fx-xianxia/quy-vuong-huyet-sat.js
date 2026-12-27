@@ -1,10 +1,4 @@
-// xianxia/quy-vuong-huyet-sat — Quỷ Vương Thủy Mặc Huyết Sát / Huyết Hải Tu La
-// Signature Eastern Ink-Wash + Blood-Crimson Demon artistry (Quỷ Vương Tông):
-// - 3 jagged, sweeping calligraphic black-ink brush slashes (thick pitch-black ink body + blazing crimson-scarlet
-//   aura + razor white leading edge + flung black/red ink droplets) cross-cutting the target in rapid succession.
-// - Beneath the target (drawBack/draw): a Blooming Crimson-Black Blood Lotus unfolds with rising ink-smoke tendrils
-//   and a glaring demonic vertical-slit blood eye / dark eclipse flash at peak climax!
-
+// xianxia/quy-vuong-huyet-sat — Quỷ Vương Thủy Mặc Huyết Sát / Huyết Hải Tu La (v2.1 oblique-ready, zero-GC)
 import {
   Particles,
   Bits,
@@ -23,7 +17,7 @@ import {
   WHITE,
   READY,
 } from "../../../pixelfx/src/core/index.js";
-import { drawInkSlash, drawLotus, DEEP_INK } from "./_xianxia-lib.js";
+import { drawObliqueInkSlash, drawLotus, DEEP_INK, KEEP_FAR, KEEP_NEAR, makeObliqueState, resolveObliqueParams } from "./_xianxia-lib.js";
 
 const TX = 86;
 const S1 = 0.04;
@@ -33,8 +27,8 @@ const D = 2.15;
 
 export const meta = {
   name: "Quỷ Vương Huyết Sát",
-  desc: "Three rapid calligraphic black-ink and crimson demon slashes cross-cutting the target over a blooming blood-ink lotus and a glaring vertical-slit demonic eclipse.",
-  tags: ["xianxia", "demon", "ink", "blood", "slash", "one-shot"],
+  desc: "Three calligraphic ink-and-crimson slashes aimed along 8 oblique directions over a blooming blood lotus and vertical-slit demonic eclipse (floorK=0.5 ready, zero-GC).",
+  tags: ["xianxia", "demon", "ink", "blood", "slash", "oblique", "one-shot"],
   size: [256, 168],
   origin: [64, 142],
   duration: D,
@@ -42,9 +36,16 @@ export const meta = {
   fps: 30,
   bg: "ground",
   actor: 2,
+  attachTo: "target",
+  layers: { drawBack: "far blood lotus, demonic eclipse eye, ink smoke & far slash arcs", draw: "near blood lotus, near ink-crimson slashes, flare & blood droplets" },
   options: {
     palette: ["#120306", "#3d0812", "#7a1020", "#c21e32", "#f24850", "#ffa6aa", "#ffffff"],
     seed: 91,
+    floorK: 0.25,
+    aim: 0,
+    tx: undefined,
+    ty: undefined,
+    noActor: false,
   },
 };
 
@@ -75,109 +76,100 @@ export const act = {
   dust: [{ t: S1, x: 12, n: 6, dir: 1 }, { t: S3, x: 24, n: 8, dir: 1 }],
 };
 
-/** Glaring demonic eclipse + vertical slit crimson eye behind/above target on climax slash! */
+const _lotusOpts = { darkInk: true };
+
 function drawDemonEye(p, cx, cy, open, C, alpha) {
   if (open <= 0.02 || alpha <= 0.02) return;
-  const rx = 20 * open;
-  const ry = 10 * open;
-  // Dark ink eclipse halo + crimson corona
-  p.glow(cx, cy, 28 * open, C[3], 0.75 * alpha);
-  p.circle(cx, cy, 15 * open, DEEP_INK, alpha * 0.92);
-  p.ring(cx, cy, 16 * open, 2.0, C[4], alpha);
-  p.ring(cx, cy, 17.5 * open, 1.0, C[5], alpha * 0.7);
-  // Almond-shaped fiery crimson eye sclera
+  const rx = 18 * open;
+  const ry = 9 * open;
+  p.glow(cx, cy, 24 * open, C[3], 0.7 * alpha);
+  p.circle(cx, cy, 13 * open, DEEP_INK, alpha * 0.92);
+  p.ring(cx, cy, 14 * open, 1.8, C[4], alpha);
+  p.ring(cx, cy, 15.5 * open, 1.0, C[5], alpha * 0.7);
   p.ellipse(cx, cy, rx * 0.72, ry * 0.56, C[4], alpha);
   p.ellipse(cx, cy, rx * 0.52, ry * 0.4, C[5], alpha);
-  // Razor vertical black slit pupil with blinding white glint
-  p.ellipse(cx, cy, Math.max(1.2, 2.2 * open), ry * 0.52, DEEP_INK, alpha);
+  p.ellipse(cx, cy, Math.max(1.1, 2.0 * open), ry * 0.52, DEEP_INK, alpha);
   p.line(cx, cy - ry * 0.45, cx, cy + ry * 0.45, DEEP_INK, alpha);
   p.px(cx - 2 * open, cy - 1.5 * open, WHITE);
-  sparkle(p, cx, cy, 6 * open, WHITE, C[4], 0.7 * alpha);
+  sparkle(p, cx, cy, 5.5 * open, WHITE, C[4], 0.7 * alpha);
 }
 
 export function create(o) {
   const C = fit(o.palette, 7);
   const R = new Rng(o.seed);
-  const tx = o.tx ?? TX;
-  const floor = () => 0;
+  const ob = resolveObliqueParams(o, TX, 0.25, 34, makeObliqueState());
+  const compact = ob.noActor;
+  const sc = compact ? 0.68 : 1.0;
+  const floor = () => ob.ty;
   const ps = new Particles({ rng: R, ground: floor, sparks: [WHITE, C[5], C[4], C[2]] });
   const bits = new Bits({ ground: floor });
   const lights = new Lights();
+  const shockPal = [WHITE, C[5], C[3], DEEP_INK];
+  const flarePal = [WHITE, C[5], C[4], C[2]];
 
   const slashes = [
-    { t0: S1, cx: tx - 8, cy: -26, rx: 38, ry: 22, rot: -0.45, a0: -2.4, a1: 0.7, w: 12, hitDone: false },
-    { t0: S2, cx: tx - 4, cy: -28, rx: 40, ry: 24, rot: 0.52, a0: 2.35, a1: -0.8, w: 13, hitDone: false },
-    { t0: S3, cx: tx, cy: -26, rx: 48, ry: 28, rot: -0.18, a0: -2.6, a1: 0.95, w: 16, hitDone: false },
+    { t0: S1, R: 34 * sc, zLift: 18 * sc, a0: ob.aim - 1.45, a1: ob.aim + 1.15, w: 11 * sc, hitDone: false },
+    { t0: S2, R: 37 * sc, zLift: 20 * sc, a0: ob.aim + 1.5, a1: ob.aim - 1.25, w: 12 * sc, hitDone: false },
+    { t0: S3, R: 44 * sc, zLift: 19 * sc, a0: ob.aim - 1.85, a1: ob.aim + 1.55, w: 14 * sc, hitDone: false },
   ];
 
-  // Rising ink-smoke wisps from the Blood Lotus
-  const wisps = [];
+  const wisps = new Array(8);
   for (let i = 0; i < 8; i++) {
-    wisps.push({ xOff: R.range(-26, 26), phase: R.range(0, TAU), speed: R.range(18, 34), rad: R.range(5, 9) });
+    wisps[i] = { xOff: R.range(-22, 22) * sc, phase: R.range(0, TAU), speed: R.range(16, 30) * sc, rad: R.range(4.5, 8) * sc };
   }
 
   let t = 0;
 
   function drawLayer(p, far) {
     if (t >= D) return;
+    const keep = far ? KEEP_FAR : KEEP_NEAR;
 
-    // Blooming Crimson-Black Blood Lotus beneath the target!
     const lotusFade = smooth(0.06, 0.25, t) * (1 - smooth(1.55, D - 0.05, t));
     if (lotusFade > 0.02) {
-      const open = ease.outBack(clamp((t - 0.06) / 0.42));
-      drawLotus(p, tx, 2, 42, 0.25, open, t * 0.65, C, far, lotusFade, { darkInk: true });
+      drawLotus(p, ob.tx, ob.ty + 1, 40 * sc, ob.floorK, ease.outBack(clamp((t - 0.06) / 0.42)), t * 0.65, C, far, lotusFade, _lotusOpts);
     }
 
-    // Demonic Eclipse Eye opening behind/above target on climax slash S3!
     if (far && t >= S3 && t < 1.85) {
       const u = t - S3;
       const open = ease.outBack(clamp(u / 0.22)) * (1 - smooth(0.95, 1.4, u));
-      drawDemonEye(p, tx, -68, open, C, 1 - smooth(1.0, 1.4, u));
-      // Rising translucent black-ink smoke tendrils
-      for (const w of wisps) {
-        const lift = (u * w.speed) % 48;
-        const wx = tx + w.xOff + Math.sin(t * 4 + w.phase) * 5;
-        const wy = -4 - lift;
-        const wa = (1 - lift / 48) * (1 - smooth(0.95, 1.4, u)) * 0.42;
-        p.disc(wx, wy, w.rad * (1 - lift / 70), DEEP_INK, wa);
+      drawDemonEye(p, ob.tx, ob.ty - 58 * sc, open, C, 1 - smooth(1.0, 1.4, u));
+      for (let i = 0; i < wisps.length; i++) {
+        const w = wisps[i];
+        const lift = (u * w.speed) % (42 * sc);
+        const wx = ob.tx + w.xOff + Math.sin(t * 4 + w.phase) * 4;
+        const wy = ob.ty - 4 - lift;
+        const wa = (1 - lift / (42 * sc)) * (1 - smooth(0.95, 1.4, u)) * 0.4;
+        p.disc(wx, wy, w.rad * (1 - lift / (65 * sc)), DEEP_INK, wa);
         p.disc(wx, wy - 2, w.rad * 0.5, C[3], wa * 0.65);
       }
     }
 
-    // Shock ring on climax 3rd slash
     if (t >= S3 + 0.04 && t < S3 + 0.65) {
       const u = (t - S3 - 0.04) / 0.61;
-      const keep = far ? (g) => Math.sin(g) < 0 : (g) => Math.sin(g) >= 0;
-      band(p, tx, 0, 14 + ease.outExpo(u) * 58, 0.22, 4.5 * (1 - u), (1 - u), [WHITE, C[5], C[3], DEEP_INK], keep, u < 0.25);
+      band(p, ob.tx, ob.ty, (12 + ease.outExpo(u) * 52) * sc, ob.floorK, 4.2 * sc * (1 - u), 1 - u, shockPal, keep, u < 0.25);
     }
 
-    if (far) return;
-
-    // ---- FRONT LAYER: 3 Rapid Calligraphic Black-Ink + Crimson Demon Slashes ----
-    for (const s of slashes) {
+    for (let i = 0; i < slashes.length; i++) {
+      const s = slashes[i];
       const u = t - s.t0;
       if (u < 0 || u > 0.68) continue;
       const sweep = ease.outExpo(clamp(u / 0.12));
       const tail = smooth(0.14, 0.65, u);
-      const age = clamp(u / 0.66);
       const span = s.a1 - s.a0;
-      const curA0 = s.a0 + span * tail;
-      const curA1 = s.a0 + span * sweep;
-      drawInkSlash(p, s.cx, s.cy, s.rx, s.ry, s.rot, curA0, curA1, s.w * (1 - tail * 0.4), age, C, {
-        inkCol: DEEP_INK,
-        alpha: 1 - tail * 0.7,
-        glowK: 0.7,
+      drawObliqueInkSlash(p, ob.tx - ob.dx * 12 * sc, ob.ty - ob.dy * 12 * sc, s.R, ob.floorK, s.zLift, s.a0 + span * tail, s.a0 + span * sweep, s.w * (1 - tail * 0.4), clamp(u / 0.66), C, {
+        inkCol: DEEP_INK, alpha: 1 - tail * 0.7, glowK: 0.68, far,
       });
     }
 
-    if (t >= S3 + 0.04 && t < S3 + 0.26) {
-      const u = (t - S3 - 0.04) / 0.22;
-      flare(p, tx, -26, 46 * (1 - u * 0.6), (1 - u) * 0.95, [WHITE, C[5], C[4], C[2]]);
+    if (!far) {
+      if (t >= S3 + 0.04 && t < S3 + 0.26) {
+        const u = (t - S3 - 0.04) / 0.22;
+        flare(p, ob.tx, ob.ty - 18 * sc, 42 * sc * (1 - u * 0.6), (1 - u) * 0.95, flarePal);
+      }
+      bits.draw(p);
+      ps.draw(p);
+      lights.draw(p);
     }
-
-    bits.draw(p);
-    ps.draw(p);
-    lights.draw(p);
   }
 
   return {
@@ -188,26 +180,19 @@ export function create(o) {
         if (!s.hitDone && t >= s.t0 + 0.04) {
           s.hitDone = true;
           const big = i === 2;
-          lights.add(tx, -26, big ? 68 : 36, big ? WHITE : C[4], big ? 1.1 : 0.7, big ? 0.34 : 0.2);
-          // Flung black-ink & crimson blood droplets!
-          const nDrops = big ? 18 : 8;
-          for (let k = 0; k < nDrops; k++) {
+          lights.add(ob.tx, ob.ty - 18 * sc, (big ? 62 : 32) * sc, big ? WHITE : C[4], big ? 1.05 : 0.68, big ? 0.34 : 0.2);
+          for (let k = 0; k < (big ? (compact ? 12 : 18) : (compact ? 5 : 8)); k++) {
             bits.add({
-              kind: B.DRIP,
-              x: tx + R.range(-8, 8),
-              y: -26 + R.range(-10, 10),
-              vx: R.range(-110, 175),
-              vy: R.range(-155, -25),
-              s: R.range(1.2, 2.5),
-              c: R.chance(0.5) ? DEEP_INK : C[3],
-              life: R.range(0.35, 0.75),
-              bounce: 0.2,
+              kind: B.DRIP, x: ob.tx + R.range(-6, 6), y: ob.ty - 18 * sc + R.range(-8, 8),
+              vx: R.range(-95, 145) * sc, vy: R.range(-130, -20) * sc,
+              s: R.range(1.1, 2.2), c: R.chance(0.5) ? DEEP_INK : C[3],
+              life: R.range(0.32, 0.7), bounce: 0.2,
             });
           }
-          for (let k = 0; k < (big ? 22 : 10); k++) {
+          for (let k = 0; k < (big ? (compact ? 14 : 22) : (compact ? 6 : 10)); k++) {
             const a = R.range(0, TAU);
-            const sp = R.range(60, big ? 210 : 140);
-            ps.spawn(P.SPARK, tx, -26, Math.cos(a) * sp, Math.sin(a) * sp - 20, R.range(0.18, 0.45));
+            const sp = R.range(48, (big ? 190 : 125) * sc);
+            ps.spawn(P.SPARK, ob.tx, ob.ty - 18 * sc, Math.cos(a) * sp, Math.sin(a) * sp - 18, R.range(0.18, 0.42));
           }
         }
       }
@@ -215,11 +200,7 @@ export function create(o) {
       bits.update(dt);
       lights.update(dt);
     },
-    drawBack(p) {
-      drawLayer(p, true);
-    },
-    draw(p) {
-      drawLayer(p, false);
-    },
+    drawBack(p) { drawLayer(p, true); },
+    draw(p) { drawLayer(p, false); },
   };
 }
