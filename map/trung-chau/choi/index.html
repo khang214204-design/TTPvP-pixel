@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Trung Châu: đi thử ba khu góc chéo</title>
+<title>Trung Châu: đi thử bốn khu góc chéo</title>
 <meta name="claude:search" content="Bản đi thử vùng Trung Châu trong game pixel tu tiên nhìn từ trên xuống: Làng, Ruộng bậc thang và Thành lớn góc chéo, ba phái ra chiêu với hình nộm. Đi bằng cần cảm ứng hoặc bàn phím, lội ruộng, qua cầu, lên bậc đá, xem trời đổi dần sáng sớm, ngày, chiều, đêm. Pixel xianxia village and rice terraces, day and night cycle.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="stylesheet" href="kieu.css">
@@ -16,9 +16,10 @@
   <div id="nut" hidden>
     <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
     <div id="buoi" role="group" aria-label="Chuyển buổi"></div>
-    <div class="hang"><button id="tao">Tạo nhân vật</button><button id="ao">Đổi áo</button><button id="bay">Bay</button><button id="kieubay">Kiểu gọi</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
+    <div class="hang"><button id="tao">Tạo nhân vật</button><button id="ao">Đổi áo</button><button id="bay">Bay</button><button id="kieubay">Kiểu gọi</button><button id="mocao" aria-pressed="false">Mở mức bay cao</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
     <p id="nhip"></p>
   </div>
+  <div id="nut-bay" hidden><button id="baylen" title="Lên cao (R)">Lên cao</button><button id="bayxuong" title="Hạ thấp (F)">Hạ thấp</button><button id="dapxuong">Đáp xuống</button></div>
   <p id="noi" aria-live="polite"></p>
   <div id="can" hidden><i></i></div>
   <p id="xoay" hidden>Xoay ngang máy để chơi</p>
@@ -34,6 +35,7 @@
 <script src="tao/tao.js"></script>
 <script src="phi-hanh/phi-hanh.js"></script>
 <script src="phi-hanh/bay.js"></script>
+<script src="bay-cao.js"></script>
 <script src="chieu/bo-chieu.js"></script>
 <script src="chieu/quai.js"></script>
 <script src="chieu/trum.js"></script>
