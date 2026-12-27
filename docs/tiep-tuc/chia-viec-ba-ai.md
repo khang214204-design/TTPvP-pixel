@@ -24,7 +24,7 @@ Cập nhật 27/12/2026.
 | AI | Việc | Tình trạng |
 |---|---|---|
 | Gemini | Đợt 1: Nho môn, Ngự thú tông, Khí tông | Đã nhận, [kiểm xong](kiem-gemini-dot-1.md) |
-| Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã viết, chờ Khang gửi |
+| Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã nhận (PR #28), kiểm đạt, chờ ghép |
 | Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Khang bảo chờ: gửi sau khi đợt 1 ghép và chơi thử xong |
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
 | ChatGPT | Ảnh Đạo môn | Phiên code đã đưa Khang, chờ hàng về |

@@ -24,3 +24,14 @@ Kiểm ngày 27/12/2026, thư mục `dot-1/`: Nho môn, Ngự thú tông, Khí t
 - 10 tên trùng với gói `tu-tien-skills` là do chính prompt đòi giữ, không phải lỗi.
 - Chưa chạy thử `dot-1/hieu-ung/`, mới xem phần chữ, số và biểu tượng.
 - Ngự thú tông cần linh thú có máu riêng, Khí tông cần pháp bảo bay ra rồi về. Nho môn không cần hai thứ này, nên ghép trước.
+
+## Bản sửa `dot-1-sua/` (PR #28): đạt
+
+Kiểm ngày 27/12/2026.
+- 3 biểu tượng 破, 定, 禁 đọc được cả khi thu 32 px.
+- Đủ 27 tên mới và dấu "Liệp Ấn", không trùng nhau, không trùng tên trong gói cũ.
+- Bỏ hết "chí mạng, phá giáp, sát thương chuẩn". Đã thêm số khiên, hồi máu, số ô đẩy kéo.
+- Ngôn Xuất Pháp Tùy khoá 4 giây.
+- PR chỉ thêm 4 tệp, không sửa tệp cũ.
+
+**Cách ghép:** chồng `dot-1-sua/sua.json` lên `dot-1/` theo `id`, thay 3 biểu tượng cùng tên.
