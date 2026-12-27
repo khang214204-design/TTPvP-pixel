@@ -3,14 +3,14 @@
 window.Chieu = (() => {
   const { ng } = Chung, O = 52, K = .5, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, $ = (the, lop, cha) => { const n = document.createElement(the); n.className = lop; cha?.append(n); return n; };
   const HANG = { dung: [0, 6], chay: [1, 8], danh1: [2, 6], danh2: [3, 7], danh3: [4, 8], dam: [5, 6], phep: [6, 8], tuyet: [7, 10], ne: [8, 4], do: [9, 4], trung: [10, 4] }, HINH = {}, veCu = Chung.veNguoi;
-  let BC, NOM = [], chanMap = () => false, phai = 'kiem-tong', san = false, goc = '', cam = null; // cam: nút đang giữ để nhắm
+  let BC, NOM = [], chanMap = () => false, phai = 'kiem-tong', san = false, goc = '', cam = null, MUOT = null; // MUOT: bản thử đòn thường mượt; cam: nút đang giữ để nhắm
   const n = { get x() { return ng.x; }, set x(v) { ng.x = v; }, get y() { return ng.y; }, set y(v) { ng.y = v; }, goc: PI / 2, dt: null, i: 0, khoa: false, nhanh: 1, tang: 0, chay: false, mau: 100, linh: 100, suc: 3, phan: 0, do: false, an: false };
 
   // ---------------------------------------------------------------- người
   const [toC, tq] = Chung.vai(208, 176);
   const huong = a => { const c = Math.cos(a), s = Math.sin(a) * K; return Math.abs(c) > Math.abs(s) * .9 ? ['ngang', c < 0] : [s > 0 ? 'xuong' : 'len', false]; };
   function veHinh(q, x, y, h, lat, dt, i, mau, a = 1) { // mau: tô đặc một màu, dùng cho viền và bóng lướt. Quay trái có hình riêng để vũ khí vẫn ở tay phải
-    const im = HINH[phai]?.[lat ? 'trai' : h]; if (!im) return; const [hang, so] = HANG[dt], sx = kep(Math.floor(i), 0, so - 1) * 208; let nguon = im, ox = sx, oy = hang * 176;
+    const mm = dt === 'muot', im = mm ? MUOT?.[lat ? 'trai' : 'ngang'] : HINH[phai]?.[lat ? 'trai' : h]; if (!im) return; const [hang, so] = mm ? [Math.floor(i / 10), 10] : HANG[dt], sx = kep(Math.floor(i) - (mm ? hang * 10 : 0), 0, so - 1) * 208; let nguon = im, ox = sx, oy = hang * 176;
     if (mau) { tq.globalCompositeOperation = 'copy'; tq.drawImage(im, sx, oy, 208, 176, 0, 0, 208, 176); tq.globalCompositeOperation = 'source-in'; tq.fillStyle = mau; tq.fillRect(0, 0, 208, 176); nguon = toC; ox = oy = 0; }
     q.save(); q.globalAlpha *= a; q.translate(x, y); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, 208, 176, dx - 104, dy - 144, 208, 176); q.restore();
   }
@@ -130,7 +130,8 @@ window.Chieu = (() => {
   return {
     n, tung, ne, do: doDon, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
     napHinh: moPhai, // đổi nét mặt, tóc mà vẫn phái cũ thì gọi lại
-    async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
+    async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, muot: () => MUOT, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
+    async batMuot(co) { BC.xoa(); n.dt = n.vien = null; n.khoa = false; if (!co) { MUOT = null; return; } const [ngang_, trai, so] = await Promise.all([Chung.anh(goc + 'nguoi/kiem-tong-muot-ngang.webp'), Chung.anh(goc + 'nguoi/kiem-tong-muot-trai.webp'), fetch(goc + 'nguoi/muot.json').then(r => r.json())]); MUOT = { ngang: ngang_, trai, nhat: so.nhat }; }, // bật tắt đòn thường mượt của Kiếm tông (bản thử)
     vaoCanh({ hinhNom: ds = [], quai = [], chan }) { chanMap = chan; NOM = ds.map(DICH); n.kiet = 0; if (window.Quai) { const lo = quai.filter(q => Quai.LOAI[q[0]]).map(q => Quai.tao(q, { BC, n, ng, chan, dan: () => NOM })); NOM.push(...lo); } window.Trum?.an(); if (window.Trum) NOM.push(...quai.filter(q => Trum.LOAI[q[0]]).map(q => Trum.tao(q, { BC, n, ng, chan }))); BC?.xoa(); n.dt = n.vien = null; n.khoa = n.do = n.an = false; },
     tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
     chan: (x, y) => san && (NOM.some(d => (d.hien > .5 || d.vat) && !(d.tt === 'lao') && vuong(x, y, d.x, d.y, d.than || 30, d.day || 13)) || BC.rao().some(([a, b, c, d]) => vuong(x, y, a, b, c + 13, d + 6))),

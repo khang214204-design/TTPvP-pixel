@@ -90,3 +90,11 @@ Mục tiêu chỉ cần `{ x, y, trung(t) }`. `t` có `st` (sát thương), `goc
 Quái đánh người chơi thì gọi `Chieu.BC.danhNguoi(Chieu.n, { tu, st, pha, day, trung })` đúng lúc đòn chạm. `pha: true` là đòn đỏ, không đỡ được; `trung(x, y)` cho biết điểm đó có nằm trong vùng đòn không. Hàm trả về `hoan`, `phan`, `do`, `trung` hoặc rỗng.
 
 Số sát thương, thời gian hồi chiêu đang là số tạm.
+
+## Bản thử đòn thường mượt (chờ Khang duyệt)
+
+Ba nhát đánh thường của Kiếm tông, mới có hướng ngang và trái, học nhịp từ clip mẫu 3230. Mặc định tắt; bật bằng `await Chieu.batMuot(true)`, tắt bằng `batMuot(false)`. Nhìn lên, nhìn xuống và người tự tạo vẫn dùng hình cũ (đang bật thì người tự tạo quay ngang sẽ hiện hình mẫu).
+
+- `ma-ve/danh_muot.py <nhan-vat/ma-ve> <thư mục ra>` vẽ `nguoi/kiem-tong-muot-*.webp` (10 hình một hàng, cỡ 208x176, chân 104,144) và `nguoi/muot.json`. Mã vẽ người lấy ở `nhan-vat/ma-ve` (PR 19).
+- `muot.json`: mỗi nhát có `dau` (hình đầu), `gio` (giây của từng hình), `tien` và `moc` (tiến tới bao nhiêu px, từ giây nào tới giây nào), `luoi` (chỗ nắm và góc kiếm, 120 mốc mỗi giây).
+- `vetKiem` trong `bo-chieu.js` vẽ vệt chém theo `luoi`, nên vệt luôn dính với lưỡi kiếm. Lúc trúng đòn thì cả người lẫn vệt cùng đứng lại 0,04 tới 0,075 giây (`khungThat`).
