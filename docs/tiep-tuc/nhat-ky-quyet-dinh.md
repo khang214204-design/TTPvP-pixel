@@ -245,3 +245,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 21:18 **Khang:** Dự án hiện tại của mình chưa hoàn chỉnh nên sẽ có sai sót và đơn sơ nên về sau muốn chỉnh thay đổi chỗ nào đó thì có dễ không, và hiện tại mình có 3ai công việc đang làm là claude( bạn) geimini(đang làm phần skills theo tài liệu bạn đã giao) chatgpt ( đang rãnh) nên cần b giao việc chia ra hợp lý tránh cùng sữa 1 file gây lỗi
 - 21:32 **Khang:** Tạm chưa cần chỉnh (6 chiêu Đan tông)
 - 21:32 **Khang:** Phần âm thanh cũng chưa làm, đưa chatgpt luôn đc k
+- 21:53 **Khang:** Nhạc nền chắc làm sau (kèm ảnh mẫu Kiếm tông từ ChatGPT)

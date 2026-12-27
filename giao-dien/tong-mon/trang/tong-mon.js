@@ -20,6 +20,14 @@ window.PHAI = [
   { id: 'tran-tong', ten: 'Trận tông', phe: 'Ngoài ba phe', vung: 'van', x: 792, y: 74, loi: 'Cắm trận, chiếm sân', rieng: ['Trận Nhãn', 'Cắm tối đa bốn mắt trận, nối lại thành đại trận.'], ne: 'Lướt ngắn, chỗ cũ hiện vòng trận', bay: 'Trận bàn' },
 ];
 for (const p of PHAI) if (!p.chieu && GOI_CHIEU[p.id]) p.chieu = GOI_CHIEU[p.id];
-// Luật đề xuất lần 2, số thử, chờ Khang duyệt: xem docs/tiep-tuc/phai-choi-va-phai-npc.md
-window.LUAT = { gia: 20, canTiThi: 60, mang: 3, viec: [['Quét sân, gác sơn môn', 10], ['Hái thuốc, chép sách', 20], ['Xuống núi trừ yêu', 30]] };
-window.BAC = ['Ngoại môn', 'Nội môn'];
+// p.sach: mọi cuốn của phái { ten, ta, loai, nhan, tang }. Phái đủ 28 cuốn lấy từ goi-sach.js; phái khác tạm dùng mấy chiêu đang có.
+for (const p of PHAI) if (!p.npc) p.sach = GOI_SACH[p.id]?.map(([ten, ta, loai, tang]) => ({ ten, ta, loai, tang })) || [...p.chieu.slice(0, 3).concat(p.them || []).map(([ten, ta, nhan]) => ({ ten, ta, nhan, tang: 1 })), { ten: p.chieu[3][0], ta: p.chieu[3][1], nhan: p.chieu[3][2], loai: 'Tuyệt kỹ', tang: 3 }];
+// Luật lần 3, Khang duyệt 27/12/2026: docs/tiep-tuc/phai-choi-va-phai-npc.md. Mọi con số là số thử.
+window.LUAT = {
+  gia: [0, 20, 40, 60], mang: 3, luyen: 3, du: 28, // gia: cống hiến đổi một cuốn tầng một, hai, ba
+  chuc: [ // chức việc: [tên, làm gì, cống hiến mỗi lần, món riêng]
+    ['Gác núi', 'Đứng cổng sơn môn, đuổi kẻ lạ.', 20, 'Mảnh binh khí'], ['Coi vườn thuốc', 'Tưới, nhổ cỏ, hái đúng ngày.', 20, 'Dược liệu'], ['Chép sách', 'Ngồi thư các chép lại sách cũ.', 20, 'Giấy bùa'], ['Chạy việc ngoài', 'Đưa thư, trừ yêu dưới núi.', 20, 'Da lông yêu thú']],
+  bac: [ // [tên, cảnh giới, tổng cống hiến phải đủ, bổng lộc mỗi ngày: linh thạch, cống hiến]
+    ['Ngoại môn', 'Luyện Khí', 0, 2, 5], ['Nội môn', 'Trúc Cơ', 60, 5, 10], ['Chân truyền', 'Kim Đan', 200, 10, 20]],
+  truongLao: ['Trưởng lão Truyền công', 'Trưởng lão Chấp pháp', 'Trưởng lão Khí đường'],
+};

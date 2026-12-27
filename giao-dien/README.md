@@ -9,7 +9,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12: nét mặt là hình đứng yên, đã duyệt |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
 | Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 2, chờ duyệt |
-| Tông môn: bản đồ sơn môn, Tàng Kinh Các, lên bậc, chuyển phái | `tong-mon/` | bản thử 2, chờ duyệt |
+| Tông môn: bản đồ sơn môn, Tàng Kinh Các, lên bậc, chuyển phái | `tong-mon/` | bản thử 3, chờ duyệt |
 | Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
@@ -97,5 +97,5 @@ Bản thử 1, chưa duyệt. Trang mở ra ở màn Bản đồ; thêm `#viec` 
 
 ## Tông môn
 
-- Dữ liệu phái, chỗ trên bản đồ, luật (số thử): `tong-mon/trang/tong-mon.js`. Chiêu của phái có trong gói kỹ năng: `goi-chieu.js`, do `python3 tong-mon/xuat.py` làm ra, đừng sửa tay.
+- Dữ liệu phái, chỗ trên bản đồ, luật (số thử): `tong-mon/trang/tong-mon.js`. Chiêu của phái có trong gói kỹ năng: `goi-chieu.js`, và sách của phái đủ 28 cuốn: `goi-sach.js`; cả hai do `python3 tong-mon/xuat.py` làm ra, đừng sửa tay.
 - Kiểm tra: `node tong-mon/thu/thu.js <thư mục ảnh>`.

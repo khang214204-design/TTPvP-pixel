@@ -1,6 +1,6 @@
 # Tông môn: phái nào gia nhập được, ở đâu, đổi phái thế nào
 
-**Đã duyệt 27/12/2026:** 15 phái, Thương hội làm NPC. **Chờ duyệt:** luật bên dưới. Khang nói: xem phái nào lập được thành tông môn, làm map chia vị trí, có bộ chiêu riêng để người chơi tự do gia nhập, học chiêu theo tông môn, đổi được tông môn và bộ chiêu. Ý này thay bản đề xuất trước (8 phái chơi, 8 phái NPC).
+**Đã duyệt 27/12/2026:** 15 phái, Thương hội làm NPC. Luật bên dưới cũng đã duyệt. Khang nói: xem phái nào lập được thành tông môn, làm map chia vị trí, có bộ chiêu riêng để người chơi tự do gia nhập, học chiêu theo tông môn, đổi được tông môn và bộ chiêu. Ý này thay bản đề xuất trước (8 phái chơi, 8 phái NPC).
 
 **Kết luận: 15 phái gia nhập được. Chỉ Thương hội làm NPC**, vì là hội buôn, ném tiền khó thành bộ chiêu tu tiên: giữ cửa hàng, đấu giá, cho thuê hộ vệ.
 
@@ -31,7 +31,7 @@ Chỗ ở theo sơ đồ 9 vùng đã duyệt, không đổi vùng nào.
 
 ## Luật tông môn, lần 3
 
-**Khang đã duyệt 27/12/2026.** Màn Tông môn trên trang thử vẫn theo lần 2. Mọi con số là số thử. **Mới** là chỗ thêm so với lần 2.
+**Khang đã duyệt 27/12/2026.** Màn Tông môn bản thử 3 đã theo luật này, trừ mục 11 (PvP) và đồ trấn phái. Mọi con số là số thử. **Mới** là chỗ thêm so với lần 2.
 
 **Vào phái**
 1. Bái nhập ở Đài thu đồ hoặc sơn môn. Phái ở vùng chưa mở có người đại diện ở thành.
