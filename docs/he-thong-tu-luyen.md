@@ -1,6 +1,6 @@
 # Hệ thống tu tiên cho game pixel
 
-*Cập nhật 25/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf).*
+*Cập nhật 26/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf).*
 
 Một hệ tu tiên gọn cho game pixel cần năm trục: **cảnh giới** mở khoá, **tâm pháp** định lối chơi, **công pháp** là chiêu, **độ thuần thục** làm chiêu biến đổi, **trang bị** thêm lựa chọn. Bí pháp là đòn liều có cái giá phải trả.
 
@@ -96,6 +96,25 @@ Năm mức đầu là bản rút gọn trong ảnh Khang gửi, vừa đủ đ�
 
 Nếu có đấu người với người, các mức chỉ nên đổi hình và mở nhánh, không cộng sát thương. Bậc ẩn trông đơn giản nhưng vẫn phải giữ dấu báo trước để đối thủ kịp né.
 
+### Học chiêu và luyện thuần thục trong Lịch Luyện
+
+*Đã duyệt ngày 26/12/2026.*
+
+Trong chương 1, chiêu tới dần theo truyện:
+
+| Lúc | Học được |
+| --- | --- |
+| Ở Làng | Đánh thường, đỡ, né |
+| Đài thu đồ ở Thành lớn | Chiêu đầu tiên của phái |
+| Sơn môn | Hai chiêu còn lại, học từ sư phụ |
+| Lên Trúc Cơ | Tuyệt kỹ của phái |
+
+- **Cách tăng thuần thục:** dùng chiêu khi đánh, hoặc bế quan, tốn linh thạch và thời gian. [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_26.html) cũng có hai cách này.
+- **Quái yếu hơn nhiều thì không tính,** để người chơi khỏi phải cày quái nhỏ.
+- **Chiêu hợp linh căn** thì tăng nhanh hơn.
+- **Tới Lô hỏa thuần thanh:** qua một bài thử với sư phụ rồi chọn một trong hai nhánh. Đổi nhánh sau này được, tốn linh thạch.
+- **Trong PvP:** chỉ khác hình và nhánh, không cộng sát thương.
+
 ## Linh căn và ngũ hành
 
 Linh căn là tư chất bẩm sinh, quyết định hợp hành nào và tu nhanh hay chậm. Càng ít hành thì càng thuần và càng quý.
@@ -132,6 +151,26 @@ Mức đó hợp với đánh quái. Trong PvP, thua từ lúc chọn hệ rất
 | Thủy | Xanh lam | Làm chậm, đẩy trôi |
 | Hỏa | Đỏ cam | Cháy theo thời gian |
 | Thổ | Nâu vàng | Khiên, choáng ngắn |
+
+### Linh căn trong game
+
+*Đã chọn ngày 26/12/2026: người chơi tự chọn một hành. Chỗ ghi “gợi ý” thì chưa duyệt.*
+
+- **Lúc có linh căn:** khi chạm bia ở đài thu đồ trong Thành lớn. Trước đó nhân vật là phàm nhân, chiêu chưa có màu.
+- **Cách chọn:** bia hiện năm màu Kim, Mộc, Thủy, Hỏa, Thổ, người chơi chọn một. Không quay ngẫu nhiên nên không ai phải tạo lại nhân vật.
+- **Tác dụng:** chiêu mang màu và hiệu ứng của hành đó, theo bảng ở trên.
+- **Trong PvP:** máu và sát thương hai bên vẫn bằng nhau.
+
+Gợi ý thêm:
+
+| Phần | Gợi ý |
+| --- | --- |
+| Đánh quái | Có khắc hệ. Vào PvP thì tắt |
+| Phái và hành | Phái giữ hình chiêu, hành theo người chơi. Hai đệ tử Kiếm tông có thể khác màu kiếm |
+| Vu tộc | Dùng [tổ linh thay cho linh căn](toc-phai-kieu-tu.md), nên bia hiện hình tổ linh |
+| Để sau | Hành thứ hai, lôi, băng, phong, ám |
+
+[Mịch Trường Sinh](https://www.taptap.cn/moment/366562682737789463) cũng cho chọn linh căn, ở bước tạo nhân vật. Quỷ Cốc Bát Hoang cho [mua linh căn bằng điểm cống hiến](https://www.3dmgame.com/gl/3824761.html) để tăng sau này.
 
 ## Trang bị và vật phẩm
 
@@ -183,7 +222,7 @@ Các tên gợi ý được nghĩ mới theo công thức và chưa được tra
 
 ## Đề xuất cho game pixel
 
-Nếu game là PvP, cảnh giới nên mở **thêm lựa chọn**, không cộng thêm sát thương trong trận. Người mới khi đó vẫn có cơ hội thắng người cũ.
+Đã duyệt ngày 26/12/2026: trong PvP, cảnh giới chỉ mở **thêm lựa chọn**, máu và sát thương hai bên bằng nhau. Trong phần cốt truyện thì đột phá vẫn làm nhân vật mạnh lên. Chi tiết ở [Hệ thống ngoài trận](he-thong-ngoai-tran.md).
 
 | Hệ thống | Bản đầu nên có | Để sau |
 | --- | --- | --- |
@@ -204,8 +243,6 @@ Ba ý tưởng hợp với hình ảnh pixel:
 
 **Cần Khang quyết định:**
 
-- [ ] Game là PvP, chơi một mình, hay cả hai?
-- [ ] Cảnh giới có làm nhân vật mạnh hơn khi đấu người khác không?
 - [ ] Tên gọi theo Hán Việt cổ điển hay thuần Việt dễ hiểu?
 
 ## Nguồn
