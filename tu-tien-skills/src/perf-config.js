@@ -181,6 +181,7 @@ export const HEAVY_FX_PATTERNS = [
   "arcane/rune-circle",
   "arcane/arcane-missiles",
   "arcane/arcane-beam",
+  "arcane/mana-burst",
   "arcane/portal",
   "shadow/black-hole",
   "shadow/soul-drain",

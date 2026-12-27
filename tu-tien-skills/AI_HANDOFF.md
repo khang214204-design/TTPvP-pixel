@@ -1,7 +1,7 @@
-# AI Handoff Specification — Hệ Thống Kỹ Năng Game Tu Tiên (`tu-tien-skills` v2.0)
+# AI Handoff Specification — Hệ Thống Kỹ Năng Game Tu Tiên (`tu-tien-skills` v2.1 — Đợt 1)
 
-> **Đối tượng đọc:** AI Coding Agent / Đội ngũ lập trình đang phát triển game Tu Tiên (PC & Mobile).  
-> **Trạng thái:** Đã hoàn thiện dữ liệu, động cơ chiến đấu mẫu, 10 hiệu ứng Tu Tiên pixel-art chế tác riêng, cơ chế Kỹ Năng Chung phong cách Phong Vân Truyền Kỳ (PVTK), Studio test trực quan độc lập và vượt qua **46/46 kiểm thử QA tự động** + kiểm thử trình duyệt thực tế (`1280×800` Desktop & `390×844` Mobile).
+> **Đối tượng đọc:** AI Coding Agent / Đội ngũ lập trình đang phát triển **`TTPvP-pixel`** (web thuần Canvas 2D, Android ngang & PC).  
+> **Trạng thái:** Nâng cấp cộng thêm (additive) từ v2.0 — **bảo toàn 100% 118 ID kỹ năng v2 cũ, 8 phái cũ, 10 bảng màu cũ, 10 vũ khí**, bổ sung 3 đại phái Đợt 1 (**Nho Môn**, **Ngự Thú Tông**, **Khí Tông**), trường **`field`** trên toàn bộ **136** kỹ năng, góc nhìn chéo **`floorK = 0.5`** & **8 hướng `aim`** cho toàn bộ **28** hiệu ứng `xianxia/*`, sprite **Linh Thú 4 hướng**, **136 biểu tượng `48 × 48` PNG**, `CHANGELOG.md`, `NOTICE.md`, và bộ kiểm thử QA Section 7.
 
 ---
 
@@ -10,44 +10,50 @@
 ```text
 tu-tien-skills/
 ├── AI_HANDOFF.md                  # Tài liệu kỹ thuật bàn giao cho AI (bắt đầu đọc từ đây)
+├── CHANGELOG.md                   # Ghi chi tiết từng thay đổi từ v2.0 → v2.1 Đợt 1
+├── NOTICE.md                      # Nguồn gốc tài nguyên & giấy phép thương mại (MIT / tự tạo 100%)
 ├── README.md                      # Tổng quan nhanh & lệnh chạy
 ├── PROMPT_CHO_AI_GAME.txt         # Prompt mẫu để copy giao cho AI làm game
 ├── HANDOFF_MANIFEST.json          # Danh mục file + SHA-256 + thông số phiên bản
 ├── docs/
-│   └── MASTER_SPEC.md             # Tài liệu thiết kế game đầy đủ (10 chương: phái, vũ khí, bí pháp, PVTK, tối ưu)
+│   └── MASTER_SPEC.md             # Tài liệu thiết kế game đầy đủ (phái, vũ khí, bí pháp, PVTK, tối ưu)
 ├── data/                          # ★ SINGLE SOURCE OF TRUTH (7 file JSON chuẩn hóa)
 │   ├── realms.json                # 8 Cảnh Giới (order 0..7: Phàm Nhân → Đại Thừa)
 │   ├── tiers.json                 # 6 Phẩm Cấp (order 1..6: Phàm → Tiên Giai)
-│   ├── palettes.json              # 10 bảng màu Tu Tiên (mỗi bảng 7 màu hex tối → sáng)
+│   ├── palettes.json              # 13 bảng màu Tu Tiên (10 v2 + 3 Đợt 1)
 │   ├── elements.json              # 10 Linh Căn (5 Ngũ Hành + 5 Dị) + sheng/ke + 8 Phản Ứng Combo
-│   ├── sects.json                 # 8 Đại Tông Môn × 6 ô mặc định + Tâm Pháp + Tài Nguyên Riêng
+│   ├── sects.json                 # 11 Đại Tông Môn × 6 ô (+nho_mon, ngu_thu_tong, khi_tong)
 │   ├── weapons.json               # 10 Vũ Khí/Pháp Khí × 4 bậc tiến hóa
-│   └── skills.json                # 118 kỹ năng hoàn chỉnh (có sẵn combat, cost, vfx, perf, PVTK)
+│   └── skills.json                # 136 kỹ năng hoàn chỉnh (100% có thêm trường "field" + "pvp")
+├── icons/                         # ★ 136 biểu tượng pixel 48×48 PNG nền trong suốt, viền tối #09060f
+│   └── <skill-id>.png             # Tên file khớp đúng data/skills.json[].id (rõ nét ở 44px)
+├── sprites/
+│   └── companions/                # ★ Sprite Linh Thú 4 hướng × 4 trạng thái (Ngự Thú Tông)
+│       ├── linh-thu.png           # 528×192 RGBA (11×4 khung 48×48: down/up/right/left × idle/run/attack/downed)
+│       └── linh-thu.json          # Tọa độ khung, anchor [24, 42], FPS & attachGuide cho 6 chiêu Ngự Thú
 ├── src/                           # ★ REFERENCE ENGINE (Zero-dependency ESM, Node 22+ / Browser)
-│   ├── combat-sim.js              # Động cơ chiến đấu chuẩn (CombatSim — 745 dòng)
-│   ├── xianxia-fx.js              # Bộ dựng VFX + Act + Palette Swap + FAST_IMPACT_FLASH_FX (582 dòng)
-│   ├── perf-config.js             # 3 cấu hình PC/Mobile + FrameBudgetMonitor + bakeBudgetAdvice (290 dòng)
+│   ├── combat-sim.js              # Động cơ chiến đấu chuẩn (CombatSim + hook cơ chế Đợt 1)
+│   ├── xianxia-fx.js              # Bộ dựng VFX + Act (bọc createAct chuyển tiếp floorK/aim/tx/ty/noActor)
+│   ├── perf-config.js             # 3 cấu hình PC/Mobile + FrameBudgetMonitor + bakeBudgetAdvice
 │   ├── studio-app.js              # UI Studio tương tác (6 Tab, tham khảo UX PC & Mobile)
-│   └── fx-xianxia/                # ★ 10 hiệu ứng Tu Tiên pixel-art chế tác riêng (MIT)
-│       ├── _xianxia-lib.js        # Thư viện vẽ chung: Phi Kiếm, Bát Quái, Liên Hoa, Đạo Phù, Kiếm Thủy Mặc
-│       ├── van-kiem-quy-tong.js   # Vạn Kiếm Quy Tông · Tru Tiên Cổ Kiếm
-│       ├── kiem-khi-hoa-long.js   # Kiếm Khí Hóa Long (Thanh Long / Viêm Long / Lôi Long)
-│       ├── phi-kiem-ho-than.js    # Phi Kiếm Hộ Thân & Thanh Trúc Kiếm Trận
-│       ├── bat-quai-dao-phu.js    # Trận Đồ Bát Quái & Đạo Phù Khai Ấn
-│       ├── nhu-lai-than-chuong.js # Như Lai Thần Chưởng & Kim Cang Ấn
-│       ├── hon-don-chung.js       # Hỗn Độn Chung Trấn Thiên & Kim Chung Tráo
-│       ├── quy-vuong-huyet-sat.js # Quỷ Vương Huyết Sát & Huyết Hải Tu La
-│       ├── tien-am-lien-hoa.js    # Tiên Âm Liên Hoa & Sóng Cổ Cầm
-│       ├── thuy-mac-kiem-vu.js    # Thủy Mặc Kiếm Vũ (chém mực tàu 3 nhịp)
-│       └── phap-thien-tuong-dia.js# Pháp Thiên Tượng Địa (Pháp Thân Minh Vương + Quyền Khổng Lồ)
-├── previews/                      # 10 ảnh PNG contact sheet của 10 hiệu ứng xianxia/* để xem mẫu nhanh
+│   ├── companions/
+│   │   └── linh-thu.js            # Bộ vẽ procedural pixel art Linh Thú 4 hướng
+│   └── fx-xianxia/                # ★ 28 hiệu ứng Tu Tiên pixel-art chế tác riêng (zero array alloc in draw)
+│       ├── _xianxia-lib.js        # Thư viện oblique (resolveObliqueParams, glyph 斬/禁/令, ring/seal/gourd/claw)
+│       ├── [10 v2 upgraded]       # Đã hỗ trợ floorK/aim/tx/ty/noActor; vẽ lại 8 hướng 4 chiêu ưu tiên
+│       ├── nho-*.js (6)           # Nho Môn: but-mac, chu-tram, dap-mac, quat-phien-phong, chu-cam, ngon-xuat-phap-tuy
+│       ├── nguthu-*.js (6)        # Ngự Thú: linh-tien, phoc-sat, thua-thu, ap-che, ho-chu, nhan-thu-hop-nhat
+│       └── khi-*.js (6)           # Khí Tông: phi-khuyen, phi-hoan, ngu-khi-luu-quang, khon-tien-thang, tran-son-an, ho-lo-tram-tien
+├── previews/                      # 28 preview PNG + oblique-8dir-check.png + icons-sheet-dot1.png
 ├── dist/
-│   └── tu-tien-skill-studio.html  # Bản Studio HTML chạy độc lập 1 file (1.46 MB) để team mở test ngay
+│   └── tu-tien-skill-studio.html  # Studio HTML độc lập 1 file (<2.5 MB, KHÔNG nhúng base64 icons)
 ├── tools/
 │   ├── build-studio.mjs           # Đóng gói lại dist/tu-tien-skill-studio.html + kiểm tra trong Node VM
-│   └── render-xianxia-previews.mjs# Xuất lại contact sheet PNG & đo benchmark cho 10 hiệu ứng xianxia/*
+│   ├── render-companions.mjs      # Xuất sprites/companions/linh-thu.png + .json
+│   ├── render-icons.mjs           # Xuất 136 icon 48×48 + previews/icons-sheet-dot1.png
+│   └── render-xianxia-previews.mjs# Xuất 28 preview PNG + oblique-8dir-check.png
 └── tests/
-    └── qa-suite.mjs               # Bộ kiểm thử tự động 46 assertions (data, combat, VFX, perf, PVTK)
+    └── qa-suite.mjs               # Bộ kiểm thử tự động Sections 1–7 (v2.1 oblique, field, icons, sprites)
 ```
 
 ---
@@ -64,21 +70,24 @@ Toàn bộ `src/xianxia-fx.js`, `src/fx-xianxia/*`, `tools/*`, và `tests/qa-sui
   ```
 - **Chạy kiểm tra ngay sau khi clone (yêu cầu Node.js >= 20, không cần `npm install`):**
   ```bash
+  node tools/render-companions.mjs
+  node tools/render-icons.mjs
+  node tools/render-xianxia-previews.mjs
   node tools/build-studio.mjs
   node tests/qa-suite.mjs
   ```
-- **Lưu ý quan trọng:** Giữ nguyên quy tắc **0 Sci-Fi VFX** (tuyệt đối không dùng `scifi/*`, `projectiles/laser-bolt`, `lightning/tesla-coil`). Mọi chiêu biểu tượng đều đã trỏ sang 10 module `xianxia/*` trong `src/fx-xianxia/`.
+- **Lưu ý quan trọng:** Giữ nguyên quy tắc **0 Sci-Fi VFX** (tuyệt đối không dùng `scifi/*`, `projectiles/laser-bolt`, `lightning/tesla-coil`). Mọi chiêu biểu tượng & toàn bộ 18 chiêu Đợt 1 đều có VFX riêng trong `src/fx-xianxia/`.
 
 ---
 
 ## 3. Cấu Trúc Dữ Liệu Thực Tế (`data/*.json`)
 
-> **Quy tắc tích hợp:** Hãy coi 7 file trong `data/` là **Single Source of Truth**. Không hard-code danh sách kỹ năng trong code game; hãy đọc JSON (hoặc convert trực tiếp sang ScriptableObject / Resource / TypeScript types).
+> **Quy tắc tích hợp:** Hãy coi 7 file trong `data/` là **Single Source of Truth**. Không hard-code danh sách kỹ năng trong code game; hãy đọc JSON (hoặc convert trực tiếp sang TypeScript types).
 
-### 3.1. Tổng quan số lượng (`data/skills.json` = **118 kỹ năng**)
+### 3.1. Tổng quan số lượng (`data/skills.json` = **136 kỹ năng**)
 | `source` | Số lượng | Mô tả |
 |---|---:|---|
-| `sect` | 48 | 8 Đại Tông Môn × 6 ô (`lmb`, `rmb`, `movement`, `ultimate`, `artifact`, `secret`) |
+| `sect` | 66 | 11 Đại Tông Môn × 6 ô (`48` v2 + `18` Đợt 1: Nho Môn, Ngự Thú Tông, Khí Tông) |
 | `weapon` | 40 | 10 nhóm Vũ Khí/Pháp Khí × 4 bậc (`weaponRank`: `1..4`) |
 | `secret` | 12 | Bí Pháp / Độn Thuật / Thần Thức / Luyện Thể / Cấm Thuật (có `risk` đánh đổi) |
 | `realm` | 2 | Kỹ năng đặc thù Cảnh Giới (`canh_dot_pha_linh_quang`, `canh_cuu_trong_thien_kiep`) |
@@ -87,10 +96,10 @@ Toàn bộ `src/xianxia-fx.js`, `src/fx-xianxia/*`, `tools/*`, và `tests/qa-sui
 ### 3.2. Schema chuẩn của 1 bản ghi trong `data/skills.json`
 ```ts
 interface SkillRecord {
-  id: string; // Duy nhất (vd: "sect_kiem_van_kiem_quy_tong", "chung_pha_giap_trung_kich")
+  id: string; // Duy nhất (vd: "sect_nho_chu_tram", "sect_nguthu_phoc_sat", "sect_khi_phi_hoan")
   name: string;
   source: "sect" | "weapon" | "secret" | "realm" | "universal";
-  activationType: "active" | "auto" | "passive"; // 110 active | 4 auto | 4 passive
+  activationType: "active" | "auto" | "passive"; // 128 active | 4 auto | 4 passive
   sect: string | null;       // FK -> sects[].id
   weapon: string | null;     // FK -> weapons[].id
   weaponRank: 1 | 2 | 3 | 4 | null;
@@ -145,7 +154,7 @@ interface SkillRecord {
     act: { windup: number; hitStop: number; shakeAmp: number; targetSkin: string };
   };
   perf: {
-    strategy: "live_procedural" | "prebake_atlas"; // 32 live_procedural | 86 prebake_atlas
+    strategy: "live_procedural" | "prebake_atlas"; // 42 live_procedural | 94 prebake_atlas
     badge: "Live OK" | "Nên Bake Atlas";
     pcBudgetMs: 4;
     mobileBudgetMs: 8;
@@ -153,16 +162,38 @@ interface SkillRecord {
     mobileEcoMs: number;
     maxFrameMs: number;
   };
+  // ★ MỚI v2.1: Thông số thực chiến góc nhìn chéo & cân bằng PvP (có trên 136/136 kỹ năng)
+  field: {
+    label: "strike" | "projectile" | "guard_break" | "area" | "self";
+    shape: "line" | "cone" | "circle_self" | "circle_point" | "ring" | "none";
+    range: number;          // số ô tối đa tới mục tiêu (1 ô = 52 px)
+    width?: number;         // với shape="line"
+    angle?: number;         // độ, với shape="cone"
+    radius?: number;        // số ô, với shape="circle_*" / "ring"
+    windup: number;         // giây lấy đà trước khi trúng
+    hitTimes: number[];     // độ dài CHÍNH XÁC === combat.hits, đơn điệu >= windup, <= 2.5s
+    statusDuration: number; // giây, TỐI ĐA 1.2s với khống chế (stunned/frozen/petrified/slowed/charmed/confused/sleep/armor_break)
+    pvp: { dmgMult: number; cooldown: number }; // cân bằng PvP công bằng (không nhân theo cảnh giới)
+  };
 }
 ```
 
 ### 3.3. Quan hệ giữa 7 file JSON
 - `realms.json` (8 mục): `id`, `order` (`0..7`), `statMult` (`1 → 21`), `hpBase` (`420 → 21500`), `qiBase` (`100 → 7500`), `unlocks[]`, `breakthroughVfx`.
 - `tiers.json` (6 mục): `id`, `order` (`1..6`), `colorHex`, `maxLevel` (`3..12`), `hitStopRange`, `canvasScale`.
-- `palettes.json` (10 mục): `id`, `colors` (7 hex từ tối → sáng dùng để hoán đổi màu VFX theo Linh Căn).
-- `elements.json`: `elements[10]`, `sheng` (`kim→thuy→moc→hoa→tho→kim`), `ke` (5 ngũ hành + `loi→am_huyet`, `quang_phat→am_huyet`), `reactions[8]` (ghép 2 chiều, có `dmgBonus`, `status`, `vfxFxId`, `paletteId`).
-- `sects.json` (8 mục): `resource { id, name, max }`, `mindLaw { name, desc, affixes[] }`, `slotSkillIds { lmb, rmb, movement, ultimate, artifact, secret }`.
+- `palettes.json` (13 mục): `id`, `colors` (7 hex từ tối → sáng; thêm `nho_gia_mac_ngoc`, `lam_thu_thanh_moc`, `khi_linh_kim_son`).
+- `elements.json`: `elements[10]`, `sheng` (`kim→thuy→moc→hoa→tho→kim`), `ke` (5 ngũ hành + `loi→am_huyet`, `quang_phat→am_huyet`), `reactions[8]`.
+- `sects.json` (11 mục): `resource { id, name, max }`, `mindLaw { name, desc, affixes[] }`, `slotSkillIds { lmb, rmb, movement, ultimate, artifact, secret }`.
 - `weapons.json` (10 mục): `rigWeapon`, `resource`, `tierSkillIds[4]` (tăng dần Bậc 1 → 4).
+
+### 3.4. Giao thức VFX Góc Nhìn Chéo (`src/fx-xianxia/*.js`), Biểu Tượng & Linh Thú (v2.1)
+- **Tham số mới cho mọi module `xianxia/*` (truyền qua `createAct(mod, opts)`):**
+  - `floorK` (`0.5` trên `TTPvP-pixel`, mặc định cũ giữ nguyên cho preview side-view).
+  - `aim` (radian trên mặt đất: `0` sang phải, `PI/2` xuống dưới).
+  - `tx`, `ty` (vị trí mục tiêu tương đối so với người đánh).
+  - `noActor: true` (ẩn người đánh & hình nộm, thu gọn hiệu ứng nằm gọn trong `160 × 170` px, gốc `[80, 105]`, `duration <= 2.5s`, tách lớp `drawBack` sau nhân vật và `draw` trước nhân vật).
+- **Biểu tượng:** `icons/<id>.png` — 136 file PNG `48 × 48` nền trong suốt, viền tối `#09060f` (đọc thẳng từ disk/atlas, KHÔNG nhúng base64 vào HTML).
+- **Linh Thú 4 hướng (`Ngự Thú Tông`):** `sprites/companions/linh-thu.png` (`528 × 192`, `48 × 48`/khung, 4 hướng `down/up/right/left` × `idle:2, run:4, attack:3, downed:2`) và `sprites/companions/linh-thu.json` (có `anchor: [24, 42]` & `attachGuide` ghi rõ `casterParts` / `companionParts`).
 
 ---
 
@@ -228,32 +259,34 @@ damage    = round(baseAtk * skill.combat.dmgMult * elemMult * dmgBuff * (crit ? 
 ### 5.1. Hai hướng tích hợp theo Engine Game
 | Engine của bạn | Cách tích hợp tối ưu nhất |
 |---|---|
-| **Web / HTML5 Canvas / Phaser / PixiJS** | Dùng trực tiếp `data/*.json` + `src/combat-sim.js` + `src/perf-config.js`. Các chiêu `live_procedural` (`32` chiêu) chạy trực tiếp qua `src/xianxia-fx.js`; các chiêu `prebake_atlas` (`86` chiêu) nên pre-bake ra PNG Sprite Sheet + Aseprite JSON lúc build để GPU vẽ bằng 1 draw call. |
-| **Unity / Godot / Cocos / Defold** | Đọc thẳng `data/*.json` làm database kỹ năng. Port logic `src/combat-sim.js` (~745 dòng, không phụ thuộc DOM). Xuất PNG Sprite Sheet + JSON từ `pixelfx` & `src/fx-xianxia/*`, kết hợp **1D Palette LUT Shader (7–8px)** để 1 atlas duy nhất đổi màu được cho cả **10 Linh Căn** mà không nhân bản texture RAM. |
+| **Web / HTML5 Canvas / Phaser / PixiJS** | Dùng trực tiếp `data/*.json` + `src/combat-sim.js` + `src/perf-config.js`. Các chiêu `live_procedural` (`42` chiêu) chạy trực tiếp qua `src/xianxia-fx.js`; các chiêu `prebake_atlas` (`94` chiêu) nên pre-bake ra PNG Sprite Sheet + Aseprite JSON lúc build để GPU vẽ bằng 1 draw call. |
+| **Unity / Godot / Cocos / Defold** | Đọc thẳng `data/*.json` làm database kỹ năng. Port logic `src/combat-sim.js` (không phụ thuộc DOM). Xuất PNG Sprite Sheet + JSON từ `pixelfx` & `src/fx-xianxia/*`, kết hợp **1D Palette LUT Shader (7–8px)** để 1 atlas duy nhất đổi màu được cho cả **10 Linh Căn** mà không nhân bản texture RAM. |
 
 ### 5.2. Lệnh Xuất Asset Sprite Sheet / Preview
 - **Hiệu ứng từ `pixelfx` gốc:**
   ```bash
   node ../pixelfx/tools/render.mjs <fxId> --sheet --opts '{"palette":["#051a14","#0c4a38","#168a68","#2fd49c","#8efad4","#e6fff6","#ffffff"]}' --out ./atlas/<skillId>
   ```
-- **10 hiệu ứng Tu Tiên chế tác riêng (`src/fx-xianxia/*.js`):**
-  - Xem ngay ảnh đã render sẵn tại `previews/*.png`.
-  - Render lại toàn bộ hoặc lấy hàm `createAct(mod, { x, y, seed, palette })` trong `tools/render-xianxia-previews.mjs` để xuất frame PNG trong suốt (chỉ cần đặt `bg = null` trong `composite(frame, rgba, null, lightK)` để xuất nền alpha trong suốt cho game engine!).
+- **28 hiệu ứng Tu Tiên chế tác riêng (`src/fx-xianxia/*.js`):**
+  - Xem ngay ảnh đã render sẵn tại `previews/*.png` và bảng 8 hướng `previews/oblique-8dir-check.png`.
+  - Render lại toàn bộ hoặc gọi `createAct(mod, { x, y, seed, palette, floorK: 0.5, aim, tx, ty, noActor: true })` (đặt `bg = null` trong `composite(frame, rgba, null, lightK)` để xuất nền alpha trong suốt cho game engine!).
 
 ### 5.3. 3 Cấu Hình Hiệu Năng Bắt Buộc Giữ Khi Làm Game (`src/perf-config.js`)
 - **`mobile_eco` (ĐT yếu / tiết kiệm pin):** `30 FPS`, buffer `280×160`, `maxConcurrentFx: 2`, `lightK: 0.65`, tắt impact-flash & weather layer.
 - **`mobile_balanced` (ĐT tầm trung):** `45 FPS`, buffer `300×172`, `maxConcurrentFx: 3`, `lightK: 0.85`, tự động cảnh báo hạ mức khi `FrameBudgetMonitor` đo `avgRenderMs > 12ms` liên tục.
 - **`pc_high` (PC / Web Desktop):** `60 FPS`, buffer `320×180`, `maxConcurrentFx: 6`, `lightK: 1.0`, dùng `FAST_IMPACT_FLASH_FX` (<0.2ms, không bao giờ gọi `impacts/impact-frame` full-screen để tránh khựng 200ms).
-- **Quy tắc chống giật lag bắt buộc:** Zero-GC buffers trong game loop, cache `bgCache`, render pixel-art độ phân giải thấp rồi upscale GPU (`image-rendering: pixelated` / Point Filter), kẹp `dt = Math.min(rawDt, 0.05)`, tạm dừng loop khi `document.hidden`, vùng chạm nút Mobile `>= 44×44px` với `touch-action: manipulation`.
+- **Quy tắc chống giật lag bắt buộc:** Zero-GC buffers trong game loop (tất cả 28 VFX đã bỏ cấp phát mảng trong hàm vẽ), cache `bgCache`, render pixel-art độ phân giải thấp rồi upscale GPU (`image-rendering: pixelated` / Point Filter), kẹp `dt = Math.min(rawDt, 0.05)`, tạm dừng loop khi `document.hidden`, vùng chạm nút Mobile `>= 44×44px` với `touch-action: manipulation`.
 
 ---
 
-## 6. Kết Quả Kiểm Chứng Hiện Tại (Baseline cho AI Kiểm Tra Hồi Quy)
+## 6. Kết Quả Kiểm Chứng Hiện Tại (Baseline v2.1 — Đợt 1)
 
-- **`node tests/qa-suite.mjs`:** **46/46 assertions PASS, 0 FAILED, 0 lỗi HIGH/MEDIUM**.
-  - `118/118` kỹ năng render không lỗi, không đóng băng `≥100ms`, tất định byte-for-byte.
-  - `10/10` hiệu ứng `xianxia/*` có `endLeftover=0px`; `0` hiệu ứng Sci-Fi.
-  - Benchmark độc lập: `pc_high` `avg=4.36ms` (`p95=8.53ms`), `mobile_eco` `avg=4.68ms` (`p95=9.73ms`), tỉ lệ **`32 live_procedural | 86 prebake_atlas`**.
-- **Trình duyệt thực tế (`dist/tu-tien-skill-studio.html`):** `0` console error, Desktop `1280×800` mượt 54–60 FPS (nhiều chiêu nặng 26–30 FPS ở đỉnh nổ), Mobile `390×844` (`mobile_eco`) đạt `28–30 FPS · 1.3–2.8ms`, **0px tràn ngang**.
+- **`node tests/qa-suite.mjs`:** **51/51 assertions PASS, 0 FAILED, 0 lỗi HIGH/MEDIUM** (2 ghi chú LOW).
+  - `136/136` kỹ năng render không lỗi, không đóng băng `≥100ms`, tất định byte-for-byte, `field` đầy đủ (`max CC = 1.2s`).
+  - `28/28` hiệu ứng `xianxia/*` × 8 góc `aim` (`floorK = 0.5`, `noActor: true`) nằm gọn trong **`160 × 170`** (`maxBox = 117×116`, `0` chạm biên, `0` leftover, `0` cấp phát mảng trong draw); `0` hiệu ứng Sci-Fi.
+  - `136/136` icon `icons/<id>.png` (`48 × 48` RGBA trong suốt, viền tối `#09060f`).
+  - `sprites/companions/linh-thu.png` (`528 × 192`, 4 hướng × 4 trạng thái) + `.json` (`attachGuide` đủ 6 chiêu Ngự Thú Tông).
+  - Benchmark độc lập 2 lượt: `pc_high avg=4.58ms` (`p95=8.69ms`), `mobile_eco avg=4.58ms` (`p95=9.50ms`); trong suite liên tục: `pc_high avg=6.68ms`, `mobile_eco avg=5.81ms` (42 `live_procedural` max avg `7.58ms <= 8ms` | 94 `prebake_atlas`).
+- **`dist/tu-tien-skill-studio.html`:** `1609.5 KB` (`< 2.5 MB`), `176` ESM modules, `139` FX modules, không nhúng base64 icons.
 
-> **Lưu ý khi chỉnh sửa sau này:** Bất kỳ thay đổi nào trên `data/skills.json`, `src/combat-sim.js`, `src/fx-xianxia/*`, hay `src/perf-config.js` đều nên chạy lại `node tools/build-studio.mjs && node tests/qa-suite.mjs` để đảm bảo không vỡ cân bằng, không rò rỉ Sci-Fi VFX và không tụt hiệu năng Mobile.
+> **Lưu ý khi chỉnh sửa sau này:** Bất kỳ thay đổi nào trên `data/*.json`, `src/combat-sim.js`, `src/fx-xianxia/*`, `icons/`, `sprites/`, hay `src/perf-config.js` đều nên chạy lại `node tools/build-studio.mjs && node tests/qa-suite.mjs`.

@@ -1,61 +1,37 @@
 {
   "package": "tu-tien-skills",
-  "version": "2.0.0",
-  "generatedAt": "2026-12-27T11:09:13Z",
-  "entrypoint": "AI_HANDOFF.md",
-  "promptFile": "PROMPT_CHO_AI_GAME.txt",
-  "masterSpec": "docs/MASTER_SPEC.md",
-  "interactiveStudio": "dist/tu-tien-skill-studio.html",
-  "upstreamDependency": {
-    "name": "pixelfx",
+  "version": "2.1.0-dot1",
+  "generatedAt": "2026-12-27T13:14:48.426Z",
+  "targetRepo": "khang214204-design/TTPvP-pixel",
+  "upstream": {
     "repo": "https://github.com/patch-gg/pixelfx",
-    "license": "MIT",
-    "testedCommit": "5294518ce7c72e48b6100a744596e0acf57f2826",
-    "expectedRelativePath": "../pixelfx"
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "license": "MIT"
   },
-  "counts": {
-    "totalSkills": 118,
-    "bySource": {
-      "sect": 48,
-      "weapon": 40,
-      "secret": 12,
-      "realm": 2,
-      "universal": 16
-    },
-    "byActivationType": {
-      "active": 110,
-      "auto": 4,
-      "passive": 4
-    },
-    "byPerfStrategy": {
-      "live_procedural": 32,
-      "prebake_atlas": 86
-    },
-    "bespokeXianxiaVfx": 10,
-    "sciFiVfx": 0,
-    "qaSuiteAssertions": "46/46 PASS"
+  "summary": {
+    "palettes": 13,
+    "sects": 11,
+    "weapons": 10,
+    "skills": 136,
+    "bespokeXianxiaVfx": 28,
+    "icons": 136,
+    "companionSheets": 2,
+    "previews": 30,
+    "qaAssertions": "51/51 PASS, 0 FAILED, 0 HIGH/MEDIUM",
+    "strategySplit": "42 live_procedural | 94 prebake_atlas",
+    "totalFiles": 221,
+    "totalBytes": 4628447
   },
-  "commands": {
-    "renderPreviews": "node tools/render-xianxia-previews.mjs",
-    "buildStudio": "node tools/build-studio.mjs",
-    "runQa": "node tests/qa-suite.mjs"
-  },
-  "fileCount": 40,
   "files": [
     {
       "path": "AI_HANDOFF.md",
-      "bytes": 19544,
-      "sha256": "564fbe6161bb90f2668c3c5d6c16c2541a8e3a0299951d7c8bd29f8ffaa2e6eb"
+      "bytes": 22930,
+      "sha256": "e4f176323ccb1d613e851f1f942bf3436a8765d045764ef811b4b1cfb54dce87"
     },
     {
-      "path": "PROMPT_CHO_AI_GAME.txt",
-      "bytes": 2308,
-      "sha256": "bfe01ce5994ccce86b524b111c674c636f684c1b8dfc4c696329d746a37aaa8d"
-    },
-    {
-      "path": "README.md",
-      "bytes": 2511,
-      "sha256": "1101579563cd48501368444639abb28527f3396eb00293e6cf18d3561565e558"
+      "path": "CHANGELOG.md",
+      "bytes": 8393,
+      "sha256": "deaaed6144cb234f9c9daee92be26a26aded5573acedc1762db83706d32f688f"
     },
     {
       "path": "data/elements.json",
@@ -64,8 +40,8 @@
     },
     {
       "path": "data/palettes.json",
-      "bytes": 2958,
-      "sha256": "4b1c29b93eb7fc806595c3bd82cd0376f951f5904893eb05577ce1c9325641ff"
+      "bytes": 4455,
+      "sha256": "e7c60b976c65cdf1d474c2ec08b5f562527601e860046875d486a3564dbe1aad"
     },
     {
       "path": "data/realms.json",
@@ -74,13 +50,13 @@
     },
     {
       "path": "data/sects.json",
-      "bytes": 10069,
-      "sha256": "39ea4daca8877a6e26527ecb4880d0555072c578ff0602c2b40c27d076e948be"
+      "bytes": 14359,
+      "sha256": "ae4a203e4067e73abc0cc3499f4a53e7a01a90aa7af6fa075e5e14142c2662c1"
     },
     {
       "path": "data/skills.json",
-      "bytes": 191557,
-      "sha256": "fba207bcfae810b94cb8bbf4e41df66665ad5c96575c47fc40c95783f17e8558"
+      "bytes": 258266,
+      "sha256": "d0b2da1442185c73e6427d42070c348afb81813505fdee0d5e528b382c2d01db"
     },
     {
       "path": "data/tiers.json",
@@ -94,8 +70,8 @@
     },
     {
       "path": "dist/tu-tien-skill-studio.html",
-      "bytes": 1497619,
-      "sha256": "4f2ec3291ac59e0b40e3bf0eb378eeb4568aab1c0bcfdd1f689b554a2102d0f4"
+      "bytes": 1648178,
+      "sha256": "9bb6e17425f855563aeceee49582375edc605fdf22e636429df61a0a6accebe0"
     },
     {
       "path": "docs/MASTER_SPEC.md",
@@ -103,64 +79,1019 @@
       "sha256": "4deb753e47aef5f2710d0c2d4f5e1c9fe838162d0ecc6f27f3b3876377a2da4c"
     },
     {
+      "path": "icons/bi_bao_dan_dong_quy.png",
+      "bytes": 665,
+      "sha256": "b3f7e0835d45f14a8f7730cfaba22334790e10d939b3d6f7fa0943e542561aa8"
+    },
+    {
+      "path": "icons/bi_dai_dien_than_thuc.png",
+      "bytes": 661,
+      "sha256": "4058eeafd0b98554372482befc28faf0355f2f4d9d5683b618505fe74054d25c"
+    },
+    {
+      "path": "icons/bi_gia_tu_bi.png",
+      "bytes": 744,
+      "sha256": "5b8bd67ab3e8ddfdc0dcdb770b27fc402ea51dd1f68ebb826e02f1f58f3934e9"
+    },
+    {
+      "path": "icons/bi_giai_tu_bi.png",
+      "bytes": 742,
+      "sha256": "dff21a602452372e93808ae537faf711f69a22d40311d17492e001fa3aeea9cf"
+    },
+    {
+      "path": "icons/bi_huyet_anh_don.png",
+      "bytes": 640,
+      "sha256": "37b28a825de574a525d81ec6b1e1b0a58bb28abfca3954cb6b4fbab4b7e844a7"
+    },
+    {
+      "path": "icons/bi_nguyen_anh_xuat_khieu.png",
+      "bytes": 549,
+      "sha256": "34d81ccdf0c371505d08e0a2f0eed724cdb97d9a01b2ff5aa647a44c1a8c3854"
+    },
+    {
+      "path": "icons/bi_nhien_huyet_bi_phap.png",
+      "bytes": 670,
+      "sha256": "84a2ef480e1bb7578e1d56e4d8966b04fd5604f2d4d60ec67fcebdbe1be678e4"
+    },
+    {
+      "path": "icons/bi_phan_thanh_chan_ma.png",
+      "bytes": 549,
+      "sha256": "34d81ccdf0c371505d08e0a2f0eed724cdb97d9a01b2ff5aa647a44c1a8c3854"
+    },
+    {
+      "path": "icons/bi_phong_loi_si_don.png",
+      "bytes": 701,
+      "sha256": "a6b4300d2b4773faa0160d93fe6df87ef13b7d51aa4322a1dd23f04f57c22b29"
+    },
+    {
+      "path": "icons/bi_suc_dia_thanh_thon.png",
+      "bytes": 649,
+      "sha256": "64da1054265a5c055d880bd5dc278450cc23be56e2a9c1cd712b0a3a5ae28449"
+    },
+    {
+      "path": "icons/bi_suu_hon_cam_hon.png",
+      "bytes": 550,
+      "sha256": "b8f2b86bfbe163b750332a395c1cf336692229b7a53dd0f8bf2a55c1304c2144"
+    },
+    {
+      "path": "icons/bi_truong_sinh_nghich_menh.png",
+      "bytes": 592,
+      "sha256": "0b656b4502d00c59d2e58a72999976471bb7224c6336807fe90b1758c52ac2a7"
+    },
+    {
+      "path": "icons/canh_cuu_trong_thien_kiep.png",
+      "bytes": 694,
+      "sha256": "59fe243f4e6ebe153c557abf697248173f3d5f07984193e7af2e61bc64f823e1"
+    },
+    {
+      "path": "icons/canh_dot_pha_linh_quang.png",
+      "bytes": 755,
+      "sha256": "f0a7be9d6f87fb73c02a5798a139b4c964e62ea9b7405de7d06c7fa275322707"
+    },
+    {
+      "path": "icons/chung_auto_linh_chau_ho_chu.png",
+      "bytes": 761,
+      "sha256": "64ae9031ebd5c292b989d94ab1ad4ecb914e244ca21e6b2cb1712aac270e9276"
+    },
+    {
+      "path": "icons/chung_auto_phan_chan_cuong_khi.png",
+      "bytes": 753,
+      "sha256": "e8a3812569dbe6af477a373d6102b237819669050d3050f3c167fd59e186894f"
+    },
+    {
+      "path": "icons/chung_auto_than_hanh_xuat_thu.png",
+      "bytes": 659,
+      "sha256": "08a87eb93491dcb67f52a90df0f5d9f608afd600836515222418dbf59a147436"
+    },
+    {
+      "path": "icons/chung_auto_tien_thien_ho_nguyen.png",
+      "bytes": 635,
+      "sha256": "a91b1ae64a7958db3f9b100a0aca8996ca3d27c92462235b80c40fe893ef4196"
+    },
+    {
+      "path": "icons/chung_hap_tinh_hoa_cong.png",
+      "bytes": 757,
+      "sha256": "e646cdef64f78dd66ce4acf41d8ab34c57a4a17a28cd714c326c7abbfbf798f6"
+    },
+    {
+      "path": "icons/chung_ho_the_linh_quang.png",
+      "bytes": 648,
+      "sha256": "021b7e7994a7738dbfb78b89f5d4fcefaf036992c24287675e9ef1d3158cb984"
+    },
+    {
+      "path": "icons/chung_hoi_xuan_quyet.png",
+      "bytes": 701,
+      "sha256": "3f79ee5ad1a617be432aa8c051468364d59239022f6b442f8fb09cda08d10ee5"
+    },
+    {
+      "path": "icons/chung_ngu_vat_phi_khi.png",
+      "bytes": 766,
+      "sha256": "fe53443f17e7eef8e1de4e32887639052a0edff2a38eaaf555c51c85d2960931"
+    },
+    {
+      "path": "icons/chung_pas_cuong_the_can_cot.png",
+      "bytes": 757,
+      "sha256": "02cab3636ef16e43739a4449c35c8c9f1e7582b3d4a69cf89d677f07a871fc45"
+    },
+    {
+      "path": "icons/chung_pas_linh_nhan_hoi_tam.png",
+      "bytes": 685,
+      "sha256": "3afb11195be64509dffa63e265d7159cd23ca11fa7943aee46e286d56613733d"
+    },
+    {
+      "path": "icons/chung_pas_than_toc_bo_phap.png",
+      "bytes": 616,
+      "sha256": "cf6c9645793ac1d82c4c9c5d3f9f6cc9f150b480ae25093dda44ee5a51caa045"
+    },
+    {
+      "path": "icons/chung_pas_thong_huyen_tu_linh.png",
+      "bytes": 751,
+      "sha256": "b5a34445e88aa6908e9a397b09a231bce80c7c1afc7410b918535515c81a52f5"
+    },
+    {
+      "path": "icons/chung_pha_giap_trung_kich.png",
+      "bytes": 724,
+      "sha256": "a902263b27ea417de9027d818dd6935523e613cd1e950acb22038fe5a39e1e46"
+    },
+    {
+      "path": "icons/chung_thanh_tam_tinh_hoa.png",
+      "bytes": 792,
+      "sha256": "4d8fc8aedaced62b0e9e2c2c985920281d60e408541f3c902d3d641f52729ad0"
+    },
+    {
+      "path": "icons/chung_thien_ly_khinh_cong.png",
+      "bytes": 659,
+      "sha256": "08a87eb93491dcb67f52a90df0f5d9f608afd600836515222418dbf59a147436"
+    },
+    {
+      "path": "icons/chung_tu_khi_quyet.png",
+      "bytes": 604,
+      "sha256": "3c7e4bdc0fd4c642292c99bb7f9968786036a41c6859205033244ef8c7c5e51d"
+    },
+    {
+      "path": "icons/sect_am_doan_huyen_tuyet_khuc.png",
+      "bytes": 666,
+      "sha256": "b26712767f5ad81d7c96cefb84dc1bbcdd7f24f91f106441d45b03001dbab8ca"
+    },
+    {
+      "path": "icons/sect_am_lang_ba_huyen_bo.png",
+      "bytes": 643,
+      "sha256": "7e63f9819fb683e128d4eda4f7b8446d8a90b94310def903c2adb1c2d7b77419"
+    },
+    {
+      "path": "icons/sect_am_phuc_hi_co_cam.png",
+      "bytes": 717,
+      "sha256": "4300ff3d016509ddbf31345abd3119062a94e0e432b0ec8b382d9dfb01232387"
+    },
+    {
+      "path": "icons/sect_am_phuong_cau_hoang.png",
+      "bytes": 787,
+      "sha256": "ca19c56aa31af64f3fc93b257bf2ab95a81db753e1836177fd08372e0bc19842"
+    },
+    {
+      "path": "icons/sect_am_thap_dien_mai_phuc.png",
+      "bytes": 718,
+      "sha256": "81ea621737d2e39f6913ce34c7bf80663ff120f7294083ca73cadf80199751c5"
+    },
+    {
+      "path": "icons/sect_am_tu_hai_trieu_am.png",
+      "bytes": 773,
+      "sha256": "d9f787c4e79c73420735ad097215760bc142781bfe1f536437591dcb8f092f63"
+    },
+    {
+      "path": "icons/sect_doc_bach_doc_bao_phat.png",
+      "bytes": 637,
+      "sha256": "eefcd5d4adaf1f0476473db9323510941113de32828aab225a3d9eac79f38e4d"
+    },
+    {
+      "path": "icons/sect_doc_dan_doc_cong_tam.png",
+      "bytes": 638,
+      "sha256": "493d6d82b1ff76067dcc490afe7c1560761c4dc2ac5f9e948e10e1982ba067c9"
+    },
+    {
+      "path": "icons/sect_doc_hoa_diep_tan_huong.png",
+      "bytes": 637,
+      "sha256": "eefcd5d4adaf1f0476473db9323510941113de32828aab225a3d9eac79f38e4d"
+    },
+    {
+      "path": "icons/sect_doc_than_nong_duoc_dinh.png",
+      "bytes": 692,
+      "sha256": "69636c74c04d8840546cc6379fe430bf13ff113ef9c81e0a9f74648f0a62e9ab"
+    },
+    {
+      "path": "icons/sect_doc_thanh_dang_tien.png",
+      "bytes": 636,
+      "sha256": "0bbca77e916cc369f113d4a5c0dad8017f3297483cef62445bf553da40131200"
+    },
+    {
+      "path": "icons/sect_doc_van_doc_phe_thien.png",
+      "bytes": 637,
+      "sha256": "2d4f09b9a0206482887ace3a8cc75a46ae7eb97e908c3f29ce0410e8d404a100"
+    },
+    {
+      "path": "icons/sect_khi_ho_lo_tram_tien.png",
+      "bytes": 772,
+      "sha256": "ab00732fb3782c8db856919eac30aed5fc286f46ea414469da13942398d86053"
+    },
+    {
+      "path": "icons/sect_khi_khon_tien_thang.png",
+      "bytes": 764,
+      "sha256": "844e4101e10fc1984ab15d99a739c29e42291e08d01efda9100e5555af14f3f2"
+    },
+    {
+      "path": "icons/sect_khi_ngu_khi_luu_quang.png",
+      "bytes": 669,
+      "sha256": "3802c4eb5db7e582fc9620d6179027816fc9a18ec847cfb4fca4710410129ea8"
+    },
+    {
+      "path": "icons/sect_khi_phi_hoan.png",
+      "bytes": 783,
+      "sha256": "c4c201e4873251b00aee01d5206597ee411d339e500af99c3589a714d61997e4"
+    },
+    {
+      "path": "icons/sect_khi_phi_khuyen.png",
+      "bytes": 648,
+      "sha256": "964dde68bb9ba8b17b3ace40b2a4afd30ee334c41b661a63a30f5b39e432ae68"
+    },
+    {
+      "path": "icons/sect_khi_tran_son_an.png",
+      "bytes": 605,
+      "sha256": "2963dea1e123026552d38c2629baa9d77ce91cde58c58861db20b785e74bac45"
+    },
+    {
+      "path": "icons/sect_kiem_hien_te_kiem_tam.png",
+      "bytes": 716,
+      "sha256": "f77340e4a3cbc2424a9888317cc254e6cb41647d4d9b3bd08fb614654771108d"
+    },
+    {
+      "path": "icons/sect_kiem_kiem_anh_phan_quang.png",
+      "bytes": 757,
+      "sha256": "6e6da813052a3dd9afa91d8db95f9d72afb57fce8a0cc8abf79db06b038c7fd5"
+    },
+    {
+      "path": "icons/sect_kiem_ngu_kiem_don.png",
+      "bytes": 652,
+      "sha256": "4cd85c744cb118230bf93a3f9f429187b061903a197b4f3f6fb986c2d7814eac"
+    },
+    {
+      "path": "icons/sect_kiem_thanh_nguyen_kiem_khi.png",
+      "bytes": 715,
+      "sha256": "b7e71b8547f32d0d90d4631bf4dbda8595d5d2a9e5ca70a2ad61235947467042"
+    },
+    {
+      "path": "icons/sect_kiem_thanh_truc_kiem_hap.png",
+      "bytes": 755,
+      "sha256": "2533c9ff9a7e9def214c7a595d6784df93adf98d90a10847c831cc6917ffda40"
+    },
+    {
+      "path": "icons/sect_kiem_van_kiem_quy_tong.png",
+      "bytes": 757,
+      "sha256": "41b8474fcfe21c5455937f5da833fa2b1814ec558832fd0dfa4be1cb6c261225"
+    },
+    {
+      "path": "icons/sect_ma_huyet_anh_don.png",
+      "bytes": 547,
+      "sha256": "71b892f1f717fc7c9440e5ad75181cc4b254f73072ca26646edfc51d1f739ab0"
+    },
+    {
+      "path": "icons/sect_ma_huyet_hai_tu_la.png",
+      "bytes": 543,
+      "sha256": "ef05f774f0a4d83b5579d1b0ad09a75a609b6b8770431ed93aa9ce313de230db"
+    },
+    {
+      "path": "icons/sect_ma_huyet_sat_trao.png",
+      "bytes": 546,
+      "sha256": "e67f94fd2dc9057a11cf469f051d95cc655f09137bcd417ae781d367118db5ff"
+    },
+    {
+      "path": "icons/sect_ma_thien_ma_giai_the.png",
+      "bytes": 550,
+      "sha256": "b8f2b86bfbe163b750332a395c1cf336692229b7a53dd0f8bf2a55c1304c2144"
+    },
+    {
+      "path": "icons/sect_ma_van_hon_phien.png",
+      "bytes": 550,
+      "sha256": "b8f2b86bfbe163b750332a395c1cf336692229b7a53dd0f8bf2a55c1304c2144"
+    },
+    {
+      "path": "icons/sect_ma_van_quy_phe_tam.png",
+      "bytes": 547,
+      "sha256": "71b892f1f717fc7c9440e5ad75181cc4b254f73072ca26646edfc51d1f739ab0"
+    },
+    {
+      "path": "icons/sect_nguthu_ap_che.png",
+      "bytes": 741,
+      "sha256": "034afc897786d56262fcd53fbfe2e49733c24c9f325f105bb0078310c9cc425e"
+    },
+    {
+      "path": "icons/sect_nguthu_ho_chu.png",
+      "bytes": 729,
+      "sha256": "be1f114bbe3a7fc445ae99deb26ced112e527561ad5f2c948d2b51c1cbfeef73"
+    },
+    {
+      "path": "icons/sect_nguthu_linh_tien.png",
+      "bytes": 734,
+      "sha256": "611badc878da9ff637641e4067366c12c2f9716f043dd7c225100dbb61e669f2"
+    },
+    {
+      "path": "icons/sect_nguthu_nhan_thu_hop_nhat.png",
+      "bytes": 766,
+      "sha256": "c9169a98d15560b04d6603b36e476941fbae3505347f8ea46f27e3c909e07256"
+    },
+    {
+      "path": "icons/sect_nguthu_phoc_sat.png",
+      "bytes": 744,
+      "sha256": "c20a09359e3d20cc636ff1249e023607493071ee8a6dedf1c24a61aaa376aa58"
+    },
+    {
+      "path": "icons/sect_nguthu_thua_thu.png",
+      "bytes": 701,
+      "sha256": "f89f57b61f6e8a72fdc5880fd9efdfc6cb6193370022c0e1aa46ebd9534c311a"
+    },
+    {
+      "path": "icons/sect_nho_but_mac.png",
+      "bytes": 800,
+      "sha256": "bf67c6a25dbfbae0e68826ee98b0ab42de01e24f06c6e2c1fa99da0a8e1ec94e"
+    },
+    {
+      "path": "icons/sect_nho_chu_cam.png",
+      "bytes": 725,
+      "sha256": "6227b81bfff0bf9b50cbede396110ea2893e2ea80106a1da3230329911baaae7"
+    },
+    {
+      "path": "icons/sect_nho_chu_tram.png",
+      "bytes": 749,
+      "sha256": "9222a6d3f81f0441d20ba5b3d9e41b20d8dcd1f231a21c72e4e94aa580be62d4"
+    },
+    {
+      "path": "icons/sect_nho_dap_mac.png",
+      "bytes": 761,
+      "sha256": "bfdc0129247ccdcb025fb7f33d6a013f371dd25260cf4a188582cd5e67051b89"
+    },
+    {
+      "path": "icons/sect_nho_ngon_xuat_phap_tuy.png",
+      "bytes": 719,
+      "sha256": "4df38c5fd2430d493401e2021d1ee27689db0521341e1e94ed7603da14f98a28"
+    },
+    {
+      "path": "icons/sect_nho_quat_phien_phong.png",
+      "bytes": 748,
+      "sha256": "d94006067b00e388b91f12abce5e6553e97c84515f8de7a8e2e60ff2117ce786"
+    },
+    {
+      "path": "icons/sect_phap_dan_loi_nhap_the.png",
+      "bytes": 701,
+      "sha256": "a6b4300d2b4773faa0160d93fe6df87ef13b7d51aa4322a1dd23f04f57c22b29"
+    },
+    {
+      "path": "icons/sect_phap_linh_dan_ngu_hanh.png",
+      "bytes": 669,
+      "sha256": "abffc8ad4b409c1895c1f6162444e8dd66651671f90aec4745913b810cc0d3f8"
+    },
+    {
+      "path": "icons/sect_phap_loi_quang_thiem.png",
+      "bytes": 706,
+      "sha256": "91c74d757c5bb036b7c8f4dd37fb67cda3df9d3ccea9d3f6e19811fc34e94787"
+    },
+    {
+      "path": "icons/sect_phap_ngu_hanh_bao_pha.png",
+      "bytes": 720,
+      "sha256": "2cfd59a7c933450931a705f1d476f7e010af2f2165474d0604d2d6bd4fc33e01"
+    },
+    {
+      "path": "icons/sect_phap_ngu_hanh_luan.png",
+      "bytes": 590,
+      "sha256": "05f455185cdbac19a5544809f3c8845cb071b5ae0316b0eda81b09dca24f4f55"
+    },
+    {
+      "path": "icons/sect_phap_than_kiem_ngu_loi.png",
+      "bytes": 694,
+      "sha256": "f27f1b17df104374e7d5fa796ecb012d1dfd9784af0197f0d8b34ebbb34b3c34"
+    },
+    {
+      "path": "icons/sect_phat_bach_lien_bo.png",
+      "bytes": 645,
+      "sha256": "ef0bac7ba4d05eea07c065763d4473195c37dd559446c36ce7993035b6569e92"
+    },
+    {
+      "path": "icons/sect_phat_kim_cang_chuong.png",
+      "bytes": 640,
+      "sha256": "35420c636c08816a3778114ee654bd809e22fd8f54131f1531602eff89c40449"
+    },
+    {
+      "path": "icons/sect_phat_nhu_lai_than_chuong.png",
+      "bytes": 639,
+      "sha256": "79db19f24d80248483c67a40995b4447505b9635bb9dca068f8c99bb051c56dc"
+    },
+    {
+      "path": "icons/sect_phat_su_tu_hong.png",
+      "bytes": 620,
+      "sha256": "922d9486a274e424e88c5b0e979b3b335263f8a71b486522ff60e7fa17aca54a"
+    },
+    {
+      "path": "icons/sect_phat_tu_kim_bat.png",
+      "bytes": 633,
+      "sha256": "bc909fb57259293578842d602f4d2b2f3bc37e7ff3d2b04850464b2a66b8e62f"
+    },
+    {
+      "path": "icons/sect_phat_xa_loi_niet_ban.png",
+      "bytes": 659,
+      "sha256": "69f25a9eace27cf37c19f013c45cc5fe3f1147b8c87ffafa3c37a89e52f84c5e"
+    },
+    {
+      "path": "icons/sect_the_ba_vuong_khai_son.png",
+      "bytes": 641,
+      "sha256": "935eb4ce353992d9a1f59f6c23b5bd8a3442e7becc782357ba114726b45adaaa"
+    },
+    {
+      "path": "icons/sect_the_chan_nhac_bang_son.png",
+      "bytes": 641,
+      "sha256": "99816c45863be6d359a28629f2147c290e7db48a5304027873f0c6ccf52f30dd"
+    },
+    {
+      "path": "icons/sect_the_huyen_trong_xich.png",
+      "bytes": 746,
+      "sha256": "84df1a702fdcd502069380245f7e89badd2ba7942cf9ac6704385f2ef83ce334"
+    },
+    {
+      "path": "icons/sect_the_long_tuong_bon_tap.png",
+      "bytes": 670,
+      "sha256": "e09a13efababe32f64148469ab449306f248b1fefffd0e3166b8a9502b52292b"
+    },
+    {
+      "path": "icons/sect_the_nhien_huyet_ba_the.png",
+      "bytes": 670,
+      "sha256": "84a2ef480e1bb7578e1d56e4d8966b04fd5604f2d4d60ec67fcebdbe1be678e4"
+    },
+    {
+      "path": "icons/sect_the_phap_thien_tuong_dia.png",
+      "bytes": 754,
+      "sha256": "d584a919eeda6570ec16e6649ff1446e3aedf35aa6b776572c566618eee9547d"
+    },
+    {
+      "path": "icons/sect_tran_bat_quai_toa_linh.png",
+      "bytes": 597,
+      "sha256": "0a1fa27223b4985ea5bc4c8a5bb3c54f9567b71afa29c7ac34ca74be2f82f148"
+    },
+    {
+      "path": "icons/sect_tran_chu_thien_tinh_dau.png",
+      "bytes": 592,
+      "sha256": "0b656b4502d00c59d2e58a72999976471bb7224c6336807fe90b1758c52ac2a7"
+    },
+    {
+      "path": "icons/sect_tran_di_hinh_hoan_vi.png",
+      "bytes": 642,
+      "sha256": "2895668c688eef91cbc93b2fd14747b2c85448b040243aa4824fa140ce3bc31b"
+    },
+    {
+      "path": "icons/sect_tran_ngu_phu_bao_pha.png",
+      "bytes": 665,
+      "sha256": "b3f7e0835d45f14a8f7730cfaba22334790e10d939b3d6f7fa0943e542561aa8"
+    },
+    {
+      "path": "icons/sect_tran_phong_linh_phu.png",
+      "bytes": 514,
+      "sha256": "43b79917ce45fcda5581e2b60cca72e8893dc4d079b680b94041aef858379fbe"
+    },
+    {
+      "path": "icons/sect_tran_thien_co_tran_ban.png",
+      "bytes": 593,
+      "sha256": "d2455e10c1116957d750707bee782ce5b27f3b9e988a24a91dae1ca9ad939ead"
+    },
+    {
+      "path": "icons/wpn_blade_b1_pha_phong_tram.png",
+      "bytes": 712,
+      "sha256": "293ffd958a65282a6113ef860b8dec1afa994badb0f3a0458001cca12c66f4f8"
+    },
+    {
+      "path": "icons/wpn_blade_b2_huyet_nguyet_lien_tram.png",
+      "bytes": 701,
+      "sha256": "5128f77ba499d46fc1a9927b58b754674e6725740f415378e07f6dd9cad2f258"
+    },
+    {
+      "path": "icons/wpn_blade_b3_liet_dia_ba_dao.png",
+      "bytes": 665,
+      "sha256": "b3f7e0835d45f14a8f7730cfaba22334790e10d939b3d6f7fa0943e542561aa8"
+    },
+    {
+      "path": "icons/wpn_blade_b4_khai_thien_tich_dia.png",
+      "bytes": 543,
+      "sha256": "04d27c9ffd667731b15e120b6c50b1f2a20ea6aa542b9711b6f8ef52f1e09677"
+    },
+    {
+      "path": "icons/wpn_bow_b1_xuyen_van_tien.png",
+      "bytes": 706,
+      "sha256": "7e2f972055652761603ad8061ee1da274238a7ea8202f69e0b7bf2a2d1ddebf8"
+    },
+    {
+      "path": "icons/wpn_bow_b2_lien_chau_tam_tien.png",
+      "bytes": 720,
+      "sha256": "2cfd59a7c933450931a705f1d476f7e010af2f2165474d0604d2d6bd4fc33e01"
+    },
+    {
+      "path": "icons/wpn_bow_b3_luu_tinh_vu.png",
+      "bytes": 714,
+      "sha256": "ce7847872146ec7c56d09199f4b1a71fa32a687072ea735a4586a8b0e8c326de"
+    },
+    {
+      "path": "icons/wpn_bow_b4_hau_nghe_xa_nhat.png",
+      "bytes": 671,
+      "sha256": "cdc3f5bbbf321e9a706213e07c976fffb7b8a43b4f9c1221258e4bcba894de5a"
+    },
+    {
+      "path": "icons/wpn_claw_b1_linh_te_nhat_chi.png",
+      "bytes": 727,
+      "sha256": "9932a4cc3b180f315890f7d4a05e1fae70b76d9dc4e95f5573ddc528eaca2f8d"
+    },
+    {
+      "path": "icons/wpn_claw_b2_toai_hon_lien_trao.png",
+      "bytes": 745,
+      "sha256": "f81f4eeb3ff3a4169a81bff8e59c270b93a72e6ff1c1ddd735c2af7558c7eb2e"
+    },
+    {
+      "path": "icons/wpn_claw_b3_doat_menh_tan_anh.png",
+      "bytes": 667,
+      "sha256": "1fd90ed6a31974a59300ef0ade978553770f2f13a068c4c6c5a721d50f4f6a5a"
+    },
+    {
+      "path": "icons/wpn_claw_b4_nhat_chi_pha_thuong_khung.png",
+      "bytes": 728,
+      "sha256": "ed237f907d06f4a163a0127d2d5f85f459805834be275b34f8693beadabada6b"
+    },
+    {
+      "path": "icons/wpn_fist_b1_thong_boi_quyen.png",
+      "bytes": 641,
+      "sha256": "935eb4ce353992d9a1f59f6c23b5bd8a3442e7becc782357ba114726b45adaaa"
+    },
+    {
+      "path": "icons/wpn_fist_b2_bat_cuc_bang_son.png",
+      "bytes": 641,
+      "sha256": "99816c45863be6d359a28629f2147c290e7db48a5304027873f0c6ccf52f30dd"
+    },
+    {
+      "path": "icons/wpn_fist_b3_thien_canh_chan_dia.png",
+      "bytes": 642,
+      "sha256": "08604b88684cb2b53fadd2d103f0c8030fec31b71e62192ea3f2183557096109"
+    },
+    {
+      "path": "icons/wpn_fist_b4_dai_hoang_tu_thien.png",
+      "bytes": 640,
+      "sha256": "db8497f25500825d0d63338ae70fbd2f8044b63abf2d04b03f24095418ca0402"
+    },
+    {
+      "path": "icons/wpn_inst_b1_thanh_phong_phien_nhan.png",
+      "bytes": 721,
+      "sha256": "3f684c9fc6969c601a33a3464f463a66dfe5b63687d4d20e36d6b656cbf6be7c"
+    },
+    {
+      "path": "icons/wpn_inst_b2_pha_tran_khuc.png",
+      "bytes": 718,
+      "sha256": "81ea621737d2e39f6913ce34c7bf80663ff120f7294083ca73cadf80199751c5"
+    },
+    {
+      "path": "icons/wpn_inst_b3_huyen_hai_trieu_sinh.png",
+      "bytes": 717,
+      "sha256": "4300ff3d016509ddbf31345abd3119062a94e0e432b0ec8b382d9dfb01232387"
+    },
+    {
+      "path": "icons/wpn_inst_b4_quang_lang_tuyet_huong.png",
+      "bytes": 787,
+      "sha256": "698f8e9afb64fd5413c7596ac81658a6c8abdaf41bbc4246f0bc8103584bd7c0"
+    },
+    {
+      "path": "icons/wpn_spear_b1_hoi_ma_thuong.png",
+      "bytes": 680,
+      "sha256": "7a45bbe48e02943ded4c88d06a839f2641df965cc79bc5ce2f5e884381a99257"
+    },
+    {
+      "path": "icons/wpn_spear_b2_toan_phong_tao_diep.png",
+      "bytes": 687,
+      "sha256": "09a325da6a4ead1e870fa4db9ec632cc4229fcc1bfe051392f2f20da24994434"
+    },
+    {
+      "path": "icons/wpn_spear_b3_du_long_xuat_hai.png",
+      "bytes": 706,
+      "sha256": "b8007ba11b350ed9c77739414cdd27c9821dc94ddaed6e161c4963e7d609af77"
+    },
+    {
+      "path": "icons/wpn_spear_b4_ba_vuong_pha_quan.png",
+      "bytes": 694,
+      "sha256": "f27f1b17df104374e7d5fa796ecb012d1dfd9784af0197f0d8b34ebbb34b3c34"
+    },
+    {
+      "path": "icons/wpn_staff_b1_ngu_hanh_linh_cau.png",
+      "bytes": 669,
+      "sha256": "abffc8ad4b409c1895c1f6162444e8dd66651671f90aec4745913b810cc0d3f8"
+    },
+    {
+      "path": "icons/wpn_staff_b2_tu_tuong_toan_qua.png",
+      "bytes": 727,
+      "sha256": "d98b83df8c191dce40044f0073bfa580933b851c5527351dff81265c7ae78c32"
+    },
+    {
+      "path": "icons/wpn_staff_b3_ho_phong_hoan_vu.png",
+      "bytes": 714,
+      "sha256": "ce7847872146ec7c56d09199f4b1a71fa32a687072ea735a4586a8b0e8c326de"
+    },
+    {
+      "path": "icons/wpn_staff_b4_thien_dia_dong_luc.png",
+      "bytes": 663,
+      "sha256": "d5885a01700415bb7ebdea5e16cab864739cc546a5c2b58acfaf85df079f3f78"
+    },
+    {
+      "path": "icons/wpn_sword_b1_thanh_phong_tam_thuc.png",
+      "bytes": 715,
+      "sha256": "b7e71b8547f32d0d90d4631bf4dbda8595d5d2a9e5ca70a2ad61235947467042"
+    },
+    {
+      "path": "icons/wpn_sword_b2_ngu_kiem_phi_thu.png",
+      "bytes": 757,
+      "sha256": "6e6da813052a3dd9afa91d8db95f9d72afb57fce8a0cc8abf79db06b038c7fd5"
+    },
+    {
+      "path": "icons/wpn_sword_b3_kiem_khi_hoa_long.png",
+      "bytes": 712,
+      "sha256": "5c990d70e25872832caa0498684f7578d605c773ff35846c2f6e835a38d63432"
+    },
+    {
+      "path": "icons/wpn_sword_b4_van_kiem_quy_tong.png",
+      "bytes": 757,
+      "sha256": "41b8474fcfe21c5455937f5da833fa2b1814ec558832fd0dfa4be1cb6c261225"
+    },
+    {
+      "path": "icons/wpn_tali_b1_hoa_loi_phu_tien.png",
+      "bytes": 692,
+      "sha256": "b3c9cae0d21b96419a21c3668c50a7d9ff5aa1cc057d9009f54d470d0962b84e"
+    },
+    {
+      "path": "icons/wpn_tali_b2_kim_quang_ho_tran.png",
+      "bytes": 595,
+      "sha256": "e165f6be0c8b97494d4299a0e10b3746bc998d5287ffefea9b54542b0b10ac38"
+    },
+    {
+      "path": "icons/wpn_tali_b3_cuu_cung_khon_long.png",
+      "bytes": 701,
+      "sha256": "a6b4300d2b4773faa0160d93fe6df87ef13b7d51aa4322a1dd23f04f57c22b29"
+    },
+    {
+      "path": "icons/wpn_tali_b4_chu_thien_phong_than.png",
+      "bytes": 589,
+      "sha256": "1dad42b330e0ea19c05d86114b51665d7129a453e7227414bdbd0c3506b9cdab"
+    },
+    {
+      "path": "icons/wpn_ves_b1_tran_hon_chung_minh.png",
+      "bytes": 635,
+      "sha256": "d8522a5aa751994e670feb0d949f72ea04dd13c3cb7c0e925aef21a77dbe4c10"
+    },
+    {
+      "path": "icons/wpn_ves_b2_luyen_yeu_dinh_hap.png",
+      "bytes": 670,
+      "sha256": "e09a13efababe32f64148469ab449306f248b1fefffd0e3166b8a9502b52292b"
+    },
+    {
+      "path": "icons/wpn_ves_b3_van_hon_phien_trieu.png",
+      "bytes": 550,
+      "sha256": "b8f2b86bfbe163b750332a395c1cf336692229b7a53dd0f8bf2a55c1304c2144"
+    },
+    {
+      "path": "icons/wpn_ves_b4_hon_don_chung_tran_thien.png",
+      "bytes": 628,
+      "sha256": "83bd28949d0060955b9bf72df69d8b2687a423addd0413f42aa19ca8796b8f80"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 3362,
+      "sha256": "60b84951b989c8b7250deba329c6f133e074d30d41ea38a8482c0eaf8f734da9"
+    },
+    {
       "path": "previews/bat-quai-dao-phu.png",
-      "bytes": 99522,
-      "sha256": "662a110645eec504df6b341d702f03087e517ddb5ed3b245fafce34bcc07bff9"
+      "bytes": 94443,
+      "sha256": "d636ee9b91b55b5968503eff7cdcf93858f90961178e329de1d0cf52f7f4a47f"
     },
     {
       "path": "previews/hon-don-chung.png",
-      "bytes": 113593,
-      "sha256": "a345f8d8873dd1e9c27727784ef815b35afe23c76e0dab77a127ba72e53d000e"
+      "bytes": 96234,
+      "sha256": "c881721a3a0fd7c43baf419e3122d354a0ac52b38785efc56fc70e435705b85d"
+    },
+    {
+      "path": "previews/icons-sheet-dot1.png",
+      "bytes": 26388,
+      "sha256": "ad220fc7c3574976fd5e3ddbe340a1486ebb4eef1c9b754aa480bbf2785c9fd7"
+    },
+    {
+      "path": "previews/khi-ho-lo-tram-tien.png",
+      "bytes": 53358,
+      "sha256": "14ff7dbbf1b7735134860c8e66fd15bd25cf762489efc4b8c0fcbaf08ca0202f"
+    },
+    {
+      "path": "previews/khi-khon-tien-thang.png",
+      "bytes": 36056,
+      "sha256": "f09ea187cefb73d007a616b8bf84fbb6865eb8c2a565b66285801820c2c4b73e"
+    },
+    {
+      "path": "previews/khi-ngu-khi-luu-quang.png",
+      "bytes": 32923,
+      "sha256": "45b41414caf702e2a89dc9107d91cc81d689746d14cc6c562fd644005f8f5183"
+    },
+    {
+      "path": "previews/khi-phi-hoan.png",
+      "bytes": 37639,
+      "sha256": "8b4a2fe54d8252dc33f3183d02fa1c455ecf2fce1b2d76c82a1c3aaaf65da8d2"
+    },
+    {
+      "path": "previews/khi-phi-khuyen.png",
+      "bytes": 31390,
+      "sha256": "07bbf355c7421ad7e2c3e922eeeba4e9c30e46fefac6d57a7a5feaac96f5171e"
+    },
+    {
+      "path": "previews/khi-tran-son-an.png",
+      "bytes": 32309,
+      "sha256": "ea3cb9997fc9dca571cbed33769ef5f91d48e145e00765befdb90e32e8d45962"
     },
     {
       "path": "previews/kiem-khi-hoa-long.png",
-      "bytes": 66703,
-      "sha256": "2caeba88620b183026940fb002566341823c24e3dfc4810068ebae851dadd76a"
+      "bytes": 61319,
+      "sha256": "04947d85da6ed45d09f4a0867cf0c7b1ab0e54cfe104b036c0b879ee7063989a"
+    },
+    {
+      "path": "previews/nguthu-ap-che.png",
+      "bytes": 41211,
+      "sha256": "691eda6aff649553b68367895582515a29d2efc953d1a0e776c4303b0219a1ef"
+    },
+    {
+      "path": "previews/nguthu-ho-chu.png",
+      "bytes": 40867,
+      "sha256": "90a9b2349213262033cbbc0f1f4596f4204e592056cffae36bbd9a901f85f230"
+    },
+    {
+      "path": "previews/nguthu-linh-tien.png",
+      "bytes": 33511,
+      "sha256": "c85f7129a1413b71a74f117aca167d6facbcfa35f0f6caf812dcb684f22fc110"
+    },
+    {
+      "path": "previews/nguthu-nhan-thu-hop-nhat.png",
+      "bytes": 50283,
+      "sha256": "401521ebdfd2d4459d0b839e24f0dbcc11bba860691054db34eefd0497cdb29f"
+    },
+    {
+      "path": "previews/nguthu-phoc-sat.png",
+      "bytes": 34747,
+      "sha256": "1f92c844b5ecbc772b3f2dc482cc0052a114fc09eef8ec79da13aca20ffa9e52"
+    },
+    {
+      "path": "previews/nguthu-thua-thu.png",
+      "bytes": 31106,
+      "sha256": "0364d7333d2f35c29f2f5e63a5f6706fab6650c4a3db07356e78b114a9643365"
+    },
+    {
+      "path": "previews/nho-but-mac.png",
+      "bytes": 36242,
+      "sha256": "cd4f22b03220da03a6f17fc44446cf8395d26fc2951c685db5dad0ea92373bdd"
+    },
+    {
+      "path": "previews/nho-chu-cam.png",
+      "bytes": 40971,
+      "sha256": "da95bc894c985255eed26ea9daaf845504ad8eccb4d68a69f2f82f9e4123c749"
+    },
+    {
+      "path": "previews/nho-chu-tram.png",
+      "bytes": 39913,
+      "sha256": "ec48c6e1d40703333bb5e1ea0c17387eef1a669e88b44fe10d12a9db49ac6287"
+    },
+    {
+      "path": "previews/nho-dap-mac.png",
+      "bytes": 30065,
+      "sha256": "d3d75205768187747c0f18bbbcc28f5934113a13fb3a2942bdc0d7726c108e0d"
+    },
+    {
+      "path": "previews/nho-ngon-xuat-phap-tuy.png",
+      "bytes": 62125,
+      "sha256": "a532c5c947efdc483cf78e9e784b7400f6f889962724c485e4f5cfeeedf23409"
+    },
+    {
+      "path": "previews/nho-quat-phien-phong.png",
+      "bytes": 28160,
+      "sha256": "0b0e5fe4cc98b3e19297760fd8b4527abe886c3077bbc69997d02d9d75049e92"
     },
     {
       "path": "previews/nhu-lai-than-chuong.png",
-      "bytes": 120599,
-      "sha256": "b4f4ba295fc4fa736e99f9da61d05dfa8e74f6cc5b1719a042938f235fad26f2"
+      "bytes": 105620,
+      "sha256": "4f45dd850f4668107b05974d08b913ea7a36054945b84c658e743fb824e92a7c"
+    },
+    {
+      "path": "previews/oblique-8dir-check.png",
+      "bytes": 374844,
+      "sha256": "4e7f07d9b754ea73a7a9047a73e425e14d364d8e0619053cfa89cf0e788992fb"
     },
     {
       "path": "previews/phap-thien-tuong-dia.png",
-      "bytes": 125494,
-      "sha256": "74e68df07954abfea6ae6058db3ce0218aaec460f5d47e3a58953beb7ba20813"
+      "bytes": 88063,
+      "sha256": "c977cbf58b776f0dc5a6b26f36b2d223571081413a68317293ae9111c3c38a31"
     },
     {
       "path": "previews/phi-kiem-ho-than.png",
-      "bytes": 61851,
-      "sha256": "139b896ba3a5721d6cd8eed86ce534e81ea6d27405995768b8e70f2ac39203e4"
+      "bytes": 53781,
+      "sha256": "3850a9df68632bb0b1ea80dcbc679a0ff7ab12894a981936e3a6abc2218f9132"
     },
     {
       "path": "previews/quy-vuong-huyet-sat.png",
-      "bytes": 85002,
-      "sha256": "90e036845659eec86baa9c67fd5f8d3806384fe2eef75fdbe6036ac622f0a4cf"
+      "bytes": 71727,
+      "sha256": "b2edc991df7191278490485d4125c032e8a6a71f44208b0b7661d6ee18708faa"
     },
     {
       "path": "previews/thuy-mac-kiem-vu.png",
-      "bytes": 46901,
-      "sha256": "5c3822f4ad3ec20facc5a4df91c0b7130a43f0f0bb25bf4d61df9e11620559c0"
+      "bytes": 40923,
+      "sha256": "adae67d1736c64246ae0b95ca55f99e5997349e3bb26077d1d91417ba6f8b46f"
     },
     {
       "path": "previews/tien-am-lien-hoa.png",
-      "bytes": 76263,
-      "sha256": "392291c2c573348e304555a39706c3574713c3d35f387f262493c6b85729e6cc"
+      "bytes": 69580,
+      "sha256": "8b3d16b2ef96899ae6e91b782e39ac4df94f62107330d9e8e654aadc666fb6d4"
     },
     {
       "path": "previews/van-kiem-quy-tong.png",
-      "bytes": 153599,
-      "sha256": "bdb57e4feb7239ea2d38b98dd56f0fd13b68e265ea97b1b47bcd04208078626f"
+      "bytes": 143731,
+      "sha256": "e4b4186217065bb1fa1bd17862c64875ebdbcc52d9099a647bbfc3f3b8644b61"
+    },
+    {
+      "path": "PROMPT_CHO_AI_GAME.txt",
+      "bytes": 2495,
+      "sha256": "b62432766da037e6db3ff8cec970dfbfebb5982f198d58dff72ad7b3e8e0c257"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3726,
+      "sha256": "44c572784d18ba026e1b2e98bfaa214086f6d342c60b53cc64f52abbe47e9406"
+    },
+    {
+      "path": "sprites/companions/linh-thu.json",
+      "bytes": 8290,
+      "sha256": "c2710cfc4bb275f2a072b35e8debb057da912f17f82ecd289aadcb4160876372"
+    },
+    {
+      "path": "sprites/companions/linh-thu.png",
+      "bytes": 9934,
+      "sha256": "cc61cbb9e727a64a23014398fdc00a9cce639ab88a1524361d74a0242a2c238b"
     },
     {
       "path": "src/combat-sim.js",
-      "bytes": 32112,
-      "sha256": "f5f42e0f9f86a29e94e15689224ab5343572abea79bdc4fea182d10bae4e5d1a"
+      "bytes": 32924,
+      "sha256": "859085eff13fca41b3dfb068f515a7dfaab4a41783e464b56b1d12e495b88ef7"
+    },
+    {
+      "path": "src/companions/linh-thu.js",
+      "bytes": 20785,
+      "sha256": "e2045ea1a07d7868f59052a0b919e16dc73baffbd25316f6e4e72a8a7882061f"
+    },
+    {
+      "path": "src/fx-xianxia/_xianxia-lib.js",
+      "bytes": 27790,
+      "sha256": "f0b0464087eee69dde49663036f5c70c0327703081474c448a8eac4ab5bea65d"
+    },
+    {
+      "path": "src/fx-xianxia/bat-quai-dao-phu.js",
+      "bytes": 6128,
+      "sha256": "90846cd328ea754ce80bd4c73581c4a04265b542a1aefdd64c03fa27915fcd39"
+    },
+    {
+      "path": "src/fx-xianxia/hon-don-chung.js",
+      "bytes": 9243,
+      "sha256": "7c8feee5b40b383922728bc7de2b2ac852331f03bcf1b266347b440e9f14c10a"
+    },
+    {
+      "path": "src/fx-xianxia/khi-ho-lo-tram-tien.js",
+      "bytes": 4850,
+      "sha256": "32bc09125d15ebe25b449728089cb411272922c6d17e5105eaf623d6cd73e40e"
+    },
+    {
+      "path": "src/fx-xianxia/khi-khon-tien-thang.js",
+      "bytes": 4185,
+      "sha256": "0b3e000f2cf9fe479ffa1d80f90da5f833a946e5d501cb2562530270be7ca3c9"
+    },
+    {
+      "path": "src/fx-xianxia/khi-ngu-khi-luu-quang.js",
+      "bytes": 2862,
+      "sha256": "3e44c79f2fa3e48776d8956ad60d2c34062a1c606097ec9e410aa69e12888636"
+    },
+    {
+      "path": "src/fx-xianxia/khi-phi-hoan.js",
+      "bytes": 4427,
+      "sha256": "ea9f1df3afcb7f03df686ebad57443ea735c5828ce416e145b1b929b589b01ff"
+    },
+    {
+      "path": "src/fx-xianxia/khi-phi-khuyen.js",
+      "bytes": 3503,
+      "sha256": "97edffe5214845833159b7a2f1dad0d75e7e1ff02f7465f492ea4e59f30c1b7e"
+    },
+    {
+      "path": "src/fx-xianxia/khi-tran-son-an.js",
+      "bytes": 4200,
+      "sha256": "98f2d0ef39728c899e97b67109407842e849014ee3cd665fe86af29a3c7de863"
+    },
+    {
+      "path": "src/fx-xianxia/kiem-khi-hoa-long.js",
+      "bytes": 16534,
+      "sha256": "ff8c8b460fe9dbbee27618ef33b2d59b0df6f99e6abc02aa8a75c2bd7118af69"
+    },
+    {
+      "path": "src/fx-xianxia/nguthu-ap-che.js",
+      "bytes": 4632,
+      "sha256": "3ccb7b6ae1c146e15e1c109bb40c5978db4472e6211f9d15ba2d87fe0e0f4295"
+    },
+    {
+      "path": "src/fx-xianxia/nguthu-ho-chu.js",
+      "bytes": 3881,
+      "sha256": "f39c4c6d03987aaa36c32a56d5099d219aad9dcc985742c8fdb02be64aa86740"
+    },
+    {
+      "path": "src/fx-xianxia/nguthu-linh-tien.js",
+      "bytes": 4223,
+      "sha256": "71a1f1815f541cc8719fbd3f3b281f886e3916113ca8caee8fa6bfd7a17c4e71"
+    },
+    {
+      "path": "src/fx-xianxia/nguthu-nhan-thu-hop-nhat.js",
+      "bytes": 5165,
+      "sha256": "4e910dc48b8ab737c638ab6b7e905a41bc10d6dbbb8746e1c7ed256c1637faef"
+    },
+    {
+      "path": "src/fx-xianxia/nguthu-phoc-sat.js",
+      "bytes": 4523,
+      "sha256": "f64868ba2a25c597dfdeff8fd5967599ddb6d7758c2bdd4059bc0b279624dd7a"
+    },
+    {
+      "path": "src/fx-xianxia/nguthu-thua-thu.js",
+      "bytes": 3504,
+      "sha256": "3e52c6acd7841fa1ceae046cda3efe10f0f382470abe9e9cc30d7bb082ac3e63"
+    },
+    {
+      "path": "src/fx-xianxia/nho-but-mac.js",
+      "bytes": 4219,
+      "sha256": "c75e40b13127fce98b5bf76f7dbc267aa801ba7da56afbea8e08e1dab5976653"
+    },
+    {
+      "path": "src/fx-xianxia/nho-chu-cam.js",
+      "bytes": 3807,
+      "sha256": "51bb802a53b541a396b731fb5bc8b966fd5dbe2fa0494fe3a1a582c2c35797b7"
+    },
+    {
+      "path": "src/fx-xianxia/nho-chu-tram.js",
+      "bytes": 5011,
+      "sha256": "c525f4a0c794cffd80a8fc87b75f5e5a968dc3d92b422f44bb159cb1e49a6a7b"
+    },
+    {
+      "path": "src/fx-xianxia/nho-dap-mac.js",
+      "bytes": 3580,
+      "sha256": "f9ad1125f99fc79be626532a0c770eb304f6a15fbffb63715487eb2e52c050af"
+    },
+    {
+      "path": "src/fx-xianxia/nho-ngon-xuat-phap-tuy.js",
+      "bytes": 4734,
+      "sha256": "42e39cfb42971bdbb9f4210c5aa9da4aeac31888f9f9fd5f14bd9040d715c1d9"
+    },
+    {
+      "path": "src/fx-xianxia/nho-quat-phien-phong.js",
+      "bytes": 4409,
+      "sha256": "cf6c0934a747558a09011ab2c6a59643c32b1d0c85113edaad3cee4f0cf498b6"
+    },
+    {
+      "path": "src/fx-xianxia/nhu-lai-than-chuong.js",
+      "bytes": 9872,
+      "sha256": "955ddd84c99ba4a552d817743092f0cd21a98973fcdedb992b84d7d0c7c0a468"
+    },
+    {
+      "path": "src/fx-xianxia/phap-thien-tuong-dia.js",
+      "bytes": 17737,
+      "sha256": "41cff18235083f29513036f7865763174d733d26f37924d5677c14211cd09dc8"
+    },
+    {
+      "path": "src/fx-xianxia/phi-kiem-ho-than.js",
+      "bytes": 7363,
+      "sha256": "41c095cc299f4cbe94c708b313d286763d4ab64f3c2aff40735a30a7987dd19a"
+    },
+    {
+      "path": "src/fx-xianxia/quy-vuong-huyet-sat.js",
+      "bytes": 7812,
+      "sha256": "6dfded44bc84417f5d4a932bd13351efa3dca5f56a126142d309386770e350b6"
+    },
+    {
+      "path": "src/fx-xianxia/thuy-mac-kiem-vu.js",
+      "bytes": 6799,
+      "sha256": "a8600117ce136283e25a14c4ced709d19973c038be706256fc1434518d8bdcc0"
+    },
+    {
+      "path": "src/fx-xianxia/tien-am-lien-hoa.js",
+      "bytes": 8926,
+      "sha256": "0156a28befe2864f688f662b9cb2c28425628da98890f0d137bab4c4434f7ef1"
+    },
+    {
+      "path": "src/fx-xianxia/van-kiem-quy-tong.js",
+      "bytes": 9602,
+      "sha256": "488d7b246f578b2fb27d183f555cddb9019c7d98e8edb4f3879cf863f20b8a2a"
     },
     {
       "path": "src/perf-config.js",
-      "bytes": 9780,
-      "sha256": "44297044eb383f1e16c88cee3d08f7a9ede0710cf6c93ee28f9dd8b0652ca42b"
+      "bytes": 9803,
+      "sha256": "c44065a14dd1d5062396eeb62eaaedbb1f7bac4873f33fb693cd13b1de75f3e6"
     },
     {
       "path": "src/studio-app.js",
@@ -169,78 +1100,33 @@
     },
     {
       "path": "src/xianxia-fx.js",
-      "bytes": 21539,
-      "sha256": "af5b6dff3d8b7d953fd414be645083d03c5717828356e42150894685985a45c7"
-    },
-    {
-      "path": "src/fx-xianxia/_xianxia-lib.js",
-      "bytes": 13275,
-      "sha256": "24789f237e906d9479a9333e51d3f338c9e2bdc400f385416b393cdcdd13fe75"
-    },
-    {
-      "path": "src/fx-xianxia/bat-quai-dao-phu.js",
-      "bytes": 6316,
-      "sha256": "17d57d13825be36e891d5915db98cb08feadb6ef3308d9ff03d9b3ea61e16397"
-    },
-    {
-      "path": "src/fx-xianxia/hon-don-chung.js",
-      "bytes": 10057,
-      "sha256": "a384d45c5ef9c156be79f715e9f1e93cd198b2182e011340b30f728750f46ca6"
-    },
-    {
-      "path": "src/fx-xianxia/kiem-khi-hoa-long.js",
-      "bytes": 12556,
-      "sha256": "20045c56062a1b8da190171049c2a8b202a0d28f2a0117db8ee81bce701581db"
-    },
-    {
-      "path": "src/fx-xianxia/nhu-lai-than-chuong.js",
-      "bytes": 11025,
-      "sha256": "d52586006f1636e4516fda4a2d42166533dcf922fac046aba69cec0315eb084b"
-    },
-    {
-      "path": "src/fx-xianxia/phap-thien-tuong-dia.js",
-      "bytes": 18529,
-      "sha256": "0fc7f08f614b9efd965364221834116fb5aa23c8ec880a549167a898e5467795"
-    },
-    {
-      "path": "src/fx-xianxia/phi-kiem-ho-than.js",
-      "bytes": 7191,
-      "sha256": "c1a424ab0bdd5416287ebcb4424a416719d7dbdcdb76382708a8f6e0347edd1b"
-    },
-    {
-      "path": "src/fx-xianxia/quy-vuong-huyet-sat.js",
-      "bytes": 8232,
-      "sha256": "d977ac3e309c0b6fcb20a5c5544cd7817bcd43ed3e09258e587dc5d7298df6a3"
-    },
-    {
-      "path": "src/fx-xianxia/thuy-mac-kiem-vu.js",
-      "bytes": 5567,
-      "sha256": "d51607d68343ae744a42a58fd75aa01dd59a87cf2b3b4f1d1888b29a718ccb29"
-    },
-    {
-      "path": "src/fx-xianxia/tien-am-lien-hoa.js",
-      "bytes": 8132,
-      "sha256": "514c5bcc8547e2406e831390ebef8975452930b0080273b813eea842db42c0eb"
-    },
-    {
-      "path": "src/fx-xianxia/van-kiem-quy-tong.js",
-      "bytes": 10466,
-      "sha256": "00f0e6772b866ef824f01642e1aa1b8827b9f683f652a78b6e94aab69d0903fc"
+      "bytes": 22392,
+      "sha256": "f9fc706cec5ba92e5936641fdc81e6a3a55ace4f08e1f0f4e926d898f7c5b5fe"
     },
     {
       "path": "tests/qa-suite.mjs",
-      "bytes": 112890,
-      "sha256": "744dab311062ab8fded653a9bbf0a4667b2761a325b4419c3baf2066f94a9d83"
+      "bytes": 127501,
+      "sha256": "7dbcd56fe904e7cd3072eb13d9edb86e20fd604636ca22cc84bff0a337a3c94c"
     },
     {
       "path": "tools/build-studio.mjs",
-      "bytes": 17368,
-      "sha256": "2a164ed3d0cfd1902ce205d56f9c201ae143f91cd1095e1dbaf2faf473edf416"
+      "bytes": 17479,
+      "sha256": "ba1dda78da880cab5117308e819ef20b3c4da3fc5a2d6974f156f726bcdc423f"
+    },
+    {
+      "path": "tools/render-companions.mjs",
+      "bytes": 2478,
+      "sha256": "0394443d670a6244299a2cd90a87cf1b64660caa7d55e1f4dd2ec601b67bf2fa"
+    },
+    {
+      "path": "tools/render-icons.mjs",
+      "bytes": 29143,
+      "sha256": "8358d6227e54e6bcc0195e62e6f8bbbbd8c660c1e9399671eb592895e59f5e59"
     },
     {
       "path": "tools/render-xianxia-previews.mjs",
-      "bytes": 4073,
-      "sha256": "e5976e54f6df2372401a12f0ba4bfe5643756c03b8f8bb560326b57697d99a48"
+      "bytes": 7425,
+      "sha256": "ac0e09f72d929b0bfcf6dfd06686f123df508e3e7e6cefd7173d895a74acc273"
     }
   ]
 }

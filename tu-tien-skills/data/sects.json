@@ -4,8 +4,14 @@
     "name": "Thái Huyền Kiếm Tông",
     "shortName": "Kiếm Tông",
     "archetype": "Kiếm Tu — DPS tốc độ cao, bạo kích, phi kiếm truy đuổi",
-    "primaryElements": ["kim", "phong", "loi"],
-    "weapons": ["sword"],
+    "primaryElements": [
+      "kim",
+      "phong",
+      "loi"
+    ],
+    "weapons": [
+      "sword"
+    ],
     "resource": {
       "id": "kiem_y",
       "name": "Kiếm Ý",
@@ -35,8 +41,14 @@
     "name": "Cửu Tiêu Pháp Các",
     "shortName": "Pháp Các",
     "archetype": "Pháp Tu — Khống chế tầm xa, phản ứng Ngũ Hành & Thiên Lôi",
-    "primaryElements": ["loi", "hoa", "bang"],
-    "weapons": ["staff"],
+    "primaryElements": [
+      "loi",
+      "hoa",
+      "bang"
+    ],
+    "weapons": [
+      "staff"
+    ],
     "resource": {
       "id": "linh_an",
       "name": "Linh Ấn Ngũ Hành",
@@ -66,8 +78,16 @@
     "name": "Cổ Thần Thể Điện",
     "shortName": "Thể Điện",
     "archetype": "Thể Tu / Bá Võ — Cận chiến siêu chống chịu, phá giáp, chấn địa",
-    "primaryElements": ["tho", "hoa", "kim"],
-    "weapons": ["fist", "blade", "spear"],
+    "primaryElements": [
+      "tho",
+      "hoa",
+      "kim"
+    ],
+    "weapons": [
+      "fist",
+      "blade",
+      "spear"
+    ],
     "resource": {
       "id": "chien_y",
       "name": "Khí Huyết / Chiến Ý",
@@ -97,8 +117,15 @@
     "name": "U Minh Huyết Ma Giáo",
     "shortName": "Huyết Ma",
     "archetype": "Ma Tu / Quỷ Tu — Hút máu, nguyền rủa, triệu hồi vong hồn",
-    "primaryElements": ["am_huyet", "hoa"],
-    "weapons": ["claw", "blade", "vessel"],
+    "primaryElements": [
+      "am_huyet",
+      "hoa"
+    ],
+    "weapons": [
+      "claw",
+      "blade",
+      "vessel"
+    ],
     "resource": {
       "id": "oan_hon",
       "name": "Sát Khí / Oán Hồn",
@@ -128,8 +155,14 @@
     "name": "Vạn Dược Độc Cốc",
     "shortName": "Độc Cốc",
     "archetype": "Đan Tu / Độc Tu — DoT tích tầng độc cổ, hồi phục & đan đỉnh",
-    "primaryElements": ["moc", "hoa"],
-    "weapons": ["vessel", "staff"],
+    "primaryElements": [
+      "moc",
+      "hoa"
+    ],
+    "weapons": [
+      "vessel",
+      "staff"
+    ],
     "resource": {
       "id": "doc_co",
       "name": "Độc Cổ / Dược Khí",
@@ -159,8 +192,14 @@
     "name": "Thiên Cơ Trận Các",
     "shortName": "Trận Các",
     "archetype": "Trận Tu / Phù Tu — Kiểm soát chiến trường, đặt trận nhãn, khóa thời không",
-    "primaryElements": ["quang_phat", "kim", "loi"],
-    "weapons": ["talisman"],
+    "primaryElements": [
+      "quang_phat",
+      "kim",
+      "loi"
+    ],
+    "weapons": [
+      "talisman"
+    ],
     "resource": {
       "id": "tran_nhan",
       "name": "Phù Lực / Trận Nhãn",
@@ -190,8 +229,14 @@
     "name": "Đại Lôi Âm Cổ Tự",
     "shortName": "Cổ Tự",
     "archetype": "Phật Tu / Thánh Quang — Khiên hộ thể cực dày, thanh tẩy & khắc Ma",
-    "primaryElements": ["quang_phat", "kim"],
-    "weapons": ["fist", "vessel"],
+    "primaryElements": [
+      "quang_phat",
+      "kim"
+    ],
+    "weapons": [
+      "fist",
+      "vessel"
+    ],
     "resource": {
       "id": "phat_quang",
       "name": "Phật Quang / Công Đức",
@@ -221,8 +266,14 @@
     "name": "Tiên Âm Vạn Yêu Điện",
     "shortName": "Tiên Âm",
     "archetype": "Âm Luật / Huyễn & Yêu Tu — Cấu rỉa sóng âm, mê hoặc & biến thân Yêu Thần",
-    "primaryElements": ["phong", "thuy"],
-    "weapons": ["instrument", "claw"],
+    "primaryElements": [
+      "phong",
+      "thuy"
+    ],
+    "weapons": [
+      "instrument",
+      "claw"
+    ],
     "resource": {
       "id": "am_luat",
       "name": "Âm Luật / Yêu Lực",
@@ -245,6 +296,120 @@
       "ultimate": "sect_am_tu_hai_trieu_am",
       "artifact": "sect_am_phuc_hi_co_cam",
       "secret": "sect_am_doan_huyen_tuyet_khuc"
+    }
+  },
+  {
+    "id": "nho_mon",
+    "name": "Nho Môn",
+    "shortName": "Nho Môn",
+    "archetype": "Nho Tu — Viết chữ, phiến phong đẩy lùi, cấm đoán & khóa chiêu tầm xa",
+    "primaryElements": [
+      "moc",
+      "phong",
+      "quang_phat"
+    ],
+    "weapons": [
+      "staff",
+      "instrument"
+    ],
+    "resource": {
+      "id": "chinh_khi",
+      "name": "Chính Khí",
+      "max": 10,
+      "desc": "Tích tầng từ bút mặc cơ bản; tiêu hao để phóng Chữ Trảm, lập Chữ Cấm và đọc lệnh Ngôn Xuất Pháp Tùy."
+    },
+    "mindLaw": {
+      "name": "Hạo Nhiên Chính Khí Quyết",
+      "desc": "Lấy bút làm kiếm, lấy chữ định càn khôn — đứng vững chính vị tăng cự ly kiểm soát và phản đạn.",
+      "affixes": [
+        "Mỗi tầng Chính Khí tăng +3% tốc độ bay chữ và cự ly đẩy lùi",
+        "Đủ 6 tầng Chính Khí giúp Chữ Trảm xuyên giáp nhẹ +10%"
+      ]
+    },
+    "defaultPalette": "nho_gia_mac_ngoc",
+    "slotSkillIds": {
+      "lmb": "sect_nho_but_mac",
+      "rmb": "sect_nho_chu_tram",
+      "movement": "sect_nho_dap_mac",
+      "artifact": "sect_nho_quat_phien_phong",
+      "secret": "sect_nho_chu_cam",
+      "ultimate": "sect_nho_ngon_xuat_phap_tuy"
+    }
+  },
+  {
+    "id": "ngu_thu_tong",
+    "name": "Ngự Thú Tông",
+    "shortName": "Ngự Thú",
+    "archetype": "Thú Tu — Người và linh thú hiệp kích từ hai hướng; thú có máu riêng, gục phải gọi lại",
+    "primaryElements": [
+      "moc",
+      "tho",
+      "kim"
+    ],
+    "weapons": [
+      "claw",
+      "spear"
+    ],
+    "resource": {
+      "id": "thu_hon",
+      "name": "Thú Hồn",
+      "max": 10,
+      "desc": "Tích tầng khi người và linh thú cùng trúng mục tiêu; dùng để hiệu lệnh Phốc Sát, Áp Chế và Nhân Thú Hợp Nhất."
+    },
+    "mindLaw": {
+      "name": "Vạn Thú Đồng Tâm Kinh",
+      "desc": "Tâm ý tương thông với Thanh Mộc Linh Báo (vũ khí chính: roi thú & trảo lệnh) — đánh gọng kìm hai phía.",
+      "affixes": [
+        "Linh thú có thanh HP riêng; khi gục cần gọi lại bằng thời gian hồi 8s",
+        "Người và thú cùng đánh một mục tiêu trong 2s tích thêm +1 Thú Hồn"
+      ]
+    },
+    "defaultPalette": "lam_thu_thanh_moc",
+    "slotSkillIds": {
+      "lmb": "sect_nguthu_linh_tien",
+      "rmb": "sect_nguthu_phoc_sat",
+      "movement": "sect_nguthu_thua_thu",
+      "artifact": "sect_nguthu_ap_che",
+      "secret": "sect_nguthu_ho_chu",
+      "ultimate": "sect_nguthu_nhan_thu_hop_nhat"
+    }
+  },
+  {
+    "id": "khi_tong",
+    "name": "Khí Tông",
+    "shortName": "Khí Tông",
+    "archetype": "Khí Tu — Ném pháp bảo (vòng, ấn, dây), món phải bay về mới dùng lại được",
+    "primaryElements": [
+      "kim",
+      "tho",
+      "hoa"
+    ],
+    "weapons": [
+      "vessel",
+      "talisman"
+    ],
+    "resource": {
+      "id": "khi_linh",
+      "name": "Khí Linh",
+      "max": 10,
+      "desc": "Tích tầng khi thu hồi pháp bảo thành công; tiêu hao để phóng Phi Hoàn hai chiều, Khổn Tiên Thằng và Hồ Lô Trảm Tiên."
+    },
+    "mindLaw": {
+      "name": "Bách Luyện Kim Thân Quyết",
+      "desc": "Điều khiển vòng đồng, dây trói vàng và ấn đá — đón đúng nhịp pháp bảo bay về hồi thêm 1 Khí Linh.",
+      "affixes": [
+        "Pháp bảo ném ra phải bay về tay mới tái kích hoạt được",
+        "Đón kịp Phi Hoàn trên đường về giảm 1.0s hồi chiêu"
+      ]
+    },
+    "defaultPalette": "khi_linh_kim_son",
+    "slotSkillIds": {
+      "lmb": "sect_khi_phi_khuyen",
+      "rmb": "sect_khi_phi_hoan",
+      "movement": "sect_khi_ngu_khi_luu_quang",
+      "artifact": "sect_khi_khon_tien_thang",
+      "secret": "sect_khi_tran_son_an",
+      "ultimate": "sect_khi_ho_lo_tram_tien"
     }
   }
 ]
