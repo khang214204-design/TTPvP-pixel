@@ -26,6 +26,14 @@ DAN.thanh = {
     { ten: 'Khách áo trắng', ve: { gioi: 'nu', tuoi: 'thanh', toc_nguoi: 'quy', ao: 'quy' }, lich: { dem: ['gieng', 'benAo', 'duongDong'] }, loi: { dem: ['Ngươi... nhìn thấy ta sao?', 'Ban ngày đông người quá. Ta chỉ dám ra lúc này.'] } },
     { ten: 'Người gõ mõ canh đêm', ve: { gioi: 'nam', tuoi: 'trung', toc_nguoi: 'nhan', ao: 'tho-dai', toc: 'buoc-thap', toc_mau: 'den', rau: 'ba-chom', dau: [] }, lich: { chieu: ['duongTay', 'kho'], dem: ['duongTay', 'quangTruong', 'bangTin', 'duongDong', 'cho', 'kho'] }, loi: { chieu: ['Sắp tới giờ của ta rồi.'], dem: ['Trời khô, cẩn thận củi lửa!', 'Khuya rồi, khách nhân nên về nghỉ.'] } },
   ],
+  // Nhờ giúp: người tu hiện dấu hỏi; nhận lời thì người toi hiện dấu than, tới nói chuyện là xong. Mỗi lúc một việc, chỉ hiện khi cả hai đang ở ngoài đường.
+  nho: [
+    { tu: 'Lão nông', toi: 'Đại thẩm đi chợ', viec: 'Mang bó rau', xin: 'Ta quên đưa bó rau này cho đại thẩm. Chân già đi không nổi, ngươi mang giúp nhé?', xong: 'Rau của lão nông à? Lão già đó, lúc nào cũng quên. Đa tạ ngươi!' },
+    { tu: 'Thư sinh', toi: 'Nhạc sư', viec: 'Đưa bài thơ', xin: 'Ngươi... đưa giúp ta bài thơ này cho nhạc sư được không? Đừng nói là của ta.', xong: 'Thơ của thư sinh ngồi góc tửu quán, phải không? Chữ hắn ta nhận ra ngay.' },
+    { tu: 'Nữ đệ tử Đan tông', toi: 'Đệ tử Kiếm tông', viec: 'Đưa lọ thuốc mỡ', xin: 'Có người luyện kiếm tới rách tay mà không chịu nói. Đưa hắn lọ này giúp ta.', xong: 'Nàng ấy thấy sao? ...Đa tạ. Ta sẽ dùng.' },
+    { tu: 'Tiểu cô nương', toi: 'Tiểu hòa thượng', viec: 'Đưa cái bánh', xin: 'Tiểu hòa thượng cứ đứng ngửi bánh hoài. Ngươi đưa cái này cho hắn đi!', xong: 'Cho... cho tiểu tăng sao? Sư phụ chỉ cấm nhìn, đâu có cấm ăn!' },
+    { tu: 'Người gõ mõ canh đêm', toi: 'Nữ tán tu', viec: 'Nhắn một lời', xin: 'Ở phường thị có một cô nương đi một mình. Nhắn giúp ta: đêm nay có người lạ rình ở cổng nam.', xong: 'Cổng nam sao? Biết rồi. Ta nợ ngươi một lần.' },
+  ],
   // Hai người dừng cạnh nhau thì trò chuyện: mỗi mục là các câu nói qua nói lại
   tan: [
     ['Dạo này chợ đông hẳn lên.', 'Sắp thu đồ mà. Ai cũng muốn thử vận may.'], ['Xe chở linh thảo lại đi trong đêm đấy.', 'Suỵt. Chuyện của tu sĩ, đừng hỏi nhiều.'], ['Ngươi thấy con dấu cành đào bao giờ chưa?', 'Chưa. Nghe đã thấy lạ.'],
