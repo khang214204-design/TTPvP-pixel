@@ -29,7 +29,8 @@ Cập nhật 27/12/2026.
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
 | ChatGPT | Ảnh Đạo môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
 | ChatGPT | [Tiếng động nghe thử và 8 bài nhạc](prompt-chatgpt-am-thanh.txt) | Đã nhận, [đo đạt](kiem-chatgpt-am-thanh.md), chờ Khang nghe |
-| ChatGPT | Ảnh Nho môn, Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Nho môn trước |
+| ChatGPT | Ảnh Nho môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
+| ChatGPT | Ảnh Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Phường thị biên trước |
 
 ## Cách giao nhận
 1. Mỗi lần một đợt nhỏ. Xong đợt này, Claude ghép và Khang chơi thử rồi mới giao đợt sau.
