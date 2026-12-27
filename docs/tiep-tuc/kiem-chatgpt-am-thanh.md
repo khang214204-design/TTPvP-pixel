@@ -9,7 +9,7 @@ Kiểm ngày 27/12/2026, tệp ở `am-thanh/`. Mới đo bằng máy, **chưa n
 ## Đo được
 - Đúng tên, đúng độ dài, mono 44100 Hz, không tệp nào câm, tiếng động vào ngay.
 - Đỉnh đúng yêu cầu: tiếng động từ -4 đến -12 dB, nhạc từ -10 đến -12 dB.
-- `nhac-hang`: lặng hẳn khoảng 1,7 giây ở cuối rồi vào lại to, chỗ lặp nghe bị đứt. Xin sửa.
+- `nhac-hang`: lặng hẳn khoảng 1,7 giây ở cuối rồi vào lại to, chỗ lặp nghe bị đứt. **Đã nhận bản sửa, đạt:** không còn đoạn câm, chỗ lặp liền.
 
 ## Lưu ý khi gắn
 - Các bài nhạc to nhỏ chênh nhau tới khoảng 10 dB (chiến, trùm to nhất). Nên chỉnh âm lượng từng bài trong game để không che tiếng đánh.

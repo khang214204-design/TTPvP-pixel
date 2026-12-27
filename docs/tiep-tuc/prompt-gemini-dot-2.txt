@@ -18,7 +18,7 @@ Chỉ làm 3 phái: Ngũ độc môn, Quỷ tông, Hợp Hoan tông. Giao một 
 - Đẩy, hất, kéo phải ghi "dayO", tối đa 1,5 ô, kéo lại thì số âm. Mỗi phái không quá 5 cuốn có đẩy hoặc kéo.
 - Số trong câu miêu tả phải khớp với số liệu.
 - Biểu tượng có chữ Hán thì chữ phải đúng và đọc ra khi thu còn 32 px. Không chắc thì vẽ vật, đừng vẽ chữ.
-- Không trùng tên với chiêu đang có trong chieu/ky-nang/goi.json, chieu/ky-nang/bo-sung.json và dot-1/.
+- Không trùng tên với chiêu đang có trong chieu/ky-nang/goi.json, chieu/ky-nang/bo-sung.json, dot-1/ và dot-1-sua/ (xem ở nhánh claude/relaxed-mayer-8igmtb, nhánh main chưa có đủ).
 
 3. BA PHÁI (các chiêu ghi tên dưới đây phải có trong 28 cuốn, giữ tên và cách đánh; đánh thường và lướt để riêng)
 
