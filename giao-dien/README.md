@@ -8,7 +8,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12: nét mặt là hình đứng yên, đã duyệt |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
-| Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 1, chờ duyệt |
+| Đồng hành: chân dung, tình nghĩa, tặng quà, mời trợ chiến | `dong-hanh/` | bản thử 2, chờ duyệt |
 | Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
@@ -50,10 +50,11 @@ Trang ở `nhiem-vu/trang/`, màn Nhiệm vụ, mini map và bộ nút đã duy�
 
 ## Màn Đồng hành
 
-Bản thử 1. Khung, nút, nền chép từ `nhiem-vu/trang/hinh/`; chân dung chép từ `nhan-vat/npc/tranh/` và `nhan-vat/duong-khang/tranh.webp`, đổi tên thành `ng-<id>.webp`.
+Bản thử 2. Khung, nút, nền chép từ `nhiem-vu/trang/hinh/`; chân dung chép từ `nhan-vat/npc/tranh/` và `nhan-vat/duong-khang/tranh.webp`, đổi tên thành `ng-<id>.webp`.
 
 - Thêm người: thêm một mục trong `dong-hanh/trang/dong-hanh.js` và một tranh, không phải sửa `man.js`. Mức tình nghĩa, điểm tặng quà, số lượt cũng ở file đó, đều là số thử.
-- Trang chưa nối với game: tải lại là về như đầu, nút quay lại chưa làm gì, trợ chiến mới là chọn người, chưa đánh. Nút viền đứt "Thử" ở Đương Khang chỉ có ở bản thử.
+- Trang chưa nối với game: tải lại là về như đầu, nút quay lại chưa làm gì, trợ chiến mới là chọn người, chưa đánh. Nút viền đứt "Thử" ở Đương Khang, nút Giúp và Làm xong tính là đã làm xong việc ngay, chỉ có ở bản thử.
+- Quà chỉ đưa tình nghĩa lên sát dưới Tri kỷ; phải xong việc riêng (`viec`) mới lên. `nho` là lúc họ cần giúp (dấu hỏi), `dap` là quà đáp lễ mỗi tuần từ mức Bằng hữu.
 - Kiểm tra: `node dong-hanh/thu/thu.js <thư mục ảnh>`.
 
 ## Khung màn ngang dùng chung

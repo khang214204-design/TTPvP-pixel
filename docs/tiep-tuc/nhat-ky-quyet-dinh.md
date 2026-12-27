@@ -232,3 +232,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 17:24 **Khang:** Được (trả lời ba câu hỏi: nét mặt đứng yên, online kiểu nào, làm thử màn Đồng hành trước. AI hiểu là đồng ý làm thử màn Đồng hành; hai câu kia chưa trả lời riêng)
 - 17:25 **Khang:** Về sau tạo nhiêif npc trên map thêm nữa như 1 thới giới mở các game tu tiên khác
 - 17:38 **Khang:** 1. Tạm cần bổ sung thêm, cần tham khảo thêm các game khác 2. Ổn 3. Cả 2 4. Npc trước (trả lời: 1 màn Đồng hành; 2 nét mặt đứng yên ở Hội thoại; 3 online là đấu 1v1 qua mạng và nhiều người cùng đi trên map, làm cả hai; 4 làm NPC qua đường ở Thanh Hà thành trước, trợ chiến đánh thật sau)
+- 17:50 **Khang:** Làm tiêpd, 1,2,5 đi (chọn cho Đồng hành: 1 nỗi lòng riêng, 2 dấu hỏi nhờ giúp, 5 quà đáp lễ mỗi tuần; chưa lấy luận đạo tỉ thí và dò sở thích, sinh nhật)

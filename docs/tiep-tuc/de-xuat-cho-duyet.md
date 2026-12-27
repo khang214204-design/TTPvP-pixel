@@ -40,7 +40,7 @@ Khang đã nói (27/12 17:20): định làm chơi online; hỏi có nên thêm b
 
 ## Đồng hành, bổ sung từ game khác
 
-Khang nói màn Đồng hành "tạm", cần tham khảo thêm (27/12 17:38). **Chưa duyệt**, chọn ý nào làm ý đó:
+Khang nói màn Đồng hành "tạm", cần tham khảo thêm (27/12 17:38). **Khang chọn 27/12:** nỗi lòng riêng, dấu hỏi, quà đáp lễ; đã làm ở bản thử 2. Hai ý còn lại để sau:
 
 | Ý | Học từ |
 |---|---|

@@ -60,8 +60,12 @@ Hình ở `trung-chau/choi/nguoi/quai/` (xuất từ `nhan-vat/quai/` bằng `bo
 
 ## Người tự tạo trên trang đi thử
 
-`choi/tao/` chép từ `nhan-vat/tren-map/` và `nhan-vat/du-lieu/ghep-day-du.js`; riêng `nguon.js` là của trang này, và `tao.js` gọi `taoDi(window.nguonDi)`. Khi cập nhật trang, chạy `cd bo-ve && python3 dong_goi.py <thư mục ra>` rồi đưa `nguon.js` và `goi/` của thư mục đó lên `tao/`, thay cho 947 file trong `tao/di/`.
+`choi/tao/` chép từ `nhan-vat/tren-map/` và `nhan-vat/du-lieu/ghep-day-du.js`; riêng `nguon.js` là của trang này, và `tao.js` gọi `taoDi(window.nguonDi)`. Khi cập nhật trang, chạy `cd bo-ve && python3 dong_goi.py <thư mục ra>`: ra trọn trang khoảng 100 file, thử lại bằng `thu.js`, `thu_dan.js` rồi đưa lên thành ba lượt (một lượt quá nặng thì bị từ chối).
 
 `choi/phi-hanh/` (cưỡi phi kiếm) chép từ `nhan-vat/phi-hanh/` và `nhan-vat/phi-kiem/`, `bay.js` nối vào trang; hình tư thế bay là các file `bay-*.json` trong `tao/di/`, chỉ tải khi bấm Bay lần đầu. Khu không cho bay thì ghi `camBay: true` ở file `canh-*.js` (đang có ở thành và hang). Lúc đang bay `ng.bay` là true, nút chiêu ẩn.
 
 `choi/bay-cao.js` (của trang này) giữ luật bay ba mức: linh lực mất 1, 2, 4 mỗi giây (`HAO`); mức thấp qua ruộng và suối, mức vừa qua cây, mái nhà, bờ đá; mức cao nhìn xa hơn, mở bằng nút trong bảng Thử. Đáp xuống luôn chọn ô gần nhất mà đi bộ tới được. Trong ba khu ngoài trời chưa có núi, khi có thì thêm loại ô chặn riêng cho mức vừa.
+
+## Người qua đường
+
+`choi/dan.js` lo việc đi lại, `choi/dan-<khu>.js` là dữ liệu từng khu: chỗ đứng, người, lịch theo buổi, lời, việc nhờ. Khu nào có `DAN.<khu>` thì có người. Hình vẽ sẵn bằng `bo-ve/xuat_dan.js <khu>` ra `choi/nguoi/dan/`. Người qua đường không chặn đường ai. Người đang nhờ hiện dấu ?, nhận lời thì người cần gặp hiện dấu ! và chấm vàng trên mini map. Sửa xong chạy `node bo-ve/thu_dan.js <thư mục ảnh>`: mục `sai` phải trống, `hong` phải bằng 0.
