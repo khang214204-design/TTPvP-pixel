@@ -116,6 +116,28 @@ Ba mức học từ [Quỷ Cốc Bát Hoang](https://www.3dmgame.com/gl/3824864_
 - **Gọi và thu phi kiếm:** có ba kiểu để người chơi đổi. Mới lên Trúc Cơ dùng kiểu 1, kiếm bay ra từ tay áo. Kiểu 2 là kiếm rơi từ trời, kiểu 3 là vạn kiếm hợp nhất, cả hai mở sau.
 - **Gợi ý, chưa duyệt:** kiểu 2 mở khi lên Kim Đan, kiểu 3 mở khi lên Nguyên Anh.
 
+### Bay cao tốn nhiều linh lực
+
+*Đã duyệt ngày 27/12/2026.*
+
+Bay thì tốn linh lực, càng cao càng tốn. Người chơi tự chọn một trong ba mức.
+
+| Mức | Bay qua được | Linh lực đầy bay được |
+| --- | --- | --- |
+| Thấp | Ruộng, suối, quái cận chiến | Khoảng 100 giây |
+| Vừa | Cây, mái nhà | Khoảng 50 giây |
+| Cao, mở từ Kim Đan | Núi, nhìn được xa hơn | Khoảng 25 giây |
+
+Thời gian là số tạm tính ở đầu Trúc Cơ, chơi thử rồi chỉnh.
+
+- **Hết linh lực:** vật bay tự hạ xuống chỗ trống gần nhất, không mất khí huyết. Phải hồi được một phần năm mới bay lại.
+- **Hồi linh lực:** đi bộ thì hồi dần, ngồi thiền hồi nhanh, đang bay thì uống đan.
+- **Bay lâu hơn:** nhờ cảnh giới cao, nón và nhẫn tốt.
+- **Giới hạn:** đang bay không đánh được. Trong thành và trong hang phải đi bộ.
+- **Nút bấm:** nút lên và xuống nằm cạnh nút Bay, chỉ hiện khi đang bay.
+
+Luật hết sức thì hạ xuống, chờ hồi mới bay lại học từ [Palworld](https://palworld.wiki.gg/wiki/Flying).
+
 ## Thành trì
 
 ### Làm trước: thành là nơi an toàn
