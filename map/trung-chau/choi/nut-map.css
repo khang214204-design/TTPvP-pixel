@@ -39,3 +39,5 @@
 #nut[hidden]{display:none}#nut .hang{flex-wrap:wrap;max-width:470px}
 #chieu .loi{top:15cqh;left:50%;translate:-50% 0}
 #nut #gio{display:none} /* buổi và giờ đã ghi cạnh mini map */
+@container khung (max-height:480px){#nut{top:8px;max-height:calc(100cqh - 16px);overflow-y:auto}} /* màn thấp: bảng Thử mở từ mép trên cho khỏi tràn */
+#nut #nhip{font-size:18px}

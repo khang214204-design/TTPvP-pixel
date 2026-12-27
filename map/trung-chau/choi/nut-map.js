@@ -54,7 +54,7 @@ window.NutMap = (() => {
     ve, bao, dung, mau, get tuDi() { return tuDi; }, get duong() { return duong; },
     co() { document.getElementById('khung').style.setProperty('--s', Math.max(.85, Math.min(1.45, ngang.h / 400, ngang.w / 700)).toFixed(3)); },
     async vaoCanh(s) {
-      const phai = document.querySelector('#chieu .phai'); if (phai) thu.lastElementChild.append(phai); // nút đổi phái chỉ để thử
+      const phai = document.querySelector('#chieu .phai'); if (phai) thu.querySelector('.hang').append(phai); // nút đổi phái chỉ để thử
       S = s; luoi = { w: Math.ceil(s.L.w / S16), h: Math.ceil(s.L.h / S16) }; luoi.o = new Uint8Array(luoi.w * luoi.h); gan = null; $('#noi-chuyen').hidden = true; cuGhi = ''; $('#bang-nut b').textContent = s.ten; duong = tuDi ? tim() : []; mini = null; const ma = s.ma, hinh = bang[ma] ||= await Chung.anh(`${s.duong}mini.webp`); if (S.ma === ma) mini = miniMap($('#mini canvas'), { hinh, w: s.L.w, h: s.L.h });
     },
     huong() { // hướng đi tới điểm kế tiếp trên đường
