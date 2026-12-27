@@ -15,7 +15,7 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | `tren-map/` | Người chơi tự tạo trên trang map: `di/` là các lớp hình (mỗi tệp 20 đến 280 KB, chỉ tải tệp cần), `ghep-di.js` ghép hình đi và hình đánh, `tao.js` và `tao.css` là bảng tạo nhân vật, `trang-map.patch` là chỗ phải sửa trong `map/trung-chau/choi/` |
 | `di-map/` | Đứng, đi, chạy tay không trên map của cả 25 bộ áo, mỗi áo một người mặc thử, cùng khung với `dong-tac/`. Số khung và tốc độ ghi ở `di-map.json`; hướng trái là lật của hướng ngang |
 | `npc/` | 10 NPC tông môn và phường thị, 6 nhân vật cốt truyện chương 1 (Khương Bách Niên có thêm ba mức tóc đen dần `-1`, `-2`, `-3`): dải 6 khung đứng thở (chỉ mặt trước), `tranh/` là tranh nửa người đã bỏ nền cho màn hội thoại, danh sách ở `npc.json` |
-| `duong-khang/` | Đương Khang đứng và đi ba hướng: bản `to` khung 320 x 288, chân ở (160, 240); bản `nho` đi theo người chơi khung 160 x 144, chân ở (80, 120); `tranh.webp` cho màn hội thoại. Số khung, tốc độ ở `duong-khang.json` |
+| `duong-khang/` | Đương Khang đứng và đi ba hướng: bản `to` khung 320 x 288, chân ở (160, 240); bản `nho` đi theo người chơi khung 160 x 144, chân ở (80, 120); `tranh.webp` cho màn hội thoại. Số khung, tốc độ ở `duong-khang.json`. Bản to có đủ đòn của trùm: `lay-da`, `huc`, `choang`, `hat1`, `hat2`, `giam`, `keu`, `ho` (kèm `khoi-den.png`), `trung`, `guc`, `nam` |
 | `quai/` | Quái ở Trung Châu: heo rừng, heo lớn, nhện hang, quái đào đá. Đứng, đi, đánh (`danh`, quái đào đá thêm `huc` là đập đầu), trúng đòn, ngã, ba hướng; khung 208 x 176, chân ở (104, 144) như người; số khung, tốc độ, khung chạm đòn ở `quai.json` |
 | `npc-danh/` | Động tác ba hướng của hai hộ vệ áo đen, sư huynh nội môn (thêm bản sau khi nuốt cấm đan), ba kiếm linh. Số khung, khung chạm đòn, chỗ phi tiêu rời tay ở `npc-danh.json` |
 | `mau/` | Ảnh mẫu của 6 phái, 4 tộc, 10 NPC và nhân vật cốt truyện, bản thu nhỏ |
@@ -76,3 +76,4 @@ node ../kiem-tra/moi-to-hop.js                  # ghép thử 2400 tổ hợp tr
 - Đã duyệt: 10 NPC trong `npc/`. Mới có đứng thở mặt trước, chưa có lưng, ngang và dáng đi.
 - Đã duyệt: 6 nhân vật cốt truyện chương 1 và Đương Khang (`anh/cot-truyen-so-sanh.jpg`, `anh/khuong-bach-nien-toc.jpg`, `anh/duong-khang-so-sanh.jpg`). Lưng Đương Khang suy ra từ ảnh mẫu mặt trước và mặt ngang; chưa có động tác đánh.
 - `gau.py`, `xem_gau.py`, `xuat_gau.py` là mã vẽ gấu, đang gác lại, chưa dùng trong game.
+- Chờ duyệt: đòn đánh của Đương Khang bản to (`anh/duong-khang-danh.jpg`).
