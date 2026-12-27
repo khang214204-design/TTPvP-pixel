@@ -1,0 +1,57 @@
+GÓI KỸ NĂNG, ĐỢT 3
+
+Đợt 2 đã nhận, đạt. Đợt này chỉ làm 2 phái: Khôi lỗi môn, Sát thủ lâu. Giao một thư mục mới dot-3/, không sửa tệp nào đang có. Xong thì dừng, chờ góp ý. Không làm mã hiệu ứng, bên game tự viết.
+
+1. LUẬT CHUNG (như đợt 1)
+- Mỗi phái 28 cuốn: Một mục tiêu 6; Đường thẳng 3; Quạt 3; Vùng 4; Quanh mình 3; Bẫy 2 (gồm cả vật gọi ra); Hộ thân 3; Tuyệt kỹ 4. Đánh thường và lướt để riêng, không tính vào 28.
+- Trong một phái không có hai cuốn giống cả kiểu lẫn nét riêng.
+- Mỗi phái một dấu riêng, tối đa 5, mất sau 8 giây. Khoảng 8 cuốn gieo dấu, 3 cuốn ăn dấu để mạnh lên.
+- Tổng sát thương: một mục tiêu quanh 100%, đường và quạt quanh 80%, vùng và quanh mình quanh 60%.
+- Khống chế tối đa 1,2 giây, mỗi phái không quá 4 cuốn.
+- Góc nhìn chéo từ trên xuống, đánh được mọi hướng, tầm 1 đến 7 ô.
+
+2. LUẬT THÊM, RÚT TỪ ĐỢT 1
+- Tên chiêu, tên dấu toàn bộ là Hán Việt, 3 đến 5 chữ. Không lẫn chữ thuần Việt như kéo, bẫy, ném, xoay, nhanh.
+- Game thuần tiên hiệp: không dùng nội công, khinh công, điểm huyệt, giang hồ.
+- Không dùng luật game không có: chí mạng, phá giáp, sát thương chuẩn.
+- Khiên phải ghi "khien" từ 20 đến 35 máu; hồi máu ghi "hoiMau" tối đa 30 (người chơi có 100 máu).
+- Đẩy, hất, kéo phải ghi "dayO", tối đa 1,5 ô, kéo lại thì số âm. Mỗi phái không quá 5 cuốn có đẩy hoặc kéo.
+- Số trong câu miêu tả phải khớp với số liệu.
+- Biểu tượng có chữ Hán thì chữ phải đúng và đọc ra khi thu còn 32 px. Không chắc thì vẽ vật, đừng vẽ chữ.
+- Không trùng tên với chiêu đang có trong chieu/ky-nang/goi.json, chieu/ky-nang/bo-sung.json, dot-1/ (nhánh claude/relaxed-mayer-8igmtb), dot-1-sua/ (nhánh handoff/dot-1-sua) và dot-2/ (nhánh handoff/dot-2-sach-chieu). Nhánh main chưa có đủ.
+
+3. HAI PHÁI (các chiêu ghi tên dưới đây phải có trong 28 cuốn, giữ tên và cách đánh; đánh thường và lướt để riêng)
+
+KHÔI LỖI MÔN (tệp khoi-loi-mon.json, id bắt đầu bằng khoiloi_)
+- Lối đánh: điều khiển một con rối lớn bằng dây tơ linh lực, rối đánh trước, người vòng ra sau. Rối làm bằng gỗ, sắt, phù lục; không phải người máy. Khác Thiên Cơ Trận Các: không cắm trận.
+- Tài nguyên: thanh bền của rối, "max" bằng 100. Bền cạn thì rối gãy 8 giây, lúc đó các chiêu cần rối không dùng được.
+- Mỗi cuốn thêm "canRoi": true nếu cần rối còn sống, false nếu dùng được khi rối gãy. Có ít nhất 6 cuốn false.
+- "tieu" là số điểm bền rối bị hao, "them" là số điểm bền rối được sửa.
+- Màu: gỗ, sắt, chỉ đỏ.
+- Đánh thường: búng dây tơ, rối đấm theo 3 nhịp.
+- Lướt, tự đặt tên: dây tơ kéo người về phía rối, tối đa 3 ô.
+- Thiết Quyền Lệnh (Đường thẳng): rối trượt thẳng 4 ô từ chỗ nó đứng tới đấm.
+- Khiên Ti Thủ (Quạt): rối chộp và kéo lại, quạt 90 độ, xa 2 ô trước rối.
+- Hoán Vị (Hộ thân): người và rối đổi chỗ.
+- Thiên Cơ Khai Tỏa (Tuyệt kỹ): 5 giây rối không hao bền và đánh nhanh hơn.
+
+SÁT THỦ LÂU (tệp sat-thu-lau.json, id bắt đầu bằng satthu_)
+- Lối đánh: ẩn thân, vòng ra sau lưng. Đây là tu sĩ sát thủ: dùng phi đao linh khí, phù lục, độn thuật. Không viết kiểu sát thủ võ hiệp (ám khí cơ quan, điểm huyệt, khinh công).
+- Tài nguyên: Sát Ý, "max" bằng 10.
+- Đánh từ cung 120 độ phía sau lưng thì đau hơn: cuốn nào có lợi này thì thêm "sauLung", là hệ số nhân từ 1.2 đến 1.4. Khoảng 8 cuốn có.
+- Màu: đen, xám khói, đỏ thẫm.
+- Đánh thường: đâm đoản đao 3 nhịp nhanh.
+- Lướt, tự đặt tên: ở gần thì lướt vòng ra sau lưng đối thủ, ở xa thì lướt ngắn.
+- Tẩm Độc Tiêu (Quạt): ba phi tiêu linh khí tỏa quạt 30 độ, xa 6 ô.
+- Địa Lôi Phù (Bẫy): phù nổ dưới chân, bán kính 1,5 ô, bấm lần nữa để kích.
+- Thế Thân Mộc (Hộ thân): bị đánh trong 0,4 giây thì để lại khúc gỗ, hiện ra sau lưng đối thủ.
+- Vô Thanh Nhất Kích (Tuyệt kỹ): ẩn thân 2,5 giây rồi đâm thẳng 2 ô; lúc ẩn đối thủ vẫn thấy bóng gợn mờ và dấu chân.
+
+4. GIAO GÌ
+- dot-3/khoi-loi-mon.json, dot-3/sat-thu-lau.json: đúng mẫu các tệp trong dot-2/, thêm các trường ở mục 3.
+- dot-3/icons/<id>.png: mỗi cuốn một biểu tượng 48 x 48, nền trong suốt, cùng kiểu khung với đợt trước.
+
+5. TRƯỚC KHI GIAO, tự kiểm và gửi kết quả
+- Đủ 28 cuốn mỗi phái, đúng số lượng từng loại; JSON đọc được; đủ biểu tượng; không trùng id, không trùng tên.
+- Đếm cho từng phái: số cuốn gieo dấu, ăn dấu, khống chế, đẩy hoặc kéo, "canRoi": false, "sauLung".
+- Chưa rõ chỗ nào thì hỏi lại, đừng tự đổi thiết kế.

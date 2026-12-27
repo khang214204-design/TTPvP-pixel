@@ -26,6 +26,7 @@ Cập nhật 27/12/2026.
 | Gemini | Đợt 1: Nho môn, Ngự thú tông, Khí tông | Đã nhận, [kiểm xong](kiem-gemini-dot-1.md) |
 | Gemini | [Sửa nhỏ đợt 1](prompt-gemini-dot-1-sua.txt) | Đã nhận (PR #28), kiểm đạt. Nho môn đã ghép, chờ Khang chơi thử |
 | Gemini | [Đợt 2](prompt-gemini-dot-2.txt): Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Đã nhận (PR #29), [kiểm đạt](kiem-gemini-dot-2.md), chờ ghép |
+| Gemini | [Đợt 3](prompt-gemini-dot-3.txt): Khôi lỗi môn, Sát thủ lâu | Khang bảo viết, chờ Khang gửi |
 | ChatGPT | Ảnh mẫu Kiếm tông | Đã nhận |
 | ChatGPT | Ảnh Đạo môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
 | ChatGPT | [Tiếng động nghe thử và 8 bài nhạc](prompt-chatgpt-am-thanh.txt) | Đã nhận, [đo đạt](kiem-chatgpt-am-thanh.md), chờ Khang nghe |
