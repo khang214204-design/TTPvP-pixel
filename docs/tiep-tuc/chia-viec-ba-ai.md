@@ -30,7 +30,9 @@ Cập nhật 27/12/2026.
 | ChatGPT | Ảnh Đạo môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
 | ChatGPT | [Tiếng động nghe thử và 8 bài nhạc](prompt-chatgpt-am-thanh.txt) | Đã nhận, [đo đạt](kiem-chatgpt-am-thanh.md), chờ Khang nghe |
 | ChatGPT | Ảnh Nho môn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
-| ChatGPT | Ảnh Phường thị biên, Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Phường thị biên trước |
+| ChatGPT | Ảnh Phường thị biên | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md) |
+| ChatGPT | [Vẽ lại Kiếm tông, Đạo môn, Nho môn](prompt-chatgpt-anh-sua.txt) | Đã viết, chờ Khang gửi |
+| ChatGPT | Ảnh Hẻm Phong Ấn; lời người ở ba sơn môn | Có [prompt](prompt-chatgpt-dot-1.txt), làm tiếp được: Hẻm Phong Ấn trước |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 

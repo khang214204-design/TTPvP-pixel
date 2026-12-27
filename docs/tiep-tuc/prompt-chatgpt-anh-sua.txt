@@ -1,0 +1,19 @@
+VẼ LẠI BA KHU MAP CHO CÓ BẢN SẮC RIÊNG
+
+Ảnh Phường thị biên bạn vừa làm rất đạt: nhiều chi tiết, nhìn là biết chỗ nào. Vẽ lại ba khu dưới đây ở cùng mức chi tiết đó. Mỗi lần một ảnh, chờ mình duyệt rồi mới sang ảnh sau.
+
+Mỗi lần mình gửi kèm: ảnh 1 là ảnh cũ của khu đó (giữ nguyên bố cục, chỗ đặt nhà, đường đi), ảnh 2 là ảnh Phường thị biên (chỉ để theo nét vẽ, góc nhìn và mức chi tiết, không chép nhà hay sông).
+
+--- Ảnh A: Kiếm tông ---
+Redraw image 1 as a finished game map, landscape 16:9, highest resolution. Image 2 is only the reference for pixel art style, level of detail and camera. Use the same diagonal isometric 2:1 view from above as image 2: buildings and stairs must be seen diagonally, not straight from the front. Keep the layout of image 1.
+Make it unmistakably a sword sect: a giant stone sword standing by the gate, sword-shaped rock peaks, cliffs cut by huge old sword slashes, sword racks and weapon stands, a sword forge with anvil and glowing furnace, a whetstone pool, stone tablets, sword-shaped lanterns, blue banners without letters, pines bent by wind, more broken and ancient swords in the sword graveyard with blue glow and chains.
+
+--- Ảnh B: Đạo môn ---
+Redraw image 1 as a finished game map, landscape 16:9, highest resolution. Image 2 is only the reference for pixel art style, level of detail and camera. Keep the layout of image 1.
+Make it unmistakably a Daoist sect: a large yin-yang and eight-trigram pattern set into the central terrace floor, a big bronze incense burner, talisman flags without readable letters, a bell pavilion, alchemy corner with furnaces and herb drying racks, meditation platforms, cranes statues, and give each of the five element peaks its own props (metal ore and bells, water basins and lotus, spirit trees and herb beds, fire braziers and forge, earth steles and terraced rock).
+
+--- Ảnh C: Nho môn ---
+Redraw image 1 as a finished game map, landscape 16:9, highest resolution. Image 2 is only the reference for pixel art style, level of detail and camera. Keep the layout of image 1.
+Make it unmistakably a scholar sect: a giant ink brush and inkstone monument, rows of tall stone steles without letters, scroll banners without letters, outdoor study desks under trees, bamboo slip racks, a large stone go board pavilion, a zither terrace, plum blossom trees, a small ink pond with darker water, book drying shelves beside the library tower.
+
+Every picture: paths and open grounds stay wide, empty and easy to read, because characters walk and fight there; put details along edges and corners. Bright daytime, light from the upper right. No people, no animals, no monsters, no text, no letters, no UI, no border, no watermark. No horizon, no sky.

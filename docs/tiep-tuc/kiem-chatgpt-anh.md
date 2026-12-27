@@ -12,3 +12,9 @@ Kiểm ngày 27/12/2026. Ảnh ở `map/trung-chau/nho-mon/anh-goc/ngay.webp` (1
 - Góc chéo, nét vẽ khớp, không người, không chữ.
 - Đủ hồ sen có đình và cầu, giảng đường, Tàng thư lâu ba tầng, sân thi văn, rừng trúc, cổng. Đường đi rộng.
 - Thêm so với phác: hai bàn viết trong sân thi văn.
+
+## Phường thị biên: đạt
+Kiểm ngày 27/12/2026. Ảnh ở `map/trung-chau/phuong-thi-bien/anh-goc/ngay.webp`.
+- Góc chéo, không người, không chữ. Sông, cầu, chợ người bờ trên, chợ yêu bờ dưới; ba lối ra đúng như phác.
+- Nhiều chi tiết, mỗi bờ một nét riêng. Lấy ảnh này làm mức chuẩn cho các khu khác.
+- Nhiều đồ nhỏ, khi dựng map cần để ý độ nặng trên điện thoại.
