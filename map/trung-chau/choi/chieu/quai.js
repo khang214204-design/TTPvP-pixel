@@ -73,7 +73,7 @@ window.Quai = (() => {
       else if (d.tt === 'lao') {
         const b = Math.min(L.lao.v * dt, d.dai - d.daDi); d.daDi += b; const X = d.x + Math.cos(d.goc) * b, Y = d.y + Math.sin(d.goc) * b * K, vap = chan(X, Y); if (!vap) { d.x = X; d.y = Y; } d.i += dt * 14; if (Math.random() < dt * 50) BC.bui(d.x - Math.cos(d.goc) * 24, d.y - Math.sin(d.goc) * 24 * K, d.goc + PI, ngau(40, 130));
         if (!d.trungRoi) { const kq = danh(L.lao, (x, y) => moc(d, { x, y }) < L.lao.rong + 14); if (kq) d.trungRoi = true; }
-        if (d.daDi >= d.dai - 1 || vap) { if (d.cham_ && !d.trungRoi) { BC.lac(4); d.vx = -Math.cos(d.goc) * 160; d.vz = -Math.sin(d.goc) * 160; return choang(L.ngo); } d.nghi = ngau(1.1, 2); sang('nghi'); } // húc vào vật cản thì choáng
+        if (d.daDi >= d.dai - 1 || vap) { if (d.cham_ && !d.trungRoi) { BC.lac(4); BC.vaCham?.va({ h: 'tron', x: d.x + Math.cos(d.goc) * 40, z: d.y / K + Math.sin(d.goc) * 40, r: 34 }, 3, 'tho'); d.vx = -Math.cos(d.goc) * 160; d.vz = -Math.sin(d.goc) * 160; return choang(L.ngo); } d.nghi = ngau(1.1, 2); sang('nghi'); } // húc vào vật cản thì choáng
       } else if (d.tt === 'nghi') { if (d.t > .7) sang('duoi', 'di'); }
       else if (d.tt === 'choang') { d.i = Math.min(d.i, 3); if (d.t > d.lau) { d.nghi = ngau(.3, .9); sang('duoi', 'di'); } }
     };

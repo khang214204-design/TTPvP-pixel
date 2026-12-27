@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 27/12/2026, 22:41. Giờ Việt Nam.
+Cập nhật lần cuối: 27/12/2026, 22:59. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -48,6 +48,8 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chưa làm:** 12 vật bay còn lại; động tác đánh của 12 phái; bản huyễn ảnh của trùm; mũ, quần, giày rời; trâm xương lơ lửng khi tóc không búi.
 
 ### Chiêu, quái tự đánh, trùm (`chieu/`)
+- **Vật lý bản thử 1** (`map/trung-chau/choi/vat-ly.js`): chiêu càng mạnh thì đất, đồ, cây hư càng nặng rồi tự liền. Đánh thường 1, chiêu 2, chiêu hồi từ 7 giây 3, tuyệt kỹ 5; trùm và heo húc cũng làm vỡ đồ. Vết đất sống 10, 20, 45 giây; bụi cây, đồ nhỏ khoảng 20 đến 35; cây, đá lớn khoảng 45. Nhà, giếng, đèn chỉ rung. Có người đứng lên thì chờ. Số giây là số thử, **chờ Khang chơi rồi chốt**. Bài thử: `bo-ve/thu_vat_ly.js`. Lúc online, đồ vỡ phải do máy chủ giữ.
+- **Gói đợt 1 của Gemini đã nhận** (`dot-1/`): Nho môn, Ngự thú tông, Khí tông, mỗi phái 28 cuốn và biểu tượng; kiểm số lượng, tên, id, khống chế đều đạt. Chưa viết cách đánh vào game.
 - **Gói kỹ năng v2, xong bước 1 và 2 của [kế hoạch](ke-hoach-ky-nang-v2.md):** số liệu đọc từ `tu-tien-skills/data/`; ba chiêu Kiếm tông đánh được. Sửa gói xong chạy `node chieu/ma-ve/xuat_ky_nang.mjs`, thử bằng `map/trung-chau/bo-ve/thu_ky_nang.js`. Khang nói "Đúng ý" 27/12 và báo lỗi không ra chiêu được nữa: do bấm tiếp Xuyên Vân Kiếm hơi trễ, đã sửa, thử bấm ngẫu nhiên bằng `bo-ve/thu_ket.js` không còn kẹt. Đạo môn, Đan tông đã ghép (mỗi phái bốn chiêu, thử bằng `bo-ve/thu_phai_moi.js`; hình người đánh Đạo môn làm bằng `nhan-vat/ma-ve/xuat_phai_moi.py`, chưa có bản đánh thường mượt). Việc kế: [bộ sách](bo-sach-moi-phai.md) đã duyệt; Đan tông đủ 28 cuốn, tự phối được (thử `bo-ve/thu_tu_phoi.js`). Kế tiếp: Kiếm tông, Đạo môn đủ sách. Gemini làm 3 phái đợt 1 theo prompt mới.
 - **Đã duyệt:** kiểu hiệu ứng (clip `sao-luu/chieu-thu/ba-chieu.mp4`); đánh thường mượt; bộ nút; heo rừng, heo lớn.
 - **Bấm lần hai (Xuyên Vân Kiếm, Liên Hỏa):** nút sáng kèm vòng vàng cạn dần; Xuyên Vân chờ 2,5 giây (trước 0,65), trong lúc chờ vẫn đánh, né được. Thử `bo-ve/thu_bam_tiep.js`.

@@ -254,3 +254,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 22:23 **Khang:** Hiện tại trong dự án mình có nhiều cơ chế võ hiệp đó bạn xem và báo mình nên gỡ khỏi không
 - 22:41 **Khang:** Xem Thân pháp đổi phải học mới dùng được được không? Tham khảo thử b , khiên linh lực cũng đạt cảnh giới nào mới mở được tham khảo truyện, còn về cái skill tái kích hoạt lần 2 khi trúng bị lỗi ko hiện sáng skill và thời gian tái kích hoạt quá ngắn
 - 22:41 **Khang:** Và làm hoàn chỉnh phần vật lý của game luôn, chư chiêu càng mạnh ảnh hưởng càng lớn tới mặt đất đồ vật cây cối và mấy đó tự phục hồi sau bao lâu đó
+- 22:59 **Khang:** Gemini đã bàn giao lên git, chatgpt đang rãnh việc

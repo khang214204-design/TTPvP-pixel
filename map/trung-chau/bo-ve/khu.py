@@ -88,6 +88,7 @@ def dong_goi(W, H, them=None, RW=2048, nua=1):
         if o['dong']: v['dong'] = o['dong']
         if o.get('nhom'): v['n'] = nh_.setdefault(o['nhom'], len(nh_))
         ch = o.get('nhieu') or ([o['chan']] if o['chan'] else [])
+        if isinstance(o.get('oc'), list) and o['oc']: v['oc'] = o['oc']
         if ch: v['va'] = [[round(o['X'] + a), round(o['Y'] + b), round(c), round(d)] for a, b, c, d in ch]
         if getattr(g, 'den', None): v['den'] = [[round(o['X'] + a), round(o['Y'] + b), c, d] for a, b, c, d in g.den]
         if getattr(g, 'khoi', None): v['khoi'] = [[round(o['X'] + a), round(o['Y'] + b)] for a, b in g.khoi]

@@ -7,7 +7,7 @@ window.DanCu = (() => {
 
   // ---- đường đi: mỗi chỗ đứng loang một lần ra cả khu (nhớ lại), ai muốn tới đó thì cứ lần theo; mỗi khung hình chỉ tìm cho một người
   const o = (x, y) => Math.floor(y / O) * luoi.w + Math.floor(x / O), giua = i => [i % luoi.w * O + 4, Math.floor(i / luoi.w) * O + 4];
-  const kin = (x, y) => S.chan(x, y) || S.chan(x - 4, y) || S.chan(x + 4, y) || S.chan(x, y - 3) || S.chan(x, y + 3); // chừa lề để không lẹm góc tường; lề rộng hơn thì khe giữa các sạp ở chợ bị bịt
+  const kin = (x, y) => S.chanGoc(x, y) || S.chanGoc(x - 4, y) || S.chanGoc(x + 4, y) || S.chanGoc(x, y - 3) || S.chanGoc(x, y + 3); // chừa lề để không lẹm góc tường; lề rộng hơn thì khe giữa các sạp ở chợ bị bịt
   const chan = i => (luoi.c[i] ||= kin(...giua(i)) ? 2 : 1) === 2, HAI = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
   function loang(ten) { // ve[i]: ô kế tiếp trên đường tới chỗ ten; -1 là chính chỗ đó, -2 là không tới được
     if (truong[ten]) return truong[ten]; const n = luoi.w, ve = new Int32Array(n * luoi.h).fill(-2), [x, y] = D.cho[ten].o, dau = o(x, y), hang = [dau]; ve[dau] = -1;

@@ -19,12 +19,12 @@ window.NutMap = (() => {
   }
 
   // ---- đường tự đi: loang trên lưới 16 điểm, rồi bỏ các điểm thừa
-  const chan = (x, y) => { const a = Math.floor(x / S16), b = Math.floor(y / S16), i = b * luoi.w + a; if (a < 0 || b < 0 || a >= luoi.w || b >= luoi.h) return true; return (luoi.o[i] ||= S.chan(a * S16 + 8, b * S16 + 8) ? 2 : 1) === 2; };
+  const chan = (x, y) => { const a = Math.floor(x / S16), b = Math.floor(y / S16), i = b * luoi.w + a; if (a < 0 || b < 0 || a >= luoi.w || b >= luoi.h) return true; return (luoi.o[i] ||= S.chanGoc(a * S16 + 8, b * S16 + 8) ? 2 : 1) === 2; };
   function timDuong([dx, dy], cach) {
     const n = luoi.w, w = i => [i % n * S16 + 8, Math.floor(i / n) * S16 + 8], dau = Math.floor(ng.y / S16) * n + Math.floor(ng.x / S16), truoc = new Int32Array(n * luoi.h).fill(-2), hang = [dau]; truoc[dau] = -1; let tot = dau, gn = 1e9;
     for (const c of hang) { const [x, y] = w(c), d = Math.hypot(x - dx, (y - dy) * 1.5); if (d < gn) { gn = d; tot = c; } if (d < cach) break; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const p = x + a * S16, q = y + b * S16; if (chan(p, q) || (a && b && (chan(p, y) || chan(x, q)))) continue; const m = c + a + b * n; if (truoc[m] !== -2) continue; truoc[m] = c; hang.push(m); } }
     const d = []; for (let c = tot; c >= 0; c = truoc[c]) d.unshift(w(c)); d[0] = [ng.x, ng.y];
-    const thong = (a, b) => { const m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); for (let i = 1; i <= m; i++) { const x = a[0] + (b[0] - a[0]) * i / m, y = a[1] + (b[1] - a[1]) * i / m; if (S.chan(x, y) || chan(x + 7, y) || chan(x - 7, y)) return false; } return true; }, r = [];
+    const thong = (a, b) => { const m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); for (let i = 1; i <= m; i++) { const x = a[0] + (b[0] - a[0]) * i / m, y = a[1] + (b[1] - a[1]) * i / m; if (S.chanGoc(x, y) || chan(x + 7, y) || chan(x - 7, y)) return false; } return true; }, r = [];
     for (let i = 0; i < d.length - 1;) { let j = Math.min(d.length - 1, i + 60); while (j > i + 1 && !thong(d[i], d[j])) j--; r.push(d[j]); i = j; } return r;
   }
   const dai = d => d.reduce((s, p, i) => s + Math.hypot(p[0] - (i ? d[i - 1][0] : ng.x), p[1] - (i ? d[i - 1][1] : ng.y)), 0);

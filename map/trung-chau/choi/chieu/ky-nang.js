@@ -792,7 +792,7 @@ window.KyNang = (() => {
     },
   };
 
-  const lam = id => { const k = D.theo[id], b = D.chieu[id]; return k && KIEU[b?.kieu] ? { id, ma: id, loai: D.loai[id], ten: k.ten.split(' · ')[0], nhan: b.nhan, ta: b.ta, tieu: k.tieu || 0, themTang: k.them || 0, linh: k.qi * D.quyDoi.linh, ...KIEU[b.kieu](k, b) } : null; };
+  const lam = id => { const k = D.theo[id], b = D.chieu[id]; return k && KIEU[b?.kieu] ? { id, ma: id, loai: D.loai[id], ten: k.ten.split(' · ')[0], nhan: b.nhan, ta: b.ta, tieu: k.tieu || 0, themTang: k.them || 0, he: k.he, linh: k.qi * D.quyDoi.linh, ...KIEU[b.kieu](k, b) } : null; };
   // sách làm thêm của phái, để người chơi tự phối; gọi sau bo()
   const sachThem = phai => D.kyNang.filter(k => k.phai === phai && k.tieu !== undefined && D.loai[k.id] && !D.bo[phai]?.includes(k.id)).map(k => lam(k.id)), loaiCu = ten => D.loai[ten];
   function bo(phai, BC) { // làm bốn ô từ dữ liệu; ô nào chưa có cách đánh thì null

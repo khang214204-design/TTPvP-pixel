@@ -4,7 +4,7 @@ Kiếm tông, Đan tông, Nho môn: mỗi phái 3 chiêu, 1 tuyệt kỹ, đánh
 
 | File | Làm gì |
 |---|---|
-| `bo-chieu.js` | Luật và hiệu ứng của 12 chiêu, `taoBoChieu({ K, kiem, chan, dich })`. Không phụ thuộc trang nào. `K` là độ dẹt của sàn: 0,5 cho map góc chéo, 0,48 cho trận góc thẳng |
+| `bo-chieu.js` | Luật và hiệu ứng của 12 chiêu, `taoBoChieu({ K, kiem, chan, dich, vaCham })`. `vaCham` là phần vật lý của map (`va`, `dat`): chiêu tính vùng trúng ở đâu thì tự báo vùng đó; trang không có vật lý thì bỏ trống. Không phụ thuộc trang nào. `K` là độ dẹt của sàn: 0,5 cho map góc chéo, 0,48 cho trận góc thẳng |
 | `choi-chieu.js` | Gắn vào trang đi thử: người có động tác đánh, hình nộm, nút bấm, tự nhắm. Tạo ra `window.Chieu` |
 | `chieu.css` | Nút |
 | `icon/` | Hình nút Né và Đỡ, lấy từ `giao-dien/nhiem-vu/trang/icon/` |

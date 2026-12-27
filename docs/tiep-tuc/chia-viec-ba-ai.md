@@ -17,7 +17,7 @@
 ## Thứ tự
 | Đợt | Claude | Gemini | ChatGPT |
 |---|---|---|---|
-| 1 | Đan tông đủ 28 cuốn (xong), gắn tiếng động, sửa màn Tông môn theo luật lần 3 | Nho môn, Ngự thú tông, Khí tông | 5 tiếng động nghe thử, ảnh Kiếm tông trước, rồi 4 khu kia; lời người ở ba sơn môn |
+| 1 | Đan tông đủ 28 cuốn (xong), gắn tiếng động, sửa màn Tông môn theo luật lần 3 | Nho môn, Ngự thú tông, Khí tông (đã giao, đạt) | Ảnh Kiếm tông (xong), ảnh Đạo môn và 5 tiếng động nghe thử (đang giao), rồi 3 khu kia; lời người ở ba sơn môn |
 | 2 | Kiếm tông và Đạo môn đủ sách; dựng map Kiếm tông | Ngũ độc môn, Quỷ tông, Hợp Hoan tông | Viết prompt sau khi xem đợt 1 |
 | 3 | Ghép phái của đợt 1 | Khôi lỗi môn, Sát thủ lâu | Như trên |
 
