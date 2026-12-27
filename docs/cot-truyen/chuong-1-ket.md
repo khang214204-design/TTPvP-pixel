@@ -225,16 +225,22 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Các
 
 ## Cảnh 10. Đột phá Trúc Cơ
 
+*Mở khi tu vi Luyện Khí đã đầy. Đệ tử chân truyền ngồi chờ trên bờ ruộng.*
+
+- **Đệ tử chân truyền:** Trúc Cơ có ba mức. Chỉ linh nhũ thì thành Nhân. Thêm ba viên yêu đan cùng hành thì thành Địa. Đủ yêu đan năm hành mới thành Thiên.
+- **Đệ tử chân truyền:** Muốn cao thì sét cũng nhanh hơn. Liệu sức mà chọn.
+
 *Bãi đất trên cùng của Ruộng bậc thang, nửa đêm. Bạn uống linh nhũ. Mây đen kéo tới.*
 
 - **Đệ tử chân truyền:** Thiên kiếp đấy. Đừng đứng yên, cũng đừng chạy loạn. Nhìn đất mà né.
 
-*Chín đạo sét, mỗi đạo có vòng sáng báo trước. Bị trúng quá nhiều thì bị thương, nghỉ rồi thử lại.*
+*Chín đạo sét, mỗi đạo có vòng sáng báo trước. Bị trúng quá nhiều thì bị thương, nghỉ rồi thử lại, linh nhũ không mất.*
 
 *Đạo cuối tan. Dưới chân bạn hiện ra một vòng khí mỏng.*
 
 - **Đệ tử chân truyền:** Trúc Cơ rồi. Thọ nguyên của ngươi giờ dài gấp đôi trước kia.
 - **Đệ tử chân truyền:** Thứ hắn cướp cả đời không được, ngươi nhận trong một đêm. Nhớ mà dùng cho đáng. Về núi một chuyến đi, sư phụ ngươi đang chờ để dạy tuyệt kỹ.
+- **Đệ tử chân truyền:** À, phi kiếm giờ chở được ngươi rồi. Ra ngoài thành hẵng bay, trong thành cấm.
 
 | Bạn chọn nói | Đệ tử chân truyền đáp |
 | --- | --- |
