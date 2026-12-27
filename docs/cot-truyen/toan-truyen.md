@@ -2,6 +2,8 @@
 
 *Cập nhật 27/12/2026. Bản thử, chờ chọn hướng. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
+**Khang muốn dùng cả ba hướng tùy lựa chọn của người chơi.** Cách ghép ba hướng lại xem ở [Nhánh truyện và cách chia bản đồ](nhanh-va-ban-do.md).
+
 Truyện có năm chương, mỗi chương ứng với một cảnh giới. Bạn cần chọn ai là người đứng sau, vì các chương sau đều gài manh mối về người này.
 
 ## Khung chung cho cả ba hướng
