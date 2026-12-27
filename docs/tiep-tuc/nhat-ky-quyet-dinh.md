@@ -261,3 +261,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 23:13 **Khang:** Duyệt cả hai, ghép Nho môn luôn đi (duyệt bảng gỡ phần võ hiệp; duyệt thân pháp, khiên linh lực theo cảnh giới)
 - 23:48 **Khang:** Ok, gắn âm thanh vào trang đi thử trước đi
 - 23:48 **Khang:** Làm phần tự aim mục tiêu khi ở gần để khỏi kép skills nhắm khi ở gần
+- 23:56 (phiên giao việc chuyển) **Khang:** để sau đi em, làm xong khu mới rồi quay lại (trả lời câu có vẽ lại Làng, Ruộng, Thành lớn, Hang không)
