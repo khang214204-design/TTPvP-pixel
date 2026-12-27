@@ -233,3 +233,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 17:25 **Khang:** Về sau tạo nhiêif npc trên map thêm nữa như 1 thới giới mở các game tu tiên khác
 - 17:38 **Khang:** 1. Tạm cần bổ sung thêm, cần tham khảo thêm các game khác 2. Ổn 3. Cả 2 4. Npc trước (trả lời: 1 màn Đồng hành; 2 nét mặt đứng yên ở Hội thoại; 3 online là đấu 1v1 qua mạng và nhiều người cùng đi trên map, làm cả hai; 4 làm NPC qua đường ở Thanh Hà thành trước, trợ chiến đánh thật sau)
 - 17:50 **Khang:** Làm tiêpd, 1,2,5 đi (chọn cho Đồng hành: 1 nỗi lòng riêng, 2 dấu hỏi nhờ giúp, 5 quà đáp lễ mỗi tuần; chưa lấy luận đạo tỉ thí và dò sở thích, sinh nhật)
+- 18:40 **Khang:** Thưởng ít linh thạch kèm danh tiếng đi, 1,2 tạm ổn (thưởng khi giúp người qua đường; 1 độ mượt và số người trong thành, 2 lời nói của họ)
+- 18:46 **Khang** gửi file lời dặn cho gói Hệ Thống Kỹ Năng v2 `tu-tien-skills/`: 118 kỹ năng, dữ liệu ở `data/*.json` là gốc, không viết cứng danh sách; giữ chất tu tiên, không hiệu ứng khoa học viễn tưởng; PC 60 hình một giây, điện thoại 30 tới 45, nút chạm từ 44px; "đề xuất kế hoạch tích hợp từng bước cho mình duyệt trước khi code"

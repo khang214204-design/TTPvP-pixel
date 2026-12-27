@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 27/12/2026, 18:17. Giờ Việt Nam.
+Cập nhật lần cuối: 27/12/2026, 18:48. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -16,8 +16,8 @@ Cập nhật lần cuối: 27/12/2026, 18:17. Giờ Việt Nam.
 | Cảm giác đánh thường kiểu mới trên trang đi thử | sân tập ở Làng |
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
+| Gói kỹ năng v2 `tu-tien-skills/` (118 kỹ năng): chờ duyệt kế hoạch tích hợp, duyệt rồi mới code | |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
-| Người qua đường ở Thanh Hà thành: đúng ý chưa, có giật không | [trang đi thử](https://claude.ai/artifact/BcA745iyVrwHhqnnZ7HDuF), nút Thử, Vào thành |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
 | Trang bị bảy ô, đan, phù gắn ô pháp bảo | [đề xuất](de-xuat-cho-duyet.md) |
 | Truyện rẽ đường sớm, ở giữa hay muộn; ai là người đứng sau | [rẽ sớm](../cot-truyen/re-duong-som.md), [toàn truyện](../cot-truyen/toan-truyen.md) |
@@ -33,7 +33,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Đã duyệt:** sơ đồ 9 vùng, 69 khu; bố cục 9 khu Trung Châu; cả map cốt truyện góc chéo (ô thoi 2:1), trận 1v1 góc thẳng; cảnh vẽ bằng mã theo ảnh mẫu; bốn buổi trong ngày; khu Làng (Vãn Hòa thôn); Thành lớn (Thanh Hà thành); mini map và nút.
 - **Chờ:** Ruộng bậc thang, Hang linh thạch.
 - **Chưa làm:** 5 khu còn lại của Trung Châu là Kiếm tông, Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
-- **Chờ duyệt:** người qua đường ở Thanh Hà thành: 16 người đi lại theo buổi, trò chuyện, chào, nhờ việc (dấu ? rồi dấu !). Mã `choi/dan.js`, dữ liệu `choi/dan-thanh.js`, vẽ hình `bo-ve/xuat_dan.js`, thử `bo-ve/thu_dan.js`. Chưa thử trên điện thoại thật; việc nhờ chưa có thưởng.
+- **Khang nói "tạm ổn" 27/12:** người qua đường ở Thanh Hà thành: 16 người đi lại theo buổi, trò chuyện, chào, nhờ việc (dấu ? rồi dấu !). Mã `choi/dan.js`, dữ liệu `choi/dan-thanh.js`, vẽ hình `bo-ve/xuat_dan.js`, thử `bo-ve/thu_dan.js`. Chưa thử trên điện thoại thật; giúp xong được 3 linh thạch, 5 danh tiếng (`choi/danh-tieng.js`, nhớ trong máy). Số điểm, tên năm mức danh tiếng chờ duyệt; giảm giá theo mức làm khi có cửa hàng; linh thạch rơi từ quái chưa cộng vào.
 - **Việc kế:** Khang duyệt Ruộng và Hang thì phác khu tiếp theo, kèm prompt xin một ảnh ban ngày.
 
 ### Nhân vật, NPC, quái (`nhan-vat/`)

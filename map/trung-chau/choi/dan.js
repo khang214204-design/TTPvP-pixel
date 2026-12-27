@@ -79,7 +79,7 @@ window.DanCu = (() => {
   const dau = n => !viec ? '' : !viec.nhan && n === viec.tu ? '?' : viec.nhan && n === viec.toi ? '!' : '';
   function giup(n) { // trả về câu phải nói nếu đây là người đang nhờ hoặc người cần gặp
     const k = dau(n), { d } = viec || {}; if (!k) return ''; if (k === '?') { viec.nhan = true; tin = [`${d.viec} cho ${d.toi}. Tìm dấu ! hoặc chấm vàng`, 4200, n]; return d.xin; }
-    viec = null; nghi = 45; tin = [`Đã giúp ${d.tu}`, 3200, n]; return d.xong;
+    const [lt, dt] = D.thuong, len = DanhTieng.them(S.ma, lt, dt); viec = null; nghi = 45; tin = [`Đã giúp ${d.tu}: +${lt} linh thạch, +${dt} danh tiếng${len ? `. Lên mức ${len}!` : ''}`, len ? 5200 : 4000, n]; return d.xong;
   }
   function veDau(g, n) { const tl = Math.max(1, 26 / 34 / (g.getTransform().a / (g.canvas.width / g.canvas.clientWidth || 1))); g.save(); g.translate(Math.round(n.x), Math.round(n.y - (n.tuoi === 'thieu' ? 92 : 112) + Math.sin(performance.now() / 300) * 3)); g.scale(tl, tl); g.fillStyle = '#131c33'; g.fillRect(-13, -34, 26, 34); g.fillRect(-15, -32, 30, 30); g.fillStyle = dau(n) === '?' ? '#f0cd8c' : '#a8e08f'; g.fillRect(-11, -32, 22, 30); g.fillRect(-13, -30, 26, 26); g.fillStyle = '#2a1f0c'; g.font = '34px VT323, monospace'; g.textAlign = 'center'; g.fillText(dau(n), 0, -7); g.restore(); }
 

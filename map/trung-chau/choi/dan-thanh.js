@@ -27,6 +27,7 @@ DAN.thanh = {
     { ten: 'Người gõ mõ canh đêm', ve: { gioi: 'nam', tuoi: 'trung', toc_nguoi: 'nhan', ao: 'tho-dai', toc: 'buoc-thap', toc_mau: 'den', rau: 'ba-chom', dau: [] }, lich: { chieu: ['duongTay', 'kho'], dem: ['duongTay', 'quangTruong', 'bangTin', 'duongDong', 'cho', 'kho'] }, loi: { chieu: ['Sắp tới giờ của ta rồi.'], dem: ['Trời khô, cẩn thận củi lửa!', 'Khuya rồi, khách nhân nên về nghỉ.'] } },
   ],
   // Nhờ giúp: người tu hiện dấu hỏi; nhận lời thì người toi hiện dấu than, tới nói chuyện là xong. Mỗi lúc một việc, chỉ hiện khi cả hai đang ở ngoài đường.
+  thuong: [3, 5], // giúp xong một việc: linh thạch, danh tiếng
   nho: [
     { tu: 'Lão nông', toi: 'Đại thẩm đi chợ', viec: 'Mang bó rau', xin: 'Ta quên đưa bó rau này cho đại thẩm. Chân già đi không nổi, ngươi mang giúp nhé?', xong: 'Rau của lão nông à? Lão già đó, lúc nào cũng quên. Đa tạ ngươi!' },
     { tu: 'Thư sinh', toi: 'Nhạc sư', viec: 'Đưa bài thơ', xin: 'Ngươi... đưa giúp ta bài thơ này cho nhạc sư được không? Đừng nói là của ta.', xong: 'Thơ của thư sinh ngồi góc tửu quán, phải không? Chữ hắn ta nhận ra ngay.' },
