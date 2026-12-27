@@ -1,0 +1,619 @@
+{
+  "phai": "khi-tong",
+  "taiNguyen": {
+    "ten": "Khí Linh",
+    "max": 10
+  },
+  "dau": {
+    "ten": "Khí Ấn",
+    "max": 5,
+    "lau": 8
+  },
+  "mau": [
+    "#261408",
+    "#593216",
+    "#a86c22",
+    "#d9a238",
+    "#f6d878",
+    "#ff6842",
+    "#ffffff"
+  ],
+  "danhThuong": {
+    "ten": "Phi Khuyên",
+    "ta": "Ném vòng đồng nhỏ bay ra rồi quay về tay theo 3 nhịp; đón đúng vòng tích Khí Linh."
+  },
+  "luot": {
+    "ten": "Ngự Khí Lưu Quang",
+    "ta": "Đạp lên pháp bảo đồng kim trượt dài 3.5 ô để lại vệt son vàng rực rỡ."
+  },
+  "sach": [
+    {
+      "id": "khi_kim_dinh_xa",
+      "ten": "Kim Đinh Xạ",
+      "loai": "Một mục tiêu",
+      "ta": "Phóng chiếc đinh đồng nhỏ bay thẳng 5.5 ô ghim vào mục tiêu, gieo Khí Ấn và thu về.",
+      "tamO": 5.5,
+      "rongO": 0.7,
+      "layDa": 0.2,
+      "hoi": 3.4,
+      "tieu": 0,
+      "them": 1,
+      "nhan": 1,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chiếc đinh đồng cột tua đỏ son vút đi thẳng tắp kéo vệt tia lửa vàng ngắn. Chạm mục tiêu, đinh bật tia trắng rồi nảy ngược đường cũ bay về tay người ném. Trên thân địch hiện dấu vòng đồng nhỏ phát sáng."
+    },
+    {
+      "id": "khi_song_khuyen_kich",
+      "ten": "Song Khuyên Kích",
+      "loai": "Một mục tiêu",
+      "ta": "Ném liền hai vòng đồng nhỏ kẹp chéo vào một mục tiêu, đón về tích 2 Khí Linh.",
+      "tamO": 4.5,
+      "rongO": 0.9,
+      "layDa": 0.22,
+      "hoi": 4.2,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 1.05,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai vòng đồng sáng bay mở nhẹ sang hai bên rồi chập vào đúng thân mục tiêu ở tầm 4.5 ô. Khi va chạm phát tiếng vang sắc và tia lửa đỏ son trước khi cả hai vòng lượn về tay. Không để lại vết trên mặt đất."
+    },
+    {
+      "id": "khi_khon_tien_thang",
+      "ten": "Khổn Tiên Thằng",
+      "loai": "Một mục tiêu",
+      "ta": "Quăng dây vàng trói chặt một mục tiêu ở tầm 5 ô trong 1 giây rồi kéo giật về trước mặt.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.44,
+      "hoi": 9.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.95,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói kéo",
+        "giay": 1
+      },
+      "hinh": "Sợi dây thừng vàng ròng quăng vút 5 ô tự cuộn thành ba vòng trói chặt đối thủ ngay khi chạm. Sau nửa nhịp ghim, dây căng thẳng giật mạnh kéo kẻ địch trượt trên nền đất rồi thu cuộn về tay. Vệt trượt trên đất tan nhanh."
+    },
+    {
+      "id": "khi_kim_chuy_bo",
+      "ten": "Kim Chùy Bổ",
+      "loai": "Một mục tiêu",
+      "ta": "Ném chùy đồng xoay tròn đập mạnh vào một kẻ địch, ăn Khí Ấn để phá giáp gây sát thương.",
+      "tamO": 4.5,
+      "rongO": 0.9,
+      "layDa": 0.34,
+      "hoi": 7,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 1.2,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Quả chùy đồng chạm hoa văn xoay tít theo vòng cung ngắn đập thẳng vào mục tiêu. Nếu địch có Khí Ấn, dấu ấn nổ bung tia lửa đỏ son và vàng kim đẩy chùy nảy ngược về tay chủ. Mặt đất bật vài hạt tia sáng."
+    },
+    {
+      "id": "khi_thu_hoi_truy",
+      "ten": "Thu Hồi Truy",
+      "loai": "Một mục tiêu",
+      "ta": "Giật dây linh khí kéo mọi pháp bảo đang rơi ngoài sân bay thẳng xuyên qua một mục tiêu.",
+      "tamO": 6,
+      "rongO": 0.9,
+      "layDa": 0.2,
+      "hoi": 6.5,
+      "tieu": 1,
+      "them": 1,
+      "nhan": 1.1,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Sợi chỉ vàng nối từ tay chủ tới các pháp bảo lơ lửng rồi giật căng kéo chúng vút ngang qua thân mục tiêu. Mỗi món sượt qua bắn tia sáng trắng và vòng đồng nhỏ xoay tít. Pháp bảo thu gọn vào tay sau cú kéo."
+    },
+    {
+      "id": "khi_tu_kim_toa",
+      "ten": "Tử Kim Tỏa",
+      "loai": "Một mục tiêu",
+      "ta": "Ném khóa đồng tử kim kẹp chặt mục tiêu, ăn Khí Ấn để nổ thêm một nhịp sát thương chuẩn.",
+      "tamO": 5,
+      "rongO": 0.8,
+      "layDa": 0.36,
+      "hoi": 7.8,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 1.25,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai mảnh khóa đồng đỏ son bay cặp song song rồi đóng sầm vào thân kẻ địch phát ánh vàng chói. Khi kích hoạt Khí Ấn, chiếc khóa rung mạnh nổ sóng tròn nhỏ trước khi tách đôi bay về tay. Không để lại bẫy trên đất."
+    },
+    {
+      "id": "khi_phi_hoan",
+      "ten": "Phi Hoàn",
+      "loai": "Đường thẳng",
+      "ta": "Vòng vàng lượn cung 6 ô rồi quay về từ phía bên kia, có thể đánh trúng hai lần.",
+      "tamO": 6,
+      "rongO": 1.6,
+      "layDa": 0.24,
+      "hoi": 5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.88,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chiếc vòng vàng lớn viền đỏ son xoay tít lượn vòng cung rộng 6 ô ra trước mặt rồi ngoặt hướng quay về từ bên hông. Quỹ đạo vòng để lại vệt sáng vàng rực hình cánh cung rõ nét trên góc nghiêng. Đón vòng về tay phát tiếng ngân và tia sáng gọn."
+    },
+    {
+      "id": "khi_dong_thuoc_phong",
+      "ten": "Đồng Thước Phóng",
+      "loai": "Đường thẳng",
+      "ta": "Phóng thước đồng dài bay xoay thẳng 6.5 ô xuyên qua nhiều mục tiêu rồi bay ngược về.",
+      "tamO": 6.5,
+      "rongO": 1.3,
+      "layDa": 0.28,
+      "hoi": 5.8,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.82,
+      "so": 1,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Cây thước đồng khắc vạch vàng xoay chong chóng lao thẳng 6.5 ô kéo theo dải tia lửa mảnh. Lúc xuyên qua mục tiêu bật ánh trắng sắc rồi lượn thấp quay về tay chủ. Nền đất có vệt bóng mờ ngắn."
+    },
+    {
+      "id": "khi_kim_xich_truy",
+      "ten": "Kim Xích Truy",
+      "loai": "Đường thẳng",
+      "ta": "Vung dây xích đồng quật thẳng 6 ô xuyên hàng địch và để lại dấu Khí Ấn.",
+      "tamO": 6,
+      "rongO": 1.1,
+      "layDa": 0.3,
+      "hoi": 6.2,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.84,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chuỗi mắt xích đồng sáng vàng phóng dài thẳng tắp như mũi thương rồi giật thu mạnh về tay. Cú quật đi và cú giật về tạo hai nhịp đánh rõ cùng tia lửa đỏ son. Không lưu lại dấu trên mặt đất."
+    },
+    {
+      "id": "khi_tam_hoan_toa",
+      "ten": "Tam Hoàn Tỏa",
+      "loai": "Quạt",
+      "ta": "Ném ba vòng đồng nhỏ tỏa hình quạt 4.5 ô rồi thu cả ba vòng quay về tay.",
+      "tamO": 4.5,
+      "rongO": 2.6,
+      "layDa": 0.24,
+      "hoi": 5.2,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.8,
+      "so": 2,
+      "gieoDau": 1,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba chiếc vòng đồng nhỏ rời tay đồng loạt bay tỏa theo ba hướng trong góc quạt 70 độ rồi cùng ngoặt đầu bay về. Tia sáng vàng tạo ba vệt cánh quạt sắc gọn. Lúc chạm mục tiêu bật hoa lửa nhỏ."
+    },
+    {
+      "id": "khi_dong_kinh_chieu",
+      "ten": "Đồng Kính Chiếu",
+      "loai": "Quạt",
+      "ta": "Giơ gương đồng cổ chiếu luồng kim quang hình quạt phía trước, thiêu rụi mọi kẻ trúng tia.",
+      "tamO": 4,
+      "rongO": 2.4,
+      "layDa": 0.3,
+      "hoi": 8.8,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.74,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chiếc gương đồng tròn viền hoa văn nổi lên trước mặt người đánh, phản chiếu luồng ánh sáng vàng rực hình quạt 60 độ. Kẻ địch bị rọi trúng lóe viền sáng trắng và bước chân chững lại. Luồng sáng tắt gọn sau nửa giây."
+    },
+    {
+      "id": "khi_hoa_lo_phun_sa",
+      "ten": "Hỏa Lô Phun Sa",
+      "loai": "Quạt",
+      "ta": "Mở nắp lò đồng vẩy mưa mạt đồng nung hình quạt 3.5 ô, ăn Khí Ấn để đốt nóng thêm.",
+      "tamO": 3.5,
+      "rongO": 2.5,
+      "layDa": 0.26,
+      "hoi": 6.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.84,
+      "so": 3,
+      "gieoDau": 0,
+      "anDau": true,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chiếc lò đồng nhỏ nghiêng miệng phun ra làn hạt đồng đỏ son bay tỏa thành hình quạt dày 3.5 ô. Mỗi hạt chạm địch lóe tia vàng tạo ba nhịp rát liên tiếp và kích nổ Khí Ấn. Vài đốm than đỏ tắt ngay trên nền đất."
+    },
+    {
+      "id": "khi_tran_son_an",
+      "ten": "Trấn Sơn Ấn",
+      "loai": "Vùng",
+      "ta": "Ấn đá đồng cổ phóng to rơi xuống điểm ngắm trong vòng 2 ô, gây choáng nặng 1.1 giây.",
+      "tamO": 5,
+      "rongO": 2,
+      "layDa": 0.65,
+      "hoi": 14,
+      "tieu": 3,
+      "them": 0,
+      "nhan": 0.68,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "choáng nặng",
+        "giay": 1.1
+      },
+      "hinh": "Vòng cảnh báo đỏ son hiện rõ bán kính 2 ô trên đất khi chiếc ấn đá vuông viền đồng phình lớn giữa không trung rồi nện ầm xuống. Cú giáng tạo sóng bụi vàng đồng và vết nứt tròn trên mặt đất. Ấn đá thu nhỏ bay ngược về tay chủ."
+    },
+    {
+      "id": "khi_dong_chung_chup",
+      "ten": "Đồng Chung Chụp",
+      "loai": "Vùng",
+      "ta": "Thả chuông đồng nhỏ úp xuống điểm ngắm bán kính 2 ô gây sát thương sóng âm hai nhịp.",
+      "tamO": 5,
+      "rongO": 2,
+      "layDa": 0.6,
+      "hoi": 9,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Quả chuông đồng cổ hạ thẳng xuống vòng cảnh báo rồi ngân vang hai vòng sóng tròn màu vàng rực lan ra 2 ô. Địch đứng trong vùng rung người theo từng nhịp chuông. Chuông nhấc lên thu nhỏ bay về chủ."
+    },
+    {
+      "id": "khi_thien_khi_vu",
+      "ten": "Thiên Khí Vũ",
+      "loai": "Vùng",
+      "ta": "Tung chùm phi châm và mảnh đồng rơi xuống vòng 2.4 ô tại điểm ngắm trong 4 nhịp.",
+      "tamO": 5.5,
+      "rongO": 2.4,
+      "layDa": 0.66,
+      "hoi": 10,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.6,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Vòng bóng bầu dục 2.4 ô hiện trên mặt đất khi hàng loạt kim đồng đỏ son cắm mưa xuống từ trên cao. Mỗi đợt cắm tạo tia sáng vàng mảnh đều khắp vùng. Các cây kim đồng bật ngược lên thu về túi pháp bảo."
+    },
+    {
+      "id": "khi_bat_quai_lo_no",
+      "ten": "Bát Quái Lô Nổ",
+      "loai": "Vùng",
+      "ta": "Ném lò đồng nhỏ tới điểm ngắm rồi kích nổ sóng khí vàng bán kính 2.2 ô.",
+      "tamO": 5,
+      "rongO": 2.2,
+      "layDa": 0.62,
+      "hoi": 9.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chiếc lò đồng xoay vòng cung rơi xuống giữa vòng báo trước, thân lò nóng rực đỏ son rồi bung sóng khí vàng tròn 2.2 ô. Làn tia lửa mảnh bắn tỏa đều ra mép vòng. Nắp và thân lò nhập lại bay về tay chủ."
+    },
+    {
+      "id": "khi_hoan_van_ho_than",
+      "ten": "Hoàn Vân Hộ Thân",
+      "loai": "Quanh mình",
+      "ta": "Quay ba vòng đồng lớn quanh thân bán kính 2 ô quét địch cận chiến và tích Khí Linh.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.24,
+      "hoi": 6.5,
+      "tieu": 0,
+      "them": 2,
+      "nhan": 0.6,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Ba vòng đồng ánh vàng quay nghiêng quanh thân người đánh theo quỹ đạo bầu dục 2 ô. Địch đứng gần bị mép vòng chém bật tia lửa đỏ son hai nhịp. Vòng đồng thu gọn vào tay sau hai lượt quay."
+    },
+    {
+      "id": "khi_kim_day_vong",
+      "ten": "Kim Dây Vòng",
+      "loai": "Quanh mình",
+      "ta": "Quay sợi dây vàng gắn quả cầu đồng quét tròn 2.2 ô quanh mình đẩy giật kẻ vây quanh.",
+      "tamO": 2.2,
+      "rongO": 2.2,
+      "layDa": 0.28,
+      "hoi": 7,
+      "tieu": 1,
+      "them": 0,
+      "nhan": 0.64,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Quả cầu đồng nối dây vàng vung ngang một vòng rộng 2.2 ô tạo vệt lửa son liền mạch quanh người đánh. Cú quét tạo vòng gió bụi gọn gàng trên nền đất. Quả cầu thu thẳng về lòng bàn tay."
+    },
+    {
+      "id": "khi_linh_chan_khi",
+      "ten": "Linh Chấn Khí",
+      "loai": "Quanh mình",
+      "ta": "Rung toàn bộ pháp bảo mang theo tạo vòng sóng kim loại 2 ô quanh thân gây sát thương đều.",
+      "tamO": 2,
+      "rongO": 2,
+      "layDa": 0.26,
+      "hoi": 7.2,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.62,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một vòng sáng đồng vàng kèm tiếng chuông ngân bùng nở đều 2 ô quanh chân nhân vật. Các mảnh ánh sáng hình vòng nhỏ bắn nhẹ ra rìa vòng trước khi tắt hẳn. Không để lại vết trên mặt đất."
+    },
+    {
+      "id": "khi_dinh_khi_coc",
+      "ten": "Định Khí Cọc",
+      "loai": "Bẫy",
+      "ta": "Cắm cọc đồng xuống đất; khi pháp bảo bay ngang cọc sẽ bật nảy đổi hướng đánh bồi.",
+      "tamO": 4.5,
+      "rongO": 1.3,
+      "layDa": 0.34,
+      "hoi": 11.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.7,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một cây cọc đồng khắc bùa đỏ son cắm thẳng xuống mặt đất, phát vòng sáng nhỏ bán kính 1.3 ô. Mỗi khi vòng đồng hay pháp bảo lướt qua, cọc lóe sáng vàng bật tia phản xạ về phía địch gần nhất. Cọc rút về tay sau 5 giây."
+    },
+    {
+      "id": "khi_cam_thang_bay",
+      "ten": "Cấm Thằng Bẫy",
+      "loai": "Bẫy",
+      "ta": "Rải cuộn dây vàng ẩn trên đất; kẻ địch giẫm vào bị dây bật lên trói chân 1 giây.",
+      "tamO": 4,
+      "rongO": 1.2,
+      "layDa": 0.35,
+      "hoi": 12.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0.65,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "trói chân",
+        "giay": 1
+      },
+      "hinh": "Cuộn dây thừng vàng nằm dẹt thành vòng nhỏ sát mặt đất, lóe ánh đồng nhạt. Khi đối thủ bước vào, sợi dây bật đứng siết hai vòng quanh chân phát tia sáng trắng. Hết trói, dây thu nhanh về tay người đặt."
+    },
+    {
+      "id": "khi_kim_thuan_khai",
+      "ten": "Kim Thuẫn Khai",
+      "loai": "Hộ thân",
+      "ta": "Mở tấm thuẫn đồng chạm nổi trước thân hấp thụ sát thương trong 3 giây.",
+      "tamO": 1,
+      "rongO": 1.2,
+      "layDa": 0.16,
+      "hoi": 10.5,
+      "tieu": 2,
+      "them": 0,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Hai mảnh thuẫn đồng vàng ghép tròn xoay nhẹ trước thân người đánh tạo màng sáng màu hổ phách. Mỗi đòn đánh trúng bật hoa lửa đồng và giảm lực rõ rệt. Hết 3 giây, thuẫn gập lại biến mất."
+    },
+    {
+      "id": "khi_trieu_hoi_nhanh",
+      "ten": "Triệu Hồi Nhanh",
+      "loai": "Hộ thân",
+      "ta": "Thu hồi tức thì toàn bộ pháp bảo đang bay ngoài sân về tay và cộng ngay 3 Khí Linh.",
+      "tamO": 1,
+      "rongO": 1.4,
+      "layDa": 0.14,
+      "hoi": 10,
+      "tieu": 0,
+      "them": 3,
+      "nhan": 0,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Những vệt sáng vàng ròng kéo thành đường thẳng từ các pháp bảo ngoài sân hút mạnh về lòng bàn tay người đánh. Vòng sáng đỏ son lóe một nhịp quanh cổ tay báo hiệu toàn bộ chiêu đã sẵn sàng. Hiệu ứng gọn và rõ."
+    },
+    {
+      "id": "khi_phap_bao_phan_chan",
+      "ten": "Pháp Bảo Phản Chấn",
+      "loai": "Hộ thân",
+      "ta": "Dựng vòng đồng quay nhanh 0.6 giây; đỡ trúng đòn sẽ bật tia lửa phản sát thương nhẹ.",
+      "tamO": 1.5,
+      "rongO": 1.4,
+      "layDa": 0.12,
+      "hoi": 12,
+      "tieu": 1,
+      "them": 1,
+      "nhan": 0.55,
+      "so": 1,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Chiếc vòng đồng phóng lớn xoay rít trước ngực phát viền sáng trắng vàng như mặt khiên tròn. Nếu bị đánh trúng trong lúc xoay, vòng nổ tia lửa đỏ son hất bật lực đánh ra trước. Vòng thu nhỏ lại ngay khi dứt."
+    },
+    {
+      "id": "khi_ho_lo_tram_tien",
+      "ten": "Hồ Lô Trảm Tiên",
+      "loai": "Tuyệt kỹ",
+      "ta": "Mở hồ lô đỏ son phóng tia sáng trắng ghim đối thủ rồi thả phi đao vàng chém bổ xuống.",
+      "tamO": 5.5,
+      "rongO": 1.8,
+      "layDa": 0.8,
+      "hoi": 20,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.5,
+      "so": 2,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "ghim choáng",
+        "giay": 1.2
+      },
+      "hinh": "Hồ lô đỏ son buộc dây vàng nổi lơ lửng trên đầu người đánh, mở nắp bắn tia sáng trắng ghim chặt vòng tròn dưới chân mục tiêu. Tiếp ngay sau đó một luồng phi đao vàng rực lao chéo chém bổ xuống nổ sóng lửa đỏ son. Hồ lô đậy nắp thu về tay."
+    },
+    {
+      "id": "khi_bach_khi_te_phat",
+      "ten": "Bách Khí Tề Phát",
+      "loai": "Tuyệt kỹ",
+      "ta": "Triệu loạt vòng, ấn, thước và đinh đồng bay thành hàng rộng 3 ô dài 6 ô càn quét.",
+      "tamO": 6,
+      "rongO": 3,
+      "layDa": 0.82,
+      "hoi": 21,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.32,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Bảy món pháp bảo đồng vàng đồng loạt hiện hàng ngang sau lưng người đánh rồi phóng vút đi kéo vệt son vàng rực rỡ. Loạt pháp bảo quét qua tuyến trước bốn nhịp tia lửa rồi cùng quay vòng lượn về. Nền đất sáng vệt lửa mảnh rồi tắt."
+    },
+    {
+      "id": "khi_ngu_son_an_tran",
+      "ten": "Ngũ Sơn Ấn Trận",
+      "loai": "Tuyệt kỹ",
+      "ta": "Thả năm ấn đá nhỏ liên tiếp giáng xuống vòng 2.8 ô quanh điểm ngắm gây chấn động dồn dập.",
+      "tamO": 5.5,
+      "rongO": 2.8,
+      "layDa": 0.84,
+      "hoi": 21,
+      "tieu": 7,
+      "them": 0,
+      "nhan": 1.35,
+      "so": 5,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Năm vòng báo nhỏ xếp hình hoa mai trong vòng lớn 2.8 ô, lần lượt năm ấn đá đồng từ trên cao rơi nện xuống từng điểm. Mỗi cú rơi tung bụi vàng và vòng sóng tròn đan xen nhau. Cả năm ấn tan sáng bay về tay chủ."
+    },
+    {
+      "id": "khi_kim_hoan_van_chuyen",
+      "ten": "Kim Hoàn Vạn Chuyển",
+      "loai": "Tuyệt kỹ",
+      "ta": "Phóng đại kim hoàn xoay quanh mục tiêu cắt 4 nhịp liên tiếp rồi nổ tung khi thu về.",
+      "tamO": 5.5,
+      "rongO": 2.2,
+      "layDa": 0.78,
+      "hoi": 20,
+      "tieu": 6,
+      "them": 0,
+      "nhan": 1.4,
+      "so": 4,
+      "gieoDau": 0,
+      "anDau": false,
+      "khongChe": {
+        "kieu": "",
+        "giay": 0
+      },
+      "hinh": "Một chiếc kim hoàn cỡ lớn viền đỏ son lao tới khóa quanh mục tiêu và xoay siết bốn vòng sắc lẹm. Mỗi vòng siết nhỏ lại bắn tia lửa trắng vàng dày đặc quanh tâm. Cuối nhịp bốn, vòng bật sáng nổ tròn rồi bay ngược về tay."
+    }
+  ]
+}
