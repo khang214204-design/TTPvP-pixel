@@ -2,12 +2,12 @@
 // di.js gọi DanCu.vaoCanh(S) khi vào khu và DanCu.buoc(dt) mỗi bước; canh.js lấy DanCu.vat() để xếp trước sau, DanCu.veSang(g) để vẽ bong bóng lời; nut-map.js lấy DanCu.gan() cho nút nói chuyện.
 // Người qua đường không chặn đường ai: chen nhau thì đi xuyên qua, để người chơi không bao giờ bị kẹt.
 window.DanCu = (() => {
-  const { ng, anh, quen } = Chung, O = 16, TOC_DO = 66, MAU = {}, bat = m => Math.random() * m, chon = ds => ds[Math.floor(bat(ds.length))];
+  const { ng, anh, quen } = Chung, O = 8, TOC_DO = 66, MAU = {}, bat = m => Math.random() * m, chon = ds => ds[Math.floor(bat(ds.length))];
   let S = null, D = null, dan = [], tam = null, K = null, luoi = null, truong = {}, buoiCu = '', luot = 0, duongDan = '', soTim = 0, hong = 0;
 
   // ---- đường đi: mỗi chỗ đứng loang một lần ra cả khu (nhớ lại), ai muốn tới đó thì cứ lần theo; mỗi khung hình chỉ tìm cho một người
-  const o = (x, y) => Math.floor(y / O) * luoi.w + Math.floor(x / O), giua = i => [i % luoi.w * O + 8, Math.floor(i / luoi.w) * O + 8];
-  const kin = (x, y) => S.chan(x, y) || S.chan(x - 7, y) || S.chan(x + 7, y) || S.chan(x, y - 6) || S.chan(x, y + 6); // chừa lề để không lẹm góc tường
+  const o = (x, y) => Math.floor(y / O) * luoi.w + Math.floor(x / O), giua = i => [i % luoi.w * O + 4, Math.floor(i / luoi.w) * O + 4];
+  const kin = (x, y) => S.chan(x, y) || S.chan(x - 4, y) || S.chan(x + 4, y) || S.chan(x, y - 3) || S.chan(x, y + 3); // chừa lề để không lẹm góc tường; lề rộng hơn thì khe giữa các sạp ở chợ bị bịt
   const chan = i => (luoi.c[i] ||= kin(...giua(i)) ? 2 : 1) === 2, HAI = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
   function loang(ten) { // ve[i]: ô kế tiếp trên đường tới chỗ ten; -1 là chính chỗ đó, -2 là không tới được
     if (truong[ten]) return truong[ten]; const n = luoi.w, ve = new Int32Array(n * luoi.h).fill(-2), [x, y] = D.cho[ten].o, dau = o(x, y), hang = [dau]; ve[dau] = -1;
@@ -16,13 +16,13 @@ window.DanCu = (() => {
   }
   function thong(a, b) { const m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5); for (let i = 1; i <= m; i++) if (kin(a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m)) return false; return true; }
   function timDuong(n) {
-    const ve = loang(n.toi), d = []; let i = o(n.x, n.y); if (ve[i] === -2) { let gn = 1e9, tot = -2; for (let b = -5; b <= 5; b++) for (let a = -5; a <= 5; a++) { const k = i + a + b * luoi.w, d = a * a + b * b; if (ve[k] >= -1 && d < gn) { gn = d; tot = k; } } i = tot; } if (i < 0) return false; // đứng sát tường thì bước ra ô thoáng gần nhất
+    const ve = loang(n.toi), d = []; let i = o(n.x, n.y); if (ve[i] === -2) { let gn = 1e9, tot = -2; for (let b = -8; b <= 8; b++) for (let a = -8; a <= 8; a++) { const k = i + a + b * luoi.w, d = a * a + b * b; if (ve[k] >= -1 && d < gn) { gn = d; tot = k; } } i = tot; } if (i < 0) return false; // đứng sát tường thì bước ra ô thoáng gần nhất
     for (; i >= 0; i = ve[i]) d.push(giua(i)); d.push(n.dich); const r = []; let cho = [n.x, n.y];
-    for (let k = 0; k < d.length;) { let j = Math.min(d.length - 1, k + 24); while (j > k && !thong(cho, d[j])) j -= j - k > 6 ? 3 : 1; r.push(cho = d[j]); k = j + 1; } n.duong = r; return true;
+    for (let k = 0; k < d.length;) { let j = Math.min(d.length - 1, k + 48); while (j > k && !thong(cho, d[j])) j -= j - k > 12 ? 6 : j - k > 4 ? 3 : 1; r.push(cho = d[j]); k = j + 1; } n.duong = r; return true;
   }
   function choDung(ten, n) { // một chỗ trống quanh điểm đứng, cách người khác ít nhất 46
     const [x, y, r] = D.cho[ten].o; let tot = [x, y], xa = -1;
-    for (let i = 0; i < 40 && xa < 46; i++) { const a = bat(6.28), k = Math.sqrt(Math.random()) * r, p = [x + Math.cos(a) * k, y + Math.sin(a) * k * .7]; if (kin(...p) || !thong([x, y], p)) continue; const d = Math.min(99, ...dan.filter(m => m !== n && m.dich).map(m => Math.hypot(m.dich[0] - p[0], (m.dich[1] - p[1]) * 1.4))); if (d > xa) { xa = d; tot = p; } } return tot;
+    for (let i = 0; i < 40 && xa < 46; i++) { const a = bat(6.28), k = Math.sqrt(Math.random()) * r, p = [x + Math.cos(a) * k, y + Math.sin(a) * k * .7]; if (kin(...p) || !thong([x, y], p)) continue; const d = Math.min(99, ...dan.filter(m => m !== n && m.dich && m.tt !== 'an').map(m => Math.hypot(m.dich[0] - p[0], (m.dich[1] - p[1]) * 1.4))); if (d > xa) { xa = d; tot = p; } } return tot;
   }
 
   // ---- mỗi người: 'an' ở nhà, 'cho' chờ tìm đường, 'di' đang đi, 'dung' đang đứng
