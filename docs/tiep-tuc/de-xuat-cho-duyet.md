@@ -93,3 +93,19 @@ Luật ba mức đã duyệt. Chưa hỏi: kiểu gọi phi kiếm số 2 mở �
 - Vào nhà thì mái biến mất; máy quay lùi khi chạy nhanh; bãi trùm lát đá có tượng; mưa.
 - Thêm dã ngoại cho Đào Nguyên và bí cảnh cho Nam Cương, thành 71 khu.
 - Học bí truyền cần đủ cống hiến. Rời phái thì đồ trấn phái bị khoá hay mất: chưa rõ.
+
+## Gỡ phần võ hiệp
+
+*Rà ngày 27/12/2026, chờ Khang duyệt, chưa gỡ gì. Khang đã chốt game thuần tiên hiệp.*
+
+| Phần | Đang ở đâu | Đề xuất |
+|---|---|---|
+| Hư chiêu (đòn giả) | Đang chạy trong trận 1v1 cũ (`game/`, tạm dừng) và trên giấy; trang đi thử không có | Gỡ |
+| Khinh công, nội công, điểm huyệt, võ kỹ, chiêu giang hồ | Trên giấy (`y-tuong-tu-truyen.md`, `he-thong-ngoai-tran.md`, `map-chat-lieu.md`) | Gỡ, thay bằng thân pháp, độn thuật, linh lực |
+| Thang thuần thục Sơ khuy môn kính | Trên giấy (`he-thong-tu-luyen.md`, `ux-ui.md`, chương 1) | Đổi tên: Nhập môn, Tinh thông, Tiểu thành, Đại thành, Viên mãn. Cách chơi giữ nguyên |
+| Chiêu Phật môn: Quét La Hán, Kim Chung Tráo, Sư Tử Hống | Trên giấy, chưa làm | Đổi thành Phật quang, pháp tướng, chú ấn |
+| Sát thủ lâu: thế thân, đâm lưng | Trên giấy, chưa làm | Giữ phái, đổi sang ẩn thân thuật, độn thuật |
+| Hai hộ vệ áo đen: đao, phi tiêu | Đã có hình, đòn đánh | Giữ hình, đổi phi tiêu thành pháp khí hoặc bùa |
+| Đỡ, phản đòn đúng nhịp | Đang có trong game | Giữ luật, đổi hình thành khiên linh lực |
+| Né, phản kích | Đang có trong game | Giữ, gọi là thân pháp |
+| Đánh thường chém kiếm, Xuyên Vân, Khiêu Nguyệt | Đang có trong game | Giữ, thêm kiếm khí bay ra khỏi lưỡi kiếm |

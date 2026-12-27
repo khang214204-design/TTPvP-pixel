@@ -246,3 +246,9 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 21:32 **Khang:** Tạm chưa cần chỉnh (6 chiêu Đan tông)
 - 21:32 **Khang:** Phần âm thanh cũng chưa làm, đưa chatgpt luôn đc k
 - 21:53 **Khang:** Nhạc nền chắc làm sau (kèm ảnh mẫu Kiếm tông từ ChatGPT)
+- 22:23 (ghi gộp) **Khang:** Ok, làm tiếp 28 cuốn Kiếm tông đi
+- 22:23 (ghi gộp) **Khang:** Mà trong tài liệu có cảnh giới coogn pháp như sơ khuy môn kính là của thể loại nào
+- 22:23 (ghi gộp) **Khang:** Muốn kết hợp võ hiệp vào được không hay phải làm riêng
+- 22:23 (ghi gộp) **Khang:** Võ hiệp cũng rộng lớn và chiêu thức không kém gì tiên hiệp nhỉ? Mà cái nào làm dễ hơn để mình xem xét lại
+- 22:23 (ghi gộp) **Khang:** Hay là bỏ cớ chế võ hiệp khỏi game đi cho nhẹ việc hơn, sau này các phần nào mình nói bị sai với kiểu tiên hiệp thì bạn nhắc mình cái nha
+- 22:23 **Khang:** Hiện tại trong dự án mình có nhiều cơ chế võ hiệp đó bạn xem và báo mình nên gỡ khỏi không

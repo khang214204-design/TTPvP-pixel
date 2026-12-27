@@ -67,6 +67,28 @@ Vài bộ phối thử:
 - **Dọn đám:** Chướng Khí Đàm, Đan Vũ, Bách Độc Bạo Phát, Vạn Độc Phệ Thiên Trận.
 - **Sống dai:** Thần Nông Dược Đỉnh, Kim Đan Hộ Thể, Dược Đằng Tỏa, Cửu Chuyển Hoàn Hồn.
 
+## Đủ 28 cuốn của Kiếm tông
+
+Cả 28 cuốn đã đánh được. Thử bằng `map/trung-chau/bo-ve/thu_kiem_tong.js`.
+
+**Dấu kiếm:** hình kiếm nhỏ dưới chân kẻ địch, tối đa 5 dấu, mất sau 8 giây. 16 cuốn làm thêm gieo dấu; Quy Kiếm Quyết gọi kiếm về, mỗi dấu thêm 55 sát thương.
+
+| Kiểu | Chiêu |
+|---|---|
+| Đơn mục tiêu | Kiếm Ảnh Phân Quang, Thanh Quang Kiếm Khí, Truy Hồn Phi Kiếm, Lạc Tinh Kiếm, Định Ảnh Kiếm, Quy Kiếm Quyết |
+| Đường thẳng | Xuyên Vân Kiếm, Hồi Phong Phi Kiếm, Trường Hồng Kiếm Quang |
+| Quạt | Khiêu Nguyệt Kiếm, Vạn Diệp Kiếm Vũ, Sương Hoa Kiếm Khí |
+| Vùng | Thiên Kiếm Lạc Vũ, Địa Kiếm Khởi, Tứ Tượng Kiếm Trận, Cự Kiếm Trấn Sơn |
+| Quanh mình | Thanh Trúc Phong Vân Kiếm Hạp, Kiếm Luân, Hiến Tế Kiếm Tâm |
+| Bẫy, vật gọi ra | Phục Kiếm Trận, Kiếm Linh |
+| Hộ thân | Kiếm Thuẫn, Kiếm Tâm Thông Minh, Dưỡng Kiếm Quyết |
+| Tuyệt kỹ | Vạn Kiếm Quy Tông, Thập Kiếm Tề Phi (bản cũ của Vạn Kiếm Quy Tông, đổi tên cho khỏi trùng), Nhất Kiếm Khai Thiên, Vô Lượng Kiếm Vực |
+
+Miêu tả và số liệu ở `chieu/ky-nang/bo-sung.json`. Vài bộ phối thử:
+- **Đánh một người:** Thanh Quang Kiếm Khí, Truy Hồn Phi Kiếm, Quy Kiếm Quyết, Nhất Kiếm Khai Thiên.
+- **Dọn đám:** Thiên Kiếm Lạc Vũ, Tứ Tượng Kiếm Trận, Kiếm Luân, Vô Lượng Kiếm Vực.
+- **Sống dai:** Kiếm Thuẫn, Dưỡng Kiếm Quyết, Định Ảnh Kiếm, Vạn Kiếm Quy Tông.
+
 ## Làm sao cho xuể
 
 15 phái, mỗi phái 28 cuốn là 420 cuốn. Làm tay từng cuốn thì rất lâu, nên chia ba lớp:

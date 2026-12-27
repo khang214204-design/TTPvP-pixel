@@ -220,9 +220,9 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
         },
         den(s) { return s.xong ? [] : [[s.p[0], s.p[1] * K - 40, 180, '#bfe2ff', .9]]; } },
 
-      { ten: 'Vạn Kiếm Quy Tông', nhan: 'Tuyệt kỹ', hoi: 8, tay: 1.45, het: 2.9, ngam: { h: 'quat', r: 8 * O, nua: PI / 6 }, ta: 'Toả 3, 6 hoặc 10 phi kiếm tuỳ số tầng kiếm ý',
+      { ten: 'Thập Kiếm Tề Phi', nhan: 'Tuyệt kỹ', hoi: 8, tay: 1.45, het: 2.9, ngam: { h: 'quat', r: 8 * O, nua: PI / 6 }, ta: 'Toả 3, 6 hoặc 10 phi kiếm tuỳ số tầng kiếm ý',
         vao(s) {
-          const N = [3, 3, 6, 10][Math.min(3, Math.floor(s.n.tang || 0))]; s.n.tang = 0; s.k = []; s.N = N; const muc = LOC.quat(s, 8 * O, PI / 6).sort((a, b) => xa(a, s.x, s.z) - xa(b, s.x, s.z))[0], [cx, cz] = muc ? [muc.x + s.c * 6, zz(muc) + s.s * 6] : at(s, 300);
+          const N = [3, 3, 6, 10][Math.min(3, Math.floor(s.n.tang || 0))]; s.n.tang = Math.max(0, (s.n.tang || 0) - 3); s.k = []; s.N = N; const muc = LOC.quat(s, 8 * O, PI / 6).sort((a, b) => xa(a, s.x, s.z) - xa(b, s.x, s.z))[0], [cx, cz] = muc ? [muc.x + s.c * 6, zz(muc) + s.s * 6] : at(s, 300);
           const TT = Array.from({ length: N }, (_, i) => i).sort((a, b) => (a * 7 + 3) % 10 - (b * 7 + 3) % 10), giua = TT.indexOf(Math.floor(N / 2)); TT.push(TT.splice(giua, 1)[0]);
           for (let i = 0; i < N; i++) { const e = N < 2 ? 0 : i / (N - 1) * 2 - 1, th = TT.indexOf(i), cuoi = th === N - 1, phi = e * .48, R = 260 + i * 37 % 120, b = s.a + phi, k = { a: e * 1.25, hien: .06 + th * .7 / N, ban: .86 + th * .24 / N + (cuoi ? .06 : 0), bay: cuoi ? .13 : .16, cuoi, k: cuoi ? 1.9 : 1.05, xd: cuoi ? cx : s.x + Math.cos(b) * R, zd: cuoi ? cz : s.z + Math.sin(b) * R, ox: Math.sin(e * 1.25) * 86 - s.c * 14, h: 62 + Math.cos(e * 1.25) * 74, b }; k.vo = 1.95 + th * .02; s.k.push(k);
             s.moc(k.ban + k.bay, () => { lac(cuoi ? 9 : 2); if (cuoi) { buiVong(k.xd, k.zd, 10, 18, 60, 260, 8, 18, .55); nut(k.xd, k.zd, 70, '#9fd4ff'); } else for (let j = 0; j < 4; j++) bui(k.xd, k.zd, b + rand(-.9, .9), rand(60, 150), rand(8, 12), .5); for (let j = 0; j < (cuoi ? 12 : 3); j++) da(k.xd, k.zd, rand(0, 6.28), rand(40, 200), rand(140, cuoi ? 380 : 240), 2 + j % 3);
@@ -561,7 +561,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
     if (m0.ngam.h !== 'than') n.goc = goc; n.khoa = true; tay = s; if (k === 4) n.nhatT = gio + m0.tay; else if (k < 4) hoi.set(phai + k, [m0.hoi, m0.hoi]); m0.vao?.(s); CH.push(s); return true;
   }
   const conHoi = (phai, k) => hoi.get(phai + k)?.[0] || 0;
-  const lai = (phai, k) => CH.some(s => s.m0 === PHAI[phai].chieu[k] && (k === 0 ? s.cho > s.t && !s.l2 : !!s.m0.lai && s.t >= .4 && !s.no)); // bấm thêm lần nữa được không
+  const lai = (phai, k) => CH.some(s => s.m0 === PHAI[phai].chieu[k] && (s.m0.ten === 'Xuyên Vân Kiếm' ? s.cho > s.t && !s.l2 : !!s.m0.lai && s.t >= .4 && !s.no)); // bấm thêm lần nữa được không
   function buoc(dt) {
     gio += dt; rung = Math.max(0, rung - dt * 22); for (const h of hoi.values()) h[0] = Math.max(0, h[0] - dt);
     for (const s of [...CH]) { if (s.phu) { s.t += dt; continue; } if (s.dung > 0) { s.dung -= dt; if (s.m0.khungThat && tay === s) continue; } const t1 = s.t + dt; while (s.ds.length && s.ds[0][0] <= t1) { s.t = Math.max(s.t, s.ds[0][0]); s.ds.shift()[1](); } s.t = t1; s.m0.buoc?.(s, dt); if (tay === s && s.t >= s.tayT) { tay = null; s.n.khoa = false; if (s.n.thu !== s || s.n.chay) s.n.dt = null; s.n.vien = null; } }

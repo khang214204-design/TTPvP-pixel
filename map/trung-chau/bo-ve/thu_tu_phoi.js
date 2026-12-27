@@ -1,4 +1,4 @@
-// Thử tự phối chiêu Đan tông: trang chạy ở cổng 8123, rồi node thu_tu_phoi.js [địa chỉ]. Ảnh ra ../ma-ve/anh/tp-*.png.
+// Thử tự phối chiêu Đan tông: trang chạy ở cổng 8123, rồi node thu_tu_phoi.js [địa chỉ]. Kiếm tông: thu_kiem_tong.js. Ảnh ra ../ma-ve/anh/tp-*.png.
 const { chromium } = require('playwright'), ANH = __dirname + '/../ma-ve/anh/'; require('fs').mkdirSync(ANH, { recursive: true });
 const LUC = { dan_doc_cham: [.25, .32], dan_phe_tam_co: [.6, 2.2], dan_thoi_doc: [.3, .48], dan_hoa_xa: [.6, .8], dan_chuong_khi: [.4, 1.6], dan_dan_vu: [.75, 1.1, 1.5],
   dan_hoa_dan_chi: [.36], dan_doan_trang: [.42, .6], dan_duoc_dang: [.75], dan_doc_tuyen: [.8, 1.8], dan_phi_lo: [.6, .85], dan_bach_hoa: [.55], dan_phun_vu: [.6], dan_dia_hoa_lien: [.7, 1.1], dan_hoa_hoan: [.4, .6], dan_phuc_co: [.8, 1.4], dan_ho_the: [1.2], dan_thanh_tam: [1.2], dan_cuu_chuyen: [1.4], dan_thien_hoa: [1, 1.15, 2.2] }, TK = ['dan_cuu_chuyen', 'dan_thien_hoa'], THAN = ['dan_ho_the', 'dan_thanh_tam', 'dan_cuu_chuyen'], GAN = { dan_bach_hoa: 150, dan_phun_vu: 150, dan_hoa_hoan: 110 };
@@ -23,7 +23,7 @@ const LUC = { dan_doc_cham: [.25, .32], dan_phe_tam_co: [.6, 2.2], dan_thoi_doc:
     await nut('Đổi chiêu').tap(); await p.locator('#nhan-vat .nhom button', { hasText: 'Vùng' }).tap(); await nut(t[1]).tap(); await nut('Đổi chỗ với').tap(); const t2 = await ten(); dung(t2[0] === t[1] && t2[1] === t[0], 'đổi chỗ sai: ' + t2);
     await p.locator('#nhan-vat .ds button').nth(3).tap(); await p.screenshot({ path: `${ANH}tp-ct-${w}.png` }); await nut('Đổi tuyệt kỹ').tap(); dung(await p.locator('#nhan-vat .ds button').count() === 4, 'tuyệt kỹ phải có 4'); await nut('Liên Hỏa').tap(); await nut('Thay').tap(); t = await ten(); dung(t[3] === 'Liên Hỏa', 'tuyệt kỹ không đổi');
     await nap(); dung((await ten()).join() === t.join(), 'tải lại thì mất bộ đã phối'); await p.evaluate(() => { for (let i = 0; i < 30; i++) Di.buoc(1 / 60); Chieu.tung(0); for (let i = 0; i < 90; i++) Di.buoc(1 / 60); }); dung(/đang hồi/.test(await p.evaluate(() => Chieu.doiO(0, 'cu0'))), 'đang hồi vẫn đổi được');
-    await p.evaluate(() => Chieu.doi('kiem-tong')); await p.locator('#m-nguoi').tap(); dung(await nut('Đổi chiêu').count() === 0, 'Kiếm tông chưa có sách mà vẫn hiện nút'); await p.locator('#nhan-vat .dong').tap();
+    await p.evaluate(() => Chieu.doi('dao-mon')); await p.locator('#m-nguoi').tap(); dung(await nut('Đổi chiêu').count() === 0, 'Đạo môn chưa có sách mà vẫn hiện nút'); await p.locator('#nhan-vat .dong').tap();
   };
   await Promise.all([danh(), ...[[844, 390], [667, 375], [1366, 768], [390, 844]].map(bang)]); console.log(sai.length ? sai : 'Đạt hết', 'lỗi', loi); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });
