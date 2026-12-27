@@ -21,6 +21,12 @@
     "nho_van_tam_ho_the": {
       "khien": 25
     },
+    "nho_ngon_xuat_phap_tuy": {
+      "khongChe": {
+        "kieu": "khóa 1 chiêu",
+        "giay": 4
+      }
+    },
     "thu_roi_quyet_truy": {
       "ten": "Linh Tiên Truy Ấn",
       "ta": "Quất mũi roi dài 4.5 ô đánh dấu mục tiêu bằng Liệp Ấn và tích thêm Thú Hồn."
