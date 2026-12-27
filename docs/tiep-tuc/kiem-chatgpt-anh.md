@@ -23,5 +23,12 @@ Kiểm ngày 27/12/2026. Ảnh ở `map/trung-chau/phuong-thi-bien/anh-goc/ngay.
 Kiểm ngày 27/12/2026, thay ảnh cũ ở `anh-goc/ngay.webp`. Cả ba góc chéo, không người, không chữ, đường đi rộng.
 - **Kiếm tông:** có lò rèn, thác, vách có vết chém, kiếm trủng, khu đệ tử. Chính điện chuyển sang bên phải (ảnh cũ ở trên). Bản mới nhất đã thêm kiếm đá khổng lồ cạnh cổng.
 - **Đạo môn:** có bát quái giữa sân, chuông, lò đan, mỗi núi một nét riêng.
-- **Nho môn:** có bàn cờ, rừng mai, giá phơi sách, hành lang, tường bao. Chưa có đài bút nghiên.
+- **Nho môn:** có bàn cờ, rừng mai, giá phơi sách, hành lang, tường bao. Bản mới nhất đã thêm đài bút nghiên cạnh cổng.
 - Chi tiết dày, khi dựng map cần để ý độ nặng trên điện thoại.
+
+## Hẻm Phong Ấn: đạt
+Kiểm ngày 27/12/2026. Ảnh ở `map/trung-chau/hem-phong-an/anh-goc/ngay.webp`.
+- Góc chéo, không người, không chữ. Cổng đổ, bia đá, đường ngoằn ngoèo, đấu trường đỏ có bốn tượng và xích.
+- Đường lên hẹp hơn các khu khác, khi dựng nên nới cho đủ chỗ đánh.
+
+**Đủ ảnh mẫu cho cả năm khu mới.**
