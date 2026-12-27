@@ -4,7 +4,7 @@ window.Tao = (() => {
   const NHO = 'nhan-vat-tu-tao', $ = id => document.getElementById(id);
   let G, D, n, the = 0, tam, khungXem = 0, mac = () => {};
   const san = (async () => {
-    [G, D] = await Promise.all([taoGhep(KHO), taoDi('tao/di/')]);
+    [G, D] = await Promise.all([taoGhep(KHO), taoDi(window.nguonDi)]);
     let cu; try { cu = JSON.parse(localStorage.getItem(NHO)); } catch { /* chưa lưu gì */ }
     n = G.sua({ ...G.MAC_DINH, ao: 'kiem-tong', ...cu });
   })();
