@@ -1,6 +1,6 @@
 # Mở đầu theo tộc và tuổi
 
-*Cập nhật 26/12/2026. Cách làm đã duyệt, lời thoại chờ duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
+*Cập nhật 26/12/2026. Đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
 Ai cũng vào cùng một vụ án ở Vãn Hòa thôn. Tộc đổi chỗ đứng của bạn trong thôn, tuổi đổi quan hệ của bạn với từng người.
 
