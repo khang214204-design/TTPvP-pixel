@@ -3,7 +3,7 @@
 //   const c = await D.tam(n)                n là lựa chọn của màn Tạo nhân vật (sau G.sua); c là một canvas
 // Tấm 8 cột, 9 hàng, khung 208x176, chân ở (104, 144): đứng 6 khung, đi 8, chạy 8; mỗi dáng ba hàng xuống, ngang (nhìn phải,
 // lật để đi trái), lên. Đúng cách xếp của tấm áo trong trang đi thử trên map, nên thay thẳng vào chỗ đó được.
-//   const h = await D.tamDanh(n)           chỉ cho áo Kiếm tông, Đan tông, Nho môn (D.DANH.has(n.ao)); h là { xuong, ngang, len, trai }
+//   const h = await D.tamDanh(n)           chỉ cho áo Kiếm tông, Đan tông, Nho môn, Đạo môn (D.DANH.has(n.ao)); h là { xuong, ngang, len, trai }
 // Mỗi canvas 10 cột, 11 hàng, đúng cách xếp của chieu/nguoi/<phái>-<hướng>.webp; trai đã quay trái sẵn, vũ khí vẫn ở tay phải.
 //   const m = await D.tamMuot(n)           ba nhát đánh thường mượt (chieu/ma-ve/danh_muot.py ... tao); m là { anh, o: { hướng: [[x, y, rộng, cao, lệch x, lệch y], ...] } }
 // Mọi hình cắt sát người rồi xếp chung một canvas cho nhẹ; lệch tính từ góc khung 208x176.
@@ -11,7 +11,7 @@
 // { hướng: { dáng: [hàng, cột, số khung] } }. Chỉ cần nạp khi người chơi đã lên Trúc Cơ. phi-hanh.js dùng tấm này.
 async function taoDi(nguon) {
   const tai = typeof nguon === 'function' ? nguon : ten => fetch(`${nguon}${ten}.json`).then(r => { if (!r.ok) throw new Error(`Thiếu file ${ten}`); return r.json(); });
-  const C = await tai('chung'), [W, H] = C.khung_hinh, nho = new Map(), DANG = ['dung', 'di', 'chay'], HUONG = ['xuong', 'ngang', 'len'], DANH = new Set(['kiem-tong', 'dan-tong', 'nho-mon']);
+  const C = await tai('chung'), [W, H] = C.khung_hinh, nho = new Map(), DANG = ['dung', 'di', 'chay'], HUONG = ['xuong', 'ngang', 'len'], DANH = new Set(['kiem-tong', 'dan-tong', 'nho-mon', 'dao-mon']);
 
   async function mo(ten) { // mỗi file: nhiều lớp xếp chung một tấm, mỗi điểm là số thứ tự màu
     const j = await tai(ten), nhi = Uint8Array.from(atob(j.diem), c => c.charCodeAt(0));

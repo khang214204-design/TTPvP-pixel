@@ -2,11 +2,21 @@
   "ghiChu": "Phần game cần mà gói tu-tien-skills không có: kiểu đánh, nhãn, tầm, lấy đà. Số cân bằng (sát thương, số nhát, hồi chiêu, tầng) lấy từ gói, đừng chép vào đây. Sửa xong chạy chieu/ma-ve/xuat_ky_nang.mjs.",
   "quyDoi": { "st": 100, "linh": 0.3 },
   "phai": { "thai_huyen_kiem_tong": "kiem-tong", "cuu_tieu_phap_cac": "dao-mon", "dai_loi_am_co_tu": "phat-mon", "van_duoc_doc_coc": "dan-tong", "u_minh_huyet_ma_giao": "huyet-sat", "thien_co_tran_cac": "tran-tong", "tien_am_van_yeu_dien": "am-luat" },
-  "bo": { "kiem-tong": [null, "sect_kiem_kiem_anh_phan_quang", "sect_kiem_thanh_truc_kiem_hap", "sect_kiem_van_kiem_quy_tong"] },
+  "bo": { "kiem-tong": [null, "sect_kiem_kiem_anh_phan_quang", "sect_kiem_thanh_truc_kiem_hap", "sect_kiem_van_kiem_quy_tong"],
+    "dao-mon": ["sect_phap_ngu_hanh_bao_pha", "sect_phap_ngu_hanh_luan", "sect_phap_dan_loi_nhap_the", "sect_phap_than_kiem_ngu_loi"],
+    "dan-tong": ["sect_doc_bach_doc_bao_phat", "sect_doc_than_nong_duoc_dinh", "sect_doc_dan_doc_cong_tam", "sect_doc_van_doc_phe_thien"] },
   "chieu": {
     "sect_kiem_kiem_anh_phan_quang": { "kieu": "kiemDuoi", "nhan": "Đạn", "tam": 7, "layDa": 0.42, "ta": "Phi kiếm đuổi theo mục tiêu; tiêu Kiếm Ý để thêm kiếm" },
     "sect_kiem_thanh_truc_kiem_hap": { "kieu": "kiemHap", "nhan": "Thân", "tam": 4.5, "layDa": 0.4, "soKiem": 9, "lau": 7, "ta": "Chín thanh kiếm xoay quanh người, tự đánh kẻ tới gần" },
-    "sect_kiem_van_kiem_quy_tong": { "kieu": "tranKiem", "nhan": "Vùng", "tam": 5, "layDa": 0.45, "ve": "tran-kiem", "trung": [0.56, 1.5], "ta": "Kiếm lớn rồi mưa kiếm giáng xuống trận. Cần đủ Kiếm Ý" }
+    "sect_kiem_van_kiem_quy_tong": { "kieu": "tranKiem", "nhan": "Vùng", "tam": 5, "layDa": 0.45, "ve": "tran-kiem", "trung": [0.56, 1.5], "ta": "Kiếm lớn rồi mưa kiếm giáng xuống trận. Cần đủ Kiếm Ý" },
+    "sect_phap_ngu_hanh_bao_pha": { "kieu": "bangLoi", "nhan": "Phá đỡ", "tam": 6, "r": 1.8, "layDa": 0.45, "khoa": 0.8, "ta": "Gai băng khoá chân 0,8 giây rồi sét đánh vỡ. Tốn 2 Linh Ấn" },
+    "sect_phap_ngu_hanh_luan": { "kieu": "nguHanhLuan", "nhan": "Đạn", "tam": 5, "r": 3, "layDa": 0.28, "lau": 3.2, "ta": "Bánh xe ngũ hành treo tại điểm, tự giật sét kẻ gần nhất, lan sang người bên cạnh" },
+    "sect_phap_dan_loi_nhap_the": { "kieu": "danThe", "nhan": "Thân", "r": 1.9, "layDa": 0.45, "keTiep": 2, "hanKe": 6, "ta": "Gọi sét vào thân, giật quanh mình, thêm 3 Linh Ấn. Trong 6 giây, tuyệt kỹ mạnh gấp đôi" },
+    "sect_phap_than_kiem_ngu_loi": { "kieu": "thienLoi", "nhan": "Vùng", "tam": 6, "r": 2.6, "layDa": 0.8, "ta": "Mây kiếp tụ lại, năm tia thần lôi giáng xuống. Cần 4 Linh Ấn" },
+    "sect_doc_bach_doc_bao_phat": { "kieu": "docBao", "nhan": "Vùng", "tam": 5, "r": 1.9, "layDa": 0.6, "ta": "Bào tử độc mọc lên rồi nổ dây chuyền. Tốn 3 Dược Khí" },
+    "sect_doc_than_nong_duoc_dinh": { "kieu": "duocDinh", "nhan": "Thân", "r": 2.3, "layDa": 0.4, "lau": 3.4, "hoiMau": 30, "ta": "Đỉnh thuốc rơi xuống, đẩy hai đợt lửa; đứng gần thì hồi máu dần" },
+    "sect_doc_dan_doc_cong_tam": { "kieu": "danThe", "nhan": "Thân", "r": 2, "layDa": 0.45, "keTiep": 3, "hanKe": 6, "mau": 10, "ta": "Mất 10 máu, độc toả quanh mình, thêm 5 Dược Khí. Trong 6 giây, chiêu độc kế tiếp mạnh gấp ba" },
+    "sect_doc_van_doc_phe_thien": { "kieu": "damDoc", "nhan": "Vùng", "tam": 5, "r": 2.7, "layDa": 0.8, "lau": 4.2, "khoa": 1.2, "ta": "Rễ cây trói 1,2 giây, đất thành đầm độc 4 giây. Cần 5 Dược Khí" }
   },
   "ve": {
     "tran-kiem": {

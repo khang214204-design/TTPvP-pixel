@@ -11,6 +11,7 @@ from pix import sheet
 
 # tên -> (số thứ tự mẫu, bảng động tác mượn, nhãn)
 NGUOI = {'dan-tong': (4, 'long-toc', 'Đan tông'), 'kiem-tong': (0, 'kiem-khach', 'Kiếm tông'), 'nho-mon': (3, 'kiem-khach', 'Nho môn')}
+THEM = {'dao-mon': (1, 'thieu-nien', 'Đạo môn')}  # phái ghép sau ba phái đầu: tay không, kết ấn; hình ra thẳng chieu/nguoi bằng xuat_phai_moi.py
 DT = ('dung', 'chay', 'ne', 'do', 'trung', 'danh1', 'danh2', 'danh3', 'phep', 'nga', 'dam', 'tuyet')
 HUONG = ('xuong', 'len', 'ngang')
 MUC = ['#15151c', '#26262f', '#3d3d49', '#74747c', '#dcd7ce']

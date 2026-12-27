@@ -1491,7 +1491,8 @@ def ve_ngang(d, q, trai=False):
 
     def cam_vu_khi(h):
         s.neo, s.lat = h, -1 if -120 < p['ang'] < -60 else 1
-        VU[d['vu_khi']](s, *h, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
+        if d.get('vu_khi'):
+            VU[d['vu_khi']](s, *h, p['ang'], 1, 90 if abs(p['ang'] + 86) < 12 else 0)
         ghi_mui(s, d, *h, p['ang'], 1)
         s.neo = None
     mau, canh = d['phai'] in ao_phai.MAU, d.get('sau_nguoi') == 'canh-vu'  # áo vẽ theo ảnh; có cánh

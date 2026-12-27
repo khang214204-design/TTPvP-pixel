@@ -29,7 +29,7 @@ from pix import ramp
 HUONG = di_map.HUONG
 KHUNG = {h: [(k, i, q) for k, qs in di_map.bang(h).items() for i, q in enumerate(qs)] for h in HUONG}
 DT_DANH = ('dung', 'chay', 'danh1', 'danh2', 'danh3', 'dam', 'phep', 'tuyet', 'ne', 'do', 'trung')  # đúng thứ tự hàng của bộ chiêu
-VU_KHI = {'kiem-tong': 'kiem', 'dan-tong': 'truong', 'nho-mon': 'but'}
+VU_KHI = {'kiem-tong': 'kiem', 'dan-tong': 'truong', 'nho-mon': 'but', 'dao-mon': None}  # None: tay không
 GOC = {k: getattr(tb, k) for k in ('toc_sau', 'dau_day_du', 'duoi', 'canh_vu', 'mat_ngang', 'rau_ngang', 'toc_ngang')}
 CHAM = []
 TRONG = lambda *a, **k: None
@@ -95,8 +95,9 @@ def than_bay(a):
 
 def bang_danh(ao, h):
     """Tư thế từng khung của động tác đánh, lấy từ bộ dong-tac/ đã duyệt."""
-    ten = xuat_tuy_bien.NGUOI[ao][1]
+    ten = (xuat_tuy_bien.NGUOI | xuat_tuy_bien.THEM)[ao][1]
     A = xuat_huong.ngang(ten) if h in ('ngang', 'trai') else dongtac_huong.tat_ca(ten, h == 'len')
+    A.setdefault('dam', A['phep'][:6])  # tay không thì không có đòn đâm
     return {k: A[k] for k in DT_DANH}
 
 

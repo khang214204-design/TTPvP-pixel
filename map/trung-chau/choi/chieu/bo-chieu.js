@@ -436,8 +436,15 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
     dat(s) { if (!s.vong) xaRa.dat(s); else if (s.no) vongLua(s.x, s.y, s.t - s.no, 2 * O, 1); },
     sang(s) { if (!s.vong) xaRa.sang(s); else { vetTruoc(s); if (!s.no) return; vongLua(s.x, s.y, s.t - s.no, 2 * O, 2); if (s.t < s.no + .12) quang(g, s.x, s.y - 10, 110, '#ff9a40', 1 - (s.t - s.no) / .12); } },
     den: s => s.vong ? s.no ? [[s.x, s.y - 20, 220, '#ffb060', kep(1 - (s.t - s.no) * 1.6, 0, 1)]] : [] : xaRa.den(s) }; })();
-  const THUONG = { 'kiem-tong': CAN, 'dan-tong': [lua3('danh1', .16, 3, .36, 26), lua3('danh2', .16, 3, .36, 26), dong], 'nho-mon': [muc('danh1', .18, 3, .42, 24), muc('danh2', .18, 3, .42, 24), muc('danh3', .24, 4, .58, 44, 1)] };
-  const MAUDT = { 'kiem-tong': XANH, 'dan-tong': ['#c9381c', '#ffb347', '#fff6cc'], 'nho-mon': ['#0e1228', '#4fd6a4', '#e8fff6'] };
+  // Đạo môn: ba nhát ba hành, cầu lửa, mũi băng rồi cầu sét lớn; bay 6 ô
+  const HANH = { hoa: ['#ff7a22', '#ffd45a', '#a8261a'], bang: ['#6ac0ff', '#e0f6ff', '#2b6aa8'], loi: ['#8a5cff', '#e8dcff', '#4a2ab0'] };
+  const linhDan = (he, dt, t0, cham, tay, st, lon) => { const [m, sangM, dam] = HANH[he]; return bay({ dt, t0, cham, tay, st, lon, v: 620, dai: 6 * O, day: lon ? O : 8, mau: sangM,
+    phong(s) { const [x, z] = at(s, 48); for (let i = 0; i < 5; i++) tia(x, z, 50, s.a + rand(-.8, .8), rand(100, 260), rand(0, 80), i % 2 ? m : sangM, .22, 3); },
+    theo(s, x, z, dt) { if (Math.random() < dt * 70) tia(x, z, rand(40, 56), s.a + PI + rand(-.4, .4), rand(40, 160), rand(-10, 60), Math.random() < .5 ? m : sangM, .3, lon ? 4 : 3); },
+    ve(s, x, y) { const r = lon ? 15 : 10; quang(g, x, y, r * 3.4, m, .8); for (let i = 1; i < 6; i++) cau(x - s.c * i * 9, y - s.s * i * 9 * K, r * (1 - i / 6.5), i < 3 ? m : dam); cau(x, y, r + 2, dam); cau(x, y, r, m); cau(x + s.c * 2, y + s.s * K * 2, r * .6, sangM); if (he === 'loi') for (let i = 0; i < 4; i++) { const a = rand(0, 6.28); tuyen(x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(a + .5) * r * 2, y + Math.sin(a + .5) * r * 2, 3, 1, sangM, .9); } },
+    tan(s, x, z, d) { toe(x, z, 48, lon ? 18 : 9, ['#ffffff', sangM, m], 0, 3.14, lon ? 460 : 320); if (he === 'hoa') for (let i = 0; i < 5; i++) phun(x, z, 48, rand(0, 6.28), rand(30, 110), rand(-10, 60), rand(6, 10), rand(.18, .3)); if (he === 'bang') for (let i = 0; i < 5; i++) da(x, z, rand(0, 6.28), rand(40, 130), rand(60, 180), 2, ['#4a90c8', '#d8f4ff']); if (d && lon) lac(3); } }); };
+  const THUONG = { 'kiem-tong': CAN, 'dan-tong': [lua3('danh1', .16, 3, .36, 26), lua3('danh2', .16, 3, .36, 26), dong], 'nho-mon': [muc('danh1', .18, 3, .42, 24), muc('danh2', .18, 3, .42, 24), muc('danh3', .24, 4, .58, 44, 1)], 'dao-mon': ['hoa', 'bang', 'loi'].map((he, i) => linhDan(he, 'danh' + (i + 1), i === 2 ? .24 : .18, i === 2 ? 4 : 3, i === 2 ? .56 : .42, i === 2 ? 44 : 24, i === 2)) };
+  const MAUDT = { 'dao-mon': ['#2b5489', '#9fd0ff', '#ffffff'], 'kiem-tong': XANH, 'dan-tong': ['#c9381c', '#ffb347', '#fff6cc'], 'nho-mon': ['#0e1228', '#4fd6a4', '#e8fff6'] };
   // ---------------------------------------------------------------- né, phản kích, đỡ
   // Mọi phái không trúng đòn trong 0,15 giây. Đòn chạm đúng lúc đó là né hoàn hảo: 0,5 giây để bấm Đánh ra phản kích riêng của phái.
   const DI_ = [[[.38, .02], [.1, .13]], [[.0, .3], [.48, .28]], [[.25, .1], [.25, 1]], [[.24, .33], [.02, .66]], [[.27, .37], [.47, .56]], [[.72, 0], [.52, .25]], [[.64, .11], [.94, .1], [.78, .34], [.5, .53]], [[.63, .22], [.75, .31]], [[.77, .42], [.54, .7]], [[.7, .54], [1.02, .53], [.85, .8], [.5, 1.02]], [[.67, .66], [.8, .77]]];
@@ -460,6 +467,13 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
       dat(s) { const a = ti(s.t, 0, .05) * ti(-s.t, -.7, .35), x = s.dx, y = s.dz * K; g.globalAlpha = .8 * a; g.fillStyle = '#0e1a2a'; g.beginPath(); g.ellipse(x, y, 40, 40 * K, 0, 0, 7); g.fill(); elip(x, y, 40, 2, NGOC, a); g.globalAlpha = a; g.drawImage(chuXong('di', DI_, 2), tron(x - 42), tron(y - 21), 84, 42); g.globalAlpha = 1; },
       den: s => [[s.dx, s.dz * K, 130, '#7df0c8', ti(-s.t, -.6, .4) * .8]] },
   };
+  // Đạo môn: hoá tia sét lướt xuyên người, né hoàn hảo thì gọi sét giáng xuống kẻ đánh
+  const LOIM = [['#5a2fd0', 9, .5], ['#b48cff', 5, .9], ['#ffffff', 2, 1]], zic = (x0, y0, x1, y1, n, l) => Array.from({ length: n + 1 }, (_, i) => { const q = i && i < n ? rand(-l, l) : 0, u = i / n; return [lan(x0, x1, u) + q, lan(y0, y1, u) + q * .5]; }), veZic = (d, a, f = 1) => { for (const [m, w, o] of LOIM) for (let i = 1; i < d.length; i++) tuyen(...d[i - 1], ...d[i], w * f, w * f, m, o * a); };
+  NE['dao-mon'] = { ten: 'Lôi Quang Thiểm', ta: 'Hoá tia sét lướt 3 ô, xuyên qua người', tay: .28, het: .6, ngam: {},
+    vao(s) { s.tu = 0; s.n.bat = .15; s.n.an = true; s.moc(.15, () => { s.n.an = false; toe(s.n.x, s.n.y / K, 40, 14, ['#ffffff', '#d8c4ff', '#8a5cff'], 0, 3.14, 380); }); toe(s.x, s.z, 40, 10, ['#ffffff', '#d8c4ff', '#8a5cff'], 0, 3.14, 300); },
+    buoc(s, dt) { tiep(s, dt, .15, 3 * O); s.nv('ne', s.t < .15 ? 2 : 3); if (s.t < .2) s.zic = zic(s.x, s.y - 44, s.n.x, s.n.y - 44, 7, 12); },
+    dat(s) { elip(s.x, s.y, 18 + 40 * ez(s.t / .5), 3, '#b48cff', kep(1 - s.t / .5, 0, 1), 0, .6); },
+    sang(s) { if (s.zic) veZic(s.zic, kep(1 - (s.t - .1) / .35, 0, 1)); if (s.n.an) quang(g, s.n.x, s.n.y - 44, 46, '#d8c4ff', 1); }, den: s => [[s.n.x, s.n.y - 40, 170, '#b48cff', kep(1 - s.t * 1.8, 0, 1)]] };
   const DAMNHE = { ten: 'Đâm lướt', tay: .3, het: .4, ngam: {}, vao(s) { s.tu = 0; s.moc(.07, () => { for (const d of LOC.duong(s, 1.8 * O, 22)) { danh(s, d, 22, { day: 12, khung: .03, rung: 1, r: 36 }); toe(d.x, zz(d) + 2, 46, 8, XANH, s.a, .6, 520); } }); }, // Kiếm tông bấm Đánh lúc đang lướt
     buoc(s, dt) { tiep(s, dt, .1, .7 * O); s.nv('dam', s.t < .04 ? 1 : 3 + (s.t - .04) * 8); }, sang(s) { const u = s.t / .22; if (u < 1) { const [x, y] = tayS(s, 60, 46); for (const [m, w] of [['#2b4fa8', 9], ['#8fc4fa', 5], ['#ffffff', 2]]) tuyen(x + s.c * 46, y + s.s * 46 * K, x - s.c * 60, y - s.s * 60 * K, w * (1 - u) * .4, w * (1 - u), m, .95, 2); } } };
   // Phản kích đau bằng nhát đánh thường cuối chuỗi
@@ -482,6 +496,9 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
       sang(s) { const v = s.t - .08; if (v > 0 && v < .34) { const q = ti(v, .08, .26); liem(s.x, s.y - 46, 104, s.a - 1.05, s.a + 1.05, ti(v, 0, .08), q * .9, 44 * (1 - q * .7), MUCS, 1 - q ** 3); liem(s.x, s.y - 46, 62, s.a - .9, s.a + .9, ti(v, .02, .08), q, 18 * (1 - q), MUCS, 1 - q); } },
       den: s => [[s.x + s.c * 60, s.y - 30, 200, '#9fffe0', kep(1 - s.t * 2, 0, 1)]] },
   };
+  PHAN['dao-mon'] = { ten: 'Phản kích', tay: .46, het: .8, ngam: {},
+    vao(s) { const d = s.ke || LOC.duong(s, 6 * O, 40)[0]; s.x1 = d ? d.x : s.x + s.c * 90; s.y1 = d ? d.y : s.y + s.s * 90 * K; s.moc(.16, () => { s.no = s.t; s.zic = zic(s.x1 + 30, s.y1 - 360, s.x1, s.y1, 11, 18); lac(6); nut(s.x1, s.y1 / K, 44, '#b48cff'); if (d) { danh(s, d, 44, { day: 20, khung: .07, rung: 5, r: 72, cs: ['#5a2fd0', '#d8c4ff'], mau: '#e8dcff' }); toe(d.x, zz(d), 46, 16, ['#ffffff', '#d8c4ff', '#8a5cff'], 0, 3.14, 520); s.n.tang = Math.min(PHAI['dao-mon'].tang?.max || 5, (s.n.tang || 0) + 1); } }); },
+    buoc(s) { s.nv('danh2', s.t < .16 ? 2 + s.t * 12 : 4 + (s.t - .16) * 8, '#d8c4ff'); }, sang(s) { if (s.no) veZic(s.zic, kep(1 - (s.t - s.no) / .3, 0, 1), 1.3); }, den: s => s.no ? [[s.x1, s.y1 - 40, 240, '#b48cff', kep(1 - (s.t - s.no) * 2, 0, 1)]] : [] };
   const DAU = { ten: 'Trúng đòn', tay: .3, het: .32, ngam: { h: 'than' }, vao(s) { s.tu = 0; }, buoc(s, dt) { tiep(s, dt, .18, s.day); s.nv('trung', s.t * 13, s.t < .08 ? '#ffffff' : s.t < .16 ? '#ff6a5a' : 0); } };
   const bao = (n, s, mau, co = 34) => so.push({ d: n, s, x: n.x, y: n.y - 150, mau, co, lon: 1, t: 0 });
   function ngat() { if (tay) { const i = CH.indexOf(tay); if (i >= 0) CH.splice(i, 1); tay.n.khoa = false; tay.n.dt = tay.n.vien = null; tay = null; } } // bỏ dở đòn đang ra
@@ -522,10 +539,11 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [] }
   }
   function moAnh(s, mau) { const n = s.n; if (gio - (n.moT || 0) < .018) return; n.moT = gio; anhMo.push({ x: n.x, y: n.y, n: { dt: n.dt, i: n.i, goc: n.goc }, mau, t: 0, doi: .26 }); }
 
+  PHAI['dao-mon'] = { ten: 'Đạo môn', mau: '#8fb8ff', chieu: [], chiMoi: true }; // chỉ có bộ lấy từ gói kỹ năng, xem ky-nang.js
   // ---------------------------------------------------------------- vòng đời một lượt tung
   let loiThieu = ''; const GOC = Object.fromEntries(Object.entries(PHAI).map(([p, v]) => [p, v.chieu]));
-  function datBo(phai, bo) { PHAI[phai].chieu = GOC[phai].map((m, k) => bo?.[k] || m); PHAI[phai].tang = bo?.tang; for (let k = 0; k < 4; k++) hoi.delete(phai + k); } // thay ô chiêu; không đưa bo thì về bộ cũ
-  const cong = { get g() { return g; }, O, K, rand, ez, zz, xa, doc, LOC, dich: () => dich(), danh, at, elip, vung, D, bui, buiVong, da, toe, nut, hut, lac, tuyen: (x0, y0, x1, y1, w, mau, a) => tuyen(x0, y0, x1, y1, w, w, mau, a) }; // đồ nghề cho ky-nang.js
+  function datBo(phai, bo) { if (!bo && PHAI[phai].chiMoi) return; PHAI[phai].chieu = [0, 1, 2, 3].map(k => bo?.[k] || GOC[phai][k]).filter(Boolean); PHAI[phai].tang = bo?.tang; for (let k = 0; k < 4; k++) hoi.delete(phai + k); } // thay ô chiêu; không đưa bo thì về bộ cũ
+  const cong = { get g() { return g; }, O, K, rand, ez, zz, xa, doc, LOC, dich: () => dich(), danh, at, elip, vung, D, bui, buiVong, da, toe, nut, hut, lac, tuyen: (x0, y0, x1, y1, w, mau, a, buoc) => tuyen(x0, y0, x1, y1, w, w, mau, a, buoc), get gio() { return gio; }, quang: (...a) => quang(g, ...a), cau, them, khoi, lua, cuon, lo, bao: (...a) => bao(...a) }; // đồ nghề cho ky-nang.js
   function tung(phai, k, n, goc, diem) {
     let m0 = k < 4 ? PHAI[phai].chieu[k] : null;
     if (k < 4) for (const s of CH) if (s.m0 === m0 && m0.lai?.(s)) { tay = s.tayT > s.t || m0.ten === 'Xuyên Vân Kiếm' ? (s.tayT = Math.max(s.tayT, s.dt || 0), s.het = Math.max(s.het, s.tayT + .05), s) : tay; return true; }

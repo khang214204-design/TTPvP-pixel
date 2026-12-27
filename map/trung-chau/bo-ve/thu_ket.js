@@ -2,7 +2,7 @@
 // Lỗi 27/12: bấm Xuyên Vân Kiếm lần hai trễ thì mọi nút đánh đều chết. Lượt "trễ" dựng lại đúng cảnh đó.
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch(), loi = [], luot = [['kiem-tong', true, 1], ['kiem-tong', true, 2], ['kiem-tong', false, 3], ['dan-tong', true, 4], ['nho-mon', true, 5]];
+  const b = await chromium.launch(), loi = [], luot = [['kiem-tong', true, 1], ['kiem-tong', true, 2], ['kiem-tong', false, 3], ['dan-tong', true, 4], ['nho-mon', true, 5], ['dan-tong', false, 6], ['dao-mon', true, 7]];
   await Promise.all(luot.map(async ([phai, moi, hat]) => {
     const p = await (await b.newContext({ viewport: { width: 844, height: 390 } })).newPage(); p.on('pageerror', e => loi.push(String(e))); await p.goto(process.argv[2] || 'http://localhost:8123/'); await p.waitForFunction(() => window.Di?.canh() && window.KyNang?.du);
     const r = await p.evaluate(async ([phai, moi, hat]) => {

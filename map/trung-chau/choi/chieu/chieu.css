@@ -30,8 +30,8 @@
 #chieu .loi { position: absolute; left: 14px; top: 178px; max-width: 290px; padding: 6px 14px; background: #131c33e0; border: 2px solid #c99a4a; opacity: 0; transition: opacity .15s; }
 #chieu .loi.hien { opacity: 1; }
 .kiemy { position: absolute; right: calc(24px * var(--s)); bottom: calc(132px * var(--s)); display: flex; gap: 7px; }
-.kiemy i { width: 11px; height: 11px; transform: rotate(45deg); background: #131c33; border: 2px solid #8fc4fa; }
-.kiemy i.day { background: #d6eeff; box-shadow: 0 0 8px 2px #8fc4fa; }
+.kiemy i { width: 11px; height: 11px; transform: rotate(45deg); background: #131c33; border: 2px solid var(--mau, #8fc4fa); }
+.kiemy i.day { background: #d6eeff; box-shadow: 0 0 8px 2px var(--mau, #8fc4fa); }
 #mau-trum { position: absolute; left: 48%; top: max(6px, 1.6cqh); width: 27cqw; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
 #mau-trum.hien { opacity: 1; }
 #mau-trum b { display: block; font: 700 max(14px, calc(15px * var(--s, 1))) 'Noto Serif', serif; color: #ffe9b0; text-shadow: 0 1px 0 #0b1020, 0 0 4px #0b1020, 0 0 4px #0b1020; }
