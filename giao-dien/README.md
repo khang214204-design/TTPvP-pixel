@@ -7,7 +7,8 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 | Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | ĐÃ DUYỆT 26/12 (bản thử 2, nét mặt đổi theo lời) |
-| Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối | `nhiem-vu/` | chờ ảnh mẫu, mới có bố cục phác và prompt |
+| Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
+| Bản đồ: khu đang đứng, Trung Châu, Thiên hạ | trang ở `nhiem-vu/trang/ban-do*`, hình và mẫu ở `ban-do/` | bản thử 1, chờ duyệt |
 
 Mỗi màn có `trang/` (trang web), `ma-ve/` (mã vẽ hình bằng Python) và `thu/` (kiểm tra bằng Playwright).
 
@@ -74,3 +75,11 @@ python3 gon.py ra          # đổi sang WebP
 ```
 
 Các hình khác lấy từ phần khác của dự án: `map.webp` từ phần map, `san.webp` và `lua.webp` từ trận 1v1, các nhân vật cùng `ghep.js`, `kho.json`, `chan-dung.js` từ phần nhân vật.
+
+## Sửa màn Bản đồ
+
+Bản thử 1, chưa duyệt. Trang mở ra ở màn Bản đồ; thêm `#viec` vào địa chỉ thì mở ở màn Nhiệm vụ.
+
+- Tên, vị trí, nhãn, điều kiện mở, truyền tống trận của 9 khu và 9 vùng: `nhiem-vu/trang/ban-do-du-lieu.js`. Sương và ổ khoá là lớp riêng nằm trên hình, xoá `khoa` là hết sương.
+- Vẽ lại hai tấm Trung Châu và Thiên hạ: `python3 ban-do/ma-ve/ve_map.py`. Cắt lại khung, thẻ, nút vàng, ô đồ từ ảnh mẫu: `python3 ban-do/ma-ve/cat_mau.py`.
+- Thử tự động: `node nhiem-vu/thu/ban-do.js 0` và `1` (sáu cỡ máy), `node nhiem-vu/thu/ban-do.js di 0`, `1`, `2` (đi tới từng nơi, từng người, từng cổng trong thành).

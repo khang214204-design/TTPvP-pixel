@@ -54,20 +54,27 @@ $('dong').onclick = dongLon; $('lon').onclick = e => { if (e.target.id === 'lon'
 
 // ---- Đi tới: đóng bảng, theo dõi việc này, người chơi tự đi tới đó. Nút quay lại chỉ đóng bảng.
 const viecTheo = () => { const v = Object.values(NHIEM_VU).flatMap(n => n.viec).find(x => x.id === theo), d = dangLam(v), q = [...KHU_THANH.nguoi, ...KHU_THANH.cong].find(n => n[0] === v.dich); return { ten: v.ten, buoc: d[0] + (d[2] > 1 ? ` (${d[1]}/${d[2]})` : ''), dich: q, gan: KHU_THANH.nguoi.includes(q) }; };
-const map = DiMap({ khung, khu: KHU_THANH, coDich: viecTheo, moNhiemVu: moBang });
-window.thuMap = () => [map.ng.x, map.ng.y, ...viecTheo().dich.slice(1)]; thuMap.nguoi = map.ng; // cho các bài thử trong thu/
-function di() { theo = viec().id; veDs(); dongBang(true); }
-async function dongBang(tuDi) { $('bang').inert = true; const n = $('di'), t = n?.textContent, h = setTimeout(() => { if (n) n.textContent = 'Đang tải'; }, 150); await map.mo(tuDi === true); clearTimeout(h); if (n) n.textContent = t; khung.classList.add('di'); $('di-map').inert = false; }
-function moBang() { khung.classList.remove('di'); $('di-map').inert = true; $('bang').inert = false; map.dong(); soMo(); }
+let diem = null; // nơi chọn trên Bản đồ, dùng thay đích của nhiệm vụ cho tới khi tới nơi rồi đi khỏi
+const coDich = () => { if (diem) { const d = Math.hypot(map.ng.x - diem.dich[1], (map.ng.y - diem.dich[2]) * 1.4); if (d < diem.tam) diem.toi = true; else if (diem.toi && d > diem.tam + 160) diem = null; } return diem || viecTheo(); };
+const map = DiMap({ khung, khu: KHU_THANH, coDich, moNhiemVu: moBang, moBanDo: () => moBanDo('khu') });
+const banDo = BanDo({ khu: KHU_THANH, ng: map.ng, viecTheo: () => ({ id: theo, ...viecTheo() }), viec: () => Object.values(NHIEM_VU).flatMap(n => n.viec).filter(v => !xong(v)),
+  diToi(dich, m) { diem = { ten: m.ten, buoc: m.cong ? `Ra ${m.cong.toLowerCase()} để đi tiếp` : 'Nơi bạn chọn trên bản đồ', dich, gan: m.loaiMoc === 'nguoi', tam: m.loaiMoc === 'noi' ? m.tamR || 260 : 130 }; dongBang(true); },
+  async xong(m) { await dongBang(); if (m) map.bao(`Tới ${m.ten}. Trang thử này chỉ có Thanh Hà thành.`, 3200); } });
+window.thuMap = () => [map.ng.x, map.ng.y, ...coDich().dich.slice(1)]; thuMap.nguoi = map.ng; // cho các bài thử trong thu/
+function di() { theo = viec().id; diem = null; veDs(); dongBang(true); }
+function sangMan(m) { khung.classList.toggle('di', m === 'di'); khung.classList.toggle('bd', m === 'bd'); $('di-map').inert = m !== 'di'; $('bang').inert = m !== 'viec'; $('ban-do').inert = m !== 'bd'; }
+async function dongBang(tuDi) { $('bang').inert = $('ban-do').inert = true; const n = khung.classList.contains('bd') ? $('bd-nut') : $('di'), t = n?.textContent, h = setTimeout(() => { if (n) n.textContent = 'Đang tải'; }, 150); await map.mo(tuDi === true); clearTimeout(h); if (n) n.textContent = t; banDo.dong(); sangMan('di'); }
+function moBang() { sangMan('viec'); map.dong(); soMo(); }
+function moBanDo(tang) { sangMan('bd'); map.dong(); banDo.mo(tang); }
 $('ve').onclick = dongBang;
 
 addEventListener('keydown', e => {
   const k = e.key; if (!$('lon').hidden) { if (k === 'Escape') dongLon(); else if (k === 'ArrowLeft' || k === 'ArrowRight') moLon(so + (k === 'ArrowLeft' ? -1 : 1)); return; }
-  if (khung.classList.contains('di')) return; const n = NHIEM_VU[loai].viec.length;
+  if (khung.classList.contains('di') || khung.classList.contains('bd')) return; const n = NHIEM_VU[loai].viec.length;
   if (k === 'Escape') dongBang(); else if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); const m = Math.max(0, Math.min(n - 1, chon[loai] + (k === 'ArrowDown' ? 1 : -1))); if (m !== chon[loai]) { chon[loai] = m; ve(); } }
   else if (LOAI[k - 1] && LOAI[k - 1] !== loai) { loai = LOAI[k - 1]; ve(); }
 });
 
 $('ngay').lastElementChild.textContent = `Còn ${SO[CON_NGAY]} ngày`; $('den').append(...[0, 1, 2].map(i => { const h = hinh(i < CON_NGAY ? 'den' : 'den-tat'); if (i < CON_NGAY) h.className = 'sang'; return h; }));
-$('ngay-nho').textContent = $('ngay').lastElementChild.textContent; ngang.khi = () => { khung.classList.toggle('xoay', ngang.xoay); soMo(); map.doCo(); }; ve(); ngang.khi(); document.fonts?.ready.then(soMo); addEventListener('load', () => setTimeout(map.tai, 400)); // tải sẵn cảnh map sau khi màn đã hiện
+$('ngay-nho').textContent = $('ngay').lastElementChild.textContent; ngang.khi = () => { khung.classList.toggle('xoay', ngang.xoay); soMo(); map.doCo(); banDo.doCo(); }; ve(); if (location.hash === '#viec') moBang(); else moBanDo('vung'); ngang.khi(); document.fonts?.ready.then(() => { soMo(); banDo.doCo(); }); addEventListener('load', () => setTimeout(map.tai, 400)); // tải sẵn cảnh map sau khi màn đã hiện
 }

@@ -2,7 +2,7 @@
 // node chup_khu.js <thư mục map/trung-chau/choi> [mã khu]  ->  ../trang/hinh/mini-<khu>.webp, ../trang/khu-<khu>.js ; khu thanh thêm canh-thanh.webp, sau-thanh (vật nào đứng trước) và lưới chỗ nào đi được
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), D = process.argv[2].replace(/\/$/, '') + '/', MA = process.argv[3] || 'thanh', RA = __dirname + '/../trang/';
 const T = { html: 'text/html', js: 'text/javascript', json: 'application/json', webp: 'image/webp', css: 'text/css', woff2: 'font/woff2' };
-const CANH = { x: 500, y: 330, w: 2100, h: 1240 }; // phần thành đủ chứa các đường đi thử
+const CANH = { x: 384, y: 330, w: 3200, h: 1760 }; // cả thành và bốn cổng
 (async () => {
   const sv = http.createServer((q, r) => { const f = D + (q.url === '/' ? 'index.html' : q.url.slice(1)); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] }); r.end(fs.readFileSync(f)); }).listen(8143);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto('http://localhost:8143/'); await p.waitForFunction(() => window.Di && document.getElementById('tai').hidden);
@@ -10,7 +10,7 @@ const CANH = { x: 500, y: 330, w: 2100, h: 1240 }; // phần thành đủ chứa
     await Di.sangCanh(MA); Buoi.h = 10; const S = Di.canh(), { ng } = Di, L = S.L, bd = [ng.x, ng.y], chup = async (x, y, w, h, z, q) => { const c = Object.assign(document.createElement('canvas'), { width: Math.round(w * z), height: Math.round(h * z) }), g = c.getContext('2d', { alpha: false }); S.ve({ g, VW: c.width, VH: c.height, z, cx: x, cy: y, W: w, H: h, tg: 1, toan: true, dt: 0 }); return [c, q]; };
     ng.x = ng.y = -900; await new Promise(r => setTimeout(r, 300)); ng.x = ng.y = -900;
     const [n] = await chup(0, 0, L.w, L.h, 1), nho = Object.assign(document.createElement('canvas'), { width: L.w / 4, height: L.h / 4 }), q = nho.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(n, 0, 0, nho.width, nho.height);
-    const kq = { mini: nho.toDataURL('image/webp', .85), khu: { ten: S.ten, w: L.w, h: L.h, noi: S.noi.map(([t, x, y]) => [t, Math.round(x), Math.round(y)]), cong: S.loiRa.map(([x, y, , t]) => [t.split(/[:(]/)[0].trim(), Math.round(x), Math.round(y)]), nguoi: (S.nguoi || []).map(([, t, x, y]) => [t, Math.round(x), Math.round(y)]), batDau: bd.map(Math.round) } };
+    const kq = { mini: nho.toDataURL('image/webp', .85), khu: { ten: S.ten, w: L.w, h: L.h, noi: S.noi.map(([t, x, y, r]) => [t, Math.round(x), Math.round(y), r]), cong: S.loiRa.map(([x, y, , t]) => [t.split(/[:(]/)[0].trim(), Math.round(x), Math.round(y)]), nguoi: (S.nguoi || []).map(([, t, x, y]) => [t, Math.round(x), Math.round(y)]), batDau: bd.map(Math.round) } };
     if (MA === 'thanh') {
       kq.canh = (await chup(C.x, C.y, C.w, C.h, 1))[0].toDataURL('image/webp', .78); const O = 8, sau = new Uint16Array(C.w * C.h), do_ = await Chung.anh('ve/thanh/do.webp'); // O: cỡ ô của lưới đi được, chỉ lấy đúng chỗ chân bị chặn
       kq.khu.o = O; kq.khu.luoi = Array.from({ length: C.h / O }, (_, j) => Array.from({ length: Math.floor(C.w / O) }, (_, k) => S.chan(C.x + k * O + O / 2, C.y + j * O + O / 2) ? '#' : '.').join(''));

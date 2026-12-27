@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Nhiệm vụ và đi map</title>
-<meta name="claude:search" content="Bản thử màn Nhiệm vụ của game tu tiên pixel, màn hình ngang. Danh sách việc chính, phụ, tông môn; chi tiết từng việc có các bước, sổ manh mối, phần thưởng, nút Đi tới, đèn lồng đếm ngày; bấm Đi tới thì ra map Thanh Hà thành có mini map và đủ nút. Quest log screen, mini map, on-screen controls, xianxia pixel RPG.">
+<title>Bản đồ, nhiệm vụ và đi map</title>
+<meta name="claude:search" content="Bản thử màn Bản đồ, màn Nhiệm vụ và lúc đi map của game tu tiên pixel, màn hình ngang. Bản đồ ba tầng: Thanh Hà thành, Trung Châu, Thiên hạ. Danh sách việc chính, phụ, tông môn; chi tiết từng việc có các bước, sổ manh mối, phần thưởng, nút Đi tới, đèn lồng đếm ngày; bấm Đi tới thì ra map Thanh Hà thành có mini map và đủ nút. World map screen, quest log screen, mini map, on-screen controls, xianxia pixel RPG.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif:wght@700&display=swap";document.head.append(l)}</script>
 <style>
@@ -127,10 +127,10 @@ header h1{font-size:clamp(20px,calc(var(--u)*3.8),58px);min-width:calc(var(--u)*
 @container khung (max-height:340px){#bang{--dau:44px;gap:4px 10px}#ma img{height:44px}.muc h3{display:none}#phai,#trai{padding-block:6px}.muc{margin-top:2px;padding-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="di-map.css"></head><body>
-<div id="khung">
+<link rel="stylesheet" href="di-map.css"><link rel="stylesheet" href="ban-do.css"></head><body>
+<div id="khung" class="bd">
   <div id="nen"></div>
-  <div id="bang">
+  <div id="bang" inert>
     <header><button id="ve" aria-label="Quay lại"></button><h1 class="ten6 serif">Nhiệm vụ</h1><div id="ngay"><div id="den" aria-hidden="true"></div><b class="ten6 serif"></b></div></header>
     <section id="trai" class="khung"><div id="the" role="tablist" aria-label="Loại việc"></div><div id="ds" class="cuon" role="listbox" aria-label="Danh sách việc"></div></section>
     <section id="phai" class="khung" aria-live="polite"><div id="ct"></div></section>
@@ -143,6 +143,12 @@ header h1{font-size:clamp(20px,calc(var(--u)*3.8),58px);min-width:calc(var(--u)*
     <button id="noi-chuyen" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span></span></button>
     <p id="bao" role="status"></p>
   </div>
+  <div id="ban-do">
+    <header><button id="bd-ve" aria-label="Quay lại"></button><h1 class="ten6 serif">Bản đồ</h1><div id="bd-the" role="tablist" aria-label="Tầng bản đồ"></div><div id="bd-loc" role="group" aria-label="Lọc dấu trên bản đồ"></div></header>
+    <section id="bd-map" aria-label="Bản đồ, kéo để xem, chụm hai ngón để phóng to"><div id="bd-tam"></div><button id="bd-toi" aria-label="Về chỗ của bạn" title="Về chỗ của bạn"></button></section>
+    <section id="bd-phai" aria-live="polite"><div id="bd-ct"><div id="bd-anh"></div><div id="bd-dau"><h2 id="bd-ten" class="serif"></h2><p id="bd-loai"></p></div><div id="bd-cuon" class="cuon"><p id="bd-ta"></p><ul id="bd-hang"></ul></div><div id="bd-do"></div><button id="bd-nut"></button></div></section>
+    <div id="bd-chop" hidden></div>
+  </div>
   <div id="lon" hidden><section role="dialog" aria-label="Manh mối"><img alt=""><div><h2 class="serif"></h2><blockquote></blockquote><p></p><nav><button class="tron" data-di="-1" aria-label="Manh mối trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="tron" data-di="1" aria-label="Manh mối sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="tron" id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></nav></div></section></div>
   <p id="xoay" hidden>Xoay ngang máy để chơi</p>
 </div>
@@ -151,5 +157,7 @@ header h1{font-size:clamp(20px,calc(var(--u)*3.8),58px);min-width:calc(var(--u)*
 <script src="khu-thanh.js"></script>
 <script src="mini-map.js"></script>
 <script src="di-map.js"></script>
+<script src="ban-do-du-lieu.js"></script>
+<script src="ban-do.js"></script>
 <script src="man.js"></script>
 </body></html>

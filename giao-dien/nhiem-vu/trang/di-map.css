@@ -36,6 +36,6 @@
 #can i{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21%;border-radius:50%;background:#f6ead0a8}
 #noi-chuyen{position:absolute;transform:translate(-50%,-100%);min-height:46px;padding:6px 20px;background:#111730f2;border:1px solid var(--vien);display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
 #noi-chuyen svg{width:20px;height:20px;color:var(--vang)}
-#bao{position:absolute;left:50%;top:23cqh;transform:translateX(-50%);padding:7px 20px;background:#111730e8;border:1px solid var(--vien);font-size:max(14px,calc(14px*var(--s)));white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+#bao{position:absolute;left:50%;top:23cqh;transform:translateX(-50%);width:max-content;max-width:max(210px,calc(100cqw - max(236px,calc(236px*var(--s)))*2 - 60px));text-align:center;padding:7px 20px;background:#111730e8;border:1px solid var(--vien);font-size:max(14px,calc(14px*var(--s)));text-wrap:balance;opacity:0;transition:opacity .2s;pointer-events:none}
 #bao.hien{opacity:1}
 @container khung (max-height:340px){#mini{width:92px}#bang-nut p br,#ngay-nho{display:none}}

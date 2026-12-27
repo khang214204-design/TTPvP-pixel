@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), D = __dirname + '/../trang/', T = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp' };
 (async () => {
   const sv = http.createServer((q, r) => { const f = D + (q.url === '/' ? 'index.html' : q.url.slice(1)); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] }); r.end(fs.readFileSync(f)); }).listen(8146);
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2 }); p.on('pageerror', e => console.log('LỖI', e.stack.slice(0, 500))); await p.goto('http://localhost:8146/'); await p.waitForSelector('#ma button'); await p.click('#di'); await p.waitForSelector('.di');
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2 }); p.on('pageerror', e => console.log('LỖI', e.stack.slice(0, 500))); await p.goto('http://localhost:8146/#viec'); await p.waitForSelector('#ma button'); await p.click('#di'); await p.waitForSelector('.di');
   const cho = () => p.evaluate(() => thuMap().slice(0, 2).map(Math.round)), chup = n => p.screenshot({ path: `/tmp/ttpvp-di-${n}.png` }), dat = (x, y) => p.evaluate(([x, y]) => { const n = thuMap.nguoi; n.x = x; n.y = y; }, [x, y]);
   await p.waitForSelector('#noi-chuyen:not([hidden])'); const dau = await cho();
   // đúng đường trong clip: từ tửu quán đi chéo xuống quảng trường
