@@ -65,15 +65,16 @@ async function qua({ canh, den, huong }) { // qua lối ra: tối màn, đổi k
   if (dangQua) return; dangQua = true; $('toi').classList.add('hien'); await new Promise(r => setTimeout(r, 240));
   await sangCanh(canh, den ? { x: den[0], y: den[1], huong } : null); $('toi').classList.remove('hien'); dangQua = false;
 }
-async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] === ma)), [m, ten] = Chung.AO[i]; await Chung.mac(m); if (ng.ao !== m) return; const coChieu = !!window.Chieu?.BC.PHAI[m]; window.Chieu?.tat(!coChieu); if (coChieu && Chieu.phai !== m) await Chieu.doi(m, true); if (ng.ao !== m) return; $('ao').textContent = 'Áo: ' + ten; Chung.anh(`nguoi/ao/${Chung.AO[(i + 1) % Chung.AO.length][0]}.webp`); } // nạp sẵn bộ kế tiếp
+// đang ra chiêu thì bộ chiêu chưa cho đổi phái, nên đợi xong chiêu rồi mới thay áo
+async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] === ma)), [m, ten] = Chung.AO[i]; while (window.Chieu?.BC?.dangTung()) await new Promise(r => setTimeout(r, 60)); await Chung.mac(m); if (ng.ao !== m) return; const coChieu = !!window.Chieu?.BC.PHAI[m]; window.Chieu?.tat(!coChieu); if (coChieu) await (Chieu.phai !== m ? Chieu.doi(m, true) : Chieu.napHinh(m)); if (ng.ao !== m) return; $('ao').textContent = 'Áo: ' + ten; if (!window.Tao) Chung.anh(`nguoi/ao/${Chung.AO[(i + 1) % Chung.AO.length][0]}.webp`); } // nạp sẵn bộ kế tiếp
 addEventListener('doiphai', e => { if (ng.ao !== e.detail) macAo(e.detail).catch(console.error); }); // áo và bộ chiêu luôn cùng một phái; áo chưa có chiêu thì ẩn nút chiêu
 $('ao').onclick = () => macAo(Chung.AO[(Chung.AO.findIndex(a => a[0] === ng.ao) + 1) % Chung.AO.length][0]).catch(console.error);
 $('khu').onclick = () => qua({ canh: S.sang });
 $('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong').catch(console.error); qua({ canh: 'lang', den: CANH.lang.sanTap, huong: 'len' }); }; // tới thẳng chỗ hình nộm, mặc sẵn áo có bộ chiêu
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
-  if (luu.h >= 0) Buoi.h = luu.h; await window.Chieu?.mo('chieu/'); await macAo(luu.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'lang', luu); ngang.khi = doCo; doCo();
-  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao }));
+  if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : 'lang', luu); ngang.khi = doCo; doCo();
+  window.claude?.hot?.snapshot?.(() => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay() }));
   window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(1); } }; requestAnimationFrame(vong);
 }
 const bat = d => mo(d || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);

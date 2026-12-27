@@ -1,0 +1,17 @@
+#bang { position: absolute; right: 14px; top: 12px; bottom: 12px; z-index: 4; width: 312px; display: flex; flex-direction: column; background: #131c33f0; border: 2px solid #c99a4a; box-shadow: 0 0 0 2px #0b1020; touch-action: pan-x pan-y; }
+#bang[hidden], #xem[hidden], button[hidden] { display: none; }
+.dangtao #di-map, .dangtao #chieu, .dangtao #nut { display: none; }
+#the { display: grid; grid-template-columns: repeat(5, auto); border-bottom: 2px solid #c99a4a; }
+#the button { background: none; border: 0; padding: 0 4px; font-size: 19px; }
+#the button[aria-selected=true] { background: #8c2f2a; color: #ffe9b8; }
+#hang { overflow-y: auto; flex: 1; padding: 6px; display: grid; gap: 4px; align-content: start; overscroll-behavior: contain; }
+.muc { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; background: #0b1020a0; }
+.muc span { text-align: center; font-size: 22px; line-height: 1; }
+.muc small { display: block; font-size: 16px; color: #c9b88e; margin-bottom: 2px; }
+.muc button { background: #2a3a60; border: 0; height: 46px; font-size: 32px; line-height: 1; }
+.muc button:active { background: #8c2f2a; }
+#xem { position: absolute; left: 14px; bottom: 12px; width: 230px; height: 270px; image-rendering: pixelated; background: #131c33d8; border: 2px solid #c99a4a; box-shadow: 0 0 0 2px #0b1020; pointer-events: none; }
+.dangtao #noi { display: none; }
+#chan-bang { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-top: 2px solid #c99a4a; }
+#chan-bang button { background: #2a3a60; border: 0; font-size: 22px; }
+#chan-bang #xong { background: #8c2f2a; color: #ffe9b8; }

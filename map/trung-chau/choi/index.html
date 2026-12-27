@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="kieu.css">
 <link rel="stylesheet" href="chieu/chieu.css">
 <link rel="stylesheet" href="nut-map.css">
+<link rel="stylesheet" href="tao/tao.css">
 </head>
 <body>
 <div id="khung">
@@ -15,7 +16,7 @@
   <div id="nut" hidden>
     <div id="gio"><canvas id="mat" width="72" height="40" aria-hidden="true"></canvas><p><b id="tenbuoi"></b><span id="tencanh"></span></p></div>
     <div id="buoi" role="group" aria-label="Chuyển buổi"></div>
-    <div class="hang"><button id="ao">Đổi áo</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
+    <div class="hang"><button id="tao">Tạo nhân vật</button><button id="ao">Đổi áo</button><button id="tap">Sân tập</button><button id="khu">Sang khu khác</button><button id="tua" aria-pressed="false">Tua nhanh</button><button id="toan" aria-pressed="false">Toàn cảnh</button></div>
   </div>
   <p id="noi" aria-live="polite"></p>
   <div id="can" hidden><i></i></div>
@@ -26,6 +27,10 @@
 <script src="ngang.js"></script>
 <script src="buoi.js"></script>
 <script src="chung.js"></script>
+<script src="tao/ghep-day-du.js"></script>
+<script src="tao/nguon.js"></script>
+<script src="tao/ghep-di.js"></script>
+<script src="tao/tao.js"></script>
 <script src="chieu/bo-chieu.js"></script>
 <script src="chieu/quai.js"></script>
 <script src="chieu/choi-chieu.js"></script>

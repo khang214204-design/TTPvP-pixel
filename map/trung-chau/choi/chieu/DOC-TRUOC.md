@@ -27,6 +27,8 @@ let x = ..., y = ...; ng.can = [x, y]; if (window.Chieu?.khoa) return;
 
 Bảy nút đánh nằm trong `chieu/`. Trang đọc và ghi `Chieu.n.mau` (0 đến 100, nút thuốc cộng vào đây), đọc `Chieu.n.linh` (0 đến 100). Hai số này chỉ để thử: máu không xuống dưới 1, 5 giây không trúng đòn thì hồi dần; mỗi chiêu trừ 12 linh lực, tự hồi, chưa chặn ra chiêu.
 
+Trang có `window.Tao` thì hình của phái lấy từ `Tao.hinhDanh(phai)` (bốn tấm cùng bố cục với `nguoi/`), không có hoặc lỗi thì dùng ba người mẫu. Đổi mặt, tóc mà vẫn phái cũ thì gọi `Chieu.napHinh(phai)`.
+
 ## Né, phản kích, đỡ
 
 Né tốn 1 trong 3 vạch thể lực, mỗi vạch hồi khoảng 2,2 giây. Mọi phái không trúng đòn trong 0,15 giây. Đòn chạm đúng lúc đó là né hoàn hảo: nút Đánh sáng 0,5 giây, bấm là ra phản kích. Né cắt được đánh thường, không cắt được chiêu.

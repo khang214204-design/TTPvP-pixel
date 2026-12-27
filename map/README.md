@@ -55,3 +55,7 @@ Cách làm cảnh đã chốt 26/12/2026: vẽ lại từng món bằng mã theo
 ## Quái
 
 Hình ở `trung-chau/choi/nguoi/quai/` (xuất từ `nhan-vat/quai/` bằng `bo-ve/xuat_nguoi.py`). Bãi quái ghi trong `canh-*.js`: `quai: [['heo-rung', x, y, r], ...]`, mỗi mục một con. Cách đuổi, đánh, ngã, rơi đồ nằm ở `chieu/quai.js`.
+
+## Người tự tạo trên trang đi thử
+
+`choi/tao/` chép từ `nhan-vat/tren-map/` và `nhan-vat/du-lieu/ghep-day-du.js`; riêng `nguon.js` là của trang này, và `tao.js` gọi `taoDi(window.nguonDi)`. Khi cập nhật trang, chạy `cd bo-ve && python3 dong_goi.py <thư mục ra>` rồi đưa `nguon.js` và `goi/` của thư mục đó lên `tao/`, thay cho 546 file trong `tao/di/`.
