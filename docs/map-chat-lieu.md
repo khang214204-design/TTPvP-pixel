@@ -75,7 +75,7 @@ Bài học từ các game khác:
 
 - **Map lớn phải có việc để làm.** IGN Trung Quốc chê map của Wandering Sword [đi chậm, ít trạm dịch, không có sự kiện, không có bản đồ thu nhỏ](https://k.sina.com.cn/article_7494874950_1bebab746027019s73.html), trong khi thị trấn thì được khen.
 - **Thời tiết gọi quái.** Ở Quỷ Cốc Bát Hoang, [nắng gọi yêu thú hệ hoả, mưa hệ thuỷ, mưa to hệ lôi, âm u hệ phong](https://www.taptap.cn/moment/625710246504958283).
-- **Khu nhỏ, có thưởng, rồi đi tiếp.** Sea of Stars [chia màn thành từng khu vừa miếng, và mở lại đường cũ khi có món đồ di chuyển mới](https://mobilesyrup.com/2023/09/11/sea-of-stars-level-design-sabotage-studio-thierry-boulanger-interview/). Với tu tiên, món đồ đó là khinh công, phi kiếm, tị thuỷ châu.
+- **Khu nhỏ, có thưởng, rồi đi tiếp.** Sea of Stars [chia màn thành từng khu vừa miếng, và mở lại đường cũ khi có món đồ di chuyển mới](https://mobilesyrup.com/2023/09/11/sea-of-stars-level-design-sabotage-studio-thierry-boulanger-interview/). Với tu tiên, món đồ đó là độn thuật, phi kiếm, tị thuỷ châu.
 
 ## Kho vùng đất từ sách cổ
 

@@ -126,7 +126,7 @@ def hd_ngang_than(s, d, b, L, hem, ins, phi=False):
     net(s, [(46, 80 + b), (43 - hem * .3, 101)], sang(ts.THAN_DEN, 0), 1, ins)
     for y in (74, 76.6):
         net(s, M((41.4, y), (50, y + .8), (58.4, y)), sang(ts.THAN_DEN, 0), .8)
-    if phi:  # dây chéo cài phi tiêu
+    if phi:  # dây chéo cài phi toa
         P = N((45, 54), (57.6, 70.6))
         ts.dai_vai(s, *P[0], *P[1], 3.4)
         for x, y in ((50.4, 61), (54.2, 66)):
@@ -249,7 +249,7 @@ for _k, _v in ({'ho-ve-dao': dict(lung_vay=hv_lung_vay, lung_phu=hd_lung_phu, lu
 # ---------- động tác ----------
 YEN = dict(tay=(15, 0, 0), phu=(15, 0, 0), vk=(88, -58))  # như dáng đứng mặt trước đã duyệt
 YEN_NGANG = dict(near=(48.5, 80), far=(60.5, 76), ang=28)
-# ném phi tiêu: rút tay ra sau, vung qua đầu rồi thả ở khung 3; khung 5 rút cây khác trên dây. None là tay trống
+# ném phi toa: rút tay ra sau, vung qua đầu rồi thả ở khung 3; khung 5 rút cây khác trên dây. None là tay trống
 NEM = [((16, 2, 6), (60, 0), None, 0, 0, 0, 1), ((18, -5, 24), (120, 40), (10, 12, 10), -2, -1, -1, 1), ((17, -8, 30), (150, 50), (8, 14, 12), -3, -1, -1, 2), ((9, 20, 24), (0, 6), (17, -4, 5), 3, 5, 6, 1), ((3, 24, 10), None, (18, -5, 5), 4, 4, 7, 2),
        ((6, 9, 14), None, None, 1, 1, 3, 1), ((14, 4, 3), (70, -30), None, 0, 0, 1, 0)]
 NEM_NGANG = [((46, 74), 0, -.6, 0, 0, 1, None, (38, 68)), ((38, 56), -140, -2, -1, -1, 1, (68, 66), (33, 64)), ((35, 51), -150, -2.8, -2, -1, 2, (70, 64), (32, 61)), ((70, 56), -4, 3.4, 6, 6, 1, (52, 75), (57, 58)), ((73, 70), None, 3.8, 5, 7, 2, (51, 76), (60, 65)),
@@ -358,7 +358,7 @@ def xuat(dich, ds):
     R = Path(dich) / 'npc-danh'
     R.mkdir(parents=True, exist_ok=True)
     f = R / 'npc-danh.json'
-    J = json.loads(f.read_text()) if f.exists() else dict(ghi_chu='khung_trung: khung chạm đòn; tam_voi: đầu vũ khí cách chân bao nhiêu khi quay ngang; khung_phong, diem_phong: khung và chỗ phi tiêu rời tay; giu: các khung lặp lại khi giữ thế; hướng trái là lật của ngang',
+    J = json.loads(f.read_text()) if f.exists() else dict(ghi_chu='khung_trung: khung chạm đòn; tam_voi: đầu vũ khí cách chân bao nhiêu khi quay ngang; khung_phong, diem_phong: khung và chỗ phi toa rời tay; giu: các khung lặp lại khi giữ thế; hướng trái là lật của ngang',
                                                               khung=[208, 176], chan=[104, 144], npc={})
     viec = [(n, h) for n in ds for h in HUONG]
     with Pool(4) as p:

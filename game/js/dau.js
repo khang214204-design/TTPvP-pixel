@@ -6,9 +6,8 @@ const TOI_DA = { mau: 1000, linh: 100, tuyet: 100, thu: 100 };
 
 const BI = { ten: 'Đốt Mạch', mau: 80, hoi: 18, dai: 6 };
 const HE_SO = .7;                                    // nhân chung mọi sát thương, chỉnh trận dài hay ngắn ở đây
-const HU_CHIEU = '#b06cff';
 const TRANG_DO = '#ff3b38';
-const MAU_HE = { Kim: '#ffe48a', Mộc: '#7be05a', Hỏa: '#ff7a2e' };   // đánh thật viền màu hệ, hư chiêu viền tím
+const MAU_HE = { Kim: '#ffe48a', Mộc: '#7be05a', Hỏa: '#ff7a2e' };   // viền lúc lấy đà, theo hệ
 const MAU_PHE = ['#5fffc0', '#ff4a3c'];               // vùng trên đất: xanh ngọc của mình, đỏ của địch
 const SUC = 3, HOI_SUC = 1.3;                         // vạch thể lực để né, giây hồi mỗi vạch
 const KHUNG_DO = .17;                                 // bấm đỡ sớm hơn đòn tới chừng này giây là đỡ hoàn mỹ
@@ -19,7 +18,6 @@ const DON = {
   danh1: { a: 'danh1', dmg: 34, stun: .36, day: 70, buoc: 90, cung: 1.05, quet: [-1.15, 1.15] },
   danh2: { a: 'danh2', dmg: 38, stun: .40, day: 80, buoc: 110, cung: 1.05, quet: [1.15, -1.15] },
   danh3: { a: 'danh3', dmg: 64, stun: .5, day: 250, buoc: 150, nga: 1, vh: 230, nang: 1, cung: 1.4, xa: 1.15, quet: [-1.7, 1.7] },
-  hu: { a: 'danh3', dmg: 60, stun: .7, day: 120, buoc: 170, phaDo: 1, nang: 1, cung: .9, xa: 1.1, quet: [-.9, .9], mau: HU_CHIEU, tl: [[0, .1], [1, .16], [2, .2], [3, .05], [4, .09], [5, .08], [6, .09], [7, .08]] },
   tram: { a: 'danh3', dmg: 88, stun: .5, day: 170, buoc: 60, nang: 1, chieu: 1, cung: 1.57, xa: 1.5, quet: [-1.57, 1.57], mau: TRANG_DO, ret: 5, tl: [[0, .08], [1, .1], [2, .1], [3, .04], [4, .1], [5, .08], [6, .09], [7, .08]] },
   // xoay: quét quanh mình ba nhịp, mỗi nhịp kéo địch vào tâm
   hoiphong: { a: 'danh3', dmg: 36, stun: .34, day: 0, chieu: 1, xoay: 118, mau: TRANG_DO, tl: [[0, .08], [1, .08], [3, .1], [4, .09], [5, .09], [4, .09], [5, .09], [6, .08], [7, .08]] },
@@ -37,7 +35,7 @@ const Dau = (() => {
   function taoNV(k, p, phe, x, ai) {                  // k: hình, p: phái
     return { k, p, d: PHAI[p], y: 0, lanY: 0, phe, ai, x, z: 0, h: 0, vx: 0, vz: 0, vh: 0, goc: phe ? Math.PI : 0, mau: TOI_DA.mau, xam: 0, tre: TOI_DA.mau, linh: 60, tuyet: 0, thu: 100, suc: SUC,
       st: 'dung', t: 0, mv: null, bat: 0, hoi: { c1: 0, c2: 0, c3: 0, bi: 0, ne: 0 }, dem: null, demT: 0, chuoi: 0, chuoiT: 0, chuoiMax: 0, chuoiST: 0, chop: 0, chay: 0, troi: 0, dotMach: 0, cuoiTrung: 9,
-      tk: { do: 0, ne: 0 }, vao: { x: 0, z: 0, do: false, giu: false }, bong: [], lucDo: -9, hoiThu: 0, buoc: 0 };
+      tk: { do: 0, ne: 0 }, vao: { x: 0, z: 0, do: false }, bong: [], lucDo: -9, hoiThu: 0, buoc: 0 };
   }
   const kia = f => f === A ? B : A;
   const tren = f => f.h <= 0;                         // đang đứng trên đất
@@ -73,14 +71,13 @@ const Dau = (() => {
     f.st = 'don'; f.t = 0;
     f.mv = { k, m, b, moc, dai: q, i: moc[0][0], trung: false, xong: false, trungDich: false, id: ++id, ...o };
     if (tren(f)) quayVe(f);
-    if (m.phaDo) { Am.phat('bao'); hu('vongnho', f.x, mat(f), { mau: mauDon(f, m), theo: f }); }
   }
   let id = 0;
   const mauDon = (f, m) => m.mau;
   const THEM = { tram: 84, hoiphong: 50 }, voi = f => f.d.tam + (THEM[f.mv.k] || 44);   // tầm phải dè chừng khi f đang ra đòn
   const khungDon = mv => { for (const [i, q] of mv.moc) if (mv.t0 < q) return i; return mv.moc.at(-1)[0]; };
 
-  // ---- nhận đòn. h: {dmg, stun, day, vy, nga, phaDo, x, chu, hanh, nang, dan}
+  // ---- nhận đòn. h: {dmg, stun, day, vy, nga, x, chu, hanh, nang, dan}
   function trungDon(d, h) {
     const a = h.chu, tapDo = tap && d === B;
     if (ketThuc || (d.het && d.st === 'bay')) return 'hut';
@@ -95,7 +92,6 @@ const Dau = (() => {
     const toi_ = h.goc ?? Math.atan2(d.z - h.z, d.x - h.x);          // hướng lực đẩy
     if (d.st === 'do' && lech(d.goc, toi_ + Math.PI) < 1.3 && tren(d) && !h.khongDo) {
       const dx = d.x + Math.cos(d.goc) * 24, dy = mat(d) + Math.sin(d.goc) * 14;
-      if (h.phaDo) { phaThu(d, h); return 'trung'; }
       if (d.t < KHUNG_DO && d.parry) {                         // đỡ hoàn mỹ
         d.tk.do++;
         noiChu('Đỡ hoàn mỹ!', d.x, mat(d) - 62, '#ffe27a', 32); hu('hu:toe-do', dx, dy, { k: 2 }); hatRa(18, dx, dy, ['#ffe9a0', '#ffffff', '#ffb347'], 210); song(d.x, d.z, 90, '#ffe27a');
@@ -218,8 +214,7 @@ const Dau = (() => {
     }
     f.dem = null; const n = f.demNham; f.demNham = null;
     if (!tren(f)) return;
-    if (k === 'danh') return raDon(f, 'danh1', { giuTu: f.vao.giu });
-    if (k === 'hu') return raDon(f, 'hu');
+    if (k === 'danh') return raDon(f, 'danh1');
     if (k === 'ne') {                                       // lướt theo cần; không kéo cần thì lùi ra xa địch
       const h = Math.hypot(f.vao.x, f.vao.z) > .3 ? Math.atan2(f.vao.z, f.vao.x) : huong(kia(f), f);
       dat(f, 'ne', { neDep: false }); f.goc = h; f.bat = f.d.ne.bat; f.hoi.ne = .4; f.suc -= 1; dayDi(f, h, f.d.ne.v * (f.troi > 0 ? .47 : 1));
@@ -306,9 +301,6 @@ const Dau = (() => {
   function buocDon(f, d) {
     const mv = f.mv, m = mv.m;
     mv.t0 = f.t; const i = khungDon(mv); const moi = i !== mv.i; mv.i = i;
-    // giữ nút đánh: đổi thành hư chiêu trước khi đòn thứ nhất kịp chạm
-    if (!f.vao.giu) mv.giuTu = false;
-    if (mv.k === 'danh1' && mv.giuTu && f.vao.giu && f.t > .165 && !mv.trung) { mv.giuTu = false; raDon(f, 'hu'); return; }
     const kt = mv.b.khung_trung, kp = mv.b.khung_phong;
     ham(f, .84);
     if (m.xoay) return buocXoay(f, d);
@@ -336,7 +328,6 @@ const Dau = (() => {
       if (k === 'danh' && mv.k === 'danh1') { f.dem = null; return raDon(f, 'danh2'); }
       if (k === 'danh' && mv.k === 'danh2') { f.dem = null; return raDon(f, 'danh3'); }
       if (['danh1', 'danh2', 'danh3'].includes(mv.k)) {
-        if (k === 'hu' && mv.k !== 'danh3') { f.dem = null; return raDon(f, 'hu'); }
         if ((f.d[k] || k === 'bi') && dungDuoc(f, k)) return lam(f, k);
         if (k === 'ne' && dungDuoc(f, k) && i > kt + 1) return lam(f, k);
       }
@@ -421,9 +412,9 @@ const Dau = (() => {
 
   // ---- máy đấu: độ khó chỉ đổi phản xạ và cách nghĩ, không cộng máu hay sát thương
   const BAC = {
-    'de': { ten: 'Dễ', bao: .24, px: .30, nghi: .5, do: .28, parry: .04, ne: .12, noi: .45, chieu: .35, hu: .15, tuyet: .35 },
-    'vua': { ten: 'Vừa', bao: .15, px: .2, nghi: .3, do: .5, parry: .16, ne: .3, noi: .75, chieu: .6, hu: .45, tuyet: .7 },
-    'kho': { ten: 'Khó', bao: .08, px: .12, nghi: .16, do: .66, parry: .36, ne: .48, noi: .95, chieu: .85, hu: .75, tuyet: .95 },
+    'de': { ten: 'Dễ', bao: .24, px: .30, nghi: .5, do: .28, parry: .04, ne: .12, noi: .45, chieu: .35, tuyet: .35 },
+    'vua': { ten: 'Vừa', bao: .15, px: .2, nghi: .3, do: .5, parry: .16, ne: .3, noi: .75, chieu: .6, tuyet: .7 },
+    'kho': { ten: 'Khó', bao: .08, px: .12, nghi: .16, do: .66, parry: .36, ne: .48, noi: .95, chieu: .85, tuyet: .95 },
   };
   function chonChieu(f, xa) {                             // một chiêu đang dùng được và hợp khoảng cách
     const ds = ['c1', 'c2', 'c3'].filter(k => dungDuoc(f, k) && xa >= f.d[k].may[0] && xa <= f.d[k].may[1]);
@@ -437,7 +428,7 @@ const Dau = (() => {
     if (tap) return mayTap(f, q, d, xa, h);
     // nhận ra đòn tới
     let de = null;
-    if (d.st === 'don' && d.mv.m.dmg && !d.mv.trung && xa < voi(d)) de = { id: d.mv.id, hu: d.mv.m.phaDo };
+    if (d.st === 'don' && d.mv.m.dmg && !d.mv.trung && xa < voi(d)) de = { id: d.mv.id };
     for (const p of dan) if (p.phe !== f.phe && p.v && kc(p, f) < p.v * (b.px + .24) && lech(huong(p, f), p.goc) < .5) de = { id: p, dan: p };
     for (const z of vung) if (z.phe !== f.phe && kc(z, f) < z.r + 14 && z.cho - z.t < .6 + b.px) de = { id: z, vung: z };
     if (de && de.id !== q.daThay) { q.daThay = de.id; q.cho = b.px * rand(.7, 1.25); q.de = de; }
@@ -445,7 +436,6 @@ const Dau = (() => {
       const e = q.de; q.de = null; const r = Math.random();
       if (tuDo(f)) {
         if (e.vung) { if (r < .35 + b.ne) { let g = huong(e.vung, f); if (Math.hypot(f.x + Math.cos(g) * 90, f.z + Math.sin(g) * 90) > BIEN) g += 1.4 * q.vong; di(g); if (Math.random() < b.ne) nhan(f, 'ne'); q.t = .4; } }
-        else if (e.hu) { if (r < b.ne) { di(h + Math.PI + rand(-.9, .9)); nhan(f, 'ne'); } else if (r < b.ne + b.noi * .5) nhan(f, 'danh'); }
         else if (r < b.parry) { q.giuDo = rand(.2, .35); f.lucDo = -9; }
         else if (e.dan && r < b.parry + b.ne) { di(e.dan.goc + 1.57 * q.vong); q.t = .3; if (Math.random() < .5) nhan(f, 'ne'); }   // bước ngang tránh đạn
         else if (r < b.parry + b.do) { q.giuDo = rand(.35, .7); f.lucDo = t; }
@@ -456,8 +446,7 @@ const Dau = (() => {
     if (f.st === 'don' && f.mv.trung && f.mv.id !== q.noi) {
       q.noi = f.mv.id;
       if (Math.random() < b.noi) {
-        if (f.mv.kq === 'do' && Math.random() < b.hu) nhan(f, 'hu');
-        else if (f.mv.k === 'danh3' || Math.random() < .2) { if (f.tuyet >= 100 && f.y >= 2 && Math.random() < b.tuyet) nhan(f, 'tuyet'); else if (Math.random() < b.chieu) nhan(f, chonChieu(f, xa) || 'danh'); }
+        if (f.mv.k === 'danh3' || Math.random() < .2) { if (f.tuyet >= 100 && f.y >= 2 && Math.random() < b.tuyet) nhan(f, 'tuyet'); else if (Math.random() < b.chieu) nhan(f, chonChieu(f, xa) || 'danh'); }
         else nhan(f, 'danh');
         f.demT = .4;
       }
@@ -479,7 +468,6 @@ const Dau = (() => {
       if (r > .7 && dungDuoc(f, 'ne')) { di(h + .5 * q.vong); nhan(f, 'ne'); return; }
       di(h + rand(-.3, .3)); q.t = Math.min(q.t, .14);
     } else {
-      if (d.st === 'do' && Math.random() < b.hu) return nhan(f, 'hu');
       if (chieu && r < b.chieu * .25) return nhan(f, chieu);
       if (hoDich || r < .5 + b.noi * .22) return nhan(f, 'danh');
       if (r < .84) { di(h + (r < .7 ? 1.7 : 2.6) * q.vong); q.t = rand(.15, .4); return; }
@@ -489,7 +477,7 @@ const Dau = (() => {
   function mayTap(f, q, d, xa, h) {                       // bù nhìn trong chế độ tập chiêu
     const v = f.vao; v.x = v.z = 0; v.do = false;
     if (tap.kieu === 1) v.do = tuDo(f) || f.st === 'do';
-    if (tap.kieu === 2 && tuDo(f)) { if (xa > f.d.tam) { v.x = Math.cos(h); v.z = Math.sin(h); } else if (q.t <= 0) { nhan(f, Math.random() < .25 ? 'hu' : 'danh'); q.t = 1.5; } }
+    if (tap.kieu === 2 && tuDo(f)) { if (xa > f.d.tam) { v.x = Math.cos(h); v.z = Math.sin(h); } else if (q.t <= 0) { nhan(f, 'danh'); q.t = 1.5; } }
   }
 
   // ---- báo hiệu cho người chơi
@@ -497,7 +485,7 @@ const Dau = (() => {
     if (f.st !== 'don') return null;
     const mv = f.mv, moc = mv.b.khung_trung ?? mv.b.khung_phong;
     if (moc === undefined || mv.i >= moc || mv.k === 'tuyet' || mv.k === 'bi') return null;
-    return mv.m.phaDo || mv.vung ? 'ne' : 'do';
+    return mv.vung ? 'ne' : 'do';
   }
   const lucTrung = f => { const mv = f.mv, m = mv.b.khung_trung ?? mv.b.khung_phong, j = mv.moc.findIndex(([i]) => i >= m); return j > 0 ? mv.moc[j - 1][1] : .01; };
   function denLuc() {                                      // còn bao lâu đòn đỡ được gần nhất chạm người chơi
@@ -506,7 +494,7 @@ const Dau = (() => {
     for (const p of dan) if (p.phe && p.v && lech(huong(p, A), p.goc) < .35) q = Math.min(q, Math.max(0, (p.cho || 0) - p.t) + Math.max(0, kc(p, A) - p.r - 10) / p.v);
     return q;
   }
-  const phaiNe = () => (baoHieu(B) === 'ne' && B.mv.m.phaDo && kc(A, B) < B.d.tam + 50) || vung.some(v => v.phe && !v.da && kc(v, A) < v.r + 10);
+  const phaiNe = () => vung.some(v => v.phe && !v.da && kc(v, A) < v.r + 10);
 
   // ---- một bước mô phỏng
   function buoc() {
@@ -582,7 +570,7 @@ const Dau = (() => {
     for (const s of f.bong) { g.globalAlpha = .42 * (1 - s.t / .26); anh(g, s.hinh, toMau(s.hinh.im, f.d.nut), ox + s.x, oy + s.y); g.globalAlpha = 1; }
     if (f.dotMach > 0) quang(g, x, y - 50, 78, '#ff3b30', .3);
     if (f.st === 'do' && f.t < KHUNG_DO && f.parry) for (const [a, c] of BON) anh(g, h, toMau(im, '#ffe27a'), x + a, y + c);
-    const bao = baoHieu(f), mb = bao && (f.mv.m.phaDo ? HU_CHIEU : MAU_HE[f.d.hanh]);
+    const bao = baoHieu(f), mb = bao && MAU_HE[f.d.hanh];
     if (mb) {                                             // viền sáng hai lớp quanh người đang lấy đà
       const vien = toMau(im, mb);
       g.globalAlpha = .45; for (const [a, c] of TAM_VIEN) anh(g, h, vien, x + a, y + c);

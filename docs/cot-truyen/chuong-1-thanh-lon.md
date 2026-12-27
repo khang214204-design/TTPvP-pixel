@@ -131,8 +131,8 @@ Hỏi ai trước cũng được. Mỗi người cho một manh mối.
 
 *Hai hộ vệ áo đen chắn trước cỗ xe.*
 
-- Kẻ cầm đao đánh gần. Đỡ được.
-- Kẻ ném phi tiêu đứng xa. Phải né, rồi áp sát.
+- Kẻ cầm đao đánh gần. Tránh sang bên, hoặc dựng Linh Khí Tráo nếu đã mở.
+- Kẻ phóng phi toa (pháp khí nhỏ bay theo linh lực) đứng xa. Phải né, rồi áp sát.
 - Nếu Đương Khang đi theo bạn, nó húc ngã một tên lúc mở trận.
 
 *Tên cầm đao bỏ chạy. Tên còn lại quỳ xuống.*

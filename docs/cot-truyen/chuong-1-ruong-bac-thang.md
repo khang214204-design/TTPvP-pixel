@@ -47,7 +47,7 @@ Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc. Xưn
 **Cách đánh:** nó chỉ có ba đòn.
 
 1. Húc thẳng. Né sang bên để nó đâm vào tảng đá và choáng một lúc.
-2. Hất nanh hai nhịp. Đỡ được.
+2. Hất nanh hai nhịp. Bước tránh, hoặc chặn bằng khiên linh lực.
 3. Giậm chân, đất bắn thành hình quạt. Phải né.
 
 *Còn nửa máu, nó ho ra khói đen, đánh nhanh hơn nhưng hụt nhiều hơn. Hết máu, nó nằm xuống, thở nặng.*

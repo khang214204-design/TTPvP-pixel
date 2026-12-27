@@ -24,7 +24,7 @@ Mỗi phái có **3 chiêu, 1 tuyệt kỹ và 1 cơ chế riêng**, dành cho �
 | Hợp Hoan tông | Bóng giả, đổi chỗ | Trăng: tròn mới mở tuyệt kỹ |
 | Ngũ độc môn | Bào mòn dần | Năm tầng độc rồi kích nổ |
 | Khôi lỗi môn | Rối đánh trước, người vòng sau | Rối có thanh bền, cạn là gãy |
-| Sát thủ lâu | Thế thân, đâm lưng | Đòn sau lưng đau hơn |
+| Sát thủ lâu | Ẩn thân thuật, độn thuật | Đòn từ sau lưng đau hơn |
 | Thương hội | Ném tiền, đổi món | Túi xu trong trận |
 
 ## Khung chung cho mọi phái
@@ -125,12 +125,12 @@ Dòng cuối mỗi bảng là tuyệt kỹ. Chữ in đậm đầu ô giữa là
 
 | Chiêu | Cách hoạt động | Học từ |
 | --- | --- | --- |
-| Quét La Hán | **Đánh, tròn quanh mình 2 ô.** Quét côn một vòng, trúng mọi phía | [Thiếu Lâm: Hoành Tảo Lục Hợp](https://news.17173.com/z/jx/skill/sl/index.htm) |
-| Kim Chung Tráo | **Thân, che mọi hướng.** Chuông vàng úp quanh mình 1 giây, chặn một đòn kể cả từ sau lưng và dội lại sát thương | [Thiếu Lâm: La Hán Trận](https://news.17173.com/z/jx/skill/sl/index.htm) phản lại sát thương nhận vào |
-| Sư Tử Hống | **Phá đỡ, quạt 150°, xa 2,5 ô.** Hít sâu rồi gầm, choáng người đứng trong quạt | [Thiếu Lâm: Sư Tử Hống](https://news.17173.com/z/jx/skill/sl/index.htm) |
+| Phật Quang Phổ Chiếu | **Đánh, tròn quanh mình 2 ô.** Vòng phật quang toả ra từ người, trúng mọi phía | Thay chiêu võ hiệp Quét La Hán (27/12/2026) |
+| Bất Động Pháp Tướng | **Thân, che mọi hướng.** Pháp tướng vàng ngồi bao quanh mình 1 giây, chặn một đòn kể cả từ sau lưng và dội lại sát thương | Thay chiêu võ hiệp Kim Chung Tráo (27/12/2026) |
+| Chân Ngôn Chú Ấn | **Phá đỡ, quạt 150°, xa 2,5 ô.** Niệm chân ngôn, chữ Phạn vàng bay ra thành quạt, choáng người đứng trong đó | Thay chiêu võ hiệp Sư Tử Hống (27/12/2026) |
 | Kim Cang Đại Thủ | **Vùng, hai vòng tròn bán kính 2 ô.** Bàn tay vàng giáng xuống điểm ngắm, bàn thứ hai giáng vào chỗ đối thủ vừa chạy tới | [Thiên Âm: Đại Phạn Thiên Nộ](https://game.xiaomi.com/viewpoint/1105011325_1786350794081_100) gọi hai chưởng ảnh rơi xuống |
 
-- **Combo mẫu:** Kim Chung Tráo dội đòn, Sư Tử Hống, Quét La Hán.
+- **Combo mẫu:** Bất Động Pháp Tướng dội đòn, Chân Ngôn Chú Ấn, Phật Quang Phổ Chiếu.
 - **Cách gỡ:** đứng xa ném đạn, hoặc giả vờ đánh để dụ chuông ra sớm.
 
 ### Nho môn
@@ -141,7 +141,7 @@ Dòng cuối mỗi bảng là tuyệt kỹ. Chữ in đậm đầu ô giữa là
 | --- | --- | --- |
 | Chữ Trảm | **Đạn, vệt rộng 3 ô, bay 6 ô.** Viết chữ trước mặt, nét mực nằm ngang quét tới | [Nho Thánh Quán](https://www.taptap.cn/moment/586716454284429429) dạy bút và quạt làm vũ khí |
 | Quạt Phiến Phong | **Đánh, quạt 90°, xa 3 ô.** Quạt gió đẩy lùi 2 ô, thổi ngược đạn nhỏ | [Nho Thánh Quán: nhánh quạt](https://www.taptap.cn/moment/586716454284429429) |
-| Chữ Cấm | **Vùng, ô vuông 3×3.** Viết chữ lên đất, giữ 5 giây. Đứng trong đó thì không lướt được | [Thuần Dương: Thôn Nhật Nguyệt](https://www.bilibili.com/opus/544150078408757324) cấm khinh công trong vùng |
+| Chữ Cấm | **Vùng, ô vuông 3×3.** Viết chữ lên đất, giữ 5 giây. Đứng trong đó thì không lướt được | [Thuần Dương: Thôn Nhật Nguyệt](https://www.bilibili.com/opus/544150078408757324) cấm lướt trong vùng |
 | Ngôn Xuất Pháp Tùy | **Phá đỡ, tròn quanh mình 5 ô.** Đọc một lệnh, đối thủ còn trong vòng thì bị khoá một ô chiêu 4 giây. Dùng xong thì cạn thể lực | [Đại Phụng Đả Canh Nhân](https://game.xiaomi.com/viewpoint/1594160806_1782210325435_16): lời nói thành phép là năng lực cốt lõi của Nho gia |
 
 - **Combo mẫu:** đặt Chữ Cấm sau lưng đối thủ, Quạt Phiến Phong đẩy vào, Chữ Trảm.
@@ -293,17 +293,17 @@ Mẫu tốt nhất là [Carl Clover trong BlazBlue](https://www.dustloop.com/w/B
 
 ### Sát thủ lâu
 
-**Đâm lưng:** đòn trúng từ cung 120° sau lưng đau hơn. Đối thủ xoay mặt lại thì mất lợi thế.
+**Ám Ấn:** đòn trúng từ cung 120° sau lưng đau hơn. Đối thủ xoay mặt lại thì mất lợi thế.
 
 | Chiêu | Cách hoạt động | Học từ |
 | --- | --- | --- |
-| Tẩm Độc Tiêu | **Đạn, quạt 30°, xa 6 ô.** Ba phi tiêu toả ra, trúng thì hơi chậm lại | [Đường Môn: ám khí](https://news.17173.com/z/jx/skill/tm/index.htm) |
-| Thế Thân Mộc | **Thân.** Bị đánh trong 0,4 giây thì để lại khúc gỗ và hiện ra sau lưng đối thủ | [Assassin: Decoy](https://bladeandsoul.fandom.com/wiki/Assassin) bị đánh thì tàng hình ra sau kẻ đánh |
+| Tẩm Độc Phi Châm | **Đạn, quạt 30°, xa 6 ô.** Ba phi châm, pháp khí tẩm độc, toả ra, trúng thì hơi chậm lại | [Đường Môn: ám khí](https://news.17173.com/z/jx/skill/tm/index.htm), đổi thành pháp khí |
+| Mộc Độn Phân Ảnh | **Thân.** Bị đánh trong 0,4 giây thì để lại bóng gỗ và độn ra sau lưng đối thủ | [Assassin: Decoy](https://bladeandsoul.fandom.com/wiki/Assassin) bị đánh thì tàng hình ra sau kẻ đánh |
 | Địa Lôi Phù | **Vùng, tròn bán kính 1,5 ô.** Đặt bùa nổ dưới chân, bấm lần nữa để kích | [Assassin: Landmine](https://bladeandsoul.fandom.com/wiki/Assassin) bấm lại thì nổ, làm ngã |
-| Vô Thanh Nhất Kích | **Phá đỡ, đường thẳng dài 2 ô.** Ẩn thân 2,5 giây, đi vòng rồi đâm. Vẫn thấy bóng gợn mờ và dấu chân trên đất | [Assassin: Stealth](https://bladeandsoul.fandom.com/wiki/Assassin) cũng để lộ gợn mờ khi đứng gần |
+| Vô Thanh Nhất Kích | **Phá đỡ, đường thẳng dài 2 ô.** Ẩn thân thuật 2,5 giây, đi vòng rồi phóng ám ảnh nhận. Vẫn thấy bóng gợn mờ và dấu chân trên đất | [Assassin: Stealth](https://bladeandsoul.fandom.com/wiki/Assassin) cũng để lộ gợn mờ khi đứng gần |
 
-- **Combo mẫu:** Địa Lôi Phù, Tẩm Độc Tiêu ép lùi vào bùa, kích nổ, đâm lưng.
-- **Cách gỡ:** ngừng tay khi thấy tư thế thế thân. Lúc họ ẩn thân thì dựa lưng vào cột hoặc mép đài, và nhìn dấu chân trên đất.
+- **Combo mẫu:** Địa Lôi Phù, Tẩm Độc Phi Châm ép lùi vào bùa, kích nổ, Vô Thanh Nhất Kích từ sau lưng.
+- **Cách gỡ:** ngừng tay khi thấy thế bắt ấn mộc độn. Lúc họ ẩn thân thì dựa lưng vào cột hoặc mép đài, và nhìn dấu chân trên đất.
 
 ### Thương hội
 
@@ -330,7 +330,7 @@ Mẫu tốt nhất là [Carl Clover trong BlazBlue](https://www.dustloop.com/w/B
 - **Né hoàn hảo thì phản kích.** Né đúng lúc đòn sắp chạm thì nút Đánh sáng lên 0,5 giây. Bấm Đánh trong lúc đó là ra đòn phản kích riêng của phái, trúng thì cơ chế riêng được cộng thêm.
 - **Né thường không có phản kích,** nên bấm né liên tục không có lợi.
 - **Phản kích đau bằng nhát đánh thường cuối chuỗi,** mỗi lần né chỉ ra một lần. Đối thủ vẫn né được nếu còn thể lực.
-- **Cách chống:** dùng hư chiêu để dụ đối thủ né sớm. Không có đòn thật chạm tới thì không tính là né hoàn hảo.
+- **Cách chống:** ra chiêu lấy đà dài để đối thủ né sớm. Không có đòn thật chạm tới thì không tính là né hoàn hảo.
 
 Hai game Khang chọn làm mẫu cũng đi hướng này. [Where Winds Meet](https://news.17173.com/z/yy16s/content/12262024/145610967.shtml) để lại tàn ảnh và cho một khoảng không trúng đòn khi né sát lúc bị đánh. [The Hidden Ones](https://thegameswiki.com/the-hidden-ones/wiki/combat-system) xem lúc vừa né hoàn hảo là thời điểm để đánh trả.
 

@@ -96,7 +96,7 @@ Luật ba mức đã duyệt. Chưa hỏi: kiểu gọi phi kiếm số 2 mở �
 
 ## Gỡ phần võ hiệp
 
-*Rà ngày 27/12/2026, chờ Khang duyệt, chưa gỡ gì. Khang đã chốt game thuần tiên hiệp.*
+**Đã duyệt, đã làm 27/12/2026.** Phái Phật môn, Sát thủ lâu mới đổi trên giấy vì chưa có trong game. Hộ vệ áo đen: giữ hình, phi tiêu gọi là phi toa, một loại pháp khí.
 
 | Phần | Đang ở đâu | Đề xuất |
 |---|---|---|
@@ -112,7 +112,7 @@ Luật ba mức đã duyệt. Chưa hỏi: kiểu gọi phi kiếm số 2 mở �
 
 ## Thân pháp phải học, khiên linh lực mở theo cảnh giới
 
-*Khang gợi ý 27/12/2026. Bảng dưới là đề xuất, chờ duyệt; game chưa khoá gì. Duyệt thì đổi bảng "Học chiêu" ở `he-thong-tu-luyen.md`, đang ghi đỡ và né học ngay ở Làng.*
+**Đã duyệt, đã vào game 27/12/2026.** Trang đi thử có ba nút Phàm nhân, Luyện Khí, Trúc Cơ trong bảng Thử để đổi qua lại; mặc định Luyện Khí. Chưa có lên cấp thật.
 
 | Cảnh giới | Thân pháp | Khiên linh lực |
 |---|---|---|

@@ -41,7 +41,7 @@ _SH = dict(gioi='nam', tuoi='thanh', da='trang', mat='nhon', mat_kieu='phuong', 
 _KL = dict(gioi='nam', tuoi='thanh', dang=(.98, .98, 1.04, .97, 0), da='hong', mat='dai', mat_kieu='thuong', may='ngang', may_mau='#a9a2a8', mieng='mim', mai='chu-m', toc='xoa', toc_mau='bac', ao='dai', ta_lien=True, rach=True, tay_rong=8.8, cam=(90, -60))
 NPC = {
     'ho-ve-dao': ('Hộ vệ áo đen cầm đao', 'cốt truyện', _DEN | dict(tuoi='trung', dang=(1.12, 1.24, 1.08, .97, 0), mat='vuong', toc='bui-cao', day='#2b2b31', vu_khi='dao-thep', cam=(84, -56))),
-    'ho-ve-phi-tieu': ('Hộ vệ áo đen ném phi tiêu', 'cốt truyện', _DEN | dict(tuoi='thanh', dang=(.94, .97, .94, .97, 0), mat='trai-xoan', toc='dinh', vu_khi='phi-tieu', cam=(84, -52))),
+    'ho-ve-phi-tieu': ('Hộ vệ áo đen phóng phi toa', 'cốt truyện', _DEN | dict(tuoi='thanh', dang=(.94, .97, .94, .97, 0), mat='trai-xoan', toc='dinh', vu_khi='phi-tieu', cam=(84, -52))),
     'quan-kho': ('Quản kho', 'cốt truyện', dict(gioi='nam', tuoi='trung', dang=(1.2, 1.14, .95, 1.01, 0), da='trang', mat='vuong', mat_kieu='sup', trong='#4a4650', may='xuoi', mieng='', toc='bui-cao', day='#33231a', tram='#a8743e', ao='vo', vat_dai=True, tay_xan=True, mep_tay=KEM_VAI, quan=QUAN_KHO, dai=NAU_CO, de='#8d7a62', phu_dat=(13, 4, 5))),
     'su-huynh': ('Sư huynh nội môn', 'cốt truyện', _SH), 'su-huynh-bac': ('Sư huynh nội môn, một bên tóc mai đã bạc', 'cốt truyện', _SH | dict(mai_bac=True)),
 } | {k: (f'Kiếm linh, {v[0]}', 'cốt truyện', _KL | dict(trong=v[3], dai=v[2], vu_khi=k)) for k, v in LINH.items()}
@@ -182,7 +182,7 @@ def ht_pk(s, d):
 def ht_vai(s, d):
     vai_canh(s, THAN_DEN, None, 19.6)
     dai_vai(s, 38, 54.6, 60, 72, 3.6)
-    for x, y in ((46.6, 62.4), (51, 65.8), (55.4, 69.2)):  # phi tiêu cài trên dây, mũi chúc xuống
+    for x, y in ((46.6, 62.4), (51, 65.8), (55.4, 69.2)):  # phi toa cài trên dây, mũi chúc xuống
         net(s, [(x + 1.6, y - 3.6), (x - 1.8, y + 5)], OUT, 2.7, None, 1.6)
         net(s, [(x + 1.6, y - 3.4), (x - 1.6, y + 4.6)], '#e4e8ef', 1.1)
 

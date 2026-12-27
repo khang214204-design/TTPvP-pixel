@@ -21,7 +21,7 @@ Bộ nhân vật tùy biến của game: hình pixel nhìn từ trên xuống v�
 | `phi-hanh/` | Mã gọi vật bay, đứng bay, thu lại (`phi-hanh.js`, hiện có phi kiếm với ba kiểu gọi, bốn hướng, mọi áo). `bay.js` nối vào trang map, `ghep-vao-map.patch` là các chỗ sửa ở trang map kèm theo |
 | `vat-bay/` | Vật bay riêng của các phái (đang có hồ lô Đan tông, cuộn tranh Nho môn, đài sen Phật môn): ba hướng, 8 khung, lớp `sau` vẽ trước người, `truoc` đè lên chân; thêm hình nở, trải, cuộn. Độ cao từng món ở `vat-bay.json` |
 | `quai/` | Quái ở Trung Châu: heo rừng, heo lớn, nhện hang, quái đào đá. Đứng, đi, đánh (`danh`, quái đào đá thêm `huc` là đập đầu), trúng đòn, ngã, ba hướng; khung 208 x 176, chân ở (104, 144) như người; số khung, tốc độ, khung chạm đòn ở `quai.json` |
-| `npc-danh/` | Động tác ba hướng của hai hộ vệ áo đen, sư huynh nội môn (thêm bản sau khi nuốt cấm đan), ba kiếm linh. Số khung, khung chạm đòn, chỗ phi tiêu rời tay ở `npc-danh.json` |
+| `npc-danh/` | Động tác ba hướng của hai hộ vệ áo đen, sư huynh nội môn (thêm bản sau khi nuốt cấm đan), ba kiếm linh. Số khung, khung chạm đòn, chỗ phi toa rời tay ở `npc-danh.json` |
 | `mau/` | Ảnh mẫu của 6 phái, 4 tộc, 10 NPC và nhân vật cốt truyện, bản thu nhỏ |
 | `anh/` | Bảng xem nhanh |
 | `kiem-tra/` | Kịch bản kiểm tra bằng Playwright |

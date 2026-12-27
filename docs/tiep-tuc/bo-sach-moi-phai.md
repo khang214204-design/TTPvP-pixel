@@ -89,6 +89,26 @@ Miêu tả và số liệu ở `chieu/ky-nang/bo-sung.json`. Vài bộ phối th
 - **Dọn đám:** Thiên Kiếm Lạc Vũ, Tứ Tượng Kiếm Trận, Kiếm Luân, Vô Lượng Kiếm Vực.
 - **Sống dai:** Kiếm Thuẫn, Dưỡng Kiếm Quyết, Định Ảnh Kiếm, Vạn Kiếm Quy Tông.
 
+## Đủ 28 cuốn của Nho môn
+
+Cả 28 cuốn đã đánh được. Tên và số liệu lấy từ gói đợt 1 của Gemini, cách đánh ở `chieu/nho-mon.js`. Thử bằng `map/trung-chau/bo-ve/thu_nho_mon.js`.
+
+**Chính Khí** tối đa 10, có từ đánh thường và bốn cuốn không tốn. **Mực Ấn** dưới chân kẻ địch, tối đa 5 dấu, mất sau 8 giây; Chữ Phá, Mực Vũ Phiến, Vạn Tự Quy Tông làm nổ dấu.
+
+| Kiểu | Chiêu |
+|---|---|
+| Đơn mục tiêu | Điểm Mặc Bút, Bút Phong Truy, Chữ Phá, Ngọc Giản Kích, Chữ Định, Phán Bút Trọng Kích |
+| Đường thẳng | Chữ Trảm, Trường Quyển Triển, Mực Long Trục |
+| Quạt | Quạt Phiến Phong, Bách Hoa Phong Văn, Mực Vũ Phiến |
+| Vùng | Chữ Cấm, Mực Trì Thiên Hạ, Văn Khế Giáng, Thanh Âm Văn Chương |
+| Quanh mình | Văn Quyển Tường Vân, Hạo Nhiên Chấn, Bút Trận Hoàn Vũ |
+| Bẫy, vật gọi ra | Mực Phù Phục, Nghiên Bút Linh |
+| Hộ thân | Văn Tâm Hộ Thể, Tĩnh Tâm Diễn Bút, Không Thành Kế |
+| Tuyệt kỹ | Ngôn Xuất Pháp Tùy (khoá một chiêu 4 giây), Thiên Thư Giáng Thế, Sơn Hà Xã Tắc Đồ, Vạn Tự Quy Tông |
+
+- **Bộ mặc định:** Bút Phong Truy, Chữ Trảm, Chữ Cấm, Ngôn Xuất Pháp Tùy. Có một cuốn không tốn để vào trận là ra chiêu được ngay.
+- **Còn thiếu:** Quạt Phiến Phong chưa thổi ngược đạn, vì quái chưa có đòn bắn đạn.
+
 ## Làm sao cho xuể
 
 15 phái, mỗi phái 28 cuốn là 420 cuốn. Làm tay từng cuốn thì rất lâu, nên chia ba lớp:

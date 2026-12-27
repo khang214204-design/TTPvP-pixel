@@ -14,7 +14,7 @@
     "kiem-tong": [null, "sect_kiem_kiem_anh_phan_quang", "sect_kiem_thanh_truc_kiem_hap", "sect_kiem_van_kiem_quy_tong"],
     "dao-mon": ["sect_phap_ngu_hanh_bao_pha", "sect_phap_ngu_hanh_luan", "sect_phap_dan_loi_nhap_the", "sect_phap_than_kiem_ngu_loi"],
     "dan-tong": ["sect_doc_bach_doc_bao_phat", "sect_doc_than_nong_duoc_dinh", "sect_doc_dan_doc_cong_tam", "sect_doc_van_doc_phe_thien"],
-    "nho-mon": ["nho_chu_tram", "nho_quat_phien_phong", "nho_chu_cam", "nho_ngon_xuat_phap_tuy"]
+    "nho-mon": ["nho_but_phong_truy", "nho_chu_tram", "nho_chu_cam", "nho_ngon_xuat_phap_tuy"]
   },
   "chieu": {
     "sect_kiem_kiem_anh_phan_quang": { "kieu": "kiemDuoi", "nhan": "Đạn", "tam": 7, "layDa": 0.42, "ta": "Phi kiếm đuổi theo mục tiêu; tiêu Kiếm Ý để thêm kiếm" },
