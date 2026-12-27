@@ -42,6 +42,11 @@ window.NutMap = (() => {
   const thu = document.getElementById('nut'), moThu = v => { thu.hidden = !v; $('#mo-thu').setAttribute('aria-expanded', v); }; $('#mo-thu').onclick = () => moThu(thu.hidden); moThu(false);
   addEventListener('keydown', e => { if (e.repeat) return; if (e.code === 'Digit1') uong(); else if (e.code === 'KeyT' && gan) $('#noi-chuyen').click(); else if (e.code === 'KeyL') $('#m-viec').click(); });
 
+  // trang thử: đổi cảnh giới để xem thân pháp và khiên mở dần
+  const CANH = { pham: 'Phàm nhân', luyen: 'Luyện Khí', truc: 'Trúc Cơ' }, hc = document.createElement('div'); hc.id = 'canh-gioi'; hc.className = 'hang'; hc.setAttribute('role', 'group'); hc.setAttribute('aria-label', 'Cảnh giới');
+  for (const [k, t] of Object.entries(CANH)) { const b = document.createElement('button'); b.textContent = t; b.dataset.canh = k; b.onclick = () => { Chieu.doiCanh(k); bao({ pham: 'Phàm nhân: chỉ bước tránh ngắn, chưa có khiên', luyen: 'Luyện Khí tầng 4: thân pháp của phái, Linh Khí Tráo giảm 30%', truc: 'Trúc Cơ: độn thuật xa hơn, Hộ Thể Linh Quang phản đòn' }[k], 3200); }; hc.append(b); }
+  thu.querySelector('.hang').after(hc); addEventListener('doicanh', e => { $('.than b').textContent = CANH[e.detail]; for (const b of hc.children) b.setAttribute('aria-pressed', b.dataset.canh === e.detail); });
+
   function ve(may, VW, VH, tg, toan) {
     const dt = Math.min(.1, Math.max(0, tg - tgCu)); tgCu = tg; if (!S) return; if (hoi > 0) { hoi = Math.max(0, hoi - dt); $('#n-thuoc .cho').style.setProperty('--p', hoi / 6 * 360 + 'deg'); }
     $('#n-thuoc em').textContent !== '' + thuoc && ($('#n-thuoc em').textContent = thuoc); $('.thanh.mau i').style.setProperty('--p', Math.round(mau.v) + '%'); $('.thanh.linh i').style.setProperty('--p', Math.round(window.Chieu?.n?.linh ?? 100) + '%'); const b = Buoi.buoi().ten + ', ' + Buoi.canh(), p = $('#bang-nut span'); if (p.textContent !== b) p.textContent = b; if (window.DAN?.[S.ma]) { const t = DanhTieng.xem(S.ma), e = $('#bang-nut em'), s = `${t.ten} ${t.ke ? `${t.diem}/${t.ke}` : t.diem}\n${t.linhThach} linh thạch`; if (e.textContent !== s) e.textContent = s; e.hidden = false; } else $('#bang-nut em').hidden = true; theoDoi();

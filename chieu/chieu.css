@@ -43,3 +43,4 @@
 #mau-trum u { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #0b1020; }
 @media (prefers-reduced-motion: reduce) { #mau-trum, #mau-trum i { transition: none; } }
 .kiemy.nhieu { flex-wrap: wrap; width: calc(72px * var(--s)); gap: 5px; right: calc(18px * var(--s)); } .kiemy.nhieu i { width: 9px; height: 9px; }
+#chieu.chuakhien .do .hinh { opacity: .4; filter: grayscale(1); }

@@ -1,10 +1,10 @@
-// Chiêu lấy từ gói tu-tien-skills. Số liệu nằm trong ky-nang/goi.json (do ma-ve/xuat_ky_nang.mjs làm ra), ở đây chỉ có cách đánh.
+// Chiêu lấy từ gói tu-tien-skills. Số liệu nằm trong ky-nang/goi.json (do ma-ve/xuat_ky_nang.mjs làm ra), ở đây chỉ có cách đánh. Nho môn ở nho-mon.js.
 // Kiếm tông: kiemDuoi (kiếm đuổi), kiemHap (kiếm xoay quanh người), tranKiem (đặt trận tại điểm). Đạo môn: bangLoi, nguHanhLuan, danThe, thienLoi. Đan tông: docBao, duocDinh, danThe, damDoc; sách làm thêm: docCham, coTrung, thoiDoc, hoaXa, chuongKhi, danVu, và 14 kiểu từ hoaChi tới thienHoa. Kiếm tông, sách làm thêm: 20 kiểu từ kiemKhi tới kiemVuc.
 // Nạp trước choi-chieu.js. KyNang.mo(goc) một lần; KyNang.bo(phái, BC) trả về bốn ô chiêu, ô null thì giữ chiêu cũ.
 window.KyNang = (() => {
   let D, C; const ANH = {}, TAU = Math.PI * 2, kep = (v, a, b) => v < a ? a : v > b ? b : v, lan = (a, b, p) => a + (b - a) * p, CS = ['#168a68', '#8efad4', '#ffffff'], TOE = ['#ffffff', '#e6fff6', '#2fd49c'];
   async function mo(goc) {
-    const r = await fetch(goc + 'ky-nang/goi.json'); if (!r.ok) throw Error('không nạp được ky-nang/goi.json'); D = await r.json(); D.theo = Object.fromEntries(D.kyNang.map(k => [k.id, k]));
+    const r = await fetch(goc + 'ky-nang/goi.json'); if (!r.ok) throw Error('không nạp được ky-nang/goi.json'); D = await r.json(); D.theo = Object.fromEntries(D.kyNang.map(k => [k.id, k])); D.kyNang.filter(k => k.phai === 'nho-mon').forEach((k, i) => { k.so_ = i; }); ANH.nho = await Chung.anh(goc + 'ky-nang/icon-nho.webp');
     await Promise.all(Object.keys(D.hinh).flatMap(t => (t === 'phi-kiem' ? ['truoc', 'sang'] : ['sau', 'truoc', 'sang']).map(async l => { ANH[t + l] = await Chung.anh(`${goc}ky-nang/${t}-${l}.webp`); })));
   }
   const o = (q, ten, lop, i, x, y, k = 2, a = 1) => { const h = D.hinh[ten]; if (i < 0 || i >= h.n || a <= .02) return; q.globalAlpha = a; if (lop === 'sang') q.globalCompositeOperation = 'lighter'; q.drawImage(ANH[ten + lop], i % h.cot * h.w, Math.floor(i / h.cot) * h.h, h.w, h.h, Math.round(x - h.x * k), Math.round(y - h.y * k), h.w * k, h.h * k); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; };
@@ -25,7 +25,7 @@ window.KyNang = (() => {
 
   // ---- dấu độc: chiêu gieo thì cộng dấu, Thôi Độc Quyết nổ hết dấu
   const DAU = { max: 5, lau: 8 }, soDau = d => d.docAn && d.docAn.het > C.gio ? d.docAn.n : 0, gieo = (d, n = 1) => { d.docAn = { n: Math.min(DAU.max, soDau(d) + n), het: C.gio + DAU.lau }; };
-  function veDau(q, ds) { if (C) for (const d of ds) { const n = soDau(d), nk = soKiem(d); for (let i = 0; i < nk; i++) { const x = Math.round(d.x + (i - (nk - 1) / 2) * 11), y = Math.round(d.y + (n ? 33 : 18)); q.globalAlpha = Math.min(1, (d.kiemAn.het - C.gio) * 2); for (const [m, e] of [['#0a2e28', 2], ['#8efad4', 0]]) { q.fillStyle = m; q.fillRect(x - 1 - e, y - 8 - e, 3 + e * 2, 13 + e * 2); q.fillRect(x - 4 - e, y - 4 - e, 9 + e * 2, 2 + e * 2); } q.fillStyle = '#ffffff'; q.fillRect(x, y - 1, 1, 5); q.globalAlpha = 1; } if (d.yeu > C.gio) { const x = Math.round(d.x - 44), y = Math.round(d.y + 12); for (const [m, e] of [['#1a1024', 2], ['#cfa8ea', 0]]) { q.fillStyle = m; q.fillRect(x - 2 - e, y - 8 - e, 4 + e * 2, 9 + e * 2); for (let i = 0; i < 6; i++) q.fillRect(x - 6 + i - e, y + i - e, 12 - i * 2 + e * 2, 1 + e * 2); } } if (n) for (let i = 0; i < n; i++) { const x = Math.round(d.x + (i - (n - 1) / 2) * 13), y = Math.round(d.y + 17), a = Math.min(1, (d.docAn.het - C.gio) * 2); q.globalAlpha = a; for (const [m, r] of [['#1c2a18', 6], ['#a6e04a', 4], ['#efffc8', 1]]) { q.fillStyle = m; for (let j = -r; j <= r; j++) q.fillRect(x - r + Math.abs(j), y + j, (r - Math.abs(j)) * 2 + 1, 1); } } q.globalAlpha = 1; } }
+  function veDau(q, ds) { if (C) for (const d of ds) { NHO?.veDau(q, d); const n = soDau(d), nk = soKiem(d); for (let i = 0; i < nk; i++) { const x = Math.round(d.x + (i - (nk - 1) / 2) * 11), y = Math.round(d.y + (n ? 33 : 18)); q.globalAlpha = Math.min(1, (d.kiemAn.het - C.gio) * 2); for (const [m, e] of [['#0a2e28', 2], ['#8efad4', 0]]) { q.fillStyle = m; q.fillRect(x - 1 - e, y - 8 - e, 3 + e * 2, 13 + e * 2); q.fillRect(x - 4 - e, y - 4 - e, 9 + e * 2, 2 + e * 2); } q.fillStyle = '#ffffff'; q.fillRect(x, y - 1, 1, 5); q.globalAlpha = 1; } if (d.yeu > C.gio) { const x = Math.round(d.x - 44), y = Math.round(d.y + 12); for (const [m, e] of [['#1a1024', 2], ['#cfa8ea', 0]]) { q.fillStyle = m; q.fillRect(x - 2 - e, y - 8 - e, 4 + e * 2, 9 + e * 2); for (let i = 0; i < 6; i++) q.fillRect(x - 6 + i - e, y + i - e, 12 - i * 2 + e * 2, 1 + e * 2); } } if (n) for (let i = 0; i < n; i++) { const x = Math.round(d.x + (i - (n - 1) / 2) * 13), y = Math.round(d.y + 17), a = Math.min(1, (d.docAn.het - C.gio) * 2); q.globalAlpha = a; for (const [m, r] of [['#1c2a18', 6], ['#a6e04a', 4], ['#efffc8', 1]]) { q.fillStyle = m; for (let j = -r; j <= r; j++) q.fillRect(x - r + Math.abs(j), y + j, (r - Math.abs(j)) * 2 + 1, 1); } } q.globalAlpha = 1; } }
   const khi = (s, k) => { s.n.tang = kep((s.n.tang || 0) - k.tieu + k.them, 0, D.tang[k.phai].max); }, trungAi = (x, z, r) => C.dich().filter(d => C.xa(d, x, z) < r).sort((p, q) => C.xa(p, x, z) - C.xa(q, x, z))[0], con = d => C.dich().includes(d);
   const tron = (q, x, y, r, ...ms) => { for (const [i, m] of ms.entries()) { q.fillStyle = m; q.beginPath(); q.arc(x - (i > 1 ? r * .3 : 0), y - (i > 1 ? r * .3 : 0), Math.max(1, i === 0 ? r + 2 : i === 1 ? r : r * .35), 0, 7); q.fill(); } };
   function veCo(q, x, y, t, k = 1) { // con cổ trùng: thân tím, cánh vỗ
@@ -792,6 +792,8 @@ window.KyNang = (() => {
     },
   };
 
+  const NHO = window.KieuNho?.({ get C() { return C; }, get D() { return D; }, get icon() { return ANH.nho; }, kep, lan, PI, TAU, khi, thieu, trungAi, con }); if (NHO) Object.assign(KIEU, NHO.KIEU);
+
   const lam = id => { const k = D.theo[id], b = D.chieu[id]; return k && KIEU[b?.kieu] ? { id, ma: id, loai: D.loai[id], ten: k.ten.split(' · ')[0], nhan: b.nhan, ta: b.ta, tieu: k.tieu || 0, themTang: k.them || 0, he: k.he, linh: k.qi * D.quyDoi.linh, ...KIEU[b.kieu](k, b) } : null; };
   // sách làm thêm của phái, để người chơi tự phối; gọi sau bo()
   const sachThem = phai => D.kyNang.filter(k => k.phai === phai && k.tieu !== undefined && D.loai[k.id] && !D.bo[phai]?.includes(k.id)).map(k => lam(k.id)), loaiCu = ten => D.loai[ten];
@@ -800,5 +802,5 @@ window.KyNang = (() => {
     const ra = ds.map(lam);
     return Object.assign(ra, { tang: D.tang[phai] });
   }
-  return { mo, bo, sachThem, loaiCu, veDau, soDau, soKiem, get du() { return D; } };
+  return { mo, bo, sachThem, loaiCu, veDau, soDau, soKiem, soMuc: d => NHO?.soMuc(d) || 0, get du() { return D; } };
 })();
