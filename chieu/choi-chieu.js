@@ -3,24 +3,30 @@
 window.Chieu = (() => {
   const { ng } = Chung, O = 52, K = .5, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, $ = (the, lop, cha) => { const n = document.createElement(the); n.className = lop; cha?.append(n); return n; };
   const HANG = { dung: [0, 6], chay: [1, 8], danh1: [2, 6], danh2: [3, 7], danh3: [4, 8], dam: [5, 6], phep: [6, 8], tuyet: [7, 10], ne: [8, 4], do: [9, 4], trung: [10, 4] }, HINH = {}, veCu = Chung.veNguoi;
-  let BC, NOM = [], chanMap = () => false, phai = 'kiem-tong', san = false, goc = '', cam = null, MUOT = null; // MUOT: bản thử đòn thường mượt; cam: nút đang giữ để nhắm
-  const n = { get x() { return ng.x; }, set x(v) { ng.x = v; }, get y() { return ng.y; }, set y(v) { ng.y = v; }, goc: PI / 2, dt: null, i: 0, khoa: false, nhanh: 1, tang: 0, chay: false, mau: 100, linh: 100, suc: 3, phan: 0, do: false, an: false };
+  let BC, NOM = [], chanMap = () => false, phai = 'kiem-tong', san = false, goc = '', cam = null, muot = true; // cam: nút đang giữ để nhắm; muot: dùng hình đòn thường mượt
+  const MUOT = {}; let soMuot; // MUOT[phái]: { anh, o: { hướng: [[x, y, rộng, cao, lệch x, lệch y], ...] } }, mỗi hình đã cắt sát người; soMuot: nguoi/muot.json
+  const n = { get x() { return ng.x; }, set x(v) { ng.x = v; }, get y() { return ng.y; }, set y(v) { ng.y = v; }, get bay() { return !!ng.bay; }, goc: PI / 2, dt: null, i: 0, khoa: false, nhanh: 1, tang: 0, chay: false, mau: 100, linh: 100, suc: 3, phan: 0, do: false, an: false };
 
   // ---------------------------------------------------------------- người
   const [toC, tq] = Chung.vai(208, 176);
   const huong = a => { const c = Math.cos(a), s = Math.sin(a) * K; return Math.abs(c) > Math.abs(s) * .9 ? ['ngang', c < 0] : [s > 0 ? 'xuong' : 'len', false]; };
   function veHinh(q, x, y, h, lat, dt, i, mau, a = 1) { // mau: tô đặc một màu, dùng cho viền và bóng lướt. Quay trái có hình riêng để vũ khí vẫn ở tay phải
-    const mm = dt === 'muot', im = mm ? MUOT?.[lat ? 'trai' : 'ngang'] : HINH[phai]?.[lat ? 'trai' : h]; if (!im) return; const [hang, so] = mm ? [Math.floor(i / 10), 10] : HANG[dt], sx = kep(Math.floor(i) - (mm ? hang * 10 : 0), 0, so - 1) * 208; let nguon = im, ox = sx, oy = hang * 176;
-    if (mau) { tq.globalCompositeOperation = 'copy'; tq.drawImage(im, sx, oy, 208, 176, 0, 0, 208, 176); tq.globalCompositeOperation = 'source-in'; tq.fillStyle = mau; tq.fillRect(0, 0, 208, 176); nguon = toC; ox = oy = 0; }
-    q.save(); q.globalAlpha *= a; q.translate(x, y); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, 208, 176, dx - 104, dy - 144, 208, 176); q.restore();
+    const mm = dt === 'muot', im = mm ? MUOT[phai]?.anh : HINH[phai]?.[lat ? 'trai' : h]; if (!im) return; let sx, sy, w = 208, cao = 176, lx = 0, ly = 0;
+    if (mm) [sx, sy, w, cao, lx, ly] = MUOT[phai].o[lat ? 'trai' : h][i]; else { const [hang, so] = HANG[dt]; sx = kep(Math.floor(i), 0, so - 1) * 208; sy = hang * 176; } let nguon = im, ox = sx, oy = sy;
+    if (mau) { tq.globalCompositeOperation = 'copy'; tq.drawImage(im, sx, sy, w, cao, 0, 0, w, cao); tq.globalCompositeOperation = 'source-in'; tq.fillStyle = mau; tq.fillRect(0, 0, 208, 176); nguon = toC; ox = oy = 0; }
+    q.save(); q.globalAlpha *= a; q.translate(x, y); for (const [dx, dy] of mau && a === 1 ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [[0, 0]]) q.drawImage(nguon, ox, oy, w, cao, dx - 104 + lx, dy - 144 + ly, w, cao); q.restore();
   }
   Chung.veNguoi = (q, x = Math.round(ng.x), y = Math.round(ng.y)) => {
     if (!san || n.tat || !HINH[phai]) return veCu(q, x, y); if (n.an) return; const [h, lat] = n.dt ? huong(n.goc) : [ng.h, ng.lat], dt = n.dt || (ng.chay ? 'chay' : 'dung'), i = n.dt ? n.i : ng.t % HANG[dt][1];
     if (n.vien) veHinh(q, x, y, h, lat, dt, i, n.vien); veHinh(q, x, y, h, lat, dt, i);
   };
   const moPhai = async p => {
-    const rieng = await window.Tao?.hinhDanh(p).catch(e => console.error(e)); if (rieng) { for (const k of Object.keys(BC?.PHAI || {})) if (k !== p) delete HINH[k]; HINH[p] = rieng; return; } // người tự tạo: chỉ giữ hình của phái đang dùng
-    if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); } };
+    soMuot ??= await fetch(goc + 'nguoi/muot.json').then(r => r.json()).catch(e => (console.error(e), {})); // thiếu file thì đánh bằng hình cũ
+    const rieng = await window.Tao?.hinhDanh(p).catch(e => console.error(e)); if (rieng) { // người tự tạo: chỉ giữ hình của phái đang dùng
+      const muotRieng = await window.Tao?.hinhMuot?.(p).catch(e => console.error(e)); for (const k of Object.keys(BC?.PHAI || {})) if (k !== p) { delete HINH[k]; delete MUOT[k]; } HINH[p] = rieng; if (muotRieng) MUOT[p] = muotRieng; else delete MUOT[p]; if (n.dt === 'muot') n.dt = null; return; }
+    if (!HINH[p]) { const ds = await Promise.all(['xuong', 'ngang', 'len', 'trai'].map(async h => [h, await Chung.anh(`${goc}nguoi/${p}-${h}.webp`)])); HINH[p] = Object.fromEntries(ds); }
+    if (!MUOT[p]?.mau && soMuot[p]) MUOT[p] = { mau: true, anh: await Chung.anh(`${goc}nguoi/${p}-muot.webp`), o: soMuot[p].o };
+  };
 
   // ---------------------------------------------------------------- hình nộm rơm
   const NOMC = {};
@@ -130,8 +136,8 @@ window.Chieu = (() => {
   return {
     n, tung, ne, do: doDon, doi, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
     napHinh: moPhai, // đổi nét mặt, tóc mà vẫn phái cũ thì gọi lại
-    async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, muot: () => MUOT, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
-    async batMuot(co) { BC.xoa(); n.dt = n.vien = null; n.khoa = false; if (!co) { MUOT = null; return; } const [ngang_, trai, so] = await Promise.all([Chung.anh(goc + 'nguoi/kiem-tong-muot-ngang.webp'), Chung.anh(goc + 'nguoi/kiem-tong-muot-trai.webp'), fetch(goc + 'nguoi/muot.json').then(r => r.json())]); MUOT = { ngang: ngang_, trai, nhat: so.nhat }; }, // bật tắt đòn thường mượt của Kiếm tông (bản thử)
+    async mo(duong = 'chieu/', cha = document.getElementById('khung')) { goc = duong; HINH.kiem = await Chung.anh(goc + 'phi-kiem.webp'); await moPhai(phai); BC = taoBoChieu({ K, kiem: HINH.kiem, muot: () => muot && MUOT[phai] ? soMuot[phai] : null, chan: (x, y) => chanMap(x, y), dich: () => NOM.filter(d => d.hien > .5) }); dungNut(cha); doiNut(); san = true; },
+    batMuot(co) { BC.xoa(); n.dt = n.vien = null; n.khoa = false; muot = !!co; }, // tắt thì đánh bằng hình cũ, để so hoặc khi máy yếu
     vaoCanh({ hinhNom: ds = [], quai = [], chan }) { chanMap = chan; NOM = ds.map(DICH); n.kiet = 0; if (window.Quai) { const lo = quai.filter(q => Quai.LOAI[q[0]]).map(q => Quai.tao(q, { BC, n, ng, chan, dan: () => NOM })); NOM.push(...lo); } window.Trum?.an(); if (window.Trum) NOM.push(...quai.filter(q => Trum.LOAI[q[0]]).map(q => Trum.tao(q, { BC, n, ng, chan }))); BC?.xoa(); n.dt = n.vien = null; n.khoa = n.do = n.an = false; },
     tat(v) { n.tat = v; bang.hidden = v; if (v && !n.khoa) BC.xoa(); }, // tắt khi áo đang mặc chưa có bộ chiêu
     chan: (x, y) => san && (NOM.some(d => (d.hien > .5 || d.vat) && !(d.tt === 'lao') && vuong(x, y, d.x, d.y, d.than || 30, d.day || 13)) || BC.rao().some(([a, b, c, d]) => vuong(x, y, a, b, c + 13, d + 6))),

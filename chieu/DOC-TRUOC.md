@@ -91,10 +91,12 @@ Quái đánh người chơi thì gọi `Chieu.BC.danhNguoi(Chieu.n, { tu, st, ph
 
 Số sát thương, thời gian hồi chiêu đang là số tạm.
 
-## Bản thử đòn thường mượt (chờ Khang duyệt)
+## Đòn đánh thường mượt (Khang duyệt 27/12)
 
-Ba nhát đánh thường của Kiếm tông, mới có hướng ngang và trái, học nhịp từ clip mẫu 3230. Mặc định tắt; bật bằng `await Chieu.batMuot(true)`, tắt bằng `batMuot(false)`. Nhìn lên, nhìn xuống và người tự tạo vẫn dùng hình cũ (đang bật thì người tự tạo quay ngang sẽ hiện hình mẫu).
+Ba nhát đánh thường của Kiếm tông, Đan tông, Nho môn, đủ bốn hướng, 30 hình mỗi giây, lúc vung 60 hình. Nhát sau nối chỗ nhát trước dừng, vệt chém bám theo vũ khí. Luôn bật; `Chieu.batMuot(false)` quay về hình cũ để so. Thiếu file thì tự đánh bằng hình cũ.
 
-- `ma-ve/danh_muot.py <nhan-vat/ma-ve> <thư mục ra>` vẽ `nguoi/kiem-tong-muot-*.webp` (10 hình một hàng, cỡ 208x176, chân 104,144) và `nguoi/muot.json`. Mã vẽ người lấy ở `nhan-vat/ma-ve` (PR 19).
-- `muot.json`: mỗi nhát có `dau` (hình đầu), `gio` (giây của từng hình), `tien` và `moc` (tiến tới bao nhiêu px, từ giây nào tới giây nào), `luoi` (chỗ nắm và góc kiếm, 120 mốc mỗi giây).
-- `vetKiem` trong `bo-chieu.js` vẽ vệt chém theo `luoi`, nên vệt luôn dính với lưỡi kiếm. Lúc trúng đòn thì cả người lẫn vệt cùng đứng lại 0,04 tới 0,075 giây (`khungThat`).
+- `python3 ma-ve/danh_muot.py <nhan-vat/ma-ve> nguoi` vẽ ba người mẫu: `nguoi/<phái>-muot.webp` và `nguoi/muot.json`. Mã vẽ người lấy ở `nhan-vat/ma-ve` (PR 19).
+- `python3 ma-ve/danh_muot.py <nhan-vat/ma-ve> <nhan-vat/tren-map/di> tao` vẽ thân người tự tạo: 48 file `muot-<vóc>-<áo>.json` và `chung-muot.json`. Trang lấy qua `Tao.hinhMuot(phái)` (`ghep-di.js`: `tamMuot`).
+- Sửa động tác: bảng `_N` là quay ngang, `_D` nhìn từ trước, `_L3` là nhát ba nhìn từ lưng. Các bảng của một phái phải cùng mốc giây. Sửa xong chạy cả hai lệnh.
+- `muot.json`, mỗi phái: `dai` (chiều dài vũ khí), `o[hướng][hình] = [x, y, rộng, cao, lệch x, lệch y]` trong tấm webp, và ba nhát. Mỗi nhát có `dau` (hình đầu), `gio` (giây của từng hình), `cham` (giây trúng đòn hoặc đạn rời vũ khí), `vet` (các đoạn có vệt chém), `tien` và `moc` (bước tới bao nhiêu px, từ giây nào tới giây nào), `luoi[hướng]` (bốn số mỗi mốc 1/120 giây: chỗ nắm x, y tính từ chân, hướng vũ khí x, y).
+- Lúc kiếm trúng đòn thì cả người lẫn vệt cùng đứng lại 0,04 tới 0,075 giây (`khungThat`). Sát thương, tầm đánh, thời gian ra đòn giữ như cũ.
