@@ -5,31 +5,31 @@ window.taoCanh = khu => {
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng', 'den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc', 'ho-lo']), LUA = [26, 40];
   const o = { ...khu, nguoiDung: khu.nguoi, nguoiGoc: khu.nguoi, gioiHan: khu.gioi }, [loiC, lg] = vai(120, 48), [lnC, ln] = vai(120, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
   const TAM = ['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])], duong = t => `${khu.duong}${t}.webp`;
-  o.nap = async () => { await Promise.all(TAM.map(async t => { HINH[t] ||= await anh(duong(t)); })); if (o.L) { await catNho(); dungXa(); } };
+  o.nap = async () => { await Promise.all(TAM.map(async t => { HINH[t] ||= await anh(duong(t)); })); if (o.L) await catNho(); };
   // Cắt ảnh nền và ảnh đồ vật thành mảnh nhỏ. Chrome chỉ giữ sẵn 64 MB ảnh cho một tấm vẽ; Thành và Kiếm tông cần 81 MB nên cứ vẽ vài món là phải dừng đẩy lệnh sang GPU (Kiếm tông 83 lần mỗi hình, Làng 6), máy mạnh cũng giật.
   // Nền: ô 512 vẽ lấn sang nhau 2 điểm cho khỏi hở đường nối. Đồ vật: tấm 1024, món đứng gần nhau nằm chung tấm. Đo bằng bo-ve/do_gpu.js.
   const OC = 512, CD = 1024, bmp = async (...a) => window.createImageBitmap ? createImageBitmap(...a) : (([im, x = 0, y = 0, w = im.width, h = im.height]) => { const [c, q] = vai(w, h); q.drawImage(im, x, y, w, h, 0, 0, w, h); return c; })(a);
-  let O_ = [], NEN = null;
+  let O_ = [], NEN = null; const nghi = () => new Promise(r => setTimeout(r)); // nghỉ một nhịp giữa các mảnh cho màn chạy tiếp
   async function catNho() {
-    if (NEN) return; const im = HINH.nen, dem = [], cot = Math.ceil(L.w / OC); for (let y = 0; y < L.h; y += OC) for (let x = 0; x < L.w; x += OC) dem.push(bmp(im, x, y, Math.min(OC + 2, L.w - x), Math.min(OC + 2, L.h - y)));
+    if (NEN) return; const im = HINH.nen, dem = [], tam = [], cot = Math.ceil(L.w / OC); for (let y = 0; y < L.h; y += OC) for (let x = 0; x < L.w; x += OC) { dem.push(await bmp(im, x, y, Math.min(OC + 2, L.w - x), Math.min(OC + 2, L.h - y))); if (dem.length % 5 === 0) await nghi(); }
     const gan = new Map(); for (const v of L.vat) if (v.h >= 0 && !gan.has(v.h)) gan.set(v.h, Math.floor(v.y / 700) * 100 + Math.floor(v.x / 900)); // thứ tự theo chỗ đứng đầu tiên
     const ds = L.hinh.map((h, i) => [i, h[2], h[3], gan.get(i) ?? 1e6]).sort((a, b) => a[3] - b[3] || b[2] - a[2]), trang = [], cho = []; let t = null;
     for (const [i, w, h] of ds) { // xếp theo hàng; món cao hơn hàng thì mở hàng mới, hết chỗ thì mở tấm mới
       if (!t || t.x + w > CD) { if (t) { t.y += t.cao + 1; t.x = t.cao = 0; } } if (!t || t.y + h > CD) { t = { x: 0, y: 0, cao: 0, mon: [], w: CD, h: CD }; trang.push(t); }
       cho[i] = [trang.length - 1, t.x, t.y]; t.mon.push(i); t.x += w + 1; t.cao = Math.max(t.cao, h);
     }
-    const tam = await Promise.all(trang.map(async t => { const c = document.createElement('canvas'), q = (c.width = CD, c.height = Math.min(CD, t.y + t.cao), c.getContext('2d', { willReadFrequently: true })); for (const i of t.mon) { const h = L.hinh[i]; q.drawImage(HINH.do, h[0], h[1], h[2], h[3], cho[i][1], cho[i][2], h[2], h[3]); } if (!window.createImageBitmap) return c; const b = await createImageBitmap(c); c.width = c.height = 0; return b; }));
-    NEN = { o: await Promise.all(dem), cot }; O_ = cho.map(([p, x, y]) => [tam[p], x, y]); O_.tam = tam; for (const k of ['nen', 'do']) { Chung.quen(duong(k)); HINH[k] = true; } // ảnh gốc hết việc thì trả bộ nhớ
+    for (const t of trang) { const c = document.createElement('canvas'), q = (c.width = CD, c.height = Math.min(CD, t.y + t.cao), c.getContext('2d', { willReadFrequently: true })); for (const i of t.mon) { const h = L.hinh[i]; q.drawImage(HINH.do, h[0], h[1], h[2], h[3], cho[i][1], cho[i][2], h[2], h[3]); } if (window.createImageBitmap) { tam.push(await createImageBitmap(c)); c.width = c.height = 0; } else tam.push(c); await nghi(); }
+    NEN = { o: dem, cot }; O_ = cho.map(([p, x, y]) => [tam[p], x, y]); O_.tam = tam; for (const k of ['nen', 'do']) { Chung.quen(duong(k)); HINH[k] = true; } // ảnh gốc hết việc thì trả bộ nhớ
   }
   function veNen(q, x, y, w, h) { for (let b = Math.max(0, Math.floor(y / OC)), e = Math.min(Math.ceil(L.h / OC), Math.ceil((y + h) / OC)); b < e; b++) for (let a = Math.max(0, Math.floor(x / OC)), f = Math.min(NEN.cot, Math.ceil((x + w) / OC)); a < f; a++) q.drawImage(NEN.o[b * NEN.cot + a], a * OC, b * OC); }
-  o.tha = () => { if (xaC) xaC.width = xaC.height = 0; xaC = null; for (const b of [...(NEN?.o || []), ...(O_.tam || [])]) b.close?.(); NEN = null; O_ = []; for (const t of TAM) { delete HINH[t]; Chung.quen(duong(t)); } }; // khu đi qua lâu rồi thì trả bộ nhớ (mỗi khu khoảng 60 đến 80 MB), quay lại thì nạp lại
+  o.tha = () => { hoiXa++; xaC = null; Chung.quen(duong('xa')); for (const b of [...(NEN?.o || []), ...(O_.tam || [])]) b.close?.(); NEN = null; O_ = []; for (const t of TAM) { delete HINH[t]; Chung.quen(duong(t)); } }; // khu đi qua lâu rồi thì trả bộ nhớ (mỗi khu khoảng 60 đến 80 MB), quay lại thì nạp lại
   o.mo = async () => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), o.nap(), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
     L.ga = L.vat.filter(q => q.dong === 'ga'); L.va = L.vat.flatMap(q => (q.va || []).map(v => [...v, TRON.has(q.t)])); L.khoi = L.vat.find(q => q.khoi)?.khoi[0]; L.den = L.vat.flatMap(q => (q.den || []).map((d, i) => [...d, !!q.lua, q.x + i * 2.1, d[2] < 120])); for (const [x, y, r, a, mau] of L.denMau || []) L.den.push([x, y, r, a, false, x * .7, true, MAU_DEN[mau]]);
     L.nhom = []; for (const q of L.vat) if (q.n >= 0) (L.nhom[q.n] ||= { mo: 1, cao: 0, manh: [] }).manh.push(q); for (const n of L.nhom) n.cao = Math.max(...n.manh.map(q => q.cao)); // nhà góc chéo cắt thành nhiều dải, mờ cùng nhau
     await o.xepNguoi(o.nguoiDung);
-    await khu.moThem?.(L, HINH); await catNho(); dungXa();
+    await khu.moThem?.(L, HINH); await catNho();
   };
   // người, thú đứng yên trong khu: dải khung thở; co = [rộng, cao, chân x, chân y] của một khung. Truyện gọi lại lúc đổi cảnh để thay người (ds cùng dạng khu.nguoi).
   let luotXep = 0;
@@ -45,7 +45,13 @@ window.taoCanh = khu => {
   // goc: tính cả đồ đang vỡ (đường tự đi, lối của dân cư nhớ lại kết quả nên phải theo lúc đồ còn nguyên)
   const dac = (x, y, goc) => O(x, y) === '#' && (goc || L.conChan?.get(Math.floor(y / 8) * L.o[0].length + Math.floor(x / 8)) !== 0);
   o.veMon = (q, i, cat, ...d) => { const h = L.hinh[i], [t, x, y] = O_[i]; q.drawImage(t, x, y, h[2], h[3] * cat, ...d); }; o.veNen = (...a) => veNen(...a); o.chanGoc = (x, y) => o.chan(x, y, true);
-  o.chan = (x, y, goc = false) => L.va.some(v => { if (v.vo && !goc) return false; const [a, b, c, d, tron] = v; return tron ? ((x - a) / (c + 13)) ** 2 + ((y - b) / (d + 6)) ** 2 < 1 : Math.abs(x - a) < c + 13 && Math.abs(y - b) < d + 6; }) || x < khu.gioi[0] || y < khu.gioi[1] || x > khu.gioi[2] || y > khu.gioi[3] || dac(x - 9, y, goc) || dac(x + 9, y, goc);
+  // vật chặn chia theo ô 64 điểm: dò đường cho người qua đường hỏi hàng nghìn chỗ, hỏi cả khu từng chỗ thì đứng màn nửa giây
+  let vaCu = null, oVa = new Map(); const RONG = [];
+  function vaGan(x, y) {
+    if (vaCu !== L.va) { vaCu = L.va; oVa = new Map(); for (const v of L.va) for (let b = Math.floor((v[1] - v[3] - 6) / 64), e = Math.floor((v[1] + v[3] + 6) / 64); b <= e; b++) for (let a = Math.floor((v[0] - v[2] - 13) / 64), f = Math.floor((v[0] + v[2] + 13) / 64); a <= f; a++) { const k = b * 1000 + a; oVa.has(k) ? oVa.get(k).push(v) : oVa.set(k, [v]); } }
+    return oVa.get(Math.floor(y / 64) * 1000 + Math.floor(x / 64)) || RONG;
+  }
+  o.chan = (x, y, goc = false) => vaGan(x, y).some(v => { if (v.vo && !goc) return false; const [a, b, c, d, tron] = v; return tron ? ((x - a) / (c + 13)) ** 2 + ((y - b) / (d + 6)) ** 2 < 1 : Math.abs(x - a) < c + 13 && Math.abs(y - b) < d + 6; }) || x < khu.gioi[0] || y < khu.gioi[1] || x > khu.gioi[2] || y > khu.gioi[3] || dac(x - 9, y, goc) || dac(x + 9, y, goc);
   function buocGa(q, dt, dem) { // gà đi loanh quanh, đêm đứng yên
     q.cho -= dt; if (q.cho < 0) { if (q.di || dem > .7) { q.di = null; q.cho = 1 + Math.random() * 3; } else { const a = Math.random() * 6.28; q.di = [q.x0 + Math.cos(a) * 46, q.y0 + Math.sin(a) * 18]; q.cho = 2.5; } }
     q.nhay = 0; if (!q.di) return; const dx = q.di[0] - q.x, dy = q.di[1] - q.y, d = Math.hypot(dx, dy); if (d < 2) { q.di = null; return; }
@@ -61,18 +67,19 @@ window.taoCanh = khu => {
     ln.setTransform(1, 0, 0, 1, 0, 0); ln.clearRect(0, 0, 120, 48); ln.setTransform(1, 0, 0, 1, -x, 40 - y); veNen(ln, x, y - 40, w, 48); lg.globalCompositeOperation = 'source-in'; lg.drawImage(lnC, 0, 0); g.drawImage(loiC, 0, 0, w, 48, x, y - 40, w, 48);
     if (uot) { g.strokeStyle = '#c9eeea'; for (const k of [0, 1]) { const p = (tg * (chay ? 1.6 : .5) + k * .5) % 1; g.globalAlpha = (1 - p) * .8; g.beginPath(); g.ellipse(X, y - ngap + 1, w * .22 + p * 20, 4 + p * 6, 0, 0, 7); g.stroke(); } g.globalAlpha = 1; }
   }
-  // Tấm toàn cảnh cỡ nửa: nền, bóng, nhà, cây vẽ sẵn một lần lúc vào khu. Xem cả khu mà vẽ từng món thì điện thoại chỉ được 3 đến 5 hình mỗi giây (clip Khang gửi 28/12/2026).
-  // Vẽ từng ô cỡ thật rồi mới thu nhỏ, để các dải của một căn nhà không hở đường nối.
-  let xaC = null;
-  function dungXa() {
-    if (xaC || !NEN || !L) return; const C = 1024, [oC, q] = vai(C, C), [c, x] = vai(Math.ceil(L.w / 2), Math.ceil(L.h / 2)), tb = HINH.bong.width / L.w, vat = L.vat.filter(v => !v.tuVe && !v.dong).sort((a, b) => a.c - b.c); x.imageSmoothingQuality = 'medium';
+  // Tấm toàn cảnh cỡ nửa: nền, bóng, nhà, cây vẽ sẵn thành ảnh ve/<khu>/xa.webp. Xem cả khu mà vẽ từng món thì điện thoại chỉ được 3 đến 5 hình mỗi giây (clip Khang gửi 28/12/2026).
+  // Trước đây vẽ lúc vào khu, làm màn đứng 1 đến 2 giây mỗi lần đổi khu. Vẽ lại khu nào thì chạy node bo-ve/chup_xa.js <khu> (gọi o.dungXa ở dưới).
+  let xaC = null, hoiXa = 0;
+  o.napXa = async () => { const l = ++hoiXa, i = await anh(duong('xa')).catch(() => null); if (l === hoiXa) xaC = i; };
+  o.dungXa = () => { // vẽ từng ô cỡ thật rồi mới thu nhỏ, để các dải của một căn nhà không hở đường nối
+    const C = 1024, [oC, q] = vai(C, C), [c, x] = vai(Math.ceil(L.w / 2), Math.ceil(L.h / 2)), tb = HINH.bong.width / L.w, vat = L.vat.filter(v => !v.tuVe && !v.dong).sort((a, b) => a.c - b.c); x.imageSmoothingQuality = 'medium';
     for (let Y = 0; Y < L.h; Y += C) for (let X = 0; X < L.w; X += C) {
       const w = Math.min(C, L.w - X), h = Math.min(C, L.h - Y); q.setTransform(1, 0, 0, 1, -X, -Y); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; veNen(q, X, Y, w, h); q.globalCompositeOperation = 'multiply'; q.globalAlpha = .85; q.drawImage(HINH.bong, X * tb, Y * tb, w * tb, h * tb, X, Y, w, h); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1;
       for (const v of vat) if (v.x < X + w && v.x + v.rong > X && v.y < Y + h && v.y + v.cao > Y && !khu.veVat?.(v, q, 0, HINH)) veHinh(q, v.h, Math.round(v.x), Math.round(v.y), v.lat);
       x.drawImage(oC, 0, 0, w, h, X / 2, Y / 2, w / 2, h / 2);
     }
-    oC.width = oC.height = 0; xaC = c;
-  }
+    return c;
+  };
   o.ve = ({ g, VW, VH, z, cx, cy, W, H, tg, toan, dt }) => {
     if (sangC.width !== VW || sangC.height !== VH) { sangC.width = VW; sangC.height = VH; denC.width = Math.ceil(VW / 4) + 1; denC.height = Math.ceil(VH / 4) + 1; }
     const T = khu.troi || Buoi.troi(Buoi.h), dat = q => q.setTransform(z, 0, 0, z, -cx * z, -cy * z), trong = (x, y, r) => x + r > cx && x - r < cx + W && y + r > cy && y - r < cy + H;

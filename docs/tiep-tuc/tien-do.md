@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 15:52. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 16:18. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -10,6 +10,8 @@ Cập nhật lần cuối: 28/12/2026, 15:52. Giờ Việt Nam.
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
 
 **Lag ở Kiếm tông, đã tìm ra một nguyên nhân và sửa, chờ Khang thử:** Chrome chỉ giữ sẵn 64 MB ảnh cho một tấm vẽ, Kiếm tông và Thành cần 81 MB nên cứ vẽ một món là phải đẩy lệnh sang GPU một lần: 83 lần mỗi hình, Làng chỉ 6. `choi/canh.js` giờ cắt ảnh thành mảnh nhỏ lúc vào khu, Kiếm tông còn 7 lần. Đo bằng `bo-ve/do_gpu.js` (GPU giả lập, chưa đo trên điện thoại thật). Khu mới nào cũng phải đo số này trước khi đưa Khang.
+
+**Đứng hình khi đổi map (Khang báo 28/12), đã sửa, chờ Khang thử:** ảnh giải nén ở luồng phụ, khu kế bên nạp trước khi người chơi tới gần cửa, tấm toàn cảnh vẽ sẵn thành `ve/<khu>/xa.webp`. **Vẽ lại khu nào thì chạy thêm `node bo-ve/chup_xa.js <khu>`.** Trên máy giả chậm 4 lần, màn đứng lâu nhất từ 4,8 giây còn khoảng 0,3 giây. Thử: `bo-ve/thu_qua_cua.js`, `bo-ve/do_doi_khu.js`.
 
 **Khang dặn trước đó: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
 
