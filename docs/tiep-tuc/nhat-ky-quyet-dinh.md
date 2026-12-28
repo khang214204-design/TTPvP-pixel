@@ -269,3 +269,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 07:48 **Khang** (gõ ở phiên giao việc): 1. Xem lại các nét vẽ map đầu và với các map hiện tại cùng nét vẫn giữ chưa vì tài liệu được bàn giao qua lại, bổ sung thêm chi tiết cho các map đầu hoặc sửa thêm các map mới.......gửi prompt lựa chọn trang bị, đan, phù cho mình chọn
 - 07:53 **Khang** (chọn trên thẻ ở phiên giao việc): Trang bị mặc mấy ô: "7 ô như đề xuất"; đồ mạnh lên bằng cách nào: "Không nâng"; đan dược: "6 loại, 3 ô bấm"; phù so với pháp bảo: "Ô phù riêng"
 - 07:56 **Khang** (gõ ở phiên giao việc): Mình có đề xuất mày mỗi 1 vị trí là 1 map nhỏ nữa để map như rộng hơn và thật hơn được không ví dụ đi qua chọn kiếm thì qua 1 map nhỏ để nhìn nó giống truyện hơn chứ hiện tại nhìn không thật
+- 08:20 **Khang** (gõ ở phiên giao việc, trả lời ý chỉ tách Kiếm trủng rồi Chính điện thành map nhỏ, nhà đệ tử để sau, sân và cổng giữ ở map chung): ổn, làm thử Kiếm trủng trước đi em
