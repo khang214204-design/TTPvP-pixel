@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 21:47. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 22:02. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -20,6 +20,10 @@ Cập nhật lần cuối: 28/12/2026, 21:47. Giờ Việt Nam.
 **Sửa map xong phải chạy `node bo-ve/thu_duong.js`** (Khang dặn 28/12 kiểm tra các map khi làm): kiểm chỗ tới sau khi qua cửa, đường tới mọi cửa, người, điểm bấm, và lối hẹp mới, cho cả năm khu, khoảng 20 giây.
 
 **Ba lỗi Khang báo tối 28/12, đã sửa, chờ Khang thử:** ô đang chọn trong Túi đồ, Trang bị giờ sáng viền; xe chở bao ở Ruộng dời lên bãi cỏ; từ Thành sang Ruộng ra đúng đầu cầu (trước đó xe đè lên chỗ tới nên bị đưa về giữa map).
+
+**Màn Bản đồ trong game, 28/12, đã vào game, chờ Khang chơi thử:** chạm mini map (phím M) mở bản đồ ba tầng: khu, Trung Châu, thiên hạ. Chọn nơi hoặc người rồi bấm Đi tới thì tự đi, qua cả khu khác. Mã ở `choi/ban-do/`, gốc ở `giao-dien/nhiem-vu`. Truyền tống trận chưa duyệt luật nên chưa đưa vào; lời tả các nơi là bản thử. Vẽ lại khu mà đổi cỡ thì sửa `co` trong `choi/ban-do/du-lieu.js`.
+
+**Cài đặt trong game, 28/12, đã vào game, chờ Khang chơi thử:** nút bánh răng cạnh Công pháp (phím O), `choi/cai-dat.js`: âm lượng nhạc và tiếng, nhẹ máy 30 khung hình, rung màn, số khung hình, cần theo ngón hoặc đứng yên, cỡ nút, độ rõ nút, lưu ngay, về Màn chính, chơi lại từ đầu. **Chưa có** như bản vẽ: kéo nút đổi chỗ, đổi bên tay trái, giảm chớp, tắt tự nhắm. Khang bảo không cần tài khoản, mã lưu. Thử cả hai: `bo-ve/thu_ban_do.js`.
 
 **Năm lỗi ChatGPT báo ở đợt kiểm 1 (PR #34), đã sửa 28/12, chờ ChatGPT kiểm lại:** hai thẻ ghi đè ví và túi; mất 2 thuốc từ rương ẩn; nút nói chuyện che khung nhiệm vụ; dừng được trong chỗ chặn; chạm lệch thì uống nhầm đan. Mở truyện ở thẻ thứ hai thì thẻ cũ thôi lưu và báo ra. Thử: `bo-ve/thu_dot_1.js`, khoảng 30 giây.
 
