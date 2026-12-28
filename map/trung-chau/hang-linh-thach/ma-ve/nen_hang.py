@@ -3,6 +3,7 @@ Mặt bằng lấy từ phac.py (toạ độ 1920x1080, nhân đôi). Toạ đ�
 Chạy: python3 nen_hang.py  -> ra/nen0.png, ra/nhieu.npz, ra/o.json (dùng cho hang.py)"""
 import sys, os, json; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
 from nen_cheo import *
+from do_hang import linh_thach
 W, H, CX, CY, CAO = 3840, 2160, 1920, 1080, 184
 DAT_H = ramp('#2b2624', '#413a35', '#574e45', '#6d6255', '#837665', '#9a8c77'); SAN = ramp('#2c2c2e', '#42423f', '#585850', '#6e6e63', '#858577', '#9c9c8b'); VACH = ramp('#19181b', '#2a2829', '#3d3a37', '#524d46', '#696257', '#827968', '#9d927d')
 DINH = ramp('#141417', '#1c1c1f', '#252527', '#2f2e2e'); LOP = ramp('#151416', '#211f1f', '#302c2a', '#423c36', '#575046', '#6e6555'); BE = ramp('#2f3a34', '#46534a', '#5e6c5f', '#778676', '#92a08d', '#aebaa4'); REU = ramp('#26361f', '#3a5228', '#547234', '#769446', '#a0b65e'); NANG = ramp('#6a5b43', '#8a7755', '#a9946a', '#c8b181', '#e2cd9c', '#f5e6bd')
@@ -10,6 +11,8 @@ XY = lambda u, v: (u - v + CX, (u + v) / 2 + CY)
 UV = lambda X, Y: ((Y - CY) + (X - CX) / 2, (Y - CY) - (X - CX) / 2)
 BE_LO, HO = UV(2940, 1290), UV(3494, 856)        # giữa bệ lò thuốc, giữa hồ linh nhũ
 R_BE, R_HO = 262, 118
+MACH = [(1240, 500, 150, -.10), (1480, 470, 330, .02), (1900, 520, 90, .1), (2420, 300, 260, .08), (2790, 420, 80, .9), (1240, 1590, 200, .05), (1700, 1600, 330, -.02), (640, 1290, 230, .02), (3300, 600, 0, 0), (2440, 900, 120, -.1), (420, 830, 200, 0)]      # mạch linh thạch trên vách: x, y, dài, độ dốc
+SUOI = [(1530, 1712), (1512, 1760), (1470, 1800), (1440, 1850), (1420, 1930)]
 
 
 def mat_bang():
@@ -116,4 +119,23 @@ if __name__ == '__main__':
     for w, c in ((17, '#4a443c'), (12, '#08080a')): d.line(P, fill=c, width=w, joint='curve')
     for a, b in (((2350, 340), (2392, 330)), ((2330, 372), (2296, 392)), ((2366, 412), (2410, 420)), ((2350, 448), (2322, 470))): d.line([a, b], fill='#08080a', width=6)
     n.px = np.array(im)
+    # ---- thêm 28/12/2026: mạch linh thạch chạy trong vách (MACH), suối ngầm ứa từ khe vách cắt ngang lối tắt (SUOI)
+    im = Image.fromarray(n.px); d = ImageDraw.Draw(im); q = np.random.default_rng(12); L = Image.new('L', (W, H)); dl = ImageDraw.Draw(L)
+    for X0, Y0, dai, ng in MACH:
+        P = [(X0, Y0)]
+        while P[-1][0] < X0 + dai: P.append((P[-1][0] + q.uniform(16, 34), P[-1][1] + ng * 25 + q.uniform(-15, 15)))
+        nhanh = [[a, (a[0] + q.uniform(-22, 22), a[1] + q.choice((-1, 1)) * q.uniform(22, 44))] for a in P[1:-1:2]]
+        for w, c in ((11, '#10203c'), (6, '#2f79cc'), (3, '#86d0fb')):
+            for l in [P] + nhanh: d.line(l, fill=c, width=w, joint='curve')
+        for l in [P] + nhanh: dl.line(l, fill=255, width=70)
+    n.px = np.where(V[..., None], np.array(im), n.px); h = np.asarray(L.resize((W // 8, H // 8)).resize((W, H), Image.BICUBIC), np.float32) / 255; tron_mau(n.px, V, '#3f8fe0', h * .16)
+    for X0, Y0, dai, ng in MACH:
+        for i in range(max(2, dai // 70)):
+            a, b = X0 + dai * (i + .5) / max(2, dai // 70), Y0 + ng * dai * (i + .5) / max(2, dai // 70); a, b = a + q.uniform(-14, 14), b + q.uniform(4, 20); g, (gx, gy) = linh_thach(int(q.uniform(15, 25)), i)
+            if V[int(b), int(a)]: n.dan_(g, int(a - gx), int(b - gy))
+    s = np.full((H, W), 1e9, np.float32)
+    for (a, b), (c, e) in zip(SUOI, SUOI[1:]): dx, dy = c - a, (e - b) * 1.7; t = np.clip(((x - a) * dx + (y - b) * 1.7 * dy) / (dx * dx + dy * dy), 0, 1); s = np.minimum(s, np.hypot(x - a - t * dx, (y - b) * 1.7 - t * dy))
+    s = s - 34 + n.n3 * 20 + n.n2 * 14; m = F & (s < 0); b = F & (s >= 0) & (s < 10); n.to(DABO, .50 + n.n3 * .8 + n.n4 * .7, b); n.to(NUOC, .52 + n.n3 * .5 + np.clip(s / 40, -1, 0) * .2, m); n.px[m & (s > -4)] = NUOC[5]; n.toi(m & (s <= -4) & (s > -10), .7)
+    (a, b), h = SUOI[0], 104; m = V & (np.abs(x - a - n.n3 * 10) < 15 - (b - y) * .05) & (y > b - h) & (y < b + 14); n.to(NUOC, .62 + np.sin(x * .9 + n.n2 * 9) * .22, m); q_ = V & (np.hypot(x - a, (y - b + h) * 1.4) < 24 + n.n4 * 10); n.px[q_] = (14, 16, 20)
+    for i, (a, b) in enumerate(((1412, 1786), (1452, 1794), (1494, 1788), (1536, 1794))): n.phien(a, b, 23, 12, 90 + i)
     n.luu(); np.savez('ra/nhieu.npz', n3=n.n3, n4=n.n4); o = np.where(chan[4::8, 4::8], '#', '.'); json.dump(dict(o=[''.join(h) for h in o]), open('ra/o.json', 'w')); Image.fromarray(n.px).resize((1920, 1080), 1).save('/tmp/cheo/h.png')
