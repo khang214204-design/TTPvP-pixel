@@ -28,7 +28,6 @@ Cập nhật lần cuối: 28/12/2026, 08:10. Giờ Việt Nam.
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
 | Đan tông đủ 28 cuốn: đánh thấy sao (6 cuốn đầu Khang nói tạm chưa cần chỉnh) | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Map Kiếm tông: đúng ý chưa | trang đi thử, bảng Thử có nút sang khu; hoặc đi qua cổng bắc Thanh Hà thành |
-| Còn bị đứng máy, màn đen khi phá đồ không | trang đi thử, sân tập ở Làng |
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Khiên và né theo cảnh giới: đánh thấy sao | trang đi thử, nút Thử, ba nút Phàm nhân, Luyện Khí, Trúc Cơ |
 | Nho môn đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
@@ -67,7 +66,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Gói kỹ năng v2, xong bước 1 và 2 của [kế hoạch](ke-hoach-ky-nang-v2.md):** số liệu đọc từ `tu-tien-skills/data/`; ba chiêu Kiếm tông đánh được. Sửa gói xong chạy `node chieu/ma-ve/xuat_ky_nang.mjs`, thử bằng `map/trung-chau/bo-ve/thu_ky_nang.js`. Khang nói "Đúng ý" 27/12 và báo lỗi không ra chiêu được nữa: do bấm tiếp Xuyên Vân Kiếm hơi trễ, đã sửa, thử bấm ngẫu nhiên bằng `bo-ve/thu_ket.js` không còn kẹt. Đạo môn, Đan tông đã ghép (mỗi phái bốn chiêu, thử bằng `bo-ve/thu_phai_moi.js`; hình người đánh Đạo môn làm bằng `nhan-vat/ma-ve/xuat_phai_moi.py`, chưa có bản đánh thường mượt). Việc kế: [bộ sách](bo-sach-moi-phai.md) đã duyệt; Đan tông đủ 28 cuốn, tự phối được (thử `bo-ve/thu_tu_phoi.js`). Kế tiếp: Kiếm tông, Đạo môn đủ sách. Gemini làm 3 phái đợt 1 theo prompt mới.
 - **Đã duyệt:** kiểu hiệu ứng (clip `sao-luu/chieu-thu/ba-chieu.mp4`); đánh thường mượt; bộ nút; heo rừng, heo lớn.
 - **Bấm lần hai (Xuyên Vân Kiếm, Liên Hỏa):** nút sáng kèm vòng vàng cạn dần; Xuyên Vân chờ 2,5 giây (trước 0,65), trong lúc chờ vẫn đánh, né được. Thử `bo-ve/thu_bam_tiep.js`.
-- **Chống màn đen:** hình vỡ và vết đất vẽ bằng bộ nhớ thường; máy hết bộ nhớ hình thì trang tự mở lại đúng chỗ đang đứng; một khung lỗi không làm đứng game. Vật che người tắt hẳn, không làm mờ. Thử `bo-ve/thu_mat_hinh.js`.
+- **Chống màn đen** (Khang báo hết lỗi 28/12)**:** hình vỡ và vết đất vẽ bằng bộ nhớ thường; máy hết bộ nhớ hình thì trang tự mở lại đúng chỗ đang đứng; một khung lỗi không làm đứng game. Vật che người tắt hẳn, không làm mờ. Thử `bo-ve/thu_mat_hinh.js`.
 - **Tự nhắm:** chạm là chiêu bay tới kẻ có vòng vàng dưới chân; có địch trong 4 ô thì ngón tay trượt tới 34 px vẫn tính là chạm; kéo gần đúng thì hút vào địch. Thử `bo-ve/thu_nham.js`.
 - **Âm thanh** (`map/trung-chau/choi/am-thanh.js`, tệp gốc ở `am-thanh/`): nhạc theo khu, nhạc đánh quái, đánh trùm; 5 loại tiếng động. Còn thiếu tiếng né, vung hụt, bước chân, chiêu các phái khác, tiếng nền: chờ Khang nghe đợt đầu rồi ChatGPT làm tiếp. Thử `bo-ve/thu_am.js`.
 - **Đủ 28 cuốn:** Đan tông, Kiếm tông, Nho môn ([danh sách](bo-sach-moi-phai.md)); thử `bo-ve/thu_tu_phoi.js`, `bo-ve/thu_kiem_tong.js`, `bo-ve/thu_nho_mon.js`.

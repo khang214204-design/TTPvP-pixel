@@ -265,3 +265,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 00:02 **Khang:** Ok, vẽ map Kiếm tông đi
 - 00:11 **Khang:** Mình đang đánh sân tập có phá công trình đi xuống hướng đông nam thì bị đứng máy sau đó chuyển màn đen, và có một bình luận mình đọc chưa hiểu này cả cái cơ chế nhìn xuyên vật thể nó đang là làm mờ, a cho nó tắt vật thể tương ứng sẽ ổn hơn á
 - 07:36 **Khang** (gõ ở phiên giao việc): Gemini bàn giao ở pr#30 , xem lại tài liệu và bổ sung các phần còn thiếu, sửa lại map, làm hoàn chỉnh cơ chế cũng như ux/ui...... Cái nào không hình dung thì bảo mình hoặc gửi prompt để làm
+- 08:10 **Khang:** 1. Không còn , 3. Cái vụ ẩn vật thể che người ấy để làm gì (1: hết đứng máy, màn đen; 3: hỏi công dụng, chưa quyết giữ hay bỏ)
