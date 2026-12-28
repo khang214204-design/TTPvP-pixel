@@ -29,15 +29,15 @@ def da_nui(w, h, sd, co=.5, sam=0.):
 
 
 def tung(w, h, sd):
-    """Tùng cổ thân uốn, tán lá xếp tầng, ngọn sương trắng. Gốc giữa chân."""
+    """Tùng cổ thân uốn, tán lá xếp tầng, ngọn sáng. Gốc giữa chân."""
     r = np.random.default_rng(sd); s = Sprite(w, h); g = 1 if sd % 2 else -1; c = w / 2; b = h - 7; t = max(5, w * .045); P = [(c, b), (c + g * w * .10, b - h * .20), (c - g * w * .04, b - h * .42), (c + g * w * .07, b - h * .64), (c + g * w * .01, h * .16)]; tex = (noise(w, h, 4, 18, sd, 3) - .5) * .9
     s.part(s.stroke(P, t * 2.5, t * .7) | s.poly([(c - t * 2.4, b + 3), (c - t, b - t * 3), (c + t, b - t * 3), (c + t * 2.4, b + 3)]), GOTOI, VIEN, base=.52, vol=2., tex=tex)
     TANG = [(.90, .30, -g), (.74, .42, g), (.58, .44, -g), (.42, .40, g), (.27, .30, -g), (.13, .22, 0)]; x, y = grid(w, h); e, val = o_voronoi(w, h, 5.5, sd + 1, .8); kim = noise(w, h, 2, 7, sd + 2, 2) - .5; q = np.array(curve(P, False)); PX = s.px
     for i, (cy, rx, k) in enumerate(TANG):
-        yy = 14 + (h * .70) * cy; j = np.argmin(np.abs(q[:, 1] - yy)); xt = q[j, 0]; X = xt + k * w * (.20 + .06 * r.uniform()); R = w * rx * r.uniform(.50, .60)
+        yy = 14 + (h * .70) * cy; j = np.argmin(np.abs(q[:, 1] - yy)); xt = q[j, 0]; X = xt + k * w * (.20 + .06 * r.uniform()); R = w * rx * r.uniform(.56, .66)
         if k: s.part(s.stroke([(xt, yy + 14), (X, yy + 5), (X + k * R * .5, yy)], t * .9, t * .4), GOTOI, VIEN, base=.42)
         for a, dy, z in sorted([(X + u * R * .78, yy + (abs(u) ** 1.5 * 9) + r.uniform(-5, 5), R * (.52 - .16 * abs(u))) for u in np.linspace(-1, 1, 7)], key=lambda p: p[1]):
-            u, v = (x - a) / z, (y - dy) / (z * .66); D = np.hypot(u, v) + (val - .5) * .30 + kim * .42; m = D < 1; L = .40 + .15 * u - .36 * v + (val - .5) * .22 + kim * .5 - np.where(v > .45, .10, 0); mau_hoa(L, m, TUNG, PX); PX[m & (D > .86) & (v > .1), :3] = TUNG[0]; k2 = m & (v < -.42) & (kim > .10); PX[k2, :3] = rgb('#e4f0ee')
+            u, v = (x - a) / z, (y - dy) / (z * .74); D = np.hypot(u, v) + (val - .5) * .30 + kim * .26; m = D < 1; L = .50 + .13 * u - .40 * v + (val - .5) * .20 + kim * .22; mau_hoa(L, m, TUNG, PX); PX[m & (D > .90) & (v > .25), :3] = TUNG[0]
     s.outline('#0e1626'); return s.image(), (c, b)
 
 

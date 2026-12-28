@@ -87,19 +87,24 @@ def vach_chem():
     m = (np.array(L) > 0) & (a[..., 3] > 0); a[m, :3] = rgb('#12122a'); tr = m & shift(m, 0, 4) & shift(m, 0, -4); a[tr, :3] = rgb('#2f79cc'); tr = m & shift(m, 0, 7) & shift(m, 0, -7); a[tr, :3] = rgb('#a8ecff'); q = shift(m, 0, 3) & ~m & (a[..., 3] > 0); a[q, :3] = NUI[6]; return Image.fromarray(a), p
 for X, Y, w, h, s in ((2250, 170, 300, 300, 72), (2440, 200, 260, 280, 73), (1560, 330, 230, 270, 76)): dat('da', mot(da_nui, w, h, s, .7), X, Y, nho(w * .4, w * .1)); CH.append((X, Y, w * .30))
 dat('da', mot(vach_chem), 2260, 520, nho(180, 40)); CH.append((2260, 500, 170))
-# rừng, bụi, đá: dùng đúng cây của Làng. Rừng gom thành khối ở rìa, quanh sân và lối đi để cỏ trống cho mắt nghỉ.
+# núi kiếm: rừng tùng và cụm núi đá, bằng màu của Làng (Khang dặn 28/12/2026: giữ nét màu, mỗi nơi có nét riêng). Gom thành khối ở rìa, quanh sân và lối đi để cỏ trống cho mắt nghỉ.
 ys, xs = np.mgrid[:H:16, :W:16]; g_ = F[::16, ::16]; GAN = np.full(g_.shape, 999., np.float32)       # GAN: khoảng cách tới chỗ đi được (tính trên màn, chiều dọc nhân đôi)
 for i in range(1, 26): m = shift(g_, i, 0) | shift(g_, -i, 0) | shift(g_, 0, i // 2) | shift(g_, 0, -(i // 2)) | shift(g_, int(i * .7), int(i * .35)) | shift(g_, -int(i * .7), int(i * .35)) | shift(g_, int(i * .7), -int(i * .35)) | shift(g_, -int(i * .7), -int(i * .35)); GAN = np.where(m & (GAN > i * 16), i * 16, GAN)
 gan = lambda X, Y: GAN[min(H - 1, max(0, int(Y))) // 16, min(W - 1, max(0, int(X))) // 16]
-K = [(230, 270, 'gia', 100), (250, 290, 'xanh', 101), (200, 236, 'gia', 102), (240, 276, 'xanh', 103), (170, 200, 'xanh', 105), (200, 236, 'dao', 107)]; TT = (0, 1, 2, 3, 0, 4, 1, 2, 3, 0, 1, 5, 2, 4, 3, 1, 0, 2, 3)
+DINH = []        # cụm núi đá: đứng thành dãy ở lưng khu và hai bên, mỗi cụm một ngọn cao kèm ngọn thấp
+for X, Y, w, h, k in ((1330, 190, 300, 330, 1), (1130, 170, 280, 300, 2), (1560, 330, 230, 270, 3), (2560, 230, 260, 300, 4), (260, 300, 280, 330, 5), (120, 760, 260, 300, 6), (3960, 330, 280, 330, 7), (3990, 1180, 260, 320, 8), (3760, 1960, 280, 300, 9), (1330, 1010, 170, 150, 10), (2350, 960, 180, 170, 11), (3380, 1190, 150, 130, 12), (760, 2160, 260, 230, 13), (2560, 2150, 270, 240, 14), (3080, 2100, 280, 260, 15), (1500, 2120, 280, 240, 16)):
+    if h > len_(X, min(Y, H - 1), w) + 40: h = int(max(90, len_(X, min(Y, H - 1), w)))
+    if not cho(X, min(Y, H - 1), w) or vuong_thac(X, Y, w, h): continue
+    dat('da', mot(da_nui, w, h, 200 + k, .75), X, Y, nho(w * .44, w * .13)); CH.append((X, Y, w * .34)); DINH.append((X, Y))
 i = 0
-for j, y0 in enumerate(range(40, H + 200, 84)):
-    for x0 in range(-20 + (j % 2) * 66, W + 80, 132):
-        X, Y = x0 + r.uniform(-26, 26), y0 + r.uniform(-20, 20); L = len_(X, Y, 130); w, h, m, c = K[TT[i % len(TT)]]; i += 1
-        if gan(X, Y) < 96 or CX - 900 < X < CX - 420 and CY + 330 < Y < CY + 620 or not cho(X, min(Y, H - 1), 60): continue
-        if h > L + 36: w, h, m, c = K[4]
-        if h > L + 36 or vuong_thac(X, Y, w, h) or not trong_(X, Y, w * .22): continue
-        dcay(X, Y, w, h, m, c)
+for j, y0 in enumerate(range(40, H + 200, 112)):
+    for x0 in range(-20 + (j % 2) * 92, W + 80, 184):
+        X, Y = x0 + r.uniform(-28, 28), y0 + r.uniform(-20, 20); L = len_(X, Y, 130); i += 1; w = (240, 210, 260, 190, 230)[i % 5]; h = int(w * 1.12)
+        if gan(X, Y) < 100 or not cho(X, min(Y, H - 1), 60) or CX - 900 < X < CX - 420 and CY + 330 < Y < CY + 620: continue
+        if h > L + 40: w, h = 160, 180
+        if h > L + 40 or vuong_thac(X, Y, w, h) or not trong_(X, Y, w * .2): continue
+        if i % 6 == 0: dcay(X, Y, min(w, 200), min(h, 236), 'gia', 100 + i % 3)
+        else: dat('cay', mot(tung, w, h, i % 6), int(X), int(Y), ('tan', w * .40, w * .14), (0, -4, 12, 8))
 CB = []
 for lan in range(700):         # bụi thấp, ít đá lẻ ở bìa rừng và chân vách
     X, Y = r.uniform(0, W), r.uniform(30, H - 10); w = int(r.choice([72, 90, 100])); h = int(w * .68)
