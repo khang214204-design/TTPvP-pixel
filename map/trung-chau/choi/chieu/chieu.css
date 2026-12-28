@@ -28,7 +28,7 @@
 @media (prefers-reduced-motion: reduce) { #chieu .nutchieu.lai { animation: none; filter: brightness(1.25); } }
 #chieu .phai { position: absolute; left: 14px; top: 122px; }
 #chieu .phai.bo { top: 164px; } #chieu .phai[hidden] { display: none; }
-#chieu .huy { position: absolute; z-index: 2; right: calc(22px * var(--s)); bottom: calc(172px * var(--s)); width: calc(48px * var(--s)); height: calc(48px * var(--s)); border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #5a1c1cd8; border: 2px solid #ff8a7a; }
+#chieu .huy { position: absolute; z-index: 2; right: calc(70px * var(--s)); bottom: calc(250px * var(--s)); width: calc(44px * var(--s)); height: calc(44px * var(--s)); border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #5a1c1cd8; border: 2px solid #ff8a7a; }
 #chieu .huy[hidden], .kiemy[hidden] { display: none; }
 #chieu .huy.vao { background: #d8402f; transform: scale(1.12); }
 #chieu .loi { position: absolute; left: 14px; top: 178px; max-width: 290px; padding: 6px 14px; background: #131c33e0; border: 2px solid #c99a4a; opacity: 0; transition: opacity .15s; }

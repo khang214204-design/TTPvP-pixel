@@ -110,7 +110,7 @@ window.Chieu = (() => {
 
   // ---------------------------------------------------------------- nút
   // [mã, cách mép phải, cách đáy, cỡ, phím] theo bộ nút Khang đã duyệt (giao-dien/nhiem-vu/trang/di-map.js), khung 844x390, phóng theo --s
-  const NUT = [['c1', 190, 52, 42, 'Q'], ['c2', 174, 107, 42, 'E'], ['c3', 139, 160, 42, 'R'], ['tk', 54, 136, 46, 'F'], ['dt', 62, 60, 66, 'J'], ['ne', 134, 54, 48, 'Cách'], ['do', 113, 112, 48, 'K']], nut = []; let co = 1, suc; let bang, huy, loi, nPhai, kiemY, ghiLoi = 0;
+  const NUT = [['c1', 190, 52, 42, 'Q'], ['c2', 174, 107, 42, 'E'], ['c3', 139, 160, 42, 'R'], ['tk', 54, 136, 46, 'F'], ['dt', 62, 60, 66, 'J'], ['ne', 134, 54, 48, 'Cách'], ['do', 113, 112, 48, 'K']], HUY = [92, 272], nut = []; let co = 1, suc; let bang, huy, loi, nPhai, kiemY, ghiLoi = 0;
   function bieuTuong(k, m = k < 4 ? cuaPhai()[k] : null) { if (m && !m.hinhNut) k = m.goc ?? k; // chiêu cũ: hình theo ô gốc của nó
     const [c, q] = Chung.vai(48, 48), kiem = (x, y, a, s) => { q.save(); q.translate(x, y); q.rotate(a); q.scale(s, s); q.drawImage(HINH.kiem, -35, -7); q.restore(); }, net = (x0, y0, x1, y1, w, m) => { q.strokeStyle = m; q.lineWidth = w; q.beginPath(); q.moveTo(x0, y0); q.lineTo(x1, y1); q.stroke(); }, cungTron = (r, a0, a1, w, m, x = 24, y = 24) => { q.strokeStyle = m; q.lineWidth = w; q.beginPath(); q.arc(x, y, r, a0, a1); q.stroke(); }; q.imageSmoothingEnabled = false;
     if (m?.hinhNut) m.hinhNut(q);
@@ -127,7 +127,7 @@ window.Chieu = (() => {
   function noi(s, lau = 2.6) { loi.textContent = s; loi.classList.add('hien'); ghiLoi = lau; }
   async function doi(p, im) { // im: áo đã đổi trước rồi, khỏi báo lại
     if (BC.dangTung()) return; await moPhai(p); phai = p; BC.xoa(); n.tang = 0; n.dt = n.vien = null; n.khoa = false; n.nhanh = 1; n.dan2 = n.do = n.an = false; n.phan = 0; n.khoi = n.choPhan = null; doiNut(); if (!im) dispatchEvent(new CustomEvent('doiphai', { detail: p })); }
-  function thaCam(ra) { if (!cam) return; const c = cam; cam = null; nut[c.k].classList.remove('giu'); huy.hidden = true; loi.classList.remove('hien'); if (!ra || c.huy) return; if (c.keo) tung(c.k, ...theoKeo(c.k, c.dx, c.dy)); else tung(c.k); }
+  function thaCam(ra) { if (!cam) return; const c = cam; cam = null; nut[c.k].classList.remove('giu'); huy.hidden = true; loi.classList.remove('hien'); if (!ra || c.huy && performance.now() - c.huy > 110) return; if (c.keo) tung(c.k, ...theoKeo(c.k, c.dx, c.dy)); else tung(c.k); }
   function dungNut(cha) {
     bang = $('div', 'chieu', cha); bang.id = 'chieu'; loi = $('p', 'loi', bang); nPhai = $('button', 'phai', bang); nPhai.onclick = () => { const ds = Object.keys(BC.PHAI); doi(ds[(ds.indexOf(phai) + 1) % ds.length]); }; nBo = $('button', 'phai bo', bang); nBo.hidden = true; nBo.onclick = () => doiBo(!dungMoi); huy = $('div', 'huy', bang); huy.textContent = '✕'; huy.hidden = true;
     NUT.forEach(([ma, x, y, d, phim], k) => {
@@ -135,7 +135,8 @@ window.Chieu = (() => {
       b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (cam && k < 5) return; try { b.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } b.classList.add('giu'); if (k === 5) return ne(); if (k === 6) return doDon(true);
         if (k === 4) { tung(4); lap = setInterval(() => tung(4), 60); return; } const [px, py] = ngang.diem(e); cam = { k, id: e.pointerId, px, py, dx: 0, dy: 0, keo: false, huy: false, luc: tg }; const m = cuaPhai()[k]; noi(m.ten, 99); });
       b.addEventListener('pointermove', e => { if (cam?.id !== e.pointerId) return; const [x1, y1] = ngang.diem(e); cam.dx = x1 - cam.px; cam.dy = y1 - cam.py; { const L = Math.hypot(cam.dx, cam.dy); cam.keo = L > nguong() * (cam.keo ? .7 : 1); huy.hidden = !cam.keo; } // kéo về chỗ cũ thì lại tự nhắm
-        const hx = ngang.w - 46 * co, hy = ngang.h - 196 * co; cam.huy = cam.keo && Math.hypot(x1 - hx, y1 - hy) < 32 * co; huy.classList.toggle('vao', cam.huy); });
+        // chỗ huỷ (chieu.css .huy) cách mọi nút chiêu trên 100 điểm: ở gần thì kéo ngắm lên là huỷ nhầm (Khang báo 28/12/2026). Lướt ngang qua dưới 0,11 giây cũng không tính
+        const hx = ngang.w - HUY[0] * co, hy = ngang.h - HUY[1] * co, vao = cam.keo && Math.hypot(x1 - hx, y1 - hy) < 24 * co; cam.huy = vao ? cam.huy || performance.now() : 0; huy.classList.toggle('vao', vao); });
       const tha = ra => e => { clearInterval(lap); b.classList.remove('giu'); if (k === 6) doDon(false); if (cam?.id === e.pointerId) thaCam(ra); }; b.addEventListener('pointerup', tha(true)); b.addEventListener('pointercancel', tha(false)); b.addEventListener('contextmenu', e => e.preventDefault());
     });
     kiemY = $('div', 'kiemy', bang); for (let i = 0; i < 3; i++) $('i', '', kiemY); kiemY.setAttribute('aria-label', 'Kiếm ý');
