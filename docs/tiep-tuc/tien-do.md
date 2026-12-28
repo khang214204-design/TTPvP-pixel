@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 16:18. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 16:30. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -12,6 +12,8 @@ Cập nhật lần cuối: 28/12/2026, 16:18. Giờ Việt Nam.
 **Lag ở Kiếm tông, đã tìm ra một nguyên nhân và sửa, chờ Khang thử:** Chrome chỉ giữ sẵn 64 MB ảnh cho một tấm vẽ, Kiếm tông và Thành cần 81 MB nên cứ vẽ một món là phải đẩy lệnh sang GPU một lần: 83 lần mỗi hình, Làng chỉ 6. `choi/canh.js` giờ cắt ảnh thành mảnh nhỏ lúc vào khu, Kiếm tông còn 7 lần. Đo bằng `bo-ve/do_gpu.js` (GPU giả lập, chưa đo trên điện thoại thật). Khu mới nào cũng phải đo số này trước khi đưa Khang.
 
 **Đứng hình khi đổi map (Khang báo 28/12), đã sửa, chờ Khang thử:** ảnh giải nén ở luồng phụ, khu kế bên nạp trước khi người chơi tới gần cửa, tấm toàn cảnh vẽ sẵn thành `ve/<khu>/xa.webp`. **Vẽ lại khu nào thì chạy thêm `node bo-ve/chup_xa.js <khu>`.** Trên máy giả chậm 4 lần, màn đứng lâu nhất từ 4,8 giây còn khoảng 0,3 giây. Thử: `bo-ve/thu_qua_cua.js`, `bo-ve/do_doi_khu.js`.
+
+**Sảnh (Màn chính) bản thử 6, 28/12, chờ Khang duyệt:** giữ cảnh sơn môn và cảnh bay của bản 5, bày lại hết phần nút. Bảng bên phải gồm hai thẻ Lịch Luyện, Luận Kiếm, đang tới đâu, nút lớn; Chơi tiếp vào thẳng truyện. Có bảng Nhân vật, Sổ manh mối, Cài đặt; Công pháp, Tông môn, Xếp hạng đang khoá, bấm thì nói khi nào mở. Đã bỏ lực chiến, tiên ngọc, thư, luyện đan vì chưa có thật. Thử: `bo-ve/thu_sanh.js`.
 
 **Khang dặn trước đó: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
 
@@ -106,7 +108,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 
 ### Giao diện (`giao-dien/`)
 - **Đã nối thành một game:** Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ. Sửa màn gốc ở `giao-dien/` rồi chạy `map/trung-chau/bo-ve/chep_man.sh`. Địa chỉ thêm `#lang` thì vào thẳng bản đi thử.
-- **Đã duyệt:** Màn chính bản 5, Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
+- **Đã duyệt:** Màn chính bản 5 (đang thay bằng bản 6), Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
 - **Đã duyệt 27/12:** Hội thoại với nét mặt đứng yên.
 - **Chờ:** Đồng hành bản thử 2 (thêm việc riêng, dấu hỏi nhờ giúp, quà đáp lễ); Bản đồ. Người chơi hiện dùng chung một hình cho nét lo và nét buồn.
 - **Có bản thử:** Tông môn bản 3 (`tong-mon/`) theo [luật lần 3](phai-choi-va-phai-npc.md): chức việc, luyện chiêu, ba tầng sách, bốn bậc, bổng lộc; chưa nối với map và bộ chiêu thật, chờ Khang xem; Thông tin nhân vật mục Công pháp, đã nằm trên map (`map/trung-chau/choi/nhan-vat.js`, thử `bo-ve/thu_nhan_vat.js`).

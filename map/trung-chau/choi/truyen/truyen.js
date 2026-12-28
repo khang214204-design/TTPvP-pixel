@@ -91,7 +91,10 @@ window.Truyen = (() => {
   return {
     mo, daLuu, xoa: () => thu(() => localStorage.removeItem(KHO)), sanSang, vaoCanh, vaoXong, quai, chanCua, cham, buoc, vat, veTren, xep, quaBuoc, T,
     get dang() { return dang; }, get st() { return st; }, get ten() { return st?.ten; }, get dung() { return dang && (HoiThoai.dang || toiMan || NhiemVu.dangMo); }, get dangDau() { return !!dau; }, get dangChay() { return dangChay; }, diem: () => dang && !dau ? diem : [],
-    nhoChon(g, i) { st.chon[g] = i; luu(); }, tenViec: s => { const cu = st; st = s; const v = thu(() => KICH_BAN.buoc[s.buoc].viec(T)); st = cu; return v ? `${v.ten}: ${v.buoc}` : ''; },
+    nhoChon(g, i) { st.chon[g] = i; luu(); }, tomTat: s => { // cho sảnh: đang ở việc nào, chỗ nào, có manh mối gì
+      const cu = st; st = s; const v = thu(() => KICH_BAN.buoc[s.buoc].viec(T)), GIOI = { nam: 'Nam', nu: 'Nữ' }, TUOI = { thieu: 'Thiếu niên', thanh: 'Thanh niên', trung: 'Trung niên', lao: 'Lão niên' }; st = cu;
+      return { ten: v?.ten || 'Chương 1', buoc: v?.buoc || '', noi: CANH[s.vt?.ma]?.ten || '', mm: s.mm.map(m => KICH_BAN.manhMoi[m]).filter(Boolean).map(({ ten, loi, ai }) => ({ ten, loi, ai: ai && `(${ai})` })), nguoi: [['Giới tính', GIOI[s.nv.gioi]], ['Tuổi', TUOI[s.nv.tuoi]]].filter(d => d[1]) };
+    }, tenViec: s => { const cu = st; st = s; const v = thu(() => KICH_BAN.buoc[s.buoc].viec(T)); st = cu; return v ? `${v.ten}: ${v.buoc}` : ''; },
     viec() { const b = buocNay(); return { khu: b.khu, ...b.viec(T) }; }, 
   };
 })();

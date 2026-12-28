@@ -50,5 +50,6 @@ window.Am = (() => {
   for (const [k, [t]] of Object.entries(TIENG)) { const b = tao(t, ds, () => { if (!coTieng) bTieng.onclick(); phat(k); }); b.dataset.nghe = k; }
   function nut() { bNhac.textContent = 'Nhạc: ' + (coNhac ? 'bật' : 'tắt'); bTieng.textContent = 'Tiếng: ' + (coTieng ? 'bật' : 'tắt'); bNghe.setAttribute('aria-pressed', !ds.hidden); for (const b of ds.children) if (NHAC[b.dataset.nghe]) b.setAttribute('aria-pressed', nghe === b.dataset.nghe); }
   thu.querySelector('.hang').after(h, ds); nut();
-  return { phat, xet, get bai() { return dang?.k || null; }, get dem() { return dem; }, get giu() { return Object.keys(bai); }, get ac() { return ac; }, get bus() { return [busNhac, busTieng]; } };
+  function dat(k, v) { if (k === 'nhac') { coNhac = v; nho('am-nhac', v); if (ac) { doi(busNhac, v, .7); xet(); } } else { coTieng = v; nho('am-tieng', v); if (ac) doi(busTieng, v, .8); } nut(); } // sảnh bật tắt giúp
+  return { phat, xet, dat, get co() { return { nhac: coNhac, tieng: coTieng }; }, get bai() { return dang?.k || null; }, get dem() { return dem; }, get giu() { return Object.keys(bai); }, get ac() { return ac; }, get bus() { return [busNhac, busTieng]; } };
 })();

@@ -18,7 +18,7 @@ Web thuần, không cần bước dựng. Ở gốc kho chạy `python3 -m http.
 | Phần | Địa chỉ sau `http://localhost:8000/` | Hướng dẫn | Tình trạng |
 |---|---|---|---|
 | **Đi thử trên map** (bản đầy đủ nhất: đi, bay, chiêu, quái, trùm) | `map/trung-chau/choi/` | [map](map/README.md), [chiêu và quái](chieu/DOC-TRUOC.md) | đang làm |
-| Màn chính | `giao-dien/man-chinh/trang/` | [giao diện](giao-dien/README.md) | đã duyệt |
+| Màn chính | `giao-dien/man-chinh/trang/` | [giao diện](giao-dien/README.md) | bản 6, chờ duyệt |
 | Tạo nhân vật | `giao-dien/tao-nhan-vat/trang/` | như trên | cách bày đã duyệt |
 | Hội thoại | `giao-dien/hoi-thoai/trang/` | như trên | đã duyệt |
 | Nhiệm vụ và Bản đồ | `giao-dien/nhiem-vu/trang/` | như trên | Nhiệm vụ đã duyệt, Bản đồ chờ |

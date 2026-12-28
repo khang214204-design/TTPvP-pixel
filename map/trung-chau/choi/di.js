@@ -110,10 +110,10 @@ $('vaothanh').onclick = () => qua({ canh: 'thanh' });
 $('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong').catch(console.error); qua({ canh: 'lang', den: CANH.lang.sanTap, huong: 'len' }); }; // tới thẳng chỗ hình nộm, mặc sẵn áo có bộ chiêu
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
-  let che = luu.che || (CANH[location.hash.slice(1)] || luu.ma ? 'thu' : ''), moi; $('tai').textContent = 'Đang mở…'; if (!che) ({ che, moi } = await Cong.mo()); if (che === 'truyen') { luu = { ...luu, ...Truyen.mo(moi) }; } $('tai').hidden = false; if (!moi && che === 'thu' && !luu.ma && Tao.lay()?.ao === 'tho-ngan') luu.ao = 'kiem-tong';
+  let che = luu.che || (CANH[location.hash.slice(1)] || luu.ma ? 'thu' : ''), moi, tap; $('tai').textContent = 'Đang mở…'; if (!che) ({ che, moi, tap } = await Cong.mo()); if (che === 'truyen') { luu = { ...luu, ...Truyen.mo(moi) }; } $('tai').hidden = false; if (!moi && che === 'thu' && !luu.ma && Tao.lay()?.ao === 'tho-ngan') luu.ao = 'kiem-tong';
   if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : CANH[location.hash.slice(1)] ? location.hash.slice(1) : 'lang', luu); ngang.khi = doCo; doCo();
   window.claude?.hot?.snapshot?.(chup);
-  window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang();
+  window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang(); if (tap) $('tap').click();
 }
 const daLuu = () => { try { const d = JSON.parse(sessionStorage.getItem(KHO) || 'null'); if (d && !d.dung && Date.now() - d.luc < 30000) { sessionStorage.setItem(KHO, JSON.stringify({ ...d, dung: 1 })); return d; } } catch { /* không có thì vào như thường */ } };
 const bat = d => mo(d || daLuu() || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);
