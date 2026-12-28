@@ -89,3 +89,19 @@ Theo lời bạn: làm xong từng map rồi mới làm tiếp.
 
 ## Giới hạn
 Em đọc đủ 41 trang. Không xem được video gốc, không mở lại các bài tham khảo N1–N6, chưa thử gì trên điện thoại.
+
+## Cỡ giao diện: đo từ hai video Khang gửi (28/12)
+Một video game Hiệp Sĩ Online, một video game mình trên máy Khang. Số là phần trăm chiều cao màn hình, ước từ video nên lệch vài phần trăm. Video và ảnh game khác không đưa lên GitHub.
+
+| Phần | Hiệp Sĩ | Mình | Đề xuất cho mình |
+| --- | --- | --- | --- |
+| Mini map | 20 | 29 | 20 |
+| Nút đánh | chưa đo được | 22 | 16 |
+| Nút chiêu | khoảng 8 | 13 | 10 (vùng chạm vẫn 44 px) |
+| Ba nút trên | không có | 11 | 8 |
+| Ảnh, máu, linh lực | 15 | 13, dài 30% bề ngang | ngắn còn 20% bề ngang, bỏ bớt ảnh to |
+| Khung việc đang theo | không thấy | 22 | thu còn một, hai dòng, chạm mới xổ |
+
+Cũng nên thu: nhãn tên chỗ ở giữa đáy ("Giếng làng"), bảng Công pháp (đang phủ gần kín màn).
+
+**Menu:** bảng Hiệp Sĩ chỉ chiếm khoảng 60% bề ngang, 70% bề cao, thẻ nhỏ bên trái, ô đồ xếp hàng ngang dưới hình người. Cho 8 ô của mình: hai hàng bốn ô dưới hình người (thay cho ý "4 ô mỗi bên" ở mục 3).
