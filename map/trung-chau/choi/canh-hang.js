@@ -3,7 +3,7 @@ CANH.hang = (() => {
   const { it } = Chung, bam = i => (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1;
   let BUI = [];
   return taoCanh({
-    ten: 'Hang linh thạch', camBay: true, duong: 've/hang/', gioi: [36, 60, 3800, 2130], batDau: [330, 1850], sang: 'lang', tam: 760, anhThem: ['lua-xanh'], troi: { mau: [.70, .70, .80], nang: [0, 0, 0], bong: .75, den: 1, suong: 0 },
+    ten: 'Hang linh thạch', camBay: true, duong: 've/hang/', gioi: [36, 60, 3800, 2130], batDau: [330, 1850], sang: 'kiem', tam: 760, anhThem: ['lua-xanh'], troi: { mau: [.70, .70, .80], nang: [0, 0, 0], bong: .75, den: 1, suong: 0 },
     cua: [{ o: [0, 1840, 90, 2140], canh: 'lang', den: [2760, 540], huong: 'xuong' }],
     loiRa: [[150, 1960, 190, 'Lối ra Vãn Hòa thôn']],
     noi: [['Cửa hang', 640, 1620, 330], ['Ngã rẽ cụt', 480, 1200, 220], ['Mỏ linh thạch', 1600, 960, 480], ['Ngách tối', 2480, 490, 330], ['Lò luyện đan', 2940, 1290, 430], ['Hồ linh nhũ', 3490, 856, 240], ['Lối tắt', 1700, 1790, 420]],

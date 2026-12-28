@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 00:16. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 07:35. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -19,6 +19,8 @@ Cập nhật lần cuối: 28/12/2026, 00:16. Giờ Việt Nam.
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
 | Đan tông đủ 28 cuốn: đánh thấy sao (6 cuốn đầu Khang nói tạm chưa cần chỉnh) | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
+| Map Kiếm tông: đúng ý chưa | trang đi thử, bảng Thử có nút sang khu; hoặc đi qua cổng bắc Thanh Hà thành |
+| Còn bị đứng máy, màn đen khi phá đồ không | trang đi thử, sân tập ở Làng |
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Khiên và né theo cảnh giới: đánh thấy sao | trang đi thử, nút Thử, ba nút Phàm nhân, Luyện Khí, Trúc Cơ |
 | Nho môn đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
@@ -39,10 +41,10 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 ### Map (`map/`)
 - **Đã duyệt:** sơ đồ 9 vùng, 69 khu; bố cục 9 khu Trung Châu; cả map cốt truyện góc chéo (ô thoi 2:1), trận 1v1 góc thẳng; cảnh vẽ bằng mã theo ảnh mẫu; bốn buổi trong ngày; khu Làng (Vãn Hòa thôn); Thành lớn (Thanh Hà thành); mini map và nút.
 - **Chờ:** Ruộng bậc thang, Hang linh thạch.
-- **Chưa làm:** 5 khu còn lại của Trung Châu là Kiếm tông, Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
+- **Chưa làm:** 4 khu còn lại của Trung Châu là Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
 - **Khang nói "tạm ổn" 27/12:** người qua đường ở Thanh Hà thành: 16 người đi lại theo buổi, trò chuyện, chào, nhờ việc (dấu ? rồi dấu !). Mã `choi/dan.js`, dữ liệu `choi/dan-thanh.js`, vẽ hình `bo-ve/xuat_dan.js`, thử `bo-ve/thu_dan.js`. Chưa thử trên điện thoại thật; giúp xong được 3 linh thạch, 5 danh tiếng (`choi/danh-tieng.js`, nhớ trong máy). Số điểm, tên năm mức danh tiếng chờ duyệt; giảm giá theo mức làm khi có cửa hàng; linh thạch rơi từ quái chưa cộng vào.
-- **Kiếm tông:** đã có ảnh mẫu ChatGPT (`map/trung-chau/kiem-tong/anh-goc/ngay.webp`). Ảnh góc thẳng, vẽ lại bằng mã sang góc chéo như Làng và Thành lớn; chưa vẽ.
-- **Kiếm tông, Đạo môn, Nho môn, Phường thị biên:** đã có ảnh mẫu ChatGPT (ba phái là bản vẽ lại), ở `map/trung-chau/<khu>/anh-goc/ngay.webp`, chưa vẽ map. Làm xong khu mới rồi mới quay lại vẽ lại Làng, Ruộng, Thành lớn, Hang.
+- **Kiếm tông, vẽ xong, chờ Khang duyệt:** góc chéo, lên từ cổng bắc Thanh Hà thành; mã ở `map/trung-chau/kiem-tong/ma-ve/`, thử `bo-ve/thu_kiem.js`. Chưa đặt NPC, chưa vào được trong nhà, ba thanh kiếm ở Kiếm trủng chưa bấm được.
+- **Đạo môn, Nho môn, Phường thị biên:** đã có ảnh mẫu ChatGPT (hai phái là bản vẽ lại), ở `map/trung-chau/<khu>/anh-goc/ngay.webp`, chưa vẽ map. Làm xong khu mới rồi mới quay lại vẽ lại Làng, Ruộng, Thành lớn, Hang.
 - **Việc kế:** Khang duyệt Ruộng và Hang thì phác khu tiếp theo, kèm prompt xin một ảnh ban ngày.
 
 ### Nhân vật, NPC, quái (`nhan-vat/`)

@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), ANH = __dirname + '/../ma-ve/anh/'; 
   const b = await chromium.launch(), loi = [], sai = [], phan = process.argv[3], p = await (await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage(); p.on('pageerror', e => loi.push(String(e)));
   const kiem = (ten, dung, them = '') => { console.log(dung ? 'đạt' : 'SAI', ten, them); if (!dung) sai.push(ten); };
   await p.goto(process.argv[2] || 'http://localhost:8123/'); await p.waitForFunction(() => window.Di?.canh() && window.Chieu?.BC && KyNang.du); await p.evaluate(() => { window.buocN = s => { for (let i = 0; i < s * 60; i++) Di.buoc(1 / 60); }; });
-  for (const khu of phan === 'chieu' ? [] : ['lang', 'ruong', 'thanh', 'hang']) { // từng khu: đánh vỡ hết mọi thứ, lối đi mở ra, liền lại thì y như cũ
+  for (const khu of phan === 'chieu' ? [] : ['lang', 'ruong', 'thanh', 'hang', 'kiem']) { // từng khu: đánh vỡ hết mọi thứ, lối đi mở ra, liền lại thì y như cũ
     const r = await p.evaluate(async khu => {
       await Di.sangCanh(khu); await Chieu.doi('kiem-tong'); Buoi.h = 11; const S = Di.canh(), L = S.L, V = VatLy, [x0, y0, x1, y1] = S.gioiHan, luoi = () => { let k = ''; for (let y = y0; y < y1; y += 24) for (let x = x0; x < x1; x += 24) k += S.chan(x, y) ? 1 : 0; return k; };
       const truoc = luoi(), mon = V.mon.filter(m => m.vo), loai = [...new Set(mon.map(m => m.loai))]; const t0 = performance.now(); for (const m of mon) for (let i = 0; i < 9 && !m.tt; i++) V.va({ h: 'tron', x: m.x, z: m.y * 2, r: 10 }, 5, 'tho'); const ms = performance.now() - t0;
