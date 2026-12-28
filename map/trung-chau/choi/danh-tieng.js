@@ -4,14 +4,15 @@
 window.DanhTieng = (() => {
   const NHO = 'danh-tieng', MUC = [[0, 'Khách lạ', 0], [15, 'Quen mặt', 3], [40, 'Được lòng người', 6], [80, 'Có tiếng', 10], [150, 'Danh vang', 15]];
   let d = { linhThach: 0, khu: {}, cong: {}, ngay: {} }; const nap = () => { try { const c = JSON.parse(localStorage.getItem(NHO)); if (c?.khu) d = { linhThach: +c.linhThach || 0, khu: c.khu, cong: c.cong || {}, ngay: c.ngay || {} }; } catch { /* chưa lưu gì */ } }; nap(); addEventListener('storage', e => { if (e.key === NHO) nap(); }); // mở hai thẻ: đọc lại trước mỗi lần đổi, không thì thẻ cũ ghi đè thẻ mới
-  const luu = () => { try { localStorage.setItem(NHO, JSON.stringify(d)); } catch { /* máy chặn lưu thì thôi */ } }, homNay = () => { const n = new Date(); return `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`; };
+  let ben = true; const luu = () => { try { localStorage.setItem(NHO, JSON.stringify(d)); ben = true; } catch { ben = false; /* máy chặn lưu thì chỉ nhớ lượt này */ } }, duoc = () => !window.Truyen?.dang || Truyen.giu(), homNay = () => { const n = new Date(); return `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`; };
   const muc = x => MUC.findLastIndex(m => x >= m[0]), diem = k => +d.khu[k] || 0;
-  addEventListener('nhatdo', e => { if (e.detail === 'Linh thạch') { nap(); d.linhThach++; luu(); } }); // linh thạch quái rơi cũng vào ví này
+  addEventListener('nhatdo', e => { if (e.detail === 'Linh thạch' && duoc()) { nap(); d.linhThach++; luu(); } }); // linh thạch quái rơi cũng vào ví này
   return {
-    tieu(x) { nap(); if (d.linhThach < x) return false; d.linhThach -= x; luu(); return true; },
-    cong: k => +d.cong[k] || 0, themCong(k, lt, ch) { nap(); d.linhThach += lt; d.cong[k] = (+d.cong[k] || 0) + ch; luu(); }, // cống hiến của từng tông môn
-    daLam: (k, viec) => d.ngay[k]?.ngay === homNay() && d.ngay[k].xong.includes(viec), lamXong(k, viec) { nap(); if (d.ngay[k]?.ngay !== homNay()) d.ngay[k] = { ngay: homNay(), xong: [] }; d.ngay[k].xong.push(viec); luu(); }, soLam: k => d.ngay[k]?.ngay === homNay() ? d.ngay[k].xong.length : 0, // việc mỗi ngày một lần
+    get ben() { return ben; }, // lần ghi ví vừa rồi có vào bộ nhớ không
+    tieu(x) { if (!duoc()) return false; nap(); if (d.linhThach < x) return false; d.linhThach -= x; luu(); return true; },
+    cong: k => +d.cong[k] || 0, themCong(k, lt, ch) { if (!duoc()) return; nap(); d.linhThach += lt; d.cong[k] = (+d.cong[k] || 0) + ch; luu(); }, // cống hiến của từng tông môn
+    daLam: (k, viec) => d.ngay[k]?.ngay === homNay() && d.ngay[k].xong.includes(viec), lamXong(k, viec) { if (!duoc()) return; nap(); if (d.ngay[k]?.ngay !== homNay()) d.ngay[k] = { ngay: homNay(), xong: [] }; d.ngay[k].xong.push(viec); luu(); }, soLam: k => d.ngay[k]?.ngay === homNay() ? d.ngay[k].xong.length : 0, // việc mỗi ngày một lần
     xem(k) { const x = diem(k), m = muc(x); return { linhThach: d.linhThach, diem: x, ten: MUC[m][1], giam: MUC[m][2], ke: MUC[m + 1]?.[0] ?? null }; },
-    them(k, lt, dt) { nap(); const cu = muc(diem(k)); d.linhThach += lt; d.khu[k] = diem(k) + dt; luu(); const m = muc(d.khu[k]); return m > cu ? MUC[m][1] : ''; },
+    them(k, lt, dt) { if (!duoc()) return ''; nap(); const cu = muc(diem(k)); d.linhThach += lt; d.khu[k] = diem(k) + dt; luu(); const m = muc(d.khu[k]); return m > cu ? MUC[m][1] : ''; },
   };
 })();

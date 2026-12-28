@@ -12,7 +12,7 @@
 #cai-dat .keo{flex:none;width:46%;display:flex;align-items:center;gap:10px}#cai-dat .keo b{width:3ch;text-align:right;color:#f0cd8c;font-variant-numeric:tabular-nums}
 #cai-dat .ray{position:relative;flex:1;height:44px;touch-action:none;cursor:pointer}#cai-dat .ray::before,#cai-dat .ray i{content:"";position:absolute;left:0;top:19px;height:6px;width:100%;background:#1c2945;box-shadow:0 0 0 1px #d6aa5c66}#cai-dat .ray i{width:var(--v);background:#d9a544;box-shadow:none}
 #cai-dat .ray::after{content:"";position:absolute;left:var(--v);top:12px;width:16px;height:20px;margin-left:-8px;background:#f4eddd;box-shadow:0 0 0 2px #0b1020}
-#cai-dat .nguy{border-color:#f0b060;background:#8c2f28}#cai-dat :focus-visible{outline:2px solid #fff3d0;outline-offset:-2px}
+#cai-dat .hang-cd>button{min-width:64px}#cai-dat .nguy{border-color:#f0b060;background:#8c2f28}#cai-dat :focus-visible{outline:2px solid #fff3d0;outline-offset:-2px}
 #so-khung{position:absolute;left:max(10px,1.4cqw);bottom:5px;z-index:3;margin:0;font:600 12px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#cfe6d4;text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none}#so-khung[hidden]{display:none}
 /* chọn "To" thì cụm nút đánh và hàng đan to lên, nhưng không chạm hàng nút trên; độ rõ chỉ áp cho nút đánh */
 #di-map .nn{--s:var(--sn,1)}#di-map .nn,#chieu .nutchieu{opacity:var(--ro,1)}

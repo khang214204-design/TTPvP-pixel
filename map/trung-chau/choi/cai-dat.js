@@ -23,7 +23,7 @@ window.CaiDat = (() => {
     khien: ['Điều khiển', () => { chon('Cần di chuyển', '', [['theo', 'Theo ngón tay'], ['yen', 'Đứng yên']], v.can, y => dat('can', y)); chon('Cỡ nút đánh', 'Màn thấp thì chỉ to lên vừa đủ chỗ', [['vua', 'Vừa'], ['to', 'To']], v.co, y => dat('co', y)); keo('Độ rõ của nút', v.ro, 40, y => dat('ro', y)); }],
     choi: ['Trò chơi', () => {
       const t = window.Truyen?.dang; if (t) nut('Lưu ngay', 'Game vẫn tự lưu vài giây một lần', 'Lưu', q => { q.textContent = Truyen.luu() ? 'Đã lưu' : 'Chưa lưu được'; }); nut('Về Màn chính', t ? 'Truyện được lưu trước khi về' : '', 'Về', () => { if (t) Truyen.luu(); veSanh(); });
-      if (t) nut('Chơi lại từ đầu', 'Xoá truyện đang chơi, không lấy lại được', 'Xoá truyện', q => { if (hoi++) { Truyen.xoa(); return veSanh(); } q.classList.add('nguy'); q.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { hoi = 0; q.classList.remove('nguy'); q.textContent = 'Xoá truyện'; }, 3500); });
+      if (t) nut('Chơi lại từ đầu', 'Xoá truyện đang chơi, không lấy lại được', 'Xoá truyện', q => { if (hoi++) return Truyen.xoa() && veSanh(); q.classList.add('nguy'); q.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { hoi = 0; q.classList.remove('nguy'); q.textContent = 'Xoá truyện'; }, 3500); });
     }],
   };
   for (const [k, [t]] of Object.entries(THE)) { const q = tao('button', '', nav, t); q.dataset.the = k; q.onclick = () => { the = k; ve(); }; }

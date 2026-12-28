@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 22:24. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 22:45. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -24,6 +24,10 @@ Cập nhật lần cuối: 28/12/2026, 22:24. Giờ Việt Nam.
 **Màn Bản đồ trong game, 28/12, đã vào game, chờ Khang chơi thử:** chạm mini map (phím M) mở bản đồ ba tầng: khu, Trung Châu, thiên hạ. Chọn nơi hoặc người rồi bấm Đi tới thì tự đi, qua cả khu khác. Mã ở `choi/ban-do/`, gốc ở `giao-dien/nhiem-vu`. Truyền tống trận chưa duyệt luật nên chưa đưa vào; lời tả các nơi là bản thử. Vẽ lại khu mà đổi cỡ thì sửa `co` trong `choi/ban-do/du-lieu.js`.
 
 **Cài đặt trong game, 28/12, đã vào game, chờ Khang chơi thử:** nút bánh răng cạnh Công pháp (phím O), `choi/cai-dat.js`: âm lượng nhạc và tiếng, nhẹ máy 30 khung hình, rung màn, số khung hình, cần theo ngón hoặc đứng yên, cỡ nút, độ rõ nút, lưu ngay, về Màn chính, chơi lại từ đầu. **Chưa có** như bản vẽ: kéo nút đổi chỗ, đổi bên tay trái, giảm chớp, tắt tự nhắm. Khang bảo không cần tài khoản, mã lưu. Thử cả hai: `bo-ve/thu_ban_do.js`.
+
+**Ba lỗi ChatGPT báo ở đợt kiểm 2, 28/12, đã sửa, chờ ChatGPT kiểm lại** (`kiem-thu/dot-2.md`, PR #35): mở truyện ở hai thẻ thì thẻ cũ khoá hẳn màn, có nút Chơi tiếp ở đây; mọi chỗ đổi ví, túi, bản lưu đều hỏi `Truyen.giu()` trước; ví ghi được mà túi không ghi được thì hoàn lại cả hai; thẻ cũ không xoá được truyện; nút trong Cài đặt rộng ít nhất 64 px. Sửa thêm hai chỗ cùng loại: sảnh mở sẵn không ghi đè truyện vừa tạo ở thẻ khác; mua rượu rồi thoát giữa chừng không phải trả lần hai. Thử: `bo-ve/thu_dot_2.js`. **Chờ Khang quyết:** chơi lại từ đầu thì linh thạch và danh tiếng cũ hiện vẫn giữ.
+
+**Góc nhìn mới và VFX, chưa làm:** Khang duyệt hướng đổi góc nhìn theo video, thử trước ở Vãn Hòa thôn và Ruộng bậc thang, giữ bản cũ để so. Tài liệu và video chưa tới tay Claude nên chưa đụng gì.
 
 **Năm lỗi ChatGPT báo ở đợt kiểm 1 (PR #34), đã sửa 28/12, chờ ChatGPT kiểm lại:** hai thẻ ghi đè ví và túi; mất 2 thuốc từ rương ẩn; nút nói chuyện che khung nhiệm vụ; dừng được trong chỗ chặn; chạm lệch thì uống nhầm đan. Mở truyện ở thẻ thứ hai thì thẻ cũ thôi lưu và báo ra. Thử: `bo-ve/thu_dot_1.js`, khoảng 30 giây.
 
