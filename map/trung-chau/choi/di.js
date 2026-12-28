@@ -27,10 +27,18 @@ function buocNguoi(dt) {
   if (truot) { const k = 1 - Math.exp(-dt * 22), a = truot[0] + (h[0] - truot[0]) * k, b = truot[1] + (h[1] - truot[1]) * k, m = Math.hypot(a, b); if (m > .3 && !vuong(ng.x + a / m * v, ng.y + b / m * v * .82)) h = [a / m, b / m]; }
   truot = g || (truot && h[0] * x + h[1] * y < .995) ? h : null; const w = v * (.5 + .5 * Math.max(0, h[0] * x + h[1] * y)); const k = vuong(ng.x + h[0] * w, ng.y + h[1] * w * .82) ? v : w; ng.x += h[0] * k; ng.y += h[1] * k * .82; // chỗ đã xem là cách v; bước ngắn hơn mà rơi trúng góc vật cản thì đi đủ v
 }
+// Máy quay bản thử (Cài đặt, Góc nhìn: Thử mới): nhìn trước về hướng đang đi; đứng lại, đang ra chiêu hay đổi chiều chớp nhoáng thì giữ chỗ đang nhìn. Gặp trùm thì nhìn vào khoảng giữa người và trùm.
+const truoc = { x: 0, y: 0, hx: 0, hy: 0, cu: null }; // x, y: khoảng lệch đang dùng; hx, hy: hướng đi đã làm êm
+function nhinTruoc(dt, W, H) {
+  const c = truoc, cu = c.cu; c.cu = [ng.x, ng.y, S]; if (window.CaiDat?.lay('goc') !== 'moi' || toan || !dt || !cu || cu[2] !== S) { c.x = c.y = c.hx = c.hy = 0; return; }
+  const a = ng.x - cu[0], b = (ng.y - cu[1]) / .82, d = Math.hypot(a, b), e = 1 - Math.exp(-dt * 1.8); if (ng.chay && !window.Chieu?.khoa && d > .3 && d < 40) { c.hx += (a / d - c.hx) * e; c.hy += (b / d - c.hy) * e; }
+  const t = window.Chieu?.nom?.find(q => q.trum && q.hien > .5 && q.mau > 0 && !['ngu', 've'].includes(q.tt)), kep = (v, m) => Math.max(-m, Math.min(m, v)), X = t ? kep((t.x - ng.x) * .5, W * .27) : c.hx * W * .11, Y = t ? kep((t.y - ng.y) * .5, H * .16) : c.hy * H * .09, k = 1 - Math.exp(-dt * 2.4), v = 300 * dt; // 300: máy quay không lia nhanh hơn chừng này
+  c.x += kep((X - c.x) * k, v); c.y += kep((Y - c.y) * k, v);
+}
 // dt 0: nhảy thẳng tới chỗ người. Độ trễ tính theo thời gian thật, nên khung hình dài ngắn khác nhau thì người vẫn đứng yên một chỗ trên màn, không giật
 function theo(dt) {
   const L = S.L, leo = window.Bay?.leo || 0, z = toan ? Math.max(VW / L.w, VH / L.h) : leo > 1 ? Math.max(VW / L.w, VH / L.h, 1 - .28 * (leo - 1)) : 1, k = dt ? 1 - Math.exp(-dt * 7) : 1, kep = (v, m) => m < 0 ? m / 2 : Math.max(0, Math.min(m, v)); may.z += (z - may.z) * k; if (Math.abs(may.z - z) < .004) may.z = z;
-  const W = VW / may.z, H = VH / may.z, x = kep(ng.x - W / 2, L.w - W), y = kep(ng.y - 50 - 44 * leo - (window.Truyen?.nhin || 0) - H / 2, L.h - H), tre = (v, cu, m) => dt ? m + (v - cu) * (1 - k) - (m - cu) * k / (dt * 7) : m;
+  const W = VW / may.z, H = VH / may.z; nhinTruoc(dt, W, H); const x = kep(ng.x + truoc.x - W / 2, L.w - W), y = kep(ng.y + truoc.y - 50 - 44 * leo - (window.Truyen?.nhin || 0) - H / 2, L.h - H), tre = (v, cu, m) => dt ? m + (v - cu) * (1 - k) - (m - cu) * k / (dt * 7) : m;
   may.x = kep(tre(may.x, may.dx, x), L.w - W); may.y = kep(tre(may.y, may.dy, y), L.h - H); may.dx = x; may.dy = y;
 }
 
