@@ -1,7 +1,7 @@
 // Thử đi thẳng vào từng cột đèn, cột cờ, biển: phải lách qua được, không đứng khựng. Chạy như thu.js.
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 844, height: 390 } }); await p.goto('http://localhost:8123/'); await p.waitForFunction(() => window.Di);
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 844, height: 390 } }); await p.goto('http://localhost:8123/#lang'); await p.waitForFunction(() => window.Di);
   for (const ma of ['thanh', 'lang', 'ruong']) console.log(ma, JSON.stringify(await p.evaluate(async ma => {
     await Di.sangCanh(ma); const c = Di.canh(); c.cua = []; const COT = ['den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc'], cot = {}, ket = []; let n = 0; const phim = (k, t) => dispatchEvent(new KeyboardEvent(t, { code: k }));
     for (const q of c.L.vat) if (COT.includes(q.t)) { const k = q.n ?? q.x; (cot[k] ||= []).push(q); }

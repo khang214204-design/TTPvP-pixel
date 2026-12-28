@@ -1,7 +1,7 @@
 // Thử âm thanh: trang chạy ở cổng 8123, rồi node thu_am.js [địa chỉ]. Nghe hay dở thì phải nghe bằng tai.
 const { chromium } = require('playwright'), ANH = __dirname + '/../ma-ve/anh/'; require('fs').mkdirSync(ANH, { recursive: true });
 (async () => {
-  const b = await chromium.launch(), sai = [], loi = [], url = process.argv[2] || 'http://localhost:8123/', dung = (d, s) => { console.log(d ? 'đạt' : 'SAI', s); d || sai.push(s); };
+  const b = await chromium.launch(), sai = [], loi = [], url = process.argv[2] || 'http://localhost:8123/#lang', dung = (d, s) => { console.log(d ? 'đạt' : 'SAI', s); d || sai.push(s); };
   const mo = async (w = 844, h = 390) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }), p = await c.newPage(); p.am = []; p.on('request', r => /am-thanh\//.test(r.url()) && p.am.push(r.url().split('/').pop())); p.on('pageerror', e => loi.push(String(e.stack || e).slice(0, 300))); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU|WebGL|willRead/.test(m.text()) && loi.push(m.text())); await p.goto(url); await p.waitForFunction(() => window.Di?.canh() && window.Chieu?.BC && window.Am && KyNang.du); return [p, c]; };
   const bai = (p, k, lau = 9000) => p.waitForFunction(k => Am.bai === k, k, { timeout: lau }).then(() => true, () => false);
   const to = p => p.evaluate(async () => { const a = Am.ac.createAnalyser(), v = new Float32Array(2048); a.fftSize = 2048; Am.bus[0].connect(a); let m = 0; for (let i = 0; i < 15; i++) { await new Promise(r => setTimeout(r, 60)); a.getFloatTimeDomainData(v); for (const x of v) m = Math.max(m, Math.abs(x)); } Am.bus[0].disconnect(a); return m; });

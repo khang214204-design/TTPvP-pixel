@@ -1,5 +1,6 @@
 // Màn Tạo nhân vật. Hình và danh sách lựa chọn lấy từ H (cau.js nối với ghep.js của bên vẽ nhân vật).
 {
+const CHOI = window.parent !== window && /choi/.test(location.hash); // nằm trong game (map/trung-chau/choi/cong.js), không phải bản thử riêng
 const $ = i => document.getElementById(i), px = () => window.devicePixelRatio || 1;
 const NEN_CHAN = [200, 232]; // chỗ đặt chân trên nen.png
 const HO = ['Hàn', 'Tùng', 'Lạc', 'Vân', 'Thanh', 'Tĩnh', 'Mộ', 'Sương', 'Trúc', 'Cô'], DEM = ['Khê', 'Hà', 'Phong', 'Nguyệt', 'Sơn', 'Tuyết', 'Ảnh', 'Vũ', 'Lam', 'Dao'];
@@ -128,6 +129,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'tiep') {
     if (buoc === 1) { buoc = 2; dung(); }
     else if (ten.trim().length < 2) { $('loi').textContent = 'Bạn đặt đạo hiệu trước đã, ít nhất 2 chữ cái.'; $('dh').focus(); }
+    else if (CHOI) parent.postMessage({ man: 'tao-nhan-vat', viec: 'xong', nv, ten: ten.trim() }, '*'); // đang nằm trong game: gửi người vừa tạo ra ngoài
     else { const q = H.toc(nv).que; $('xong-t').textContent = ten.trim(); $('xong-p').textContent = (q ? `Trong game, đoạn này sẽ mở cảnh đầu ở quê nhà: ${q[0].toLowerCase() + q.slice(1)}. ` : '') + 'Bản thử dừng ở đây.'; $('xong').hidden = false; $('dong').focus(); }
   } else if (b.id === 'dong') { $('xong').hidden = true; $('tiep').focus(); }
 });

@@ -167,3 +167,21 @@ Tửu quán, phường thị, khách điếm, kho và đấu giá ở thành l�
 - [ ] Rời phái thì bí truyền và đồ trấn phái bị khoá hay mất hẳn.
 
 Nguồn về Phong Vân Truyền Kỳ chủ yếu là hướng dẫn cho bản Trung (世界OL) từ 2011 đến 2014, nên bản Việt có thể khác.
+
+## Trang bị, đan, phù
+
+Khang chọn 28/12/2026: "7 ô như đề xuất", "Không nâng", "6 loại, 3 ô bấm", "Ô phù riêng". Mặc món nào thì hình nhân vật đổi theo món đó. Chữ trên màn hình dùng **khí huyết, linh lực**, không ghi HP, MP.
+
+- **Bảy ô:** vũ khí, mũ, áo, quần, giày, nhẫn, pháp bảo. 25 áo đã vẽ là nguyên bộ, dùng ngay làm áo; mũ, quần, giày rời phải vẽ thêm.
+- **Không nâng, không rèn phẩm:** muốn mạnh hơn thì kiếm món mới.
+- **Sáu loại đan, ba ô bấm nhanh:** hồi khí huyết, hồi linh lực, giải độc, tăng công, thủ, tốc. Quá năm viên một trận thì trúng đan độc.
+- **Ô phù riêng:** mang được cả pháp bảo lẫn phù, thêm một nút trên màn hình.
+
+**Chi tiết gợi ý, Khang chưa chọn riêng:**
+- Mỗi ô tăng một thứ: vũ khí sát thương, mũ linh lực, áo khí huyết, quần thế thủ, giày tốc độ, nhẫn hồi linh lực, pháp bảo thêm một chiêu (bản đầu là Càn Khôn Quyển). Có nút ẩn mũ, nút giữ hình áo đang thích.
+- Tên đan: Hồi Tuyền Đan, Ngưng Sương Tán, Thanh Lộ Tán, Liệt Dương Hoàn, Thạch Tâm Hoàn, Khinh Phong Hoàn. Ba loại hoàn kéo dài 60 giây, một loại một lúc.
+- Phù ra tức thì, ba lá mỗi trận, hết phải mua; bốn loại: tấn công, hộ thân, di chuyển, phù bảo.
+- PvP: chỉ số trang bị không tính, hình vẫn hiện; mỗi trận một đan, một lá phù.
+- Da, nanh trước định dùng để rèn phẩm, giờ chưa có chỗ dùng.
+
+Tham khảo: [Terraria, ô thời trang](https://terraria.wiki.gg/wiki/vanity_items), [Where Winds Meet, nâng theo ô](https://www.bluestacks.com/blog/game-guides/where-winds-meet/wwm-equipments-guide-en.html), [Mịch Trường Sinh, đan dược](https://wiki.biligame.com/mcs/%E4%B8%B9%E8%8D%AF), [phù bảo](https://www.bilibili.com/opus/1108308764528738328).

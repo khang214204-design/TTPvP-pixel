@@ -1,0 +1,25 @@
+// Cổng vào game: Màn chính, rồi Tạo nhân vật (nếu chưa có truyện đang chơi), rồi mới mở map. Hai màn đó nằm trong khung con, xong thì gỡ hẳn cho nhẹ máy.
+// Cong.mo() trả về { che: 'truyen' | 'thu', moi: { nv, ten } | undefined }. Hai màn là bản chép của giao-dien/man-chinh/trang và giao-dien/tao-nhan-vat/trang (bo-ve/chep_man.sh).
+window.Cong = (() => {
+  function khung(duong, nhan) { // mở một màn con; nhan(viec, dữ liệu) trả về khác undefined thì đóng màn đó
+    return new Promise((r, k) => {
+      const f = document.createElement('iframe'); f.src = duong + '/index.html#choi'; f.title = duong === 'man-chinh' ? 'Màn chính' : 'Tạo nhân vật'; f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#0c1024';
+      const nghe = async e => { if (e.source !== f.contentWindow || e.data?.man !== duong) return; const v = await nhan(e.data.viec, e.data, f.contentWindow); if (v !== undefined) { removeEventListener('message', nghe); f.remove(); r(v); } };
+      addEventListener('message', nghe); f.onerror = k; document.body.append(f); f.focus();
+    });
+  }
+  async function hinhNguoi(nv) { // hai dải hình đứng (mặt trước, quay ngang) của người đang chơi, cho màn chính vẽ
+    try { await Tao.dat(nv); const c = await Tao.hinhDi(nv.ao); return { xuong: await createImageBitmap(c, 0, 0, 1248, 176), ngang: await createImageBitmap(c, 0, 176, 1248, 176) }; } catch (e) { console.error(e); return null; }
+  }
+  async function mo() {
+    for (;;) {
+      const st = Truyen.daLuu(), viec = await khung('man-chinh', async (v, d, cua) => {
+        if (v === 'san') { const nguoi = st && await hinhNguoi(st.nv); cua.postMessage({ man: 'game', ten: st?.ten, canh: 'Phàm nhân', viec: st && Truyen.tenViec(st), coTruyen: !!st, nguoi }, '*'); document.getElementById('tai').hidden = true; return; }
+        if (v === 'lam-lai') { Truyen.xoa(); return v; } if (v === 'vao' || v === 'di-thu') return v;
+      });
+      if (viec === 'di-thu') return { che: 'thu' }; if (viec === 'vao' && st) return { che: 'truyen' };
+      const moi = await khung('tao-nhan-vat', (v, d) => v === 'xong' && d.nv && typeof d.ten === 'string' ? { nv: d.nv, ten: d.ten.slice(0, 24) } : v === 've' ? null : undefined); if (moi) return { che: 'truyen', moi };
+    }
+  }
+  return { mo };
+})();

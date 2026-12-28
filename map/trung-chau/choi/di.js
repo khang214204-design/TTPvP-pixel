@@ -47,7 +47,7 @@ function xemNoi() {
   const gan = ([x, y, r]) => Math.hypot(ng.x - x, (ng.y - y) * 1.4) < r, s = toan ? '' : S.loiRa.find(gan)?.[3] || S.noi.find(([, ...q]) => gan(q))?.[0] || '';
   if (s !== noi) { noi = s; if (s) $('noi').textContent = s; $('noi').classList.toggle('hien', !!s); }
 }
-function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); window.Chieu?.buoc(dt); window.VatLy?.buoc(dt); window.Bay?.buoc(dt); window.BayCao?.buoc(dt); if (dt) theo(dt); S.buoc(dt); window.DanCu?.buoc(dt); dongHo(); xemNoi(); const c = toan ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c) qua(c); }
+function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua || window.Truyen?.dung) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); if (!window.Truyen?.dung) window.Chieu?.buoc(dt); window.Truyen?.buoc(dt); window.VatLy?.buoc(dt); window.Bay?.buoc(dt); window.BayCao?.buoc(dt); if (dt) theo(dt); S.buoc(dt); window.DanCu?.buoc(dt); dongHo(); xemNoi(); const c = toan || window.Truyen?.dung ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c && !window.Truyen?.chanCua(c)) qua(c); }
 const lech = { x: 0, y: 0 }; // khoảng cách người tới góc máy quay, tính bằng điểm chẵn; chỉ đổi khi lệch hẳn, để người và nền không làm tròn lệch nhau mà rung một điểm
 function chot(t, v, m) { // máy quay chạm mép khu thì đứng yên, còn lại đi đúng theo bước của người
   const p = Math.round(ng[t]), d = p - v, mep = v <= 0 || v >= m; if (mep || Math.abs(d - lech[t]) > .8) lech[t] = Math.round(d); return mep ? v : p - lech[t];
@@ -64,7 +64,7 @@ function vong(t) { // hẹn khung sau trước đã: một khung lỗi thì bỏ
   try { buoc(dt); ve(dt); if (hong) { hong = 0; if (!$('tai').dataset.giu) $('tai').hidden = true; } } catch (e) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (++hong === 1) console.error(e); if (hong === 30) { $('tai').textContent = 'Lỗi, chụp màn này gửi Claude: ' + String(e.stack || e).slice(0, 260); $('tai').hidden = false; } }
 }
 // Điện thoại thiếu bộ nhớ hình thì trình duyệt xoá sạch mọi tấm vẽ, màn thành đen. Lúc đó nhớ chỗ đứng rồi tự mở lại trang.
-let matHinh = false; const chup = () => ({ ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay() }), KHO = 'ttpvp-mo-lai';
+let matHinh = false; const chup = () => ({ che: window.Truyen?.dang ? 'truyen' : 'thu', ma: S.ma, x: ng.x, y: ng.y, h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay() }), KHO = 'ttpvp-mo-lai';
 function moLai() {
   if (matHinh || !S) return; matHinh = true; let gan = false; try { const cu = JSON.parse(sessionStorage.getItem(KHO) || 'null'); gan = cu && Date.now() - cu.luc < 60000; sessionStorage.setItem(KHO, JSON.stringify({ luc: Date.now(), ...chup() })); } catch { gan = true; /* không nhớ được thì chờ người chơi bấm */ }
   const t = $('tai'); t.hidden = false; t.dataset.giu = 1; if (!gan) { t.textContent = 'Máy vừa hết bộ nhớ hình, đang mở lại…'; setTimeout(() => location.reload(), 500); } else { t.textContent = 'Máy hết bộ nhớ hình. Chạm vào đây để mở lại.'; t.style.pointerEvents = 'auto'; t.onclick = () => location.reload(); }
@@ -74,7 +74,7 @@ man.addEventListener('contextlost', () => setTimeout(moLai, 300)); setInterval((
 // ---- điều khiển: chạm ở đâu cần hiện ở đó; máy tính dùng mũi tên hoặc WASD
 const khung = $('khung'), PHIM = { ArrowUp: 'l', KeyW: 'l', ArrowDown: 'x', KeyS: 'x', ArrowLeft: 't', KeyA: 't', ArrowRight: 'p', KeyD: 'p' };
 addEventListener('keydown', e => { if (PHIM[e.code]) { phim.add(PHIM[e.code]); e.preventDefault(); } }); addEventListener('keyup', e => phim.delete(PHIM[e.code])); addEventListener('blur', () => { phim.clear(); thaCan(); });
-khung.addEventListener('pointerdown', e => { if (e.target.closest('button') || can.id !== null || toan) return; const [x, y] = ngang.diem(e), c = $('can'); can.id = e.pointerId; can.goc = [x, y]; c.hidden = false; c.style.left = x + 'px'; c.style.top = y + 'px'; try { khung.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } });
+khung.addEventListener('pointerdown', e => { if (e.target.closest('button') || can.id !== null || toan || window.Truyen?.dung) return; const [x, y] = ngang.diem(e), c = $('can'); can.id = e.pointerId; can.goc = [x, y]; c.hidden = false; c.style.left = x + 'px'; c.style.top = y + 'px'; try { khung.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } });
 khung.addEventListener('pointermove', e => { if (e.pointerId !== can.id) return; const [x, y] = ngang.diem(e); let dx = (x - can.goc[0]) / 46, dy = (y - can.goc[1]) / 46; const d = Math.max(1, Math.hypot(dx, dy)); dx /= d; dy /= d; can.x = dx; can.y = dy; $('can').firstElementChild.style.transform = `translate(${dx * 40}px,${dy * 40}px)`; });
 function thaCan(e) { if (e && e.pointerId !== can.id) return; can.id = null; can.x = can.y = 0; $('can').hidden = true; $('can').firstElementChild.style.transform = ''; }
 khung.addEventListener('pointerup', thaCan); khung.addEventListener('pointercancel', thaCan); document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
@@ -84,15 +84,15 @@ $('toan').onclick = () => { toan = !toan; thaCan(); $('toan').setAttribute('aria
 
 async function sangCanh(ma, luu) { // luu: { x, y, huong } chỗ đứng khi vào
   if (dangMo) return; dangMo = true; const m = CANH[ma];
-  try { if (!daMo.has(ma)) { $('tai').textContent = `Đang vào ${m.ten}…`; $('tai').hidden = false; await m.mo(); daMo.add(ma); } else await m.nap(); } catch (e) { loi(e); return; }
+  try { if (!daMo.has(ma)) { $('tai').textContent = `Đang vào ${m.ten}…`; $('tai').hidden = false; await m.mo(); daMo.add(ma); } else await m.nap(); await window.Truyen?.vaoCanh(m, ma); } catch (e) { loi(e); return; }
   if (S && S !== m) for (const k of daMo) if (CANH[k] !== S && k !== ma) CANH[k].tha(); // chỉ giữ hình của khu này và khu vừa rời
   S = m; S.ma = ma; dangMo = false; doCo(); Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = luu?.huong || 'xuong'; ng.lat = false; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
-  window.VatLy?.vaoCanh(m); window.BayCao?.vaoCanh(m); window.Bay?.vaoCanh(m); window.Chieu?.vaoCanh({ hinhNom: m.hinhNom, quai: m.quai, chan: m.chan }); NutMap.vaoCanh(m).catch(console.error); window.DanCu?.vaoCanh(m).catch(console.error); $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(0);
+  window.VatLy?.vaoCanh(m); window.BayCao?.vaoCanh(m); window.Bay?.vaoCanh(m); window.Chieu?.vaoCanh({ hinhNom: window.Truyen?.dang && Truyen.st.buoc === 'dau-tap' ? [] : m.hinhNom, quai: window.Truyen?.dang ? Truyen.quai(m) : m.quai, chan: m.chan }); window.Truyen?.vaoXong(m); NutMap.vaoCanh(m).catch(console.error); window.DanCu?.vaoCanh(m).catch(console.error); $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(0);
 }
 let dangQua = false;
-async function qua({ canh, den, huong }) { // qua lối ra: tối màn, đổi khu, sáng lại
+async function qua({ canh, den, huong, giua }) { // qua lối ra: tối màn, đổi khu, sáng lại
   if (dangQua) return; dangQua = true; $('toi').classList.add('hien'); await new Promise(r => setTimeout(r, 240));
-  await sangCanh(canh, den ? { x: den[0], y: den[1], huong } : null); $('toi').classList.remove('hien'); dangQua = false;
+  await giua?.(); await sangCanh(canh, den ? { x: den[0], y: den[1], huong } : null); $('toi').classList.remove('hien'); dangQua = false;
 }
 // đang ra chiêu thì bộ chiêu chưa cho đổi phái, nên đợi xong chiêu rồi mới thay áo
 async function macAo(ma) { const i = Math.max(0, Chung.AO.findIndex(a => a[0] === ma)), [m, ten] = Chung.AO[i]; while (window.Chieu?.BC?.dangTung()) await new Promise(r => setTimeout(r, 60)); await Chung.mac(m); if (ng.ao !== m) return; const coChieu = !!window.Chieu?.BC.PHAI[m]; window.Chieu?.tat(!coChieu); if (coChieu) await (Chieu.phai !== m ? Chieu.doi(m, true) : Chieu.napHinh(m)); if (ng.ao !== m) return; if (window.Bay && Bay.pha !== 'dat') { await Bay.doiAo(); window.Chieu?.tat(true); } $('ao').textContent = 'Áo: ' + ten; if (!window.Tao) Chung.anh(`nguoi/ao/${Chung.AO[(i + 1) % Chung.AO.length][0]}.webp`); } // nạp sẵn bộ kế tiếp
@@ -103,9 +103,10 @@ $('vaothanh').onclick = () => qua({ canh: 'thanh' });
 $('tap').onclick = () => { if (!window.Chieu?.BC.PHAI[ng.ao]) macAo('kiem-tong').catch(console.error); qua({ canh: 'lang', den: CANH.lang.sanTap, huong: 'len' }); }; // tới thẳng chỗ hình nộm, mặc sẵn áo có bộ chiêu
 const loi = e => { $('tai').hidden = false; $('tai').textContent = 'Không mở được khu này, tải lại trang giúp mình.'; console.error(e); };
 async function mo(luu) {
+  let che = luu.che || (CANH[location.hash.slice(1)] || luu.ma ? 'thu' : ''), moi; $('tai').textContent = 'Đang mở…'; if (!che) ({ che, moi } = await Cong.mo()); if (che === 'truyen') { luu = { ...luu, ...Truyen.mo(moi) }; } $('tai').hidden = false; if (!moi && che === 'thu' && !luu.ma && Tao.lay()?.ao === 'tho-ngan') luu.ao = 'kiem-tong';
   if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : CANH[location.hash.slice(1)] ? location.hash.slice(1) : 'lang', luu); ngang.khi = doCo; doCo();
   window.claude?.hot?.snapshot?.(chup);
-  window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong);
+  window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang();
 }
 const daLuu = () => { try { const d = JSON.parse(sessionStorage.getItem(KHO) || 'null'); if (d && !d.dung && Date.now() - d.luc < 30000) { sessionStorage.setItem(KHO, JSON.stringify({ ...d, dung: 1 })); return d; } } catch { /* không có thì vào như thường */ } };
 const bat = d => mo(d || daLuu() || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);

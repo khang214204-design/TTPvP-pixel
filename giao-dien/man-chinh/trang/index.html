@@ -127,6 +127,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
  .chieu{gap:22px}.chieu div{width:104px;font-size:15px}.chieu i{width:78px;height:78px;background-size:858px 78px;background-position:calc(var(--i)*-78px) 0}.the span{font-size:16px;padding:4px 13px}#bao{top:120px;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.man::before,.goc,#nhan,.lon,#ten-noi{transition:none}#xoay svg{animation:none;transform:rotate(-90deg)}}
+#them{display:none;gap:8px;margin-top:6px}.choi #them{display:flex}#them button{flex:1;text-align:center;justify-content:center;min-height:44px;font:inherit;font-size:14px;color:#efe6d2;background:#141a33d0;border:1px solid #c99a4a90;border-radius:6px;cursor:pointer}#them button[hidden]{display:none}
 </style></head><body>
 <div id="khung">
 <main id="chinh" class="man">
@@ -142,7 +143,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
  <canvas id="c-ban" aria-label="Bản đồ thế giới, kéo để xem"></canvas><div id="nhan"></div>
  <div class="goc dau"><button class="icon" data-ve aria-label="Về màn chính" title="Về màn chính"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Lịch Luyện<small>Cốt truyện</small></h1></div>
  <p class="goc" id="ke-tiep"></p>
- <div class="goc phai"><div id="bac"><b class="ten-bac"></b><button id="dot"></button></div><div id="noi-truyen"></div><button class="vao" id="vao"></button></div>
+ <div class="goc phai"><div id="bac"><b class="ten-bac"></b><button id="dot"></button></div><div id="noi-truyen"></div><button class="vao" id="vao"></button><div id="them"><button id="lam-lai" hidden>Chơi lại từ đầu</button><button id="di-thu">Đi thử tự do</button></div></div>
 </main>
 <main id="pvp" class="man trong" hidden>
  <canvas id="c-dai" role="img" aria-label="Nhân vật của bạn và trận truyền tống chờ đối thủ trên Sinh Tử Đài"></canvas>

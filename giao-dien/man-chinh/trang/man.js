@@ -34,6 +34,7 @@ const ANH = {
   pvp: { dau: ['kiem-tong-dung-xuong', 'son-dem', 'cong-dem'], vao: ['kiem-tong-dung-ngang', 'san', 'lua', 'may-dem', 'cao-dem'], sau: XEM.map(d => d[0]) },
 }; // dau: để hiện màn chính, vao: để bấm nút lớn, sau: người quanh cảnh
 const H = {}, K = {}; // K: hình đã nhuộm sáng tối
+const CHOI = window.parent !== window && /choi/.test(location.hash) ? { coTruyen: false } : null, bao_ = (viec, them) => parent.postMessage({ man: 'man-chinh', viec, ...them }, '*'); // CHOI: đang nằm trong game (map/trung-chau/choi/cong.js), không phải bản thử riêng
 let man = 'chinh', phan = 'truyen', bac = 0, vung = 0, loai = 0, keo = 0, keoY = 0, suong, xong = false, hen, giay = 0, truoc = 0, lan = null, bay = null; // phan: phần đang chọn ở màn chính; lan: cảnh cũ đang bị làn sáng đẩy ra; bay: đang chuyển màn
 
 // ---------- hình ----------
@@ -158,8 +159,8 @@ function dungTruyen() {
   $('nhan').innerHTML = VE.map((v, i) => `<button class="the ${v.bac > bac ? 'dong' : ''}" data-vung="${i}" aria-pressed="${i === vung}"><span>${v.bac > bac ? KHOA : ''}${v.ten}</span></button>`).join('');
   $('ke-tiep').textContent = `${kt ? `Lên ${kt}: mở ${moi.join(' và ')}${ch ? `, học ${ch[0]}` : ''}.` : 'Đã mở hết các vùng.'}`;
   $('noi-truyen').innerHTML = `<h2>${v.ten}<small>${v.phe}</small></h2><p>${v.ta}</p><ul class="viec">${VIEC.map(([i, n], k) => `<li><i style="--i:${i}"></i><span>${n}<small>${v.khu[k]}</small></span></li>`).join('')}</ul>`;
-  $('dot').textContent = kt ? 'Đột phá' : 'Làm lại';
-  $('vao').disabled = !mo; $('vao').textContent = mo ? 'Vào vùng này' : `Mở ở ${BAC[v.bac]}`;
+  $('dot').textContent = kt ? 'Đột phá' : 'Làm lại'; $('dot').hidden = !!CHOI;
+  $('vao').disabled = !mo; $('vao').textContent = !mo ? `Mở ở ${BAC[v.bac]}` : CHOI && !vung ? CHOI.coTruyen ? 'Chơi tiếp' : 'Bắt đầu' : 'Vào vùng này';
 }
 function dungPvp() {
   const l = LOAI[loai];
@@ -221,12 +222,12 @@ function hienTen() { // tên nơi vừa tới, hiện giữa cảnh rồi tắt
   e.hidden = false; e.offsetWidth; e.classList.add('hien'); tatTen = setTimeout(() => e.classList.remove('hien'), 1900);
 }
 // ---------- chuyển màn ----------
-const tenBac = () => { document.querySelectorAll('.ten-bac').forEach(e => e.textContent = `${BAC[bac]} tầng 1`); $('luc').textContent = [120, 860, 3400, 9800, 26000][bac].toLocaleString('vi'); }; // lực chiến: số để giữ chỗ
+const tenBac = () => { document.querySelectorAll('.ten-bac').forEach(e => e.textContent = CHOI?.canh || `${BAC[bac]} tầng 1`); $('luc').textContent = [120, 860, 3400, 9800, 26000][bac].toLocaleString('vi'); }; // lực chiến: số để giữ chỗ
 function dungPhan(mo = VUNG.filter(v => v.bac <= bac).length, so = CHIEU.filter(c => c[2] <= bac).length) { // mọi thứ đổi theo phần đang chọn
   const p = PHAN[phan], v = VUNG[vung].bac <= bac ? VUNG[vung] : VUNG[0], kt = BAC[bac + 1];
   $('chinh').dataset.phan = phan; for (const n of ['truyen', 'pvp']) { $('n-' + n).setAttribute('aria-pressed', n === phan); }
   $('nut').textContent = p.nut; $('ta-nut').textContent = phan === 'truyen' ? `Cốt truyện, đang ở ${v.ten}` : `Đấu PvP 1v1, ${LOAI[loai][0].toLowerCase()}`;
-  $('viec-chinh').innerHTML = (phan === 'truyen' ? [['Nhiệm vụ', `Tới ${v.khu[0].toLowerCase()} ở ${v.ten}`], ['Vùng đã mở', `${mo}/9${kt ? `, thêm vùng ở ${kt}` : ''}`]] : [['Chiêu mang theo', `${so}/4${so < 4 ? `, học thêm ở ${BAC[so]}` : ''}`], ['Luật đấu', 'Hai bên bằng máu, sát thương']]).map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
+  $('viec-chinh').innerHTML = (phan === 'truyen' ? [['Nhiệm vụ', CHOI?.viec || (CHOI ? 'Tạo nhân vật rồi lên đường' : `Tới ${v.khu[0].toLowerCase()} ở ${v.ten}`)], ['Vùng đã mở', `${mo}/9${kt ? `, thêm vùng ở ${kt}` : ''}`]] : [['Chiêu mang theo', `${so}/4${so < 4 ? `, học thêm ở ${BAC[so]}` : ''}`], ['Luật đấu', 'Hai bên bằng máu, sát thương']]).map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
   $('menu').innerHTML = p.menu.map(([i, n, s]) => `<button data-sau="${s}"><i style="--i:${i}"></i>${n}</button>`).join('');
   $('c-pho').setAttribute('aria-label', phan === 'truyen' ? 'Ban ngày trước sơn môn, nhân vật của bạn đứng trên vòng khắc hoa sen, khách lên núi xuống núi qua cổng' : 'Buổi tối trước sơn môn, vòng khắc dưới chân nhân vật phát sáng, đồng môn đứng xem hai bên');
 }
@@ -256,7 +257,7 @@ function sang(m) {
 let boQua = -1e9;
 addEventListener('pointerdown', () => { $('ten-noi').classList.remove('hien'); if (bay && bay.t > .3) { boQua = performance.now(); while (bay) buoc(.5); } }); // chạm thêm lần nữa thì tới luôn
 let tatBao; function bao(s) { clearTimeout(tatBao); $('bao').textContent = s; $('bao').hidden = false; tatBao = setTimeout(() => $('bao').hidden = true, 3600); }
-function ghi() { try { localStorage.setItem('man-chinh-6', JSON.stringify({ phan, bac, vung, loai })); } catch { /* không lưu được thì thôi */ } }
+function ghi() { if (CHOI) return; try { localStorage.setItem('man-chinh-6', JSON.stringify({ phan, bac, vung, loai })); } catch { /* không lưu được thì thôi */ } }
 let boBam = false;
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !xong || dangSang || performance.now() - boQua < 400) return; const d = b.dataset;
@@ -266,7 +267,9 @@ document.addEventListener('click', e => {
   else if (b.id === 'dot') {
     if (bac < 4) { bac++; vung = VUNG.findIndex(v => v.bac === bac); const c = CHIEU.find(c => c[2] === bac); bao(`Lên ${BAC[bac]}. Mở ${VUNG.filter(v => v.bac === bac).map(v => v.ten).join(' và ')}${c ? `. Học được ${c[0]}` : ''}.`); } else { bac = 0; vung = 0; }
     dungSuong(); dungTruyen(); tenBac(); toi(vung); ghi();
-  } else if (b.id === 'vao') bao('Cảnh đi lại trong vùng sẽ nối vào nút này.');
+  } else if (b.id === 'vao') { if (!CHOI) bao('Cảnh đi lại trong vùng sẽ nối vào nút này.'); else if (vung) bao(`${VUNG[vung].ten} chưa mở. Truyện đang ở Trung Châu.`); else bao_('vao'); }
+  else if (b.id === 'lam-lai') { if (b.dataset.hoi) bao_('lam-lai'); else { b.dataset.hoi = 1; b.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { delete b.dataset.hoi; b.textContent = 'Chơi lại từ đầu'; }, 3500); } }
+  else if (b.id === 'di-thu') bao_('di-thu');
   else if (b.id === 'tim') bao(loai === 3 ? 'Bảng xếp hạng mở khi game có chơi mạng.' : 'Trận đấu đang tạm dừng, sẽ nối vào nút này sau.');
   else if (d.bao) bao(d.bao);
   else if (d.sau) bao(`Màn ${d.sau} làm sau khi chốt màn chính.`);
@@ -296,8 +299,11 @@ function nhuom(p) { // sáng tối theo buổi, hình nào tải xong thì nhu�
   if (p === 'truyen') for (const n of [...DI.map(d => d[0]), 'kiem-tong-dung-xuong', 'kiem-tong-dung-ngang']) { if (!H[n] || K['b-' + n]) continue; K['n-' + n] = nguocNang(H[n], 'rgba(70,44,40,.14)', '#fff1cf'); K['b-' + n] = den(H[n], '#1c1830'); }
   else for (const n of [...XEM.map(d => d[0]), 'kiem-tong-dung-xuong', 'kiem-tong-dung-ngang']) if (H[n] && !K['d-' + n]) K['d-' + n] = nguocNang(H[n], n[0] === 'x' ? 'rgba(14,18,54,.52)' : 'rgba(20,26,70,.26)', n[0] === 'x' ? '#d99a62' : '#a8f4e2');
 }
+const nhanNguoi = () => new Promise(r => { // game gửi vào: { ten, canh, viec, coTruyen, nguoi: { xuong, ngang } } là hình của người đang chơi
+  addEventListener('message', e => { if (e.source !== parent || e.data?.man !== 'game') return; Object.assign(CHOI, e.data); for (const [h, im] of Object.entries(e.data.nguoi || {})) H['kiem-tong-dung-' + h] = im; if (CHOI.ten) document.querySelector('#toi b').textContent = CHOI.ten; r(); }); bao_('san'); setTimeout(r, 4000); });
 async function bat(cu) {
   try {
+    if (CHOI) { document.body.classList.add('choi'); cu = { man: 'chinh', phan: 'truyen', bac: 0, vung: 0 }; await nhanNguoi(); $('lam-lai').hidden = !CHOI.coTruyen; }
     let c = null; try { c = JSON.parse(localStorage.getItem('man-chinh-6') || 'null'); } catch { /* bỏ qua */ }
     c = cu?.man ? cu : c; if (c) { bac = Math.min(4, Math.max(0, c.bac | 0)); vung = VE[c.vung] ? +c.vung : 0; loai = LOAI[c.loai] ? +c.loai : 0; phan = PHAN[c.phan] ? c.phan : 'truyen'; if (['chinh', 'truyen', 'pvp'].includes(c.man)) man = c.man; }
     let da = 0; const A = ANH[phan], B = ANH[phan === 'truyen' ? 'pvp' : 'truyen'], dau = [...A.dau, ...man === 'chinh' ? [] : A.vao];
