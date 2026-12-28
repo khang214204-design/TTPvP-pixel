@@ -11,3 +11,8 @@ Cả hai không có người, chữ, giao diện.
 - Giữ đúng bố cục, màu trầm mộc mạc, có bóng đổ; thêm suối, đá rêu, cầu gỗ, miếu nhỏ.
 - **Dựng lại Làng theo màu và nét của ảnh này.** Đồ đang có trong game mà ảnh thiếu (đèn đá, cây lá vàng, biển chỉ đường...) giữ lại.
 - Tượng trong miếu vẫn giống tượng Phật: khi dựng, vẽ thành ông Thổ Địa.
+
+## Ruộng bậc thang (`map/trung-chau/ruong-bac-thang/anh-goc/ngay-them.webp`): đạt
+- Giữ đúng bố cục, cùng màu mộc mạc với Làng.
+- Thêm chòi canh, hai bù nhìn, đống rơm, xe, nông cụ, cây cổ thụ, đá.
+- Dựng lại theo màu và nét ảnh này; bãi đất trên cùng bên phải vẫn để trống cho Đương Khang.

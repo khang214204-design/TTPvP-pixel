@@ -48,7 +48,7 @@ Cập nhật 27/12/2026.
 | ChatGPT | [Vẽ lại Kiếm tông, Đạo môn, Nho môn](prompt-chatgpt-anh-sua.txt) | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md). Làng, Ruộng, Thành lớn, Hang để sau khu mới |
 | ChatGPT | Ảnh Hẻm Phong Ấn | Đã nhận, [kiểm đạt](kiem-chatgpt-anh.md). Đủ ảnh năm khu mới |
 | ChatGPT | Lời người ở ba sơn môn | Đã nhận, [kiểm đạt](kiem-chatgpt-loi-nguoi.md); [tài nguyên đã duyệt](kiem-tai-nguyen.md), chờ phiên code gắn |
-| ChatGPT | [Thêm chi tiết Làng, Ruộng, Hang](prompt-chatgpt-map-cu.txt) | Đã nhận ảnh Làng ([đạt](kiem-anh-lang-kiem-trung.md)); còn Ruộng, Hang |
+| ChatGPT | [Thêm chi tiết Làng, Ruộng, Hang](prompt-chatgpt-map-cu.txt) | Đã nhận Làng, Ruộng ([đạt](kiem-anh-lang-kiem-trung.md)); còn Hang |
 | ChatGPT | [Ảnh map nhỏ Kiếm trủng](prompt-chatgpt-kiem-trung.txt), Khang duyệt làm thử trước | Đã nhận, [kiểm đạt](kiem-anh-lang-kiem-trung.md), chờ phiên code dựng |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
