@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 17:01. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 17:21. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -15,7 +15,7 @@ Cập nhật lần cuối: 28/12/2026, 17:01. Giờ Việt Nam.
 
 **Sảnh (Màn chính) bản thử 6, 28/12, chờ Khang duyệt:** giữ cảnh sơn môn và cảnh bay của bản 5, bày lại hết phần nút. Bảng bên phải gồm hai thẻ Lịch Luyện, Luận Kiếm, đang tới đâu, nút lớn; Chơi tiếp vào thẳng truyện. Có bảng Nhân vật, Sổ manh mối, Cài đặt; Công pháp, Tông môn, Xếp hạng đang khoá, bấm thì nói khi nào mở. Đã bỏ lực chiến, tiên ngọc, thư, luyện đan vì chưa có thật. Thử: `bo-ve/thu_sanh.js`.
 
-**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ `bo-ve/ve_icon_do.py`. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). Chưa có: mặc món khác ngoài áo, ba ô đan, phù, bán đồ; chờ tiệm. **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. **Tiếp theo:** tiệm mua bán ở Thanh Hà thành.
+**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. **Chờ Khang chọn trước khi làm tiệm:** mỗi ô trang bị tăng thứ gì, tên và công dụng đan, phù (gợi ý ở `docs/he-thong-ngoai-tran.md`, mục Trang bị, đan, phù). Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). Chưa có: mặc món khác ngoài áo, ba ô đan, phù, bán đồ; chờ tiệm. **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. **Tiếp theo:** tiệm mua bán ở Thanh Hà thành.
 
 **Khang dặn trước đó: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
 

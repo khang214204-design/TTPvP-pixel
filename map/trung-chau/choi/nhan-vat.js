@@ -3,7 +3,7 @@
 // Đồ quái rơi nằm ở Chieu.n.tui (tên: số), thuốc ở NutMap.thuoc, linh thạch ở DanhTieng, vật phẩm truyện ở Truyen.st.do. Hình: icon/do.webp (bo-ve/ve_icon_do.py).
 window.NhanVat = (() => {
   const tao = (t, c, cha, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; cha?.append(e); return e; };
-  const ICON = 'dan nanh-heo da-heo da-da nanh-nhen da-nhen goi vu-khi mu ao quan giay nhan phap-bao phu linh-thach tim giot khien nui gio co sach tui nguoi'.split(' '), icon = ma => { const e = tao('i', 'do'); e.style.setProperty('--i', ICON.indexOf(ma)); return e; };
+  const ICON = 'tim giot khien gio co sach tui nguoi ao-1 ao-2 ao-3 bo-khi-tan can-khon-quyen chuong-nho da-dao-da da-heo da-nhen dan-giai-doc dan-khi-huyet dan-linh-luc dan-tang-cong dan-tang-thu dan-tang-toc giay-1 giay-2 giay-3 goi-ba-thuoc kiem-1 kiem-2 kiem-3 linh-thach mu-1 mu-2 mu-3 nanh-duong-khang nanh-heo nanh-nhen nhan-1 nhan-2 nhan-3 o-ao o-giay o-mu o-nhan o-phap-bao o-phu o-quan o-vu-khi phap-bao-chuong phap-bao-kinh phu-bao phu-di-chuyen phu-ho-than phu-tan-cong quan-1 quan-2 quan-3 thuoc-tri-thuong yeu-dan-hoa yeu-dan-kim yeu-dan-moc yeu-dan-tho yeu-dan-thuy'.split(' '), icon = ma => { const e = tao('i', 'do'); e.style.setProperty('--i', ICON.indexOf(ma)); return e; };
   const b = tao('section', '', null); b.id = 'nhan-vat'; b.hidden = true; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Nhân vật');
   const hop = tao('div', 'hop', b), cot = tao('nav', '', hop), dau = tao('div', 'dau', hop), ten = tao('h2', '', dau), phu = tao('span', '', dau), dong = tao('button', 'dong', dau, 'Đóng'), giua = tao('div', 'giua', hop), nhom = tao('div', 'nhom', giua), ds = tao('div', 'ds', giua), ct = tao('div', 'ct', hop); document.getElementById('toi').before(b); cot.setAttribute('aria-label', 'Thẻ');
   let d, chon = 0, o = -1, xem = 0, the = 'trang-bi', chonDo = 0, chonO = 2, chonSo = 0, dangAo = false, loiNhan = ''; // o: ô chiêu đang chọn sách, -1 là không chọn; dangAo: đang xem danh sách áo
@@ -14,11 +14,11 @@ window.NhanVat = (() => {
 
   { const KHO = 'tui-thu', thu = f => { try { return f(); } catch { return null; } }; Chieu.n.tui ||= thu(() => JSON.parse(localStorage.getItem(KHO))) || {}; addEventListener('nhatdo', () => { if (!trongTruyen()) thu(() => localStorage.setItem(KHO, JSON.stringify(Chieu.n.tui))); if (!b.hidden && the === 'tui') ve(); }); } // đi thử tự do cũng nhớ đồ; lúc chơi truyện thì truyen.js nhớ
   // ---- Túi đồ. Giá bán theo bảng tài nguyên Khang duyệt 28/12: da 1, nanh 2
-  const MON = { 'Nanh heo': ['nanh-heo', 'Nanh của heo rừng, cứng và nhọn.', 2], 'Da heo': ['da-heo', 'Da heo rừng dày.', 1], 'Da quái đào đá': ['da-da', 'Lớp da lẫn vụn đá của quái đào đá trong hang.', 1], 'Nanh nhện': ['nanh-nhen', 'Nanh của nhện hang.', 2], 'Da nhện': ['da-nhen', 'Da nhện hang, nhẹ mà dai.', 1] };
+  const MON = { 'Nanh heo': ['nanh-heo', 'Nanh của heo rừng, cứng và nhọn.', 2], 'Da heo': ['da-heo', 'Da heo rừng dày.', 1], 'Da quái đào đá': ['da-dao-da', 'Lớp da lẫn vụn đá của quái đào đá trong hang.', 1], 'Nanh nhện': ['nanh-nhen', 'Nanh của nhện hang.', 2], 'Da nhện': ['da-nhen', 'Da nhện hang, nhẹ mà dai.', 1] };
   function monDo() {
-    const r = [], t = Chieu.n.tui || {}; if (NutMap.thuoc) r.push({ hinh: 'dan', ten: 'Thuốc trị thương', so: NutMap.thuoc, loai: 'Đồ dùng', ta: 'Uống vào hồi 22 khí huyết. Uống xong phải chờ 6 giây. Ngoài map bấm nút thuốc hoặc phím 1.', dung: true });
-    for (const [k, so] of Object.entries(t)) if (so > 0 && k !== 'Linh thạch') { const m = MON[k] || ['goi', 'Nhặt được trên đường.']; r.push({ hinh: m[0], ten: k, so, loai: 'Nguyên liệu', ta: m[1] + (m[2] ? ` Bán cho tiệm được ${m[2]} linh thạch một cái. Tiệm trong Thanh Hà thành chưa mở.` : '') }); }
-    if (trongTruyen()) for (const id of Object.keys(Truyen.st.do)) if (id !== 'tui-thuoc') r.push({ hinh: id === 'nanh' ? 'nanh-heo' : 'goi', ten: KICH_BAN.vatPham[id], so: 1, loai: 'Vật phẩm truyện', ta: 'Có được khi làm nhiệm vụ. Không bán, không mất.' });
+    const r = [], t = Chieu.n.tui || {}; if (NutMap.thuoc) r.push({ hinh: 'thuoc-tri-thuong', ten: 'Thuốc trị thương', so: NutMap.thuoc, loai: 'Đồ dùng', ta: 'Uống vào hồi 22 khí huyết. Uống xong phải chờ 6 giây. Ngoài map bấm nút thuốc hoặc phím 1.', dung: true });
+    for (const [k, so] of Object.entries(t)) if (so > 0 && k !== 'Linh thạch') { const m = MON[k] || ['goi-ba-thuoc', 'Nhặt được trên đường.']; r.push({ hinh: m[0], ten: k, so, loai: 'Nguyên liệu', ta: m[1] + (m[2] ? ` Bán cho tiệm được ${m[2]} linh thạch một cái. Tiệm trong Thanh Hà thành chưa mở.` : '') }); }
+    if (trongTruyen()) for (const id of Object.keys(Truyen.st.do)) if (id !== 'tui-thuoc') r.push({ hinh: { nanh: 'nanh-duong-khang', 'bo-khi-tan': 'bo-khi-tan' }[id] || 'goi-ba-thuoc', ten: KICH_BAN.vatPham[id], so: 1, loai: 'Vật phẩm truyện', ta: 'Có được khi làm nhiệm vụ. Không bán, không mất.' });
     return r;
   }
   function veTui() {
@@ -28,17 +28,18 @@ window.NhanVat = (() => {
     let n = null; if (x.dung) { n = tao('button', 'chinh', null, 'Uống'); n.onclick = () => { loiNhan = NutMap.uong() || ''; ve(); }; } moTa(icon(x.hinh), x.ten, `${x.loai}, có ${x.so}`, x.ta, [n, loiBao()]);
   }
 
-  // ---- Trang bị: bảy ô và ô phù (Khang duyệt 28/12), mỗi ô tăng một thứ; hiện mới có áo
-  const CHO = 'Chưa có. Tiệm trong Thanh Hà thành sẽ bán, tiệm chưa mở.', O_ = [['vu-khi', 'Vũ khí', 'Tăng sát thương', 'Đang dùng binh khí đi kèm áo. Vũ khí rời sẽ bán ở tiệm trong Thanh Hà thành, tiệm chưa mở.'], ['mu', 'Mũ', 'Tăng linh lực', CHO], ['ao', 'Áo', 'Tăng khí huyết'], ['quan', 'Quần', 'Tăng thế thủ', CHO], ['giay', 'Giày', 'Tăng tốc độ', CHO], ['nhan', 'Nhẫn', 'Hồi linh lực nhanh hơn', CHO], ['phap-bao', 'Pháp bảo', 'Thêm một chiêu', 'Chưa có pháp bảo nào.'], ['phu', 'Phù', 'Dùng một lần, ra tức thì', CHO]];
+  // ---- Trang bị: bảy ô và ô phù riêng (Khang chọn 28/12); hiện mới có áo. Mỗi ô tăng thứ gì thì Khang CHƯA chọn, nên không ghi lên màn hình
+  const CHO = 'Còn trống. Tiệm trong Thanh Hà thành sẽ bán, tiệm chưa mở.', O_ = [['vu-khi', 'Vũ khí', 'Đang dùng binh khí đi kèm áo. Vũ khí rời sẽ bán ở tiệm trong Thanh Hà thành, tiệm chưa mở.'], ['mu', 'Mũ', CHO], ['ao', 'Áo'], ['quan', 'Quần', CHO], ['giay', 'Giày', CHO], ['nhan', 'Nhẫn', CHO], ['phap-bao', 'Pháp bảo', 'Chưa có pháp bảo nào.'], ['phu', 'Phù', CHO]];
   function nguoiDung() { const [c, q] = Chung.vai(104, 124), { ng } = Chung, cu = [ng.h, ng.lat, ng.chay, ng.t]; q.imageSmoothingEnabled = false; Object.assign(ng, { h: 'xuong', lat: false, chay: false, t: 0 }); try { Chung.veNguoi(q, 52, 114); } finally { [ng.h, ng.lat, ng.chay, ng.t] = cu; } c.className = 'nguoi'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Nhân vật của bạn'); return c; }
+  const hinhAo = () => /^tho-/.test(Chung.ng.ao) ? 'ao-1' : 'ao-2';
   const tenAo = () => Chung.AO.find(a => a[0] === Chung.ng.ao)?.[1] || '';
   function veTrangBi() {
     phu.textContent = trongTruyen() ? Truyen.ten : '';
     if (dangAo) { phu.textContent = 'Chọn áo'; hop.classList.add('ao'); ds.replaceChildren(...Chung.AO.map(([ma, t]) => { const e = tao('button', '', null, t); e.setAttribute('aria-pressed', ma === Chung.ng.ao); e.onclick = async () => { e.disabled = true; await Di.macAo(ma).catch(console.error); if (!b.hidden && dangAo) { const y = ds.scrollTop; ve(); ds.scrollTop = y; } }; return e; }));
       ct.replaceChildren(nguoiDung()); tao('b', '', ct, tenAo()); const n = tao('button', 'chinh', ct, 'Xong'); n.onclick = () => { dangAo = false; ve(); }; tao('p', '', ct, Chieu.BC.PHAI[Chung.ng.ao] ? 'Áo này có bộ chiêu của phái, xem ở thẻ Công pháp.' : 'Phái này chưa ghép chiêu, mặc vào thì chưa đánh được.'); return; }
-    const luoi = tao('div', 'luoi'); luoi.append(...O_.map(([ma, t], i) => { const e = tao('button', 'o'); e.append(icon(ma)); e.classList.toggle('trong', ma !== 'ao'); e.setAttribute('aria-label', ma === 'ao' ? `${t}: ${tenAo()}` : `${t}: trống`); e.setAttribute('aria-pressed', i === chonO); e.onclick = () => { chonO = i; ve(); }; return e; })); ds.replaceChildren(nguoiDung(), luoi);
-    const [ma, t, nho, ta] = O_[chonO]; if (ma !== 'ao') return moTa(icon(ma), t, nho, ta); let n = null; if (!trongTruyen()) { n = tao('button', 'chinh', null, 'Đổi áo'); n.onclick = () => { dangAo = true; ve(); }; }
-    moTa(icon(ma), tenAo(), 'Áo đang mặc', trongTruyen() ? 'Áo mặc từ nhà. Vào tông môn thì được phát áo của phái.' : 'Mặc áo phái nào thì dùng bộ chiêu của phái đó. Bản đi thử cho đổi tự do.', [n]);
+    const luoi = tao('div', 'luoi'); luoi.append(...O_.map(([ma, t], i) => { const e = tao('button', 'o'); e.append(icon(ma === 'ao' ? hinhAo() : 'o-' + ma)); e.setAttribute('aria-label', ma === 'ao' ? `${t}: ${tenAo()}` : `${t}: trống`); e.setAttribute('aria-pressed', i === chonO); e.onclick = () => { chonO = i; ve(); }; return e; })); ds.replaceChildren(nguoiDung(), luoi);
+    const [ma, t, ta] = O_[chonO]; if (ma !== 'ao') return moTa(icon('o-' + ma), t, '', ta); let n = null; if (!trongTruyen()) { n = tao('button', 'chinh', null, 'Đổi áo'); n.onclick = () => { dangAo = true; ve(); }; }
+    moTa(icon(hinhAo()), tenAo(), 'Áo đang mặc', trongTruyen() ? 'Áo mặc từ nhà. Vào tông môn thì được phát áo của phái.' : 'Mặc áo phái nào thì dùng bộ chiêu của phái đó. Bản đi thử cho đổi tự do.', [n]);
   }
 
   // ---- Chỉ số: chỉ ghi số đang chạy thật trong game
@@ -60,7 +61,7 @@ window.NhanVat = (() => {
     ct.replaceChildren(); const t = tao('div', 'ten', ct); t.append(m.hinh); const g = tao('div', '', t); tao('b', '', g, m.ten); if (m.phu) tao('small', '', g, m.phu); tao('p', '', ct, m.ta.replace(/\.?$/, '.')); if (m.nhan && m.nhan !== 'Tuyệt kỹ') tao('small', '', ct, 'Loại đòn: ' + m.nhan); if (m.doi) { const n = tao('button', 'chinh', ct, chon === 3 ? 'Đổi tuyệt kỹ' : 'Đổi chiêu'); n.onclick = () => { o = chon; xem = Math.max(0, Chieu.sach(o).findIndex(x => x.o === o)); ve(); }; }
   }
 
-  const THE = { tui: ['Túi đồ', 'tui', veTui], 'trang-bi': ['Trang bị', 'ao', veTrangBi], 'chi-so': ['Chỉ số', 'nguoi', veChiSo], 'cong-phap': ['Công pháp', 'sach', veCongPhap] };
+  const THE = { tui: ['Túi đồ', 'tui', veTui], 'trang-bi': ['Trang bị', 'ao-2', veTrangBi], 'chi-so': ['Chỉ số', 'nguoi', veChiSo], 'cong-phap': ['Công pháp', 'sach', veCongPhap] };
   for (const [ma, [t, h]] of Object.entries(THE)) { const e = tao('button', '', cot); e.dataset.the = ma; e.append(icon(h)); tao('span', '', e, t); e.onclick = () => { the = ma; o = -1; dangAo = false; ve(); ds.scrollTop = 0; }; }
   function ve() { hop.className = 'hop ' + the; nhom.replaceChildren(); ten.textContent = THE[the][0]; for (const e of cot.children) e.setAttribute('aria-pressed', e.dataset.the === the); THE[the][2](); }
   function mo(t) { if (!window.Chieu?.n || !window.Chieu.BC || window.Truyen?.dung) return; if (THE[t]) the = t; d = Chieu.congPhap(); o = -1; dangAo = false; loiNhan = ''; chon = Math.min(chon, d.ds.length - 1); NutMap.dung(); ve(); b.hidden = false; dong.focus({ preventScroll: true }); }
