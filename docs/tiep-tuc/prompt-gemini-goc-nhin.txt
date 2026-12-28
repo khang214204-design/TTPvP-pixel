@@ -1,7 +1,7 @@
 BẢN THỬ GÓC NHÌN TỪ TRÊN CHẾCH XUỐNG: PHẦN HÌNH CỦA GEMINI
 
 Kho khang214204-design/TTPvP-pixel, nhánh claude/relaxed-mayer-8igmtb. Đọc docs/tiep-tuc/kiem-goc-nhin-vfx-ban-giao.md ở nhánh claude/beautiful-davinci-ycsn9u, làm phần "Gemini".
-Ảnh gốc cụm giếng Vãn Hòa thôn (kèm đường biên vật cản, điểm đặt chân): Claude đưa vào docs/tiep-tuc/goc-nhin/. Chưa thấy ảnh thì dừng và báo, đừng tự dựng cảnh khác.
+Ảnh gốc cụm giếng đã có ở nhánh claude/relaxed-mayer-8igmtb, thư mục docs/tiep-tuc/goc-nhin/. ĐỌC DOC-TRUOC.md TRONG ĐÓ TRƯỚC. Tóm tắt: giữ nền chéo 2:1, giữ nguyên điểm đặt chân và bầu chặn trong gieng.json; chỉ vẽ lại vật và người cho thấp hơn, lộ mặt trên nhiều hơn.
 
 LUẬT
 - Chỉ thêm tệp mới vào thư mục thu-goc-nhin/ trên nhánh handoff/goc-nhin, mở PR. Không sửa tệp đang có, không viết mã game.
