@@ -28,7 +28,7 @@ const DIEM = {
   })(), (async () => {
     const p = await mo({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.625, hasTouch: true, isMobile: true }); ra.cham = [await vt(p), await keo(p, [200, 250], [200, 310], 600), await keo(p, [200, 250], [200, 190], 600)];
     ra.ao = await p.evaluate(async () => { const r = []; for (const [m, t] of Chung.AO) { const cu = Di.ng.ao; document.getElementById('ao').click(); for (let i = 0; i < 60 && Di.ng.ao === cu; i++) await new Promise(k => setTimeout(k, 50)); r.push(Di.ng.ao); } return new Set(r).size; });
-    await p.locator('#mo-thu').tap(); await p.locator('#buoi button').nth(3).tap(); await p.locator('#mo-thu').tap(); await p.waitForTimeout(3600); ra.dem = await p.locator('#bang-nut span').innerText();
+    await p.locator('#mo-thu').tap(); await p.locator('#buoi button').nth(3).tap(); await p.locator('#mo-thu').tap(); await p.waitForTimeout(3600); ra.dem = await p.locator('#cot-map span').innerText();
     // chạm việc đang theo dõi thì tự đi từ Làng qua Ruộng tới chủ tửu quán trong thành (kiet: đang kiệt sức thì heo không đánh, để khỏi bị dừng giữa đường)
     ra.tuDi = await p.evaluate(async () => { const cho = k => new Promise(r => setTimeout(r, k)), qua = []; await Di.sangCanh('lang'); await cho(300); document.getElementById('theo').click(); for (let i = 0; i < 90 && NutMap.tuDi; i++) { Chieu.n.kiet = 9; for (let k = 0; k < 50; k++) Di.buoc(.02); const m = Di.canh().ma; if (qua.at(-1) !== m) { qua.push(m); await cho(500); } await cho(30); } return qua.join(' ') + (document.getElementById('noi-chuyen').hidden ? ': CHƯA TỚI' : ': tới nơi'); }); await p.screenshot({ path: ANH + 'doc.jpg', type: 'jpeg' });
   })(), (async () => { // đi bộ qua lại hai khu bằng phím
