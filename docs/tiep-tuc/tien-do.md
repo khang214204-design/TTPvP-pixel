@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 10:07. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 10:14. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -16,7 +16,7 @@ Khang 28/12: gác Kiếm tông, làm ba map đầu trước. Claude hiểu ba ma
 | Map | Đã có | Còn thiếu |
 |---|---|---|
 | 1. Làng | Cảnh (28/12 thêm suối, cầu, miếu thổ địa, nhà kho, ruộng rau, đống rơm), lối đi bộ lên hang, truyện chương 1, 8 người dân, 5 việc nhờ. Thử: `bo-ve/thu_lang.js` | Khang chơi thử; Khang duyệt lời dân làng ở `choi/dan-lang.js` |
-| 2. Ruộng bậc thang | Cảnh, truyện chương 1, quái, Đương Khang | Người làm ruộng; chòi canh, bù nhìn, đống rơm, xe, guồng, cây lẻ |
+| 2. Ruộng bậc thang | Cảnh (28/12 thêm hai chòi canh, bù nhìn, đống rơm, xe, nông cụ, trâu, vịt), truyện chương 1, 7 người làm ruộng, 5 việc nhờ. Trong truyện, mọi người lánh đi tới khi hết heo rừng | Khang chơi thử; Khang duyệt lời ở `choi/dan-ruong.js` |
 | 3. Hang linh thạch | Cảnh, quái | Mạch linh thạch, thạch nhũ, suối ngầm, lán thợ mỏ, đèn; thợ mỏ; đá rơi, vách nứt |
 | 4. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Đoạn truyện Thành lớn, đài thu đồ; tiệm mua bán |
 | 5. Kiếm tông (tạm gác) | Cảnh bản 3, 8 người, 8 việc mỗi ngày, ba thanh kiếm chạm được | Khang chơi thử; đấu kiếm linh (đoạn Sơn môn của truyện) |
@@ -40,6 +40,7 @@ Việc không thuộc map, làm xen khi map cần tới: linh căn, thuần th�
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
 | Đan tông đủ 28 cuốn: đánh thấy sao (6 cuốn đầu Khang nói tạm chưa cần chỉnh) | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Làng bản đầy đủ: cảnh rìa làng, 8 người dân và lời của họ, lối lên hang; xem toàn cảnh còn lag không | trang đi thử, khu Làng |
+| Ruộng bậc thang bản đầy đủ: cảnh, 7 người làm ruộng và lời của họ | trang đi thử, khu Ruộng |
 | Map Kiếm tông bản 3, nét màu của Làng, cảnh riêng của núi kiếm: đúng ý chưa, còn lag không | trang đi thử, bảng Thử có nút sang khu; hoặc đi qua cổng bắc Thanh Hà thành |
 | Kiếm tông: 16 câu nhờ việc, cảm ơn và 5 mẩu trò chuyện Claude tự viết, được chưa | trang đi thử, `map/trung-chau/choi/dan-kiem.js` |
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |

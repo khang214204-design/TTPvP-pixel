@@ -58,7 +58,7 @@ window.DanCu = (() => {
     for (const n of dan) { const ds = lich(n); if (!ds.length) { n.tt = 'an'; n.dich = null; continue; } n.dich = null; for (let k = 0; k < 6; k++) { n.toi = chon(ds); n.dich = choDung(n.toi, n); if (!n.chat) break; } [n.x, n.y] = n.dich; n.tt = n.dang = 'dung'; n.mo = 1; n.ve = false; n.cho = bat(14); const [, , , a, b] = D.cho[n.toi].o; n.h = 0; if (a) quay(n, a, b); }
   }
   async function vaoCanh(s) {
-    S = s; viec = tin = null; nghi = 3; if (DAN_CUA(s)?.nho?.some(d => d.nhat)) hinhNhat ||= await anh('ve/do-nhat.webp'); dan = []; tam = null; truong = {}; const d = DAN_CUA(s), dd = d && `nguoi/dan/${s.ma}`; if (duongDan && duongDan !== dd) quen(duongDan + '.webp'); duongDan = dd || ''; D = d; if (!d) return;
+    S = s; viec = tin = null; nghi = 3; if (DAN_CUA(s)?.nho?.some(d => d.nhat)) hinhNhat ||= await anh('ve/do-nhat.webp'); dan = []; tam = null; truong = {}; const d = DAN_CUA(s)?.vang?.() ? null : DAN_CUA(s), dd = d && `nguoi/dan/${s.ma}`; if (duongDan && duongDan !== dd) quen(duongDan + '.webp'); duongDan = dd || ''; D = d; if (!d) return;
     luoi = { w: Math.ceil(s.L.w / O), h: Math.ceil(s.L.h / O) }; luoi.c = new Uint8Array(luoi.w * luoi.h);
     const [im, k] = await Promise.all([anh(dd + '.webp'), MAU[dd] ||= fetch(dd + '.json').then(r => r.json())]); if (S !== s) return; tam = im; K = k; buoiCu = Buoi.buoi().ma;
     dan = d.nguoi.map((n, i) => ({ ...n, i, x: 0, y: 0, h: 0, lat: false, t: bat(8), nhanh: { lao: .72, thieu: 1.2 }[n.ve.tuoi] || 1, tuoi: n.ve.tuoi, quy: n.ve.toc_nguoi === 'quy', ve: false, dang: 'dung', mo: 0, nho: {}, cau: 0, chaoCho: bat(6), nghe: 5, dungLai: 0, duong: [], muc: [null, n.ten, 0, 0] })); dan.forEach(n => { n.muc.dan = n; }); xepTheoGio();

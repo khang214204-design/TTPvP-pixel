@@ -3,6 +3,7 @@ import sys, os; sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__f
 import dat_cheo
 from dat_cheo import *
 from nha_ruong import *
+from do_ruong import choi_canh, bu_nhin, nong_cu, bo_lua, vit, dong_rom, xe_bao
 from nen_ruong import W, H, CX, CY, Z, D, XY, UW, bac, song_u, CAU_W, RIA, BAI
 dat_cheo.XY = XY; J = json.load(open('ra/o.json')); CHU = np.array([list(h) for h in J['o']]); o = CHU == '#'; mo_khu(o, CX, CY); r = np.random.default_rng(6)
 def kh(ten, f, u, w, *a, **k): khoi(ten, f, u, w + float(D(u)), *a, **k)
@@ -36,9 +37,22 @@ for j, (x0, y0, x1, y1, h) in enumerate(J['thac']):
     for x, y, d in ((x0, y0 + h, -1), (x1, y1 + h, 1)): dat('da', mot(tang_da, 88, 84, 40 + j + d), x + d * 34, y + 6 + d * 8, nho(40, 14), (0, -10, 36, 13)); dat('da', mot(tang_da, 54, 44, 50 + j + d), x + d * 22 - 30, y + 34 + d * 6, nho(25, 9), (0, -6, 22, 8))
 for i, (u, w, a, b) in enumerate(((-700, 300, 72, 48), (-760, 110, 56, 38), (-190, 330, 44, 30), (735, -240, 50, 34), (-60, 740, 40, 28), (-820, 680, 78, 54), (-980, 720, 50, 36), (1050, -500, 84, 58), (1070, 330, 70, 48), (1010, 960, 64, 44), (150, 1120, 70, 48), (700, 1110, 60, 42), (-200, 660, 36, 24), (560, -960, 66, 44))): da(u, w, a, b, 70 + i)
 # cây trong ruộng
-for u, w, a, b, m, s in ((-1010, 700, 250, 300, 'gia', 8), (-780, 815, 230, 280, 'xanh', 3), (-690, 150, 210, 250, 'vang', 32), (75, -950, 240, 290, 'xanh', 13), (-880, -960, 260, 310, 'gia', 33), (-420, -985, 230, 280, 'xanh', 21), (1060, -200, 230, 280, 'xanh', 39), (300, 1130, 240, 290, 'gia', 15)): dcay(*UW(u, w), a, b, m, s)
+for u, w, a, b, m, s in ((-1010, 700, 250, 300, 'gia', 8), (-780, 815, 230, 280, 'xanh', 3), (-690, 150, 210, 250, 'vang', 32), (-880, -960, 260, 310, 'gia', 33), (-420, -985, 230, 280, 'xanh', 21), (1060, -200, 230, 280, 'xanh', 39), (300, 1130, 240, 290, 'gia', 15)): dcay(*UW(u, w), a, b, m, s)
 for i, (u, w, a, b) in enumerate(((-1150, 330, 200, 300), (770, 90, 150, 230), (-1080, 830, 190, 290), (1090, 90, 180, 280), (-730, 1090, 180, 270))): dtruc(*UW(u, w), a, b, 70 + i)
 for i, (u, w, a, b, m, c) in enumerate(((210, -990, 100, 66, 'xanh', '#f4b4bd'), (340, -880, 96, 64, 'gia', None), (-160, 330, 84, 56, 'xanh', '#fbf4ea'), (-700, 210, 100, 66, 'gia', '#f4b4bd'), (-1130, -640, 110, 72, 'xanh', '#f4b4bd'), (770, -560, 90, 62, 'gia', '#f7eeb0'), (800, 420, 88, 58, 'xanh', '#f4b4bd'), (680, 90, 80, 54, 'gia', None), (30, 740, 84, 56, 'xanh', '#f4b4bd'), (-300, 745, 92, 60, 'gia', '#f8d9a0'), (-560, 780, 96, 62, 'xanh', None), (1040, 420, 96, 64, 'gia', '#fbf4ea'), (1000, -760, 100, 66, 'xanh', None), (1090, 710, 90, 60, 'gia', '#f4b4bd'), (120, 1060, 96, 62, 'xanh', None), (560, 1110, 100, 66, 'gia', '#f4b4bd'), (780, 1080, 96, 64, 'xanh', None), (-150, 1130, 90, 60, 'gia', '#fbf4ea'), (-900, 1000, 100, 66, 'xanh', None), (470, 740, 70, 46, 'gia', '#f4b4bd'))): dbui(*UW(u, w), a, b, m, 60 + i % 5, c)
+# dấu vết người làm ruộng (28/12/2026), toạ độ ghi theo màn: chòi canh, bù nhìn, đống rơm, bó lúa, xe, nông cụ, trâu, vịt, cây lẻ
+def kx(ten, f, X, Y, *a, **k): u, w = nguoc(X, Y); kh(ten, f, u, w, *a, **k)
+kx('choi-canh', choi_canh, 2850, 440); kx('choi-canh', choi_canh, 800, 905)
+for i, (X, Y) in enumerate(((2230, 300), (1500, 700), (1860, 790), (840, 1170), (780, 1640), (1140, 1800), (1460, 1930), (2680, 1290), (560, 700), (2700, 960))): do('bu-nhin', bu_nhin, X, Y, 7, 5, i)
+for X, Y, w, h, sd in ((3150, 520, 130, 120, 0), (3240, 480, 96, 88, 3), (905, 1510, 120, 110, 1), (1700, 1860, 130, 120, 2), (1800, 1885, 96, 88, 4)):
+    do('rom', dong_rom, X, Y, w * .40, w * .15, w, h, sd)
+for i, (X, Y) in enumerate(((1340, 1640), (1000, 1545), (2090, 1000), (1740, 940), (2680, 700), (880, 1735), (720, 1790))): do('bo-lua', bo_lua, X, Y, 24, 8, i % 3)
+kx('xe', xe_bao, 2470, 1975, guong=True); kx('xe', xe_bao, 3330, 440); do('nong-cu', nong_cu, 720, 1490, 44, 8); do('nong-cu', nong_cu, 2080, 1530, 44, 8)
+for X, Y, i in ((3050, 560, 0), (1390, 1665, 1), (2140, 1530, 2), (1850, 1900, 0), (2420, 2020, 1), (900, 1700, 2)): do('gio', gio, X, Y, 20, 8, i)
+do('trau', trau, 1085, 1490, 52, 18)
+for X, Y, k, l in ((1480, 350, 0, False), (1540, 380, 1, True), (1430, 400, 2, False), (860, 480, 1, False), (930, 510, 0, True), (2060, 560, 1, False), (2110, 600, 2, True), (1590, 1160, 0, False), (1640, 1190, 1, False), (1700, 1330, 2, True), (1760, 1350, 1, True), (1330, 1410, 0, False), (1650, 2000, 1, False), (720, 1290, 1, True)): do('vit', vit, X, Y, 0, 0, k, l, bong=False)
+for X, Y, a, b, m, s_ in ((3090, 300, 210, 250, 'dao', 41), (1960, 1890, 180, 220, 'dao', 42)):
+    dcay(X, Y, a, b, m, s_)
 # rừng quanh khu, chừa bốn con đường; phía gần người xem chỉ để bụi thấp cho khỏi che ruộng
 K = [(250, 290, 'gia', 100), (270, 310, 'xanh', 101), (230, 270, 'gia', 102), (285, 320, 'xanh', 103), (240, 280, 'vang', 104), (260, 300, 'gia', 105), (276, 290, 'xanh', 106), (230, 270, 'dao', 107)]; TT = (3, 0, 1, 5, 2, 6, 0, 1, 5, 3, 4, 2, 6, 1, 0, 5, 3, 2, 6, 7, 1, 0, 5, 3); i = 0; u0, u1, w0, w1 = RIA
 for j, y0 in enumerate(range(60, H + 190, 92)):
