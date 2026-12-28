@@ -6,7 +6,7 @@ TRƯỚC TIÊN, BÁO MÌNH BIẾT BẠN LÀM ĐƯỢC GÌ
 Đọc được tệp trong kho không? Tạo được nhánh, tệp, PR không? Chạy được mã (mở game, chạy bài thử) không? Việc nào không làm được thì nói thẳng, đừng làm như đã làm.
 
 ĐỌC
-- Lấy mã ở nhánh claude/relaxed-mayer-8igmtb (nhánh main đã cũ, đừng dùng).
+- Lấy mã mới nhất ở nhánh claude/relaxed-mayer-8igmtb, từ commit 56a82f8 trở đi (nhánh main đã cũ, đừng dùng).
 - README.md, AGENTS.md, docs/tiep-tuc/tien-do.md. Chỉ mở thêm tài liệu của phần đang kiểm.
 
 LUẬT
@@ -26,7 +26,9 @@ Kiểm:
 4. Túi đồ, trang bị, tiệm: tiền và đồ có cộng trừ đúng, có mua bán được vô hạn hay âm tiền không.
 5. Lưu game: tải lại trang có mất đồ, mất tiến độ không.
 6. Giao diện điện thoại (ngang, khoảng 800 x 360): chữ đè nhau, nút khó bấm.
-Đã biết, không cần báo lại: ô đang chọn trong Túi đồ không sáng; xe chắn cầu ở Ruộng; từ Thành sang Ruộng ra giữa map.
+Kiểm lại ba lỗi vừa sửa (commit 56a82f8): ô đang chọn trong Túi đồ, Trang bị có sáng không; xe còn chắn cầu ở Ruộng không; từ Thành sang Ruộng có ra đúng cửa không.
+Phần mới cần kiểm: cách xếp nút lúc đi map; thẻ Công pháp (cây chiêu); tạo nhân vật chỉ còn Nhân tộc và Ma tộc, người đang chơi dở bằng tộc khác được mời tạo lại mà vẫn giữ truyện.
+Cách chạy: trong map/trung-chau/choi chạy "python3 -m http.server 8123", rồi "node map/trung-chau/bo-ve/thu_duong.js" và thu_menu.js, thu_tiem.js, thu_toc.js, thu_truyen.js, thu_thanh.js (cần Playwright).
 
 Báo cáo vào tệp mới kiem-thu/dot-1.md (nhánh handoff/kiem-thu-1). Mỗi lỗi ghi:
 - Mức: nặng (không chơi tiếp được), vừa, nhẹ
