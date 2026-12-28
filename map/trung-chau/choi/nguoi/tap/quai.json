@@ -1,35 +1,36 @@
 {
  "quai": {
-  "tieu-man": {
+  "ga-say-1": {
+   "tam": "ga-say-1.webp",
    "dong_tac": {
     "dung": {
      "fps": 6,
      "so_khung": 6,
      "lap": true,
-     "huong": {
-      "xuong": "tieu-man/dung-xuong.webp",
-      "ngang": "tieu-man/dung-ngang.webp",
-      "len": "tieu-man/dung-len.webp"
+     "hang": {
+      "xuong": 0,
+      "ngang": 1,
+      "len": 2
      }
     },
     "di": {
      "fps": 12,
      "so_khung": 8,
      "lap": true,
-     "huong": {
-      "xuong": "tieu-man/di-xuong.webp",
-      "ngang": "tieu-man/di-ngang.webp",
-      "len": "tieu-man/di-len.webp"
+     "hang": {
+      "xuong": 3,
+      "ngang": 4,
+      "len": 5
      }
     },
     "danh": {
      "fps": 14,
      "so_khung": 6,
      "lap": false,
-     "huong": {
-      "xuong": "tieu-man/danh-xuong.webp",
-      "ngang": "tieu-man/danh-ngang.webp",
-      "len": "tieu-man/danh-len.webp"
+     "hang": {
+      "xuong": 6,
+      "ngang": 7,
+      "len": 8
      },
      "khung_trung": 3
     },
@@ -37,20 +38,234 @@
      "fps": 10,
      "so_khung": 4,
      "lap": false,
-     "huong": {
-      "xuong": "tieu-man/trung-xuong.webp",
-      "ngang": "tieu-man/trung-ngang.webp",
-      "len": "tieu-man/trung-len.webp"
+     "hang": {
+      "xuong": 9,
+      "ngang": 10,
+      "len": 11
      }
     },
     "nga": {
      "fps": 6,
      "so_khung": 4,
      "lap": false,
-     "huong": {
-      "xuong": "tieu-man/trung-xuong.webp",
-      "ngang": "tieu-man/trung-ngang.webp",
-      "len": "tieu-man/trung-len.webp"
+     "hang": {
+      "xuong": 12,
+      "ngang": 13,
+      "len": 14
+     }
+    }
+   }
+  },
+  "ga-say-2": {
+   "tam": "ga-say-2.webp",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "hang": {
+      "xuong": 0,
+      "ngang": 1,
+      "len": 2
+     }
+    },
+    "di": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "hang": {
+      "xuong": 3,
+      "ngang": 4,
+      "len": 5
+     }
+    },
+    "danh": {
+     "fps": 14,
+     "so_khung": 6,
+     "lap": false,
+     "hang": {
+      "xuong": 6,
+      "ngang": 7,
+      "len": 8
+     },
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 10,
+     "so_khung": 4,
+     "lap": false,
+     "hang": {
+      "xuong": 9,
+      "ngang": 10,
+      "len": 11
+     }
+    },
+    "nga": {
+     "fps": 6,
+     "so_khung": 4,
+     "lap": false,
+     "hang": {
+      "xuong": 12,
+      "ngang": 13,
+      "len": 14
+     }
+    }
+   }
+  },
+  "tieu-man": {
+   "tam": "tieu-man.webp",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "hang": {
+      "xuong": 0,
+      "ngang": 1,
+      "len": 2
+     }
+    },
+    "di": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "hang": {
+      "xuong": 3,
+      "ngang": 4,
+      "len": 5
+     }
+    },
+    "danh": {
+     "fps": 14,
+     "so_khung": 6,
+     "lap": false,
+     "hang": {
+      "xuong": 6,
+      "ngang": 7,
+      "len": 8
+     },
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 10,
+     "so_khung": 4,
+     "lap": false,
+     "hang": {
+      "xuong": 9,
+      "ngang": 10,
+      "len": 11
+     }
+    },
+    "nga": {
+     "fps": 6,
+     "so_khung": 4,
+     "lap": false,
+     "hang": {
+      "xuong": 12,
+      "ngang": 13,
+      "len": 14
+     }
+    }
+   }
+  },
+  "ho-ve-dao": {
+   "tam": "ho-ve-dao.webp",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "hang": {
+      "xuong": 0,
+      "ngang": 1,
+      "len": 2
+     }
+    },
+    "di": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "hang": {
+      "xuong": 3,
+      "ngang": 4,
+      "len": 5
+     }
+    },
+    "danh": {
+     "fps": 16,
+     "so_khung": 6,
+     "lap": false,
+     "hang": {
+      "xuong": 6,
+      "ngang": 7,
+      "len": 8
+     },
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "hang": {
+      "xuong": 9,
+      "ngang": 10,
+      "len": 11
+     }
+    }
+   }
+  },
+  "ho-ve-phi-toa": {
+   "tam": "ho-ve-phi-toa.webp",
+   "dong_tac": {
+    "dung": {
+     "fps": 6,
+     "so_khung": 6,
+     "lap": true,
+     "hang": {
+      "xuong": 0,
+      "ngang": 1,
+      "len": 2
+     }
+    },
+    "di": {
+     "fps": 12,
+     "so_khung": 8,
+     "lap": true,
+     "hang": {
+      "xuong": 3,
+      "ngang": 4,
+      "len": 5
+     }
+    },
+    "danh": {
+     "fps": 13,
+     "so_khung": 7,
+     "lap": false,
+     "hang": {
+      "xuong": 6,
+      "ngang": 7,
+      "len": 8
+     },
+     "khung_trung": 3
+    },
+    "trung": {
+     "fps": 12,
+     "so_khung": 4,
+     "lap": false,
+     "hang": {
+      "xuong": 9,
+      "ngang": 10,
+      "len": 11
+     }
+    },
+    "nga": {
+     "fps": 9,
+     "so_khung": 6,
+     "lap": false,
+     "hang": {
+      "xuong": 12,
+      "ngang": 13,
+      "len": 14
      }
     }
    }

@@ -29,7 +29,7 @@ B['ve-choi'] = { khu: 'ruong', gio: [14, 17.6], cho: [540, 1560], viec: () => ({
       { ghi: 've-choi', chon: [{ noi: 'Xe ấy đi về đâu?', dap: n('Qua cầu gỗ, vào thành. Ngươi thử tới phường thị dò hỏi.') }, { noi: `Vì sao ${bac()} không báo thôn trưởng?`, dap: n('Linh thảo của thôn, thuốc cũng phát cho thôn. Lão hủ tưởng đó là việc thiện.') }] }]);
     T.st.ngay = 2; await T.sang('nguoi-mua');
   } } };
-B['nguoi-mua'] = { khu: 'thanh', cho: [1000, 760], viec: T => ({ ten: 'Người mua không lộ mặt', buoc: 'Vào Thanh Hà thành dò hỏi. Còn hai ngày', x: 1698, y: 1085, tam: 200 }), async vao(T) { T.bao('Truyện viết tới đây. Đoạn Thanh Hà thành đang làm, bạn cứ dạo thành', 6000); } };
+// bước 'nguoi-mua' trở đi nằm ở kich-ban-thanh.js
 
 KICH_BAN.nguoi.ruong = () => [[ONG, 'Ông giữ ruộng', 440, 1500]];
 KICH_BAN.diem.ruong = T => {

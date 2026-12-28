@@ -149,14 +149,14 @@ window.Chieu = (() => {
   const THU = ['Một mục tiêu', 'Đường thẳng', 'Quạt', 'Vùng', 'Quanh mình', 'Bẫy', 'Hộ thân', 'Tuyệt kỹ'], khoaLuu = p => 'phoi-' + p;
   function moSach(p, cu, them) {
     cu.forEach((m, i) => { m.goc = i; m.ma = 'cu' + i; m.loai = KyNang.loaiCu(m.ten); }); const o = BC.PHAI[p].chieu; SACH[p] = [...new Set([...o, ...cu.filter(m => !o.some(x => x.ten === m.ten)), ...them])].sort((a, b) => THU.indexOf(a.loai) - THU.indexOf(b.loai));
-    try { const v = JSON.parse(localStorage.getItem(khoaLuu(p))).map(ma => SACH[p].find(m => m.ma === ma)); if (v.length === 4 && new Set(v).size === 4 && v.every((m, i) => m && (m.loai === 'Tuyệt kỹ') === (i === 3))) v.forEach((m, i) => { o[i] = m; }); } catch { /* chưa lưu, hoặc máy không cho lưu */ }
+    if (!window.Truyen?.dang) try { const v = JSON.parse(localStorage.getItem(khoaLuu(p))).map(ma => SACH[p].find(m => m.ma === ma)); if (v.length === 4 && new Set(v).size === 4 && v.every((m, i) => m && (m.loai === 'Tuyệt kỹ') === (i === 3))) v.forEach((m, i) => { o[i] = m; }); } catch { /* chưa lưu, hoặc máy không cho lưu */ }
   }
   const sach = k => (SACH[phai] || []).filter(m => (m.loai === 'Tuyệt kỹ') === (k === 3)).map(m => ({ ...taSach(m, k), o: cuaPhai().indexOf(m) }));
   function doiO(k, ma) { // trả về lời báo nếu chưa đổi được; sách đang ở ô khác thì hai ô đổi chỗ
     const o = cuaPhai(), m = SACH[phai]?.find(m => m.ma === ma), j = o.indexOf(m); if (!m || (m.loai === 'Tuyệt kỹ') !== (k === 3) || j === k) return ''; if (BC.dangTung() || BC.conHoi(phai, k) > 0 || j >= 0 && BC.conHoi(phai, j) > 0) return 'Chiêu ở ô này đang hồi, chờ hồi xong rồi đổi';
     if (j >= 0) o[j] = o[k]; o[k] = m; cuGhi.length = 0; doiNut(); try { localStorage.setItem(khoaLuu(phai), JSON.stringify(o.map(m => m.ma))); } catch { /* máy không cho lưu thì thôi */ } return '';
   }
-  const congPhap = () => { const P = BC.PHAI[phai], t = P.tang?.ten.split(' / ').at(-1), ds = P.chieu.map((m, i) => ({ ...taSach(m, i), doi: !!SACH[phai], i })).filter(m => moO(m.i));
+  const congPhap = () => { const P = BC.PHAI[phai], t = P.tang?.ten.split(' / ').at(-1), ds = P.chieu.map((m, i) => ({ ...taSach(m, i), doi: !!SACH[phai] && !window.Truyen?.dang, i })).filter(m => moO(m.i));
     const d = BC.thanPhap(phai, n), c = BC.canhCua(n), icon = m => Object.assign(new Image(), { src: `${goc}icon/${m}.webp`, alt: '' }); ds.push({ ten: 'Đánh thường', ta: 'Giữ nút để đánh liền ba nhát, nhát thứ ba mạnh nhất.', phu: P.tang ? `Trúng thì tích ${t}` : '', hinh: bieuTuong(4) }, { ten: d.ten, ta: d.ta, phu: `${n.canh === 'pham' ? 'Chưa học thân pháp' : n.canh === 'truc' ? 'Độn thuật' : 'Thân pháp'}, tốn một vạch sức`, hinh: icon('ne') }, { ten: c.khien || 'Khiên linh lực', ta: !c.khien ? 'Linh lực chưa đủ để dựng khiên. Tới Luyện Khí tầng 4 thì mở Linh Khí Tráo' : c.phan ? 'Giữ để đỡ, giảm 55% sát thương. Bấm đúng nhịp thì phản đòn' : 'Giữ để đỡ, giảm 30% sát thương. Trúc Cơ mới phản đòn được', phu: !c.khien ? 'Chưa mở' : c.ton ? 'Tốn linh lực khi giữ và khi đỡ trúng' : '', hinh: icon('do') }); return { canh: c.ten, phai: P.ten, mau: P.mau, ds }; };
   let nhip = 0; const cuGhi = [];
   function doCo() { const c = Math.max(.85, Math.min(1.45, ngang.h / 400, ngang.w / 700)); if (c !== co) { co = c; bang.style.setProperty('--s', c.toFixed(3)); } }
@@ -171,6 +171,8 @@ window.Chieu = (() => {
   let tg = 0, px = 0, py = 0;
   return {
     goiQuai() { for (const d of NOM) d.goiVe?.(); },
+    datChieuDau(p, ten) { const o = BC.PHAI[p]?.chieu, m = (SACH[p] || o)?.find(m => m.ten === ten), j = o?.indexOf(m); if (!m || !j) return; if (j > 0) o[j] = o[0]; o[0] = m; cuGhi.length = 0; doiNut(); }, // truyện: chiêu đầu tiên của phái nằm ở ô 1
+    themNom(x, y) { const d = DICH([x, y], 0, [1, 2]); NOM.push(d); return d; },
     moKhoa(v) { oMo = v || [1, 1, 1, 1]; if (san) doiNut(); }, them(q) { const d = Array.isArray(q) ? (window.Trum?.LOAI[q[0]] ? Trum : Quai).tao(q, { BC, n, ng, chan: chanMap, dan: () => NOM }) : q; NOM.push(d); return d; }, bot(d) { NOM = NOM.filter(e => e !== d); }, // them(['heo-rung', x, y, r]), bot(con): quái, trùm, người đấu tập truyện đưa ra giữa chừng
     congPhap, sach, doiO, doiCanh, get muc() { return muc; }, n, tung, ne, do: doDon, doi, doiBo, get phai() { return phai; }, get BC() { return BC; }, get nom() { return NOM; }, get khoa() { return n.khoa || n.do; }, get nhanh() { return n.nhanh; },
     napHinh: moPhai, // đổi nét mặt, tóc mà vẫn phái cũ thì gọi lại

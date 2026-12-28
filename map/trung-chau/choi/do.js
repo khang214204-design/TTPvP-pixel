@@ -27,10 +27,10 @@ window.Do = (() => {
   function luu() { tinh(); if (trongTruyen()) Truyen.luu(); else thu(() => { localStorage.setItem('tui-thu', JSON.stringify(tui())); localStorage.setItem('mac-thu', JSON.stringify(mac())); }); }
   addEventListener('nhatdo', () => { if (!trongTruyen()) luu(); });
   const them = (ten, so) => { const t = { ...tui() }; t[ten] = (t[ten] || 0) + so; if (t[ten] <= 0) delete t[ten]; n().tui = t; };
-  let buff = null, doc = 0, soDan = 0, soPhu = 0, yen = 0, gioThan = 0; const hoi = { dan: 0, phu: 0, bao: 0 };
+  let buff = null, doc = 0, tenDoc = '', soDan = 0, soPhu = 0, yen = 0, gioThan = 0; const hoi = { dan: 0, phu: 0, bao: 0 };
   function tinh() { // cộng đồ đang mặc và đan đang giữ vào người
     const t = { cong: 0, linh: 0, mau: 0, thu: 0, toc: 0, hoi: 0, bot: 0 }, v = n(), m = mac(); for (const o of Object.keys(O_DO)) for (const [k, x] of Object.entries(MON[m[o]]?.them || {})) t[k] += x; for (const [k, x] of Object.entries(buff ? MON[buff.ten].them : {})) t[k] += x; if (gioThan > 0) t.toc += 30;
-    Object.assign(v, { mauMax: 100 + t.mau, linhMax: 100 + t.linh, heCong: 1 + t.cong / 100, themThu: t.thu / 100, botDon: t.bot / 100, hoiLinh: doc > 0 ? 0 : 1 + t.hoi / 100, doc: doc > 0 }); v.mau = Math.min(v.mau, v.mauMax); v.linh = Math.min(v.linh, v.linhMax); api.toc = 1 + t.toc / 100; return t;
+    Object.assign(v, { mauMax: 100 + t.mau, linhMax: 100 + t.linh, heCong: 1 + t.cong / 100, themThu: t.thu / 100, botDon: t.bot / 100, hoiLinh: doc > 0 && tenDoc === 'Đan độc' ? 0 : 1 + t.hoi / 100, doc: doc > 0 }); v.mau = Math.min(v.mau, v.mauMax); v.linh = Math.min(v.linh, v.linhMax); api.toc = 1 + t.toc / 100; return t;
   }
   function macDo(ten) { const m = MON[ten]; if (!tui()[ten]) return; const cu = mac()[m.o]; if (m.loai === 'phu') { mac().phu = ten; return luu(); } them(ten, -1); if (cu) them(cu, 1); mac()[m.o] = ten; luu(); }
   function coi(o) { const cu = mac()[o]; if (!cu) return; if (o !== 'phu') them(cu, 1); delete mac()[o]; luu(); }
@@ -41,9 +41,10 @@ window.Do = (() => {
 
   // ---- dùng đan
   const bao = (s, l) => { NutMap.bao(s, l); return s; };
+  function trungDoc(giay, ten) { if (doc > 0 && tenDoc === 'Đan độc') return; if (!(doc > 0)) bao(`Trúng ${ten.toLowerCase()}, uống Thanh Lộ Tán để giải`, 2600); doc = Math.max(doc, giay); tenDoc = ten; tinh(); } // độc của quái: mất dần khí huyết, không tự hồi khí huyết; đan độc thì ngưng cả hồi linh lực
   function dungDan(ten) {
     const m = MON[ten], v = n(); if (!tui()[ten]) return bao(`Hết ${ten}`); if (hoi.dan > 0) return bao('Vừa uống xong, chờ một chút'); if (ten === 'Hồi Tuyền Đan' && v.mau >= v.mauMax) return bao('Khí huyết đang đầy'); if (ten === 'Ngưng Sương Tán' && v.linh >= v.linhMax) return bao('Linh lực đang đầy'); if (ten === 'Thanh Lộ Tán' && !(doc > 0)) return bao('Trong người không có độc');
-    them(ten, -1); hoi.dan = 2; let s = 'Đã uống ' + ten; if (ten === 'Thanh Lộ Tán') doc = 0; else if (++soDan > 5) { doc = 15; s = 'Uống quá năm viên một trận, trúng đan độc'; } if (ten === 'Hồi Tuyền Đan') v.mau = Math.min(v.mauMax, v.mau + 40); if (ten === 'Ngưng Sương Tán') v.linh = Math.min(v.linhMax, v.linh + 50); if (m.them) buff = { ten, con: 60 }; luu(); return bao(s, 2400);
+    them(ten, -1); hoi.dan = 2; let s = 'Đã uống ' + ten; if (ten === 'Thanh Lộ Tán') doc = 0; else if (++soDan > 5) { doc = 15; tenDoc = 'Đan độc'; s = 'Uống quá năm viên một trận, trúng đan độc'; } if (ten === 'Hồi Tuyền Đan') v.mau = Math.min(v.mauMax, v.mau + 40); if (ten === 'Ngưng Sương Tán') v.linh = Math.min(v.linhMax, v.linh + 50); if (m.them) buff = { ten, con: 60 }; luu(); return bao(s, 2400);
   }
 
   // ---- phù và pháp bảo: ra tức thì, không khoá tay (BC.tha)
@@ -80,11 +81,11 @@ window.Do = (() => {
   function veNut() {
     const m = mac(); nut.forEach((v, i) => { const ten = i < 3 ? m.dan[i] : i === 3 ? m.phu : m['phap-bao']; if (ten !== v.ten) { v.ten = ten; v.b.hidden = !ten; v.b.querySelector('.do')?.remove(); if (ten) { v.b.prepend(NhanVat.icon(MON[ten].hinh)); v.b.setAttribute('aria-label', ten); } } if (!ten) return;
       const h = i < 3 ? hoi.dan / 2 : i === 3 ? hoi.phu / 1.5 : hoi.bao / MON[ten].hoi, so = i < 4 ? tui()[ten] || 0 : '', k = `${Math.ceil(h * 60)}|${so}|${i === 3 && soPhu >= 3}`; if (k === v.cu) return; v.cu = k; v.b.querySelector('.cho').style.setProperty('--p', Math.max(0, h) * 360 + 'deg'); const e = v.b.querySelector('em'); e.textContent = so; e.hidden = so === ''; v.b.classList.toggle('het', so === 0 || i === 3 && soPhu >= 3); });
-    const s = doc > 0 ? `Đan độc ${Math.ceil(doc)} giây` : buff ? `${buff.ten} ${Math.ceil(buff.con)} giây` : ''; if (tt.textContent !== s) { tt.textContent = s; tt.classList.toggle('doc', doc > 0); }
+    const s = doc > 0 ? `${tenDoc} ${Math.ceil(doc)} giây` : buff ? `${buff.ten} ${Math.ceil(buff.con)} giây` : ''; if (tt.textContent !== s) { tt.textContent = s; tt.classList.toggle('doc', doc > 0); }
   }
   function buoc(dt) { if (!Chieu.BC || !dt) return; for (const k in hoi) hoi[k] = Math.max(0, hoi[k] - dt); let doi = !n().mauMax; if (buff && (buff.con -= dt) <= 0) { buff = null; doi = true; } if (gioThan > 0 && (gioThan -= dt) <= 0) doi = true; if (doc > 0) { n().mau = Math.max(Math.min(5, n().mau), n().mau - dt * 2); if ((doc -= dt) <= 0) doi = true; } if (doi) tinh();
     yen = n().yen < 8 || Chieu.nom.some(d => d.rieng && d.hien > .5 && !['loang', 'vang', 'nga', 've', 'ngu'].includes(d.tt) && Math.hypot(d.x - ng.x, (d.y - ng.y) / K) < 10 * O) ? 0 : yen + dt; if (yen > 8) soDan = soPhu = 0; veNut(); } // yên 8 giây là hết một trận, đếm lại đan và phù
   { const x = document.createElement('button'); x.id = 'xin-lt'; x.textContent = '+500 linh thạch'; x.onclick = () => { DanhTieng.them('thanh', 500, 0); bao('Thêm 500 linh thạch để thử tiệm'); }; document.querySelector('#nut .hang').append(x); } // chỉ để thử, ẩn khi chơi truyện
-  const api = { MON, O_DO, TIEM, BAN, CHU, toc: 1, tui, mac, macDo, coi, ganDan, gia, mua, ban, dungDan, dungPhu, dungBao, them(ten, so) { them(ten, so); luu(); }, tinh, buoc, get buff() { return buff; }, get doc() { return doc; }, get soDan() { return soDan; }, get soPhu() { return soPhu; } };
+  const api = { MON, O_DO, TIEM, BAN, CHU, toc: 1, tui, mac, macDo, coi, ganDan, gia, mua, ban, dungDan, dungPhu, dungBao, trungDoc, them(ten, so) { them(ten, so); luu(); }, tinh, buoc, get buff() { return buff; }, get doc() { return doc; }, get soDan() { return soDan; }, get soPhu() { return soPhu; } };
   return api;
 })();

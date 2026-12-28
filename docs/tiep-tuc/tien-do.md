@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 17:59. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 18:35. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -15,9 +15,11 @@ Cập nhật lần cuối: 28/12/2026, 17:59. Giờ Việt Nam.
 
 **Sảnh (Màn chính) bản thử 6, 28/12, chờ Khang duyệt:** giữ cảnh sơn môn và cảnh bay của bản 5, bày lại hết phần nút. Bảng bên phải gồm hai thẻ Lịch Luyện, Luận Kiếm, đang tới đâu, nút lớn; Chơi tiếp vào thẳng truyện. Có bảng Nhân vật, Sổ manh mối, Cài đặt; Công pháp, Tông môn, Xếp hạng đang khoá, bấm thì nói khi nào mở. Đã bỏ lực chiến, tiên ngọc, thư, luyện đan vì chưa có thật. Thử: `bo-ve/thu_sanh.js`.
 
-**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. Khang muốn hình kiểu tiên hiệp hơn: Gemini đang vẽ lại 37 hình vào `icon-tui-sua/`, về thì chạy lại script là thay. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. 
+**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. 37 hình đã thay bằng bản Gemini vẽ lại kiểu tiên hiệp (`icon-tui-sua/`, PR #33), chờ Khang xem trong menu. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. 
 
-**Tiệm ở Thanh Hà thành, 28/12, đã vào game, chờ Khang chơi thử:** `choi/do.js` (bảng món, giá, công dụng, nút đan, phù, pháp bảo). Người bán hàng rong bán đan, phù, đồ mặc; Thợ rèn bán vũ khí, nhẫn, Càn Khôn Quyển; cả hai mua da, nanh. Thử: `bo-ve/thu_tiem.js`. **Số Claude tự đặt, chờ Khang chơi rồi chỉnh:** mức tăng từng món, sức phù, phần bớt giá theo danh tiếng (3, 6, 10, 15%), tên phù và tên món, đan độc mất 2 khí huyết mỗi giây trong 15 giây. **Chưa có:** mặc mũ, quần, giày, vũ khí thì hình người chưa đổi (chưa vẽ đồ rời); quái chưa gây độc nên Thanh Lộ Tán mới chỉ giải đan độc. **Tiếp theo:** đài thu đồ và đoạn truyện Thành lớn; tinh anh rơi yêu đan.
+**Tiệm ở Thanh Hà thành, 28/12, đã vào game, chờ Khang chơi thử:** `choi/do.js` (bảng món, giá, công dụng, nút đan, phù, pháp bảo). Người bán hàng rong bán đan, phù, đồ mặc; Thợ rèn bán vũ khí, nhẫn, Càn Khôn Quyển; cả hai mua da, nanh. Thử: `bo-ve/thu_tiem.js`. **Số Claude tự đặt, chờ Khang chơi rồi chỉnh:** mức tăng từng món, sức phù, phần bớt giá theo danh tiếng (3, 6, 10, 15%), tên phù và tên món, đan độc mất 2 khí huyết mỗi giây trong 15 giây. **Chưa có:** mặc mũ, quần, giày, vũ khí thì hình người chưa đổi (chưa vẽ đồ rời). Nhện hang cắn trúng thì trúng độc 6 giây, mỗi giây mất 2 khí huyết, độc không giết người; Thanh Lộ Tán giải được. **Tiếp theo:** tinh anh rơi yêu đan.
+
+**Đài thu đồ và truyện Thanh Hà thành, 28/12, đã vào game, chờ Khang chơi thử:** từ cổng thành, hỏi ba người, chạm bia chọn linh căn, xem múa thử chiêu, vào một trong bốn phái đã có bộ chiêu, xem sổ kho nửa đêm, đánh hai hộ vệ, trình hộp gỗ cho Trưởng lão. Lời ở `choi/truyen/kich-ban-thanh.js`, hiệu ứng năm hành ở `LINH_CAN` trong `chieu/bo-chieu.js`. Thử: `bo-ve/thu_thanh.js [địa chỉ] [tộc] [tuổi] [giới] [phái] [hành 0-4] [ruou | say] [0 | 1]`. **Claude tự chọn, chờ Khang chỉnh:** chiêu đầu mỗi phái (Xuyên Vân Kiếm, Đan Hỏa, Chữ Trảm, Ngũ Hành Bạo Phá), số của hiệu ứng năm hành, giá vò rượu 5 linh thạch, máu và đòn của gã say, hộ vệ. **Còn thiếu:** Vu tộc chạm tổ linh (tài liệu chưa có cảnh, giờ chạm bia như các tộc khác); lời riêng của người bốn phái; vũ khí đúc nanh, chuông Đương Khang mới là vật giữ, chưa có tác dụng; gã say chưa có bộ hình đấm tay không.
 
 **Khang dặn trước đó: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
 
@@ -30,20 +32,20 @@ Khang 28/12: gác Kiếm tông, làm ba map đầu trước. Claude hiểu ba ma
 | 1. Làng | Cảnh (28/12 thêm suối, cầu, miếu thổ địa, nhà kho, ruộng rau, đống rơm), lối đi bộ lên hang, truyện chương 1, 8 người dân, 5 việc nhờ. Thử: `bo-ve/thu_lang.js` | Khang chơi thử; Khang duyệt lời dân làng ở `choi/dan-lang.js` |
 | 2. Ruộng bậc thang | Cảnh (28/12 thêm hai chòi canh, bù nhìn, đống rơm, xe, nông cụ, trâu, vịt), truyện chương 1, 7 người làm ruộng, 5 việc nhờ. Trong truyện, mọi người lánh đi tới khi hết heo rừng | Khang chơi thử; Khang duyệt lời ở `choi/dan-ruong.js` |
 | 3. Hang linh thạch | Cảnh (28/12 lấp hết mảng đen: tảng đá, mạch linh thạch, sông ngầm, thạch nhũ, lán thợ mỏ, đèn), quái, 5 người, 4 việc nhờ, đá rơi ở ngách tối, vách nứt đánh ba lần thì chui vào chỗ có rương ẩn. Thử: `bo-ve/thu_hang.js` | Khang chơi thử; Khang duyệt lời ở `choi/dan-hang.js`, thưởng rương ẩn (10 linh thạch, 2 thuốc), sát thương đá rơi (8 máu) |
-| 4. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Đoạn truyện Thành lớn, đài thu đồ; tiệm mua bán |
+| 4. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Bảng màu phồn hoa; Khang chơi thử truyện, đài thu đồ, tiệm |
 | 5. Kiếm tông (tạm gác) | Cảnh bản 3, 8 người, 8 việc mỗi ngày, ba thanh kiếm chạm được | Khang chơi thử; đấu kiếm linh (đoạn Sơn môn của truyện) |
 
 Xong năm map mới làm: Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu; lời 16 người đã có ở `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md`, nhánh `claude/beautiful-davinci-ycsn9u`), rồi map nhỏ Kiếm trủng.
 
 **Giao diện (Khang duyệt 28/12):** đã thu nhỏ nút, mini map, thanh máu, khung việc theo số đo trong `kiem-tai-lieu-41-trang.md` (nhánh phiên giao việc); vùng chạm vẫn từ 44 px, chữ từ 12 px, thử bằng `bo-ve/thu_giao_dien.js`. Tiếp theo: mỗi khu thêm một tinh anh rơi yêu đan; bỏ rèn gia cố, chỉ giữ đúc nanh Đương Khang theo truyện. Linh thạch quái rơi đã vào ví; quái trở lại sau một ngày trong game (24 phút), lúc chạy truyện vẫn 45 giây; thử bằng `bo-ve/thu_quai_roi.js`.
 
-Việc không thuộc map, làm xen khi map cần tới: linh căn, thuần thục năm mức, đột phá Trúc Cơ; Túi đồ và tiệm theo [số tài nguyên đã duyệt](../he-thong-ngoai-tran.md#tài-nguyên); chiêu Khí tông, Ngự thú tông, `dot-2/`, `dot-3/`, `dot-4/` (PR #29, #30, #31; ghi chú ghép ở các tệp `kiem-gemini-dot-*.md`, nhánh phiên giao việc); Đạo môn đủ 28 cuốn. Danh sách gốc: [việc còn thiếu](kiem-viec-con-thieu.md).
+Việc không thuộc map, làm xen khi map cần tới: thuần thục năm mức, đột phá Trúc Cơ; Túi đồ và tiệm theo [số tài nguyên đã duyệt](../he-thong-ngoai-tran.md#tài-nguyên); chiêu Khí tông, Ngự thú tông, `dot-2/`, `dot-3/`, `dot-4/` (PR #29, #30, #31; ghi chú ghép ở các tệp `kiem-gemini-dot-*.md`, nhánh phiên giao việc); Đạo môn đủ 28 cuốn. Danh sách gốc: [việc còn thiếu](kiem-viec-con-thieu.md).
 
 ## Đang chờ Khang trả lời
 
 | Câu hỏi | Xem ở đâu |
 |---|---|
-| Chơi truyện từ Màn chính tới hết Ruộng: thấy sao; vài câu Claude tự đổi cách xưng hô theo tuổi (xem mục Cốt truyện) | trang đi thử, mở ra là Màn chính |
+| Chơi truyện từ Màn chính tới hết Thanh Hà thành: thấy sao; vài câu Claude tự đổi cách xưng hô theo tuổi (xem mục Cốt truyện) | trang đi thử, mở ra là Màn chính |
 | Đánh thử quái đào đá, nhện hang | trang đi thử, trong hang |
 | Đánh thử trùm Đương Khang | trang đi thử, bãi trên cùng của Ruộng |
 | Đòn đánh hai chặng của Khương Bách Niên | `nhan-vat/khuong-bach-nien/`, clip `sao-luu/nhan-vat-tuy-bien/khuong-bach-nien-danh.mp4` |
@@ -101,14 +103,14 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Đủ 28 cuốn:** Đan tông, Kiếm tông, Nho môn ([danh sách](bo-sach-moi-phai.md)); thử `bo-ve/thu_tu_phoi.js`, `bo-ve/thu_kiem_tong.js`, `bo-ve/thu_nho_mon.js`.
 - **Cảnh giới khoá né và khiên:** Phàm nhân bước tránh, Luyện Khí thân pháp và Linh Khí Tráo, Trúc Cơ độn thuật và Hộ Thể Linh Quang. Kiếm tông có kiếm khí bay khỏi lưỡi. Đã gỡ hư chiêu và các tên võ hiệp trên giấy.
 - **Có bản chạy, chờ chơi thử:** 12 chiêu của Kiếm tông, Đan tông, Nho môn; né, phản kích, đỡ; quái đào đá, nhện hang; Đương Khang. Số sát thương và hồi chiêu là số tạm. Bản chiêu đầu Khang nói "còn skill sẽ sửa sau", chưa nói sửa gì.
-- **Chưa làm:** 12 phái còn lại; hai nhánh cho mỗi chiêu; màu chiêu theo hành linh căn (hiện gắn cứng theo phái); chín đạo sét, vòng khí đột phá; Đốt Mạch dùng được trong Lịch Luyện; trận Khương Bách Niên; 12 chiêu, né, đỡ theo kiểu mượt.
+- **Chưa làm:** 12 phái còn lại; hai nhánh cho mỗi chiêu; chín đạo sét, vòng khí đột phá; Đốt Mạch dùng được trong Lịch Luyện; trận Khương Bách Niên; 12 chiêu, né, đỡ theo kiểu mượt.
 
 ### Cốt truyện (`docs/cot-truyen/`)
 - **Đã duyệt:** chương 1 trọn vẹn, kể cả lời theo 12 tộc và 4 tuổi; tên Khương Bách Niên, Lục Tiểu Mãn, Tô Vân Nương, Chu Thủ Điền; giọng tu tiên, câu ngắn; trùm truyện hồi sinh thành huyễn ảnh để đánh lại.
 - **Chờ:** hướng toàn truyện, cách rẽ nhánh, cách trùm xuất hiện.
-- **Chạy trên map, chờ Khang chơi thử:** đoạn Làng và Ruộng, đủ lời theo 12 tộc, 4 tuổi. Máy chạy `map/trung-chau/choi/truyen/truyen.js`, lời ở `kich-ban-lang.js`, `kich-ban-ruong.js`, bảng việc `nhiem-vu.js`, vào game `choi/cong.js`. Thử: `bo-ve/thu_truyen.js [địa chỉ] [tộc] [tuổi] [giới] [doc] [lang | ruong]`.
+- **Chạy trên map, chờ Khang chơi thử:** đoạn Làng, Ruộng, Thanh Hà thành, đủ lời theo 12 tộc, 4 tuổi. Máy chạy `map/trung-chau/choi/truyen/truyen.js`, lời ở `kich-ban-lang.js`, `kich-ban-ruong.js`, `kich-ban-thanh.js`, bảng việc `nhiem-vu.js`, vào game `choi/cong.js`. Thử: `bo-ve/thu_truyen.js [địa chỉ] [tộc] [tuổi] [giới] [doc] [lang | ruong]`.
 - **Claude tự đổi, chờ Khang duyệt:** trung niên và lão niên thì Lục Tiểu Mãn, Tô Vân Nương đổi "ta, ngươi, nương" cho khớp bảng bốn tuổi ở cả những câu bảng không ghi; heo lớn đánh trước vườn thuốc vì chúng chắn lối lên.
-- **Chưa làm:** đoạn Thành lớn, Sơn môn, Kết; dàn ý chương 2.
+- **Chưa làm:** đoạn Sơn môn, Kết; dàn ý chương 2.
 
 ### Giao diện (`giao-dien/`)
 - **Đã nối thành một game:** Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ. Sửa màn gốc ở `giao-dien/` rồi chạy `map/trung-chau/bo-ve/chep_man.sh`. Địa chỉ thêm `#lang` thì vào thẳng bản đi thử.
@@ -121,7 +123,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)
 - **Đã duyệt 28/12:** trang bị bảy ô, không nâng phẩm, sáu loại đan, ô phù riêng. Đã vào game ở `choi/do.js`.
 - **Đã duyệt trên giấy:** PvP bằng chỉ số; ba loại kỹ năng; trang bị chung và trấn phái; linh căn tự chọn một hành ở đài thu đồ; học chiêu và thuần thục năm mức; quái và đồ rơi; đột phá Trúc Cơ ba mức; bí pháp, thiên kiếp có ở cả hai phần; bay ba mức tốn linh lực.
-- **Đã vào game:** bay ba mức, một phần quái và đồ rơi. Còn lại **chưa vào game**: linh căn, thuần thục, đột phá, trang bị, đan, phù, tâm pháp, luyện đan, trận pháp, thể chất, xuất thân, ngồi thiền.
+- **Đã vào game:** bay ba mức, một phần quái và đồ rơi, trang bị, đan, phù, linh căn chọn ở đài thu đồ (mới có trong truyện). Còn lại **chưa vào game**: thuần thục, đột phá, tâm pháp, luyện đan, trận pháp, thể chất, xuất thân, ngồi thiền.
 
 ### Trận 1v1 (`game/`)
 Tạm dừng. Xem [game/README.md](../../game/README.md).

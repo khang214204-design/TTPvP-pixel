@@ -30,7 +30,7 @@ function buocNguoi(dt) {
 // dt 0: nhảy thẳng tới chỗ người. Độ trễ tính theo thời gian thật, nên khung hình dài ngắn khác nhau thì người vẫn đứng yên một chỗ trên màn, không giật
 function theo(dt) {
   const L = S.L, leo = window.Bay?.leo || 0, z = toan ? Math.max(VW / L.w, VH / L.h) : leo > 1 ? Math.max(VW / L.w, VH / L.h, 1 - .28 * (leo - 1)) : 1, k = dt ? 1 - Math.exp(-dt * 7) : 1, kep = (v, m) => m < 0 ? m / 2 : Math.max(0, Math.min(m, v)); may.z += (z - may.z) * k; if (Math.abs(may.z - z) < .004) may.z = z;
-  const W = VW / may.z, H = VH / may.z, x = kep(ng.x - W / 2, L.w - W), y = kep(ng.y - 50 - 44 * leo - H / 2, L.h - H), tre = (v, cu, m) => dt ? m + (v - cu) * (1 - k) - (m - cu) * k / (dt * 7) : m;
+  const W = VW / may.z, H = VH / may.z, x = kep(ng.x - W / 2, L.w - W), y = kep(ng.y - 50 - 44 * leo - (window.Truyen?.nhin || 0) - H / 2, L.h - H), tre = (v, cu, m) => dt ? m + (v - cu) * (1 - k) - (m - cu) * k / (dt * 7) : m;
   may.x = kep(tre(may.x, may.dx, x), L.w - W); may.y = kep(tre(may.y, may.dy, y), L.h - H); may.dx = x; may.dy = y;
 }
 
