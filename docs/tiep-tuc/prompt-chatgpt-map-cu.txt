@@ -1,0 +1,11 @@
+THÊM CHI TIẾT CHO BA KHU MAP CŨ
+
+Mỗi lần mình gửi kèm: ảnh 1 là ảnh chụp khu đó trong game, ảnh 2 là ảnh Phường thị biên (chỉ để theo mức chi tiết). Làm từng ảnh, chờ mình duyệt rồi sang ảnh sau.
+
+Câu chung, dán cùng từng ảnh:
+Redraw image 1 as a finished game map, landscape 16:9, highest resolution. Keep exactly the same camera (diagonal isometric 2:1), the same pixel art style and colors, and keep every building, path, field and wall where it is. Only add detail so the place feels richer and has its own identity. Image 2 is only the reference for how much detail to add. Ignore and remove the round buttons and the gold disc on the right side of image 1, and remove all people, animals and monsters. Paths and open grounds stay wide, empty and easy to read. No text, no letters, no UI, no border, no watermark.
+
+Thêm câu riêng theo khu:
+- Làng (anh-cu-lang.png): This is a quiet farming village. Break up the repeated treetops around the edges with a stream and small wooden bridge, small vegetable plots, a tiny earth god shrine, mossy rocks, side trails, haystacks.
+- Ruộng (anh-cu-ruong.png): These are rice terraces. Add a lookout hut, scarecrows, straw stacks, hand carts, irrigation waterwheels, baskets and farm tools, a few single old trees.
+- Hang (anh-cu-hang.png): This is a spirit stone mine cave. Fill the black empty areas with rock walls carrying glowing blue crystal veins, stalactites, an underground stream, a miners' shed, hanging lanterns, old timber supports.
