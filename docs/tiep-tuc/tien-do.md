@@ -6,6 +6,13 @@ Cập nhật lần cuối: 28/12/2026, 07:35. Giờ Việt Nam.
 
 **Ba AI cùng làm:** Claude, Gemini, ChatGPT. Ai làm gì, giao thế nào: [chia việc](chia-viec-ba-ai.md).
 
+## Đang làm (Khang giao 28/12/2026)
+"Bổ sung các phần còn thiếu, sửa lại map, làm hoàn chỉnh cơ chế cũng như ux/ui". Danh sách: [việc còn thiếu](kiem-viec-con-thieu.md). Thứ tự Claude chọn:
+1. Nối Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ thành một game; chương 1 chạy thật trên map. **Đang làm.**
+2. Linh căn, thuần thục năm mức, đột phá Trúc Cơ.
+3. Map Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu).
+4. Chiêu: Khí tông, Ngự thú tông, rồi `dot-2/`, `dot-3/` (PR #29, #30); Đạo môn đủ 28 cuốn.
+
 ## Đang chờ Khang trả lời
 
 | Câu hỏi | Xem ở đâu |
