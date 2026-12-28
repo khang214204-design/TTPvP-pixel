@@ -2,20 +2,6 @@
 
 Các ý này chưa vào tài liệu chính và **Khang chưa duyệt**. Duyệt ý nào thì chuyển sang tài liệu của phần đó rồi xoá ở đây. Những đề xuất đã có tài liệu riêng (toàn truyện, rẽ nhánh, trùm xuất hiện, cách né) thì xem ở [tiến độ](tien-do.md).
 
-## Trang bị, đan, phù
-
-Khang đã nói: mặc áo, nón, quần, vũ khí nào thì hình nhân vật đổi theo món đó; có đan hồi máu, hồi linh lực, tăng sức (27/12 07:37); gọi theo kiểu tu tiên (08:22), nên dùng **khí huyết, linh lực**, không ghi HP, MP; và hỏi phù dùng như pháp bảo được không (08:37). Hai bản trước đều bị trả lời "Gần đúng, cần sửa".
-
-- **Bảy ô:** vũ khí (sát thương), mũ (linh lực), áo (khí huyết), quần (thế thủ), giày (chạy nhanh), nhẫn (hồi linh lực), pháp bảo (thêm một chiêu, bản đầu là Càn Khôn Quyển). Có nút ẩn mũ và nút giữ hình áo đang thích.
-- 25 áo đã vẽ là nguyên bộ, dùng ngay làm áo. Mũ, quần, giày rời phải vẽ thêm và cần ảnh mẫu.
-- **Bốn phẩm:** hạ, trung, thượng, cực. Rèn ở tiệm rèn bằng da, nanh, linh thạch. Phẩm gắn với ô nên đổi đồ vẫn giữ.
-- **Đan (tên gợi ý):** Hồi Tuyền Đan (khí huyết), Ngưng Sương Tán (linh lực), Thanh Lộ Tán (giải độc), Liệt Dương Hoàn (công), Thạch Tâm Hoàn (thủ), Khinh Phong Hoàn (tốc). Ba loại hoàn kéo dài 60 giây, một loại một lúc. Ba ô bấm nhanh. Quá năm viên một trận thì bị đan độc.
-- **Phù:** ô pháp bảo gắn pháp bảo **hoặc** phù. Pháp bảo dùng mãi, có hồi chiêu; phù ra tức thì, ba lá mỗi trận, hết phải mua. Bốn loại: tấn công, hộ thân, di chuyển, phù bảo.
-- **PvP:** chỉ số trang bị không tính, hình vẫn hiện; mỗi trận một đan, một lá phù.
-- Để sau: tự luyện đan, luyện khí, vẽ phù.
-
-Tham khảo: [Terraria, ô thời trang](https://terraria.wiki.gg/wiki/vanity_items), [Where Winds Meet, nâng theo ô](https://www.bluestacks.com/blog/game-guides/where-winds-meet/wwm-equipments-guide-en.html), [Mịch Trường Sinh, đan dược](https://wiki.biligame.com/mcs/%E4%B8%B9%E8%8D%AF), [phù bảo](https://www.bilibili.com/opus/1108308764528738328).
-
 ## Chơi online, bạn bè, xếp hạng, đồng hành
 
 Khang đã nói (27/12 17:20): định làm chơi online; hỏi có nên thêm bạn bè, xếp hạng, đồng hành như ảnh gửi không; đồng hành mở khoá nhờ làm nhiệm vụ hoặc nhiệm vụ ẩn, sau này gọi hỗ trợ được. Phần dưới là đề xuất của AI, **chưa duyệt**.
