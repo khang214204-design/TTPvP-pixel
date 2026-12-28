@@ -1,7 +1,7 @@
 // Cài đặt trong game (Khang 28/12/2026): nút bánh răng cạnh mini map, phím O. Bốn thẻ: Âm thanh, Hình ảnh, Điều khiển, Trò chơi. Đang mở thì game đứng lại.
-// CaiDat.lay(tên) đọc một mục: nhe (nhẹ máy: vẽ 30 khung mỗi giây), khung (hiện số khung), rung (rung màn), co ('vua' | 'to'), ro (độ rõ nút, phần trăm), can ('theo' | 'yen'). Nhớ ở localStorage 'cai-dat'; âm lượng do am-thanh.js nhớ.
+// CaiDat.lay(tên) đọc một mục: nhe (nhẹ máy: vẽ 30 khung mỗi giây), khung (hiện số khung), rung (rung màn), goc ('cu' | 'moi': bản thử góc nhìn, gồm máy quay nhìn trước và ánh sáng Xuyên Vân Kiếm), co ('vua' | 'to'), ro (độ rõ nút, phần trăm), can ('theo' | 'yen'). Nhớ ở localStorage 'cai-dat'; âm lượng do am-thanh.js nhớ.
 window.CaiDat = (() => {
-  const KHO = 'cai-dat', MAC = { nhe: false, khung: false, rung: true, co: 'vua', ro: 100, can: 'theo' }; let v = { ...MAC }, the = 'am', hoi = 0;
+  const KHO = 'cai-dat', MAC = { goc: 'cu', nhe: false, khung: false, rung: true, co: 'vua', ro: 100, can: 'theo' }; let v = { ...MAC }, the = 'am', hoi = 0;
   try { const c = JSON.parse(localStorage.getItem(KHO)) || {}; for (const k in MAC) if (typeof c[k] === typeof MAC[k]) v[k] = c[k]; } catch { /* chưa lưu gì */ }
   const khung = document.getElementById('khung'), tao = (t, c, cha, s = '') => { const e = Object.assign(document.createElement(t), { className: c, textContent: s }); cha?.append(e); return e; };
   const b = tao('div', '', khung), hop = tao('div', 'hop', b), nav = tao('nav', '', hop), dau = tao('div', 'dau', hop), ten = tao('h2', '', dau), x = tao('button', 'dong', dau, 'Đóng'), noi = tao('div', 'noi', hop), so = tao('p', '', khung); b.id = 'cai-dat'; b.hidden = true; so.id = 'so-khung'; so.hidden = true; hop.setAttribute('role', 'dialog'); hop.setAttribute('aria-label', 'Cài đặt');
@@ -19,7 +19,7 @@ window.CaiDat = (() => {
   const veSanh = () => { try { sessionStorage.removeItem('ttpvp-mo-lai'); } catch { /* không có thì thôi */ } if (location.hash) location.hash = ''; location.reload(); };
   const THE = {
     am: ['Âm thanh', () => { const m = Am.muc; keo('Nhạc nền', m.nhac, 0, y => Am.datMuc('nhac', y)); keo('Tiếng động', m.tieng, 0, y => Am.datMuc('tieng', y)); }],
-    hinh: ['Hình ảnh', () => { chon('Chất lượng', 'Nhẹ máy: vẽ 30 khung hình mỗi giây, đỡ nóng và đỡ giật', [[false, 'Đẹp'], [true, 'Nhẹ máy']], v.nhe, y => dat('nhe', y)); bat('Rung màn hình', 'Khi đòn mạnh trúng', 'rung'); bat('Hiện số khung hình', '', 'khung'); }],
+    hinh: ['Hình ảnh', () => { chon('Chất lượng', 'Nhẹ máy: vẽ 30 khung hình mỗi giây, đỡ nóng và đỡ giật', [[false, 'Đẹp'], [true, 'Nhẹ máy']], v.nhe, y => dat('nhe', y)); chon('Góc nhìn', 'Bản thử: máy quay nhìn trước theo hướng đi', [['cu', 'Cũ'], ['moi', 'Thử mới']], v.goc, y => dat('goc', y)); bat('Rung màn hình', 'Khi đòn mạnh trúng', 'rung'); bat('Hiện số khung hình', '', 'khung'); }],
     khien: ['Điều khiển', () => { chon('Cần di chuyển', '', [['theo', 'Theo ngón tay'], ['yen', 'Đứng yên']], v.can, y => dat('can', y)); chon('Cỡ nút đánh', 'Màn thấp thì chỉ to lên vừa đủ chỗ', [['vua', 'Vừa'], ['to', 'To']], v.co, y => dat('co', y)); keo('Độ rõ của nút', v.ro, 40, y => dat('ro', y)); }],
     choi: ['Trò chơi', () => {
       const t = window.Truyen?.dang; if (t) nut('Lưu ngay', 'Game vẫn tự lưu vài giây một lần', 'Lưu', q => { q.textContent = Truyen.luu() ? 'Đã lưu' : 'Chưa lưu được'; }); nut('Về Màn chính', t ? 'Truyện được lưu trước khi về' : '', 'Về', () => { if (t) Truyen.luu(); veSanh(); });
