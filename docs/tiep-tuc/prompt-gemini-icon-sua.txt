@@ -1,0 +1,37 @@
+VẼ LẠI BIỂU TƯỢNG CHO ĐÚNG KIỂU TIÊN HIỆP
+
+Bộ icon-tui/ (PR #32) đúng số lượng và kỹ thuật, nhưng nhiều hình trông như đồ hiện đại hoặc đồ game phương Tây. Vẽ lại 37 hình dưới đây vào thư mục mới icon-tui-sua/, giữ đúng tên tệp. Không sửa tệp nào đang có. Xong thì dừng.
+
+Luật kỹ thuật như đợt trước: PNG 48 x 48, nền trong, lưới 24 x 24 phóng 2 lần, viền tối, không chữ (không cố viết chữ Hán), không khung, màu dịu.
+
+KIỂU CHUNG: tu tiên cổ phong. Y phục cổ trang cổ áo chéo vạt, tay rộng, đai lưng; bình sứ và hồ lô; giấy bùa vàng nét chu sa; mây, linh khí. Không áo thun, quần tây, giày da, ống nghiệm, bình thuốc kiểu phương Tây, vương miện, nhẫn đính đá kiểu cầu hôn.
+
+Ô TRỐNG (5), một màu xám xanh mờ
+- o-mu: phát quan có trâm cài ngang
+- o-ao: đạo bào cổ chéo, tay rộng
+- o-quan: quần cổ trang ống rộng bó gấu, có đai
+- o-giay: hài vải mũi cong
+- o-phu: lá bùa dài, đầu nhọn
+
+ĐỒ MẶC (15), số 1 mộc mạc, 2 vừa, 3 quý
+- mu-1: khăn vải buộc búi tóc; mu-2: nón trúc có lụa rủ; mu-3: ngọc quan cài trâm
+- ao-1: áo vải thô cổ chéo; ao-2: đạo bào xanh có đai; ao-3: pháp bào viền mây, tay rộng
+- quan-1..3: ống rộng, gấu bó bằng dây, có đai lưng; bậc cao thêm hoa văn mây
+- giay-1: hài cỏ; giay-2: hài vải mũi cong; giay-3: vân hài thêu mây, có linh khí dưới đế
+- nhan-1: vòng gỗ; nhan-2: ban chỉ ngọc; nhan-3: nhẫn ngọc khảm linh thạch có ánh sáng
+
+ĐAN (7)
+- thuoc-tri-thuong: gói giấy buộc dây và vài viên thuốc nâu
+- dan-khi-huyet, dan-linh-luc, dan-giai-doc: ba dáng bình khác nhau (hồ lô đỏ, bình sứ cổ cao men lam, bình sứ tròn men lục), nút vải đỏ
+- dan-tang-cong, dan-tang-thu, dan-tang-toc: viên đan tròn đặt trên đế nhỏ, cam có tia lửa, nâu đá có vân, trắng xanh có vệt gió
+
+YÊU ĐAN (5): cả năm đều là viên châu tròn có lõi sáng và một vòng khí quanh. Khác nhau bằng màu và dạng khí: yeu-dan-kim (trắng vàng, tia sắc), yeu-dan-moc (xanh lá, dây leo), yeu-dan-thuy (lam, gợn sóng), yeu-dan-hoa (đỏ cam, ngọn lửa), yeu-dan-tho (vàng nâu, mảnh đá)
+
+PHÙ (4): giấy bùa vàng, nét chu sa ngoằn ngoèo, khác nhau bằng hình dấu ở giữa
+- phu-tan-cong: tia sét; phu-ho-than: vòng tròn bọc; phu-di-chuyen: vệt mây gió; phu-bao: phiến ngọc có hình kiếm nhỏ, toả sáng
+
+NGUYÊN LIỆU (1)
+- da-dao-da: tấm da xám sần đá, trải phẳng như da heo, không giống đầu thú
+
+TRƯỚC KHI GIAO
+Đủ 37 tệp đúng tên, không hai tệp giống nhau.
