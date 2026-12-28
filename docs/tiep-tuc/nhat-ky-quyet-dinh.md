@@ -295,3 +295,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 21:46 **Khang** (gõ ở phiên giao việc): Trong game cũng không có nút cài đặt( phần cài đặt cũng tham khảo luôn) cần làm phần tài khoản luôn không
 - 21:48 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi về tài khoản và nút sao chép mã lưu): Không cần nha
 - 22:19 **Khang** (trả lời câu hỏi người đi lại ở sảnh): Đổi lại người đi cần tham khảo truyện về cách ma nhân tộc ma tộc yêu tộc long tộc.....vân vân đối xử với nhau sao gặp nhau thì sau có đi qua lại giữa nhau không.....vân vân để làm map cốt truyện....., mà khoan hả làm đợi bên chat có tài liệu đề xuất mới
+- 22:24 **Khang:** Đợi nha và định làm ma tộc một map cốt truyện riêng (đợi: khoan làm cả quái tinh anh)
