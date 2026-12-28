@@ -1,4 +1,4 @@
-"""Vẽ hình món đồ 24x24 cho menu nhân vật: choi/icon/do.webp, một hàng, thứ tự theo TEN (choi/nhan-vat.js dùng cùng thứ tự). Chạy: python3 ve_icon_do.py"""
+"""Vẽ hình món đồ 24x24 cho menu nhân vật: choi/icon/do.webp, một hàng, gồm hình tự vẽ rồi hình Gemini trong icon-tui/; tự ghi thứ tự tên vào choi/nhan-vat.js. Chạy: python3 ve_icon_do.py"""
 from PIL import Image, ImageDraw
 C, VIEN = '../choi/', (26, 18, 34, 255)
 def tam(ve):
@@ -39,3 +39,11 @@ DO = [('dan', le('dan')), ('nanh-heo', nanh('#fff8e4','#e4cf9c','#b08a5a')), ('d
 ra = Image.new('RGBA', (24*len(DO), 24))
 for i, (_, v) in enumerate(DO): ra.paste(v if isinstance(v, Image.Image) else tam(v), (i*24, 0))
 ra.save(C + 'icon/do.webp', lossless=True); print(' '.join(t for t, _ in DO))
+
+# ---- hình Gemini giao (icon-tui/, 48x48 trên lưới 24) nối sau các hình tự vẽ; nhan-vat.js nhận danh sách tên ở dòng ICON
+import glob, os, re
+cu = Image.open(C + 'icon/do.webp').convert('RGBA'); tep = sorted(glob.glob('../../../icon-tui/*.png')); ten = [os.path.basename(f)[:-4] for f in tep]
+TEN = [t for t, _ in DO]; RIENG = {'tim', 'giot', 'khien', 'gio', 'co', 'sach', 'tui', 'nguoi'}; giu = [i for i, t in enumerate(TEN) if t in RIENG]
+moi = Image.new('RGBA', (24 * (len(giu) + len(tep)), 24)); [moi.paste(cu.crop((i * 24, 0, i * 24 + 24, 24)), (k * 24, 0)) for k, i in enumerate(giu)]
+for k, f in enumerate(tep): moi.paste(Image.open(f).convert('RGBA').resize((24, 24), 0), ((len(giu) + k) * 24, 0))
+moi.save(C + 'icon/do.webp', lossless=True); p = C + 'nhan-vat.js'; js = open(p).read(); js, n = re.subn(r"const ICON = '[^']*'", "const ICON = '" + ' '.join([TEN[i] for i in giu] + ten) + "'", js); assert n == 1; open(p, 'w').write(js)
