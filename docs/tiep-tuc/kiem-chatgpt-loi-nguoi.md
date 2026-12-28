@@ -4,7 +4,7 @@ Kiểm ngày 28/12/2026. Bản giao ghi Khang đã duyệt. Đủ 24 người (m
 
 ## Chỗ cần lưu ý trước khi gắn
 - "Kiếm khách phương xa" đổi thành "Kiếm tu phương xa" (Khang đồng ý 28/12; bảng dưới đã sửa).
-- 24 việc nhỏ: Khang muốn tham khảo game trước, xem [đề xuất tài nguyên](kiem-tai-nguyen.md), chờ duyệt.
+- 24 việc nhỏ: Khang muốn tham khảo game trước, xem [đề xuất tài nguyên](kiem-tai-nguyen.md), đã duyệt 28/12.
 - Kiếm trủng nay làm thành map nhỏ riêng: ba thanh kiếm, kiếm linh và trưởng lão giữ kiếm đặt theo map đó.
 - Truyện cần năm đèn tắt ở năm núi Đạo môn; ảnh mẫu chỉ có đỉnh đồng cạnh tháp. Lấy chỗ đó đặt đèn.
 - Chấp sự ở ba nơi trùng tên gọi: phân biệt theo sơn môn.
