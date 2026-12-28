@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 22:02. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 22:19. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -27,7 +27,7 @@ Cập nhật lần cuối: 28/12/2026, 22:02. Giờ Việt Nam.
 
 **Năm lỗi ChatGPT báo ở đợt kiểm 1 (PR #34), đã sửa 28/12, chờ ChatGPT kiểm lại:** hai thẻ ghi đè ví và túi; mất 2 thuốc từ rương ẩn; nút nói chuyện che khung nhiệm vụ; dừng được trong chỗ chặn; chạm lệch thì uống nhầm đan. Mở truyện ở thẻ thứ hai thì thẻ cũ thôi lưu và báo ra. Thử: `bo-ve/thu_dot_1.js`, khoảng 30 giây.
 
-**Map Trung Châu chỉ còn Nhân tộc, 28/12, Khang chốt, đã vào game:** năm người tộc khác ở Thanh Hà thành đổi thành người Nhân tộc (`choi/dan-thanh.js`, lời là bản thử). Sáu NPC tộc khác chờ tới khi có vùng của họ. Đám khách đi lại ở sảnh vẫn còn hồ ly, long tộc, cự nhân, chờ Khang quyết.
+**Map Trung Châu chỉ còn Nhân tộc, 28/12, Khang chốt, đã vào game:** năm người tộc khác ở Thanh Hà thành đổi thành người Nhân tộc (`choi/dan-thanh.js`, lời là bản thử). Sáu NPC tộc khác chờ tới khi có vùng của họ. Đám khách đi lại ở sảnh (còn hồ ly, long tộc, cự nhân) sẽ đổi, nhưng **Khang bảo khoan làm**: đợi tài liệu đề xuất mới về cách các tộc đối xử, qua lại với nhau, tham khảo từ truyện, rồi mới làm sảnh, map và cốt truyện theo đó.
 
 **Người chơi chỉ còn Nhân tộc, Ma tộc, 28/12, Khang chốt, đã vào game:** danh sách ở `TOC_CHOI` trong `giao-dien/tao-nhan-vat/trang/cau.js` và `map/trung-chau/choi/tao/tao.js`. Ai đang chơi dở bằng tộc khác thì được mời tạo lại người, giữ nguyên truyện. Hình tộc khác vẫn trong kho cho NPC; lời theo 12 tộc vẫn trong kịch bản, chờ sửa thành lời NPC. Thử: `bo-ve/thu_toc.js`. **Tiếp:** NPC các tộc ở vùng của tộc mình, có việc hằng ngày và truyện ẩn, [bản thử chờ Khang duyệt](../cot-truyen/npc-cac-toc.md). Vùng Yêu tộc, Long tộc: để sau.
 
