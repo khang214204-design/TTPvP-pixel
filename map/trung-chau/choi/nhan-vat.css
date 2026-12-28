@@ -1,7 +1,7 @@
 /* Menu nhân vật bốn thẻ. Bảng khoảng 65% bề ngang, 75% bề cao như Khang duyệt; màn nhỏ thì rộng thêm để vùng chạm vẫn 44 px, chữ từ 12 px */
 #nhan-vat{position:absolute;inset:0;z-index:20;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#060a1880;color:#f4eddd;font:max(13px,calc(13px*var(--s)))/1.45 'Be Vietnam Pro',system-ui,sans-serif;--o:max(44px,calc(44px*var(--s)))}#nhan-vat[hidden]{display:none}
 #nhan-vat .hop{width:min(calc(100% - 20px),max(552px,calc(552px*var(--s))));height:min(calc(100% - 16px),max(292px,calc(292px*var(--s))));box-sizing:border-box;display:grid;grid-template:auto minmax(0,1fr)/calc(var(--o) + 26px) minmax(0,1.32fr) minmax(0,1fr);background:linear-gradient(#13263af7,#0b1626f7);border:1px solid #d6aa5c;box-shadow:0 0 0 2px #06090f,0 8px 30px #0009}
-#nhan-vat nav{grid-row:1/3;display:grid;grid-template-rows:repeat(4,1fr);background:#08101ccc;border-right:1px solid #d6aa5c66}
+#nhan-vat nav{grid-row:1/3;display:grid;grid-auto-rows:minmax(0,1fr);background:#08101ccc;border-right:1px solid #d6aa5c66}
 #nhan-vat nav button{display:grid;place-content:center;justify-items:center;gap:2px;padding:0;border:0;border-left:3px solid #0000;border-bottom:1px solid #d6aa5c33;background:none;font-size:max(12px,calc(12px*var(--s)));color:#c9c2b4}
 #nhan-vat nav [aria-pressed=true]{color:#f4eddd;background:linear-gradient(90deg,#2b4a63,#2b4a6300);border-left-color:#f0cd8c}
 #nhan-vat .dau{grid-column:2/4;display:flex;align-items:center;gap:12px;padding-left:12px;border-bottom:1px solid #d6aa5c40}#nhan-vat h2{margin:0;font:700 max(16px,calc(16px*var(--s)))/1.2 'Noto Serif',Georgia,serif;color:#f0cd8c;white-space:nowrap}#nhan-vat .dau span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9c2b4}#nhan-vat .dong{border:0;background:none;color:#f0cd8c;padding:0 16px}
@@ -12,7 +12,7 @@
 #nhan-vat .ds small{display:block;font-weight:400;font-size:12px}#nhan-vat :focus-visible{outline:2px solid #fff3d0;outline-offset:-2px}
 #nhan-vat .o{position:relative;box-sizing:border-box;width:var(--o);height:var(--o);padding:0!important;display:grid!important;place-items:center;background:#0f1a2a;border:1px solid #d6aa5c40}#nhan-vat .o .do{--c:max(32px,calc(32px*var(--s)))}
 #nhan-vat .o em{position:absolute;right:2px;bottom:0;font:600 12px/16px 'Be Vietnam Pro',system-ui,sans-serif;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 2px #000}
-#nhan-vat .tui .ds{grid-template-columns:repeat(5,var(--o));justify-content:center}
+#nhan-vat :is(.tui,.ban) .ds{grid-template-columns:repeat(5,var(--o));justify-content:center}
 #nhan-vat .trang-bi:not(.ao) .ds{grid-template-columns:1fr;justify-items:center;align-content:space-evenly}#nhan-vat .luoi{display:grid;grid-template-columns:repeat(4,var(--o));gap:6px}
 #nhan-vat .nguoi{width:max(104px,calc(104px*var(--s)));height:auto;image-rendering:pixelated;background:radial-gradient(ellipse 46% 9% at 50% 91%,#0008 60%,#0000 64%)}
 #nhan-vat .chi-so .ds{grid-template-columns:1fr;gap:3px}#nhan-vat .chi-so .ds span{flex:1}#nhan-vat .chi-so .ds b{color:#f0cd8c}
@@ -20,5 +20,6 @@
 #nhan-vat .ten{display:flex;align-items:center;gap:9px}#nhan-vat .ten :is(canvas,img){flex:none;width:44px;height:44px;object-fit:contain;image-rendering:pixelated}#nhan-vat .ten .do{--c:max(40px,calc(40px*var(--s)))}#nhan-vat .ten div{min-width:0}
 #nhan-vat .ct b{display:block;font-size:max(14px,calc(14.5px*var(--s)));line-height:1.3}#nhan-vat small{font-size:max(12px,calc(12px*var(--s)));color:#c9c2b4}#nhan-vat p{margin:0;text-wrap:pretty}#nhan-vat .bao{color:#f0cd8c}#nhan-vat .bao:empty{display:none}
 #nhan-vat .chinh{background:#2b4a63;border-color:#f0cd8c}#nhan-vat button:disabled{opacity:.6;cursor:default}#nhan-vat .hang{display:flex;flex-wrap:wrap;gap:6px}#nhan-vat .hang button{flex:1 1 auto}
-#nhan-vat .cong-phap .ds button{font-size:max(12px,calc(12.5px*var(--s)));padding:3px 6px}
+#nhan-vat .ds small .do{--c:16px;display:inline-block;vertical-align:-3px;margin-left:3px}#nhan-vat :is(.m-dan,.m-phu,.m-mac,.m-khi) .ds span{flex:1}
+#nhan-vat :is(.cong-phap,.m-dan,.m-phu,.m-mac,.m-khi) .ds button{font-size:max(12px,calc(12.5px*var(--s)));padding:3px 6px}
 #nhan-vat .nhom{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-right:9px}#nhan-vat .nhom:not(:empty){margin-bottom:6px}#nhan-vat .nhom button{font-size:12px;padding:2px 4px}

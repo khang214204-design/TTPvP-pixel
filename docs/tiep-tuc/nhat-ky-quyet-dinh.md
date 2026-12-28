@@ -283,3 +283,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 16:30 **Khang:** Ok, và thiết kế lại giao diện sảnh game luôn nha
 - 16:45 **Khang** (kèm ảnh Vãn Hòa thôn): Ok, làm tiếp menu bốn thẻ đi, có chiêu bị lỗi ngay nút hủy chiêu mỗi lần kéo đều bị hủy
 - 17:21 **Khang** (gõ ở phiên giao việc, xem 55 biểu tượng túi đồ Gemini vẽ): E xem và bảo nó làm theo kiểu tiên hiệp nha
+- 17:48 **Khang:** Duyệt (cả ba phần: mỗi ô trang bị tăng một thứ; sáu loại đan; bốn loại phù, theo gợi ý ở docs/he-thong-ngoai-tran.md)
