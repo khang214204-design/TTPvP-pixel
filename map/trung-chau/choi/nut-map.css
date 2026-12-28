@@ -18,7 +18,8 @@
 #di-map #theo{width:max(172px,calc(172px*var(--s)));padding:4px 8px 5px;min-height:44px;background:#0f1a2cd9;border:1px solid #d6aa5c99;border-left:3px solid var(--vang)}
 #theo b{display:block;font:700 max(12px,calc(12px*var(--s)))/1.35 'Noto Serif',Georgia,serif;color:var(--vang)}#theo span{display:block;font-size:max(12px,calc(12px*var(--s)));line-height:1.35}#theo small{display:block;font-size:max(12px,calc(12px*var(--s)));line-height:1.35;color:#a8d8a0}
 #theo:not(.xo) :is(b,span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#theo:not(.xo) small{display:none}#theo.xo{width:max-content;max-width:max(216px,calc(216px*var(--s)))}#theo.xo span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} /* bình thường gọn hai dòng; việc vừa đổi hoặc đang tự đi thì xổ ra đủ chữ */
-#di-map :is(.nn,#mo-thu,#noi-chuyen)::before{content:"";position:absolute;inset:min(0px,calc((100% - 48px)/2)) -8.5px;border-radius:inherit} /* nhìn nhỏ, vùng chạm vẫn ít nhất 44 px */
+#di-map .nn::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px)/2));border-radius:50%}
+#di-map :is(#mo-thu,#noi-chuyen)::before{content:"";position:absolute;inset:min(0px,calc((100% - 48px)/2)) -8.5px;border-radius:inherit} /* nhìn nhỏ, vùng chạm vẫn ít nhất 44 px */
 #goc-phai{position:absolute;right:max(10px,1.4cqw);top:max(8px,2cqh);display:flex;gap:calc(10px*var(--s));align-items:flex-start}
 #cot-viec{display:grid;justify-items:end;gap:calc(5px*var(--s))}#cot-map{width:calc(90px*var(--s));display:grid;grid-template-columns:100%;justify-items:end}
 #di-map #mini{position:relative;width:calc(82px*var(--s));aspect-ratio:1;border-radius:50%;padding:calc(4px*var(--s));background:conic-gradient(#fbe3a6,#b98639 12%,#f3d38b 25%,#a87732 38%,#fbe3a6 50%,#b98639 62%,#f3d38b 75%,#a87732 88%,#fbe3a6);box-shadow:0 0 0 2px #0b1020,0 3px 10px #0008}

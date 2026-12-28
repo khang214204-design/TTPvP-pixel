@@ -23,7 +23,8 @@ window.Do = (() => {
 
   // ---- túi, đồ mang
   const n = () => Chieu.n, tui = () => n().tui ||= {}, mac = () => { const m = n().mac ||= {}; m.dan ||= [null, null, null]; return m; }, trongTruyen = () => !!window.Truyen?.dang;
-  n().tui ||= thu(() => JSON.parse(localStorage.getItem('tui-thu'))) || {}; n().mac ||= thu(() => JSON.parse(localStorage.getItem('mac-thu'))) || {}; // đi thử tự do nhớ ở đây; chơi truyện thì truyen.js nhớ
+  const nap = () => { if (trongTruyen()) return; for (const k of ['tui', 'mac']) { const v = thu(() => JSON.parse(localStorage.getItem(k + '-thu'))); if (v) n()[k] = v; } }; // đi thử tự do nhớ ở đây; chơi truyện thì truyen.js nhớ. Mở hai thẻ thì đọc lại trước mỗi lần đổi đồ, không thẻ cũ ghi đè thẻ mới
+  n().tui ||= {}; n().mac ||= {}; nap(); addEventListener('storage', e => { if (/^(tui|mac)-thu$/.test(e.key) && !trongTruyen()) { nap(); tinh(); } });
   function luu() { tinh(); if (trongTruyen()) Truyen.luu(); else thu(() => { localStorage.setItem('tui-thu', JSON.stringify(tui())); localStorage.setItem('mac-thu', JSON.stringify(mac())); }); }
   addEventListener('nhatdo', () => { if (!trongTruyen()) luu(); });
   const them = (ten, so) => { const t = { ...tui() }; t[ten] = (t[ten] || 0) + so; if (t[ten] <= 0) delete t[ten]; n().tui = t; };
@@ -32,17 +33,17 @@ window.Do = (() => {
     const t = { cong: 0, linh: 0, mau: 0, thu: 0, toc: 0, hoi: 0, bot: 0 }, v = n(), m = mac(); for (const o of Object.keys(O_DO)) for (const [k, x] of Object.entries(MON[m[o]]?.them || {})) t[k] += x; for (const [k, x] of Object.entries(buff ? MON[buff.ten].them : {})) t[k] += x; if (gioThan > 0) t.toc += 30;
     Object.assign(v, { mauMax: 100 + t.mau, linhMax: 100 + t.linh, heCong: 1 + t.cong / 100, themThu: t.thu / 100, botDon: t.bot / 100, hoiLinh: doc > 0 && tenDoc === 'Đan độc' ? 0 : 1 + t.hoi / 100, doc: doc > 0 }); v.mau = Math.min(v.mau, v.mauMax); v.linh = Math.min(v.linh, v.linhMax); api.toc = 1 + t.toc / 100; return t;
   }
-  function macDo(ten) { const m = MON[ten]; if (!tui()[ten]) return; const cu = mac()[m.o]; if (m.loai === 'phu') { mac().phu = ten; return luu(); } them(ten, -1); if (cu) them(cu, 1); mac()[m.o] = ten; luu(); }
-  function coi(o) { const cu = mac()[o]; if (!cu) return; if (o !== 'phu') them(cu, 1); delete mac()[o]; luu(); }
-  function ganDan(ten, i) { const d = mac().dan, cu = d.indexOf(ten); if (cu === i) d[i] = null; else { if (cu >= 0) d[cu] = d[i]; d[i] = ten; } luu(); }
+  function macDo(ten) { nap(); const m = MON[ten]; if (!tui()[ten]) return; const cu = mac()[m.o]; if (m.loai === 'phu') { mac().phu = ten; return luu(); } them(ten, -1); if (cu) them(cu, 1); mac()[m.o] = ten; luu(); }
+  function coi(o) { nap(); const cu = mac()[o]; if (!cu) return; if (o !== 'phu') them(cu, 1); delete mac()[o]; luu(); }
+  function ganDan(ten, i) { nap(); const d = mac().dan, cu = d.indexOf(ten); if (cu === i) d[i] = null; else { if (cu >= 0) d[cu] = d[i]; d[i] = ten; } luu(); }
   const gia = ten => Math.ceil(MON[ten].gia * (100 - DanhTieng.xem('thanh').giam) / 100);
-  function mua(ten) { const m = MON[ten]; if (!DanhTieng.tieu(gia(ten))) return 'Không đủ linh thạch'; them(ten, 1); if (m.loai === 'dan' && !mac().dan.includes(ten)) { const i = mac().dan.indexOf(null); if (i >= 0) mac().dan[i] = ten; } if (m.loai === 'phu') mac().phu ||= ten; luu(); return 'Đã mua'; } // mua lần đầu thì tự gắn vào ô bấm còn trống
-  function ban(ten, so) { so = Math.min(so, tui()[ten] || 0); if (!so || !MON[ten].ban) return ''; them(ten, -so); DanhTieng.them('thanh', so * MON[ten].ban, 0); luu(); return `Đã bán, được ${so * MON[ten].ban} linh thạch`; }
+  function mua(ten) { nap(); const m = MON[ten]; if (!DanhTieng.tieu(gia(ten))) return 'Không đủ linh thạch'; them(ten, 1); if (m.loai === 'dan' && !mac().dan.includes(ten)) { const i = mac().dan.indexOf(null); if (i >= 0) mac().dan[i] = ten; } if (m.loai === 'phu') mac().phu ||= ten; luu(); return 'Đã mua'; } // mua lần đầu thì tự gắn vào ô bấm còn trống
+  function ban(ten, so) { nap(); so = Math.min(so, tui()[ten] || 0); if (!so || !MON[ten].ban) return ''; them(ten, -so); DanhTieng.them('thanh', so * MON[ten].ban, 0); luu(); return `Đã bán, được ${so * MON[ten].ban} linh thạch`; }
 
   // ---- dùng đan
   const bao = (s, l) => { NutMap.bao(s, l); return s; };
   function trungDoc(giay, ten) { if (doc > 0 && tenDoc === 'Đan độc') return; if (!(doc > 0)) bao(`Trúng ${ten.toLowerCase()}, uống Thanh Lộ Tán để giải`, 2600); doc = Math.max(doc, giay); tenDoc = ten; tinh(); } // độc của quái: mất dần khí huyết, không tự hồi khí huyết; đan độc thì ngưng cả hồi linh lực
-  function dungDan(ten) {
+  function dungDan(ten) { nap();
     const m = MON[ten], v = n(); if (!tui()[ten]) return bao(`Hết ${ten}`); if (hoi.dan > 0) return bao('Vừa uống xong, chờ một chút'); if (ten === 'Hồi Tuyền Đan' && v.mau >= v.mauMax) return bao('Khí huyết đang đầy'); if (ten === 'Ngưng Sương Tán' && v.linh >= v.linhMax) return bao('Linh lực đang đầy'); if (ten === 'Thanh Lộ Tán' && !(doc > 0)) return bao('Trong người không có độc');
     them(ten, -1); hoi.dan = 2; let s = 'Đã uống ' + ten; if (ten === 'Thanh Lộ Tán') doc = 0; else if (++soDan > 5) { doc = 15; tenDoc = 'Đan độc'; s = 'Uống quá năm viên một trận, trúng đan độc'; } if (ten === 'Hồi Tuyền Đan') v.mau = Math.min(v.mauMax, v.mau + 40); if (ten === 'Ngưng Sương Tán') v.linh = Math.min(v.linhMax, v.linh + 50); if (m.them) buff = { ten, con: 60 }; luu(); return bao(s, 2400);
   }
@@ -71,11 +72,12 @@ window.Do = (() => {
   };
   const khongDuoc = () => n().tat || ng.bay || n().kiet > 0 || window.Truyen?.dung ? 'Lúc này chưa dùng được' : '';
   function tha(ten) { const d = ten === 'Kim Quang Phù' ? null : gan(6), [x, y] = ng.can || [0, 0], di = Math.hypot(x, y) > .15, a = ten === 'Thần Hành Phù' ? di ? Math.atan2(y / .82, x) : n().goc : d ? Math.atan2((d.y - ng.y) / K, d.x - ng.x) : n().goc; Chieu.BC.tha(CHIEU[ten], Chieu.phai, n(), a, { dich: d }); window.Am?.phat('trung-nhe', { cao: 1.3, to: .7 }); }
-  function dungPhu() { const ten = mac().phu, k = khongDuoc(); if (!ten) return; if (k) return bao(k); if (!tui()[ten]) return bao(`Hết ${ten}, mua thêm ở hàng rong trong Thanh Hà thành`, 2600); if (soPhu >= 3) return bao('Trận này đã dùng đủ 3 lá phù'); if (hoi.phu > 0) return; if (ten === 'Thần Hành Phù' && Chieu.BC.dangTung()) return bao('Ra chiêu xong mới lướt được'); them(ten, -1); soPhu++; hoi.phu = 1.5; tha(ten); luu(); }
+  function dungPhu() { nap(); const ten = mac().phu, k = khongDuoc(); if (!ten) return; if (k) return bao(k); if (!tui()[ten]) return bao(`Hết ${ten}, mua thêm ở hàng rong trong Thanh Hà thành`, 2600); if (soPhu >= 3) return bao('Trận này đã dùng đủ 3 lá phù'); if (hoi.phu > 0) return; if (ten === 'Thần Hành Phù' && Chieu.BC.dangTung()) return bao('Ra chiêu xong mới lướt được'); them(ten, -1); soPhu++; hoi.phu = 1.5; tha(ten); luu(); }
   function dungBao() { const ten = mac()['phap-bao'], k = khongDuoc(), v = n(); if (!ten || hoi.bao > 0) return; if (k) return bao(k); if (v.linh < 15) return bao('Linh lực không đủ'); v.linh -= 15; hoi.bao = MON[ten].hoi; tha(ten); }
 
   // ---- nút ngoài map: chỉ hiện ô nào đang mang đồ
-  const cha = document.getElementById('di-map'), nut = [['2', 87, 232, '#7fbf8a', () => dungDan(mac().dan[0])], ['3', 134, 232, '#7fbf8a', () => dungDan(mac().dan[1])], ['4', 181, 232, '#7fbf8a', () => dungDan(mac().dan[2])], ['5', 137, 186, '#e0b45a', dungPhu], ['6', 180, 154, '#e0b45a', dungBao]].map(([phim, x, y, mau, f], i) => { const b = document.createElement('button'); b.className = 'nn o-do'; b.hidden = true; b.style.cssText = `--x:${x};--y:${y};--d:40;--m:${mau}`; b.innerHTML = `<i class="cho"></i><kbd>${phim}</kbd><em></em>`; b.onclick = f; cha.append(b); return { b, f, phim, ten: null, cu: '' }; });
+  // tâm hai nút kề nhau cách ít nhất 52 để ở màn nhỏ nhất (--s .85) vẫn còn 44 px, chạm lệch không trúng nút bên
+  const cha = document.getElementById('di-map'), nut = [['2', 92, 236, '#7fbf8a', () => dungDan(mac().dan[0])], ['3', 144, 236, '#7fbf8a', () => dungDan(mac().dan[1])], ['4', 196, 236, '#7fbf8a', () => dungDan(mac().dan[2])], ['5', 140, 184, '#e0b45a', dungPhu], ['6', 187, 157, '#e0b45a', dungBao]].map(([phim, x, y, mau, f], i) => { const b = document.createElement('button'); b.className = 'nn o-do'; b.hidden = true; b.style.cssText = `--x:${x};--y:${y};--d:40;--m:${mau}`; b.innerHTML = `<i class="cho"></i><kbd>${phim}</kbd><em></em>`; b.onclick = f; cha.append(b); return { b, f, phim, ten: null, cu: '' }; });
   const tt = document.createElement('small'); tt.id = 'dang-giu'; document.getElementById('goc-trai').insertBefore(tt, document.getElementById('mo-thu'));
   addEventListener('keydown', e => { if (e.repeat || window.Truyen?.dung || document.getElementById('nhan-vat')?.hidden === false) return; const v = nut.find(v => e.code === 'Digit' + v.phim); if (v && !v.b.hidden) v.f(); });
   function veNut() {
@@ -86,6 +88,6 @@ window.Do = (() => {
   function buoc(dt) { if (!Chieu.BC || !dt) return; for (const k in hoi) hoi[k] = Math.max(0, hoi[k] - dt); let doi = !n().mauMax; if (buff && (buff.con -= dt) <= 0) { buff = null; doi = true; } if (gioThan > 0 && (gioThan -= dt) <= 0) doi = true; if (doc > 0) { n().mau = Math.max(Math.min(5, n().mau), n().mau - dt * 2); if ((doc -= dt) <= 0) doi = true; } if (doi) tinh();
     yen = n().yen < 8 || Chieu.nom.some(d => d.rieng && d.hien > .5 && !['loang', 'vang', 'nga', 've', 'ngu'].includes(d.tt) && Math.hypot(d.x - ng.x, (d.y - ng.y) / K) < 10 * O) ? 0 : yen + dt; if (yen > 8) soDan = soPhu = 0; veNut(); } // yên 8 giây là hết một trận, đếm lại đan và phù
   { const x = document.createElement('button'); x.id = 'xin-lt'; x.textContent = '+500 linh thạch'; x.onclick = () => { DanhTieng.them('thanh', 500, 0); bao('Thêm 500 linh thạch để thử tiệm'); }; document.querySelector('#nut .hang').append(x); } // chỉ để thử, ẩn khi chơi truyện
-  const api = { MON, O_DO, TIEM, BAN, CHU, toc: 1, tui, mac, macDo, coi, ganDan, gia, mua, ban, dungDan, dungPhu, dungBao, trungDoc, them(ten, so) { them(ten, so); luu(); }, tinh, buoc, get buff() { return buff; }, get doc() { return doc; }, get soDan() { return soDan; }, get soPhu() { return soPhu; } };
+  const api = { MON, O_DO, TIEM, BAN, CHU, toc: 1, tui, mac, macDo, coi, ganDan, gia, mua, ban, dungDan, dungPhu, dungBao, trungDoc, them(ten, so) { nap(); them(ten, so); luu(); }, tinh, buoc, get buff() { return buff; }, get doc() { return doc; }, get soDan() { return soDan; }, get soPhu() { return soPhu; } };
   return api;
 })();

@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 20:39. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 21:47. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -21,7 +21,11 @@ Cập nhật lần cuối: 28/12/2026, 20:39. Giờ Việt Nam.
 
 **Ba lỗi Khang báo tối 28/12, đã sửa, chờ Khang thử:** ô đang chọn trong Túi đồ, Trang bị giờ sáng viền; xe chở bao ở Ruộng dời lên bãi cỏ; từ Thành sang Ruộng ra đúng đầu cầu (trước đó xe đè lên chỗ tới nên bị đưa về giữa map).
 
-**Người chơi chỉ còn Nhân tộc, Ma tộc, 28/12, Khang chốt, đã vào game:** danh sách ở `TOC_CHOI` trong `giao-dien/tao-nhan-vat/trang/cau.js` và `map/trung-chau/choi/tao/tao.js`. Ai đang chơi dở bằng tộc khác thì được mời tạo lại người, giữ nguyên truyện. Hình tộc khác vẫn trong kho cho NPC; lời theo 12 tộc vẫn trong kịch bản, chờ sửa thành lời NPC. Thử: `bo-ve/thu_toc.js`. **Tiếp:** NPC các tộc có việc hằng ngày và truyện ẩn, [bản thử chờ Khang duyệt](../cot-truyen/npc-cac-toc.md). Vùng Yêu tộc, Long tộc: để sau.
+**Năm lỗi ChatGPT báo ở đợt kiểm 1 (PR #34), đã sửa 28/12, chờ ChatGPT kiểm lại:** hai thẻ ghi đè ví và túi; mất 2 thuốc từ rương ẩn; nút nói chuyện che khung nhiệm vụ; dừng được trong chỗ chặn; chạm lệch thì uống nhầm đan. Mở truyện ở thẻ thứ hai thì thẻ cũ thôi lưu và báo ra. Thử: `bo-ve/thu_dot_1.js`, khoảng 30 giây.
+
+**Map Trung Châu chỉ còn Nhân tộc, 28/12, Khang chốt, đã vào game:** năm người tộc khác ở Thanh Hà thành đổi thành người Nhân tộc (`choi/dan-thanh.js`, lời là bản thử). Sáu NPC tộc khác chờ tới khi có vùng của họ. Đám khách đi lại ở sảnh vẫn còn hồ ly, long tộc, cự nhân, chờ Khang quyết.
+
+**Người chơi chỉ còn Nhân tộc, Ma tộc, 28/12, Khang chốt, đã vào game:** danh sách ở `TOC_CHOI` trong `giao-dien/tao-nhan-vat/trang/cau.js` và `map/trung-chau/choi/tao/tao.js`. Ai đang chơi dở bằng tộc khác thì được mời tạo lại người, giữ nguyên truyện. Hình tộc khác vẫn trong kho cho NPC; lời theo 12 tộc vẫn trong kịch bản, chờ sửa thành lời NPC. Thử: `bo-ve/thu_toc.js`. **Tiếp:** NPC các tộc ở vùng của tộc mình, có việc hằng ngày và truyện ẩn, [bản thử chờ Khang duyệt](../cot-truyen/npc-cac-toc.md). Vùng Yêu tộc, Long tộc: để sau.
 
 **Xếp lại nút và thẻ Công pháp, bản thử 1, 28/12, chờ Khang xem:** theo hai ảnh Khang gửi, chỉ học cách xếp ([bảng tả ảnh ở nhánh phiên giao việc](https://github.com/khang214204-design/TTPvP-pixel/blob/claude/beautiful-davinci-ycsn9u/docs/tiep-tuc/kiem-bo-cuc-nut-va-cong-phap.md)). Ngoài map: hàng menu bốn nút có chữ ở phải trên, việc đang theo ngay dưới; nút đánh ở góc, vòng trong ba chiêu và tuyệt kỹ, vòng ngoài né, khiên, pháp bảo, phù, hàng trên là thuốc và đan. Thẻ Công pháp: ba thẻ con Công pháp, Tâm pháp (khoá, chưa có nội dung duyệt), Chung; mô tả bên trái, cây chiêu theo tầng bên phải, bấm Ô 1, 2, 3 để mang; trong truyện chiêu chưa học thì khoá. Tầng của từng cuốn lấy từ màn Tông môn (`bo-ve/xuat_tang_sach.js`). **Chưa có:** hai nhánh ở Tiểu thành.
 
