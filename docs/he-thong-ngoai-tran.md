@@ -177,7 +177,7 @@ Khang chọn 28/12/2026: "7 ô như đề xuất", "Không nâng", "6 loại, 3 
 - **Sáu loại đan, ba ô bấm nhanh:** hồi khí huyết, hồi linh lực, giải độc, tăng công, thủ, tốc. Quá năm viên một trận thì trúng đan độc.
 - **Ô phù riêng:** mang được cả pháp bảo lẫn phù, thêm một nút trên màn hình.
 
-**Chi tiết gợi ý, Khang chưa chọn riêng:**
+**Chi tiết, Khang duyệt chiều 28/12/2026** (công dụng ô, sáu đan, bốn phù; mức tăng cụ thể ở `map/trung-chau/choi/do.js` là số thử):
 - Mỗi ô tăng một thứ: vũ khí sát thương, mũ linh lực, áo khí huyết, quần thế thủ, giày tốc độ, nhẫn hồi linh lực, pháp bảo thêm một chiêu (bản đầu là Càn Khôn Quyển). Có nút ẩn mũ, nút giữ hình áo đang thích.
 - Tên đan: Hồi Tuyền Đan, Ngưng Sương Tán, Thanh Lộ Tán, Liệt Dương Hoàn, Thạch Tâm Hoàn, Khinh Phong Hoàn. Ba loại hoàn kéo dài 60 giây, một loại một lúc.
 - Phù ra tức thì, ba lá mỗi trận, hết phải mua; bốn loại: tấn công, hộ thân, di chuyển, phù bảo.

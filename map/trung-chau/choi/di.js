@@ -21,7 +21,7 @@ function chonHuong(x, y, v, tuDi) {
 function buocNguoi(dt) {
   let x = can.x + (phim.has('p') - phim.has('t')), y = can.y + (phim.has('x') - phim.has('l')); ng.can = [x, y]; if (window.Chieu?.khoa) return; if (window.BayCao?.keo(dt)) { ng.t += dt * 6; return; } if (window.Bay?.khoa) { ng.chay = false; ng.t += dt * 6; return; } // đang ra chiêu thì bộ chiêu giữ người, ng.can để biết né về đâu
   let tuDi = false; if (Math.hypot(x, y) > .15) NutMap.dung(); else { const h = NutMap.huong(); if (h) { [x, y] = h; tuDi = true; } } const d = Math.hypot(x, y); ng.chay = d > .15; ng.cham = d < (ng.cham ? .66 : .56); if (!ng.chay) { ng.t += dt * 6; truot = null; return; }
-  nhanh += ((ng.bay ? 1 : S.cham(ng.x, ng.y)) * (window.Bay?.nhanh() || 1) - nhanh) * (1 - Math.exp(-dt * 12)); const v = 215 * Math.min(1, d) * dt * nhanh; x /= d; y /= d; ng.t += dt * 12;
+  nhanh += ((ng.bay ? 1 : S.cham(ng.x, ng.y)) * (window.Bay?.nhanh() || 1) * (window.Do?.toc || 1) - nhanh) * (1 - Math.exp(-dt * 12)); const v = 215 * Math.min(1, d) * dt * nhanh; x /= d; y /= d; ng.t += dt * 12;
   if (Math.abs(x) > Math.abs(y) * (ng.h === 'ngang' ? .75 : 1.05)) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; } // đẩy cần chéo thì giữ dáng đang có, không lật qua lật lại
   const c = chonHuong(x, y, v, tuDi); if (!c) { truot = null; return; } let [h, g] = c;
   if (truot) { const k = 1 - Math.exp(-dt * 22), a = truot[0] + (h[0] - truot[0]) * k, b = truot[1] + (h[1] - truot[1]) * k, m = Math.hypot(a, b); if (m > .3 && !vuong(ng.x + a / m * v, ng.y + b / m * v * .82)) h = [a / m, b / m]; }
@@ -47,7 +47,7 @@ function xemNoi() {
   const gan = ([x, y, r]) => Math.hypot(ng.x - x, (ng.y - y) * 1.4) < r, s = toan ? '' : S.loiRa.find(gan)?.[3] || S.noi.find(([, ...q]) => gan(q))?.[0] || '';
   if (s !== noi) { noi = s; if (s) $('noi').textContent = s; $('noi').classList.toggle('hien', !!s); }
 }
-function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua || window.Truyen?.dung) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); if (!window.Truyen?.dung) window.Chieu?.buoc(dt); window.Truyen?.buoc(dt); window.VatLy?.buoc(dt); window.Bay?.buoc(dt); window.BayCao?.buoc(dt); if (dt) theo(dt); S.buoc(dt); window.DanCu?.buoc(dt); dongHo(); xemNoi(); xemCua(); const c = toan || window.Truyen?.dung ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c && !window.Truyen?.chanCua(c)) qua(c); }
+function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua || window.Truyen?.dung) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); if (!window.Truyen?.dung) window.Chieu?.buoc(dt); window.Do?.buoc(dt); window.Truyen?.buoc(dt); window.VatLy?.buoc(dt); window.Bay?.buoc(dt); window.BayCao?.buoc(dt); if (dt) theo(dt); S.buoc(dt); window.DanCu?.buoc(dt); dongHo(); xemNoi(); xemCua(); const c = toan || window.Truyen?.dung ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c && !window.Truyen?.chanCua(c)) qua(c); }
 const lech = { x: 0, y: 0 }; // khoảng cách người tới góc máy quay, tính bằng điểm chẵn; chỉ đổi khi lệch hẳn, để người và nền không làm tròn lệch nhau mà rung một điểm
 function chot(t, v, m) { // máy quay chạm mép khu thì đứng yên, còn lại đi đúng theo bước của người
   const p = Math.round(ng[t]), d = p - v, mep = v <= 0 || v >= m; if (mep || Math.abs(d - lech[t]) > .8) lech[t] = Math.round(d); return mep ? v : p - lech[t];

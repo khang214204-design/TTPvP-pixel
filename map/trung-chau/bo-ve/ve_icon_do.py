@@ -42,7 +42,8 @@ ra.save(C + 'icon/do.webp', lossless=True); print(' '.join(t for t, _ in DO))
 
 # ---- hình Gemini giao (icon-tui/, 48x48 trên lưới 24) nối sau các hình tự vẽ; nhan-vat.js nhận danh sách tên ở dòng ICON
 import glob, os, re
-cu = Image.open(C + 'icon/do.webp').convert('RGBA'); tep = sorted(glob.glob('../../../icon-tui/*.png')); ten = [os.path.basename(f)[:-4] for f in tep]
+cu = Image.open(C + 'icon/do.webp').convert('RGBA'); tep = sorted(glob.glob('../../../icon-tui/*.png')); tep = [m if os.path.exists(m := f.replace('/icon-tui/', '/icon-tui-sua/')) else f for f in tep];  # hình vẽ lại (icon-tui-sua/) thay hình cùng tên
+ten = [os.path.basename(f)[:-4] for f in tep]
 TEN = [t for t, _ in DO]; RIENG = {'tim', 'giot', 'khien', 'gio', 'co', 'sach', 'tui', 'nguoi'}; giu = [i for i, t in enumerate(TEN) if t in RIENG]
 moi = Image.new('RGBA', (24 * (len(giu) + len(tep)), 24)); [moi.paste(cu.crop((i * 24, 0, i * 24 + 24, 24)), (k * 24, 0)) for k, i in enumerate(giu)]
 for k, f in enumerate(tep): moi.paste(Image.open(f).convert('RGBA').resize((24, 24), 0), ((len(giu) + k) * 24, 0))

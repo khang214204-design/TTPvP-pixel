@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 17:21. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 17:59. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -15,7 +15,9 @@ Cập nhật lần cuối: 28/12/2026, 17:21. Giờ Việt Nam.
 
 **Sảnh (Màn chính) bản thử 6, 28/12, chờ Khang duyệt:** giữ cảnh sơn môn và cảnh bay của bản 5, bày lại hết phần nút. Bảng bên phải gồm hai thẻ Lịch Luyện, Luận Kiếm, đang tới đâu, nút lớn; Chơi tiếp vào thẳng truyện. Có bảng Nhân vật, Sổ manh mối, Cài đặt; Công pháp, Tông môn, Xếp hạng đang khoá, bấm thì nói khi nào mở. Đã bỏ lực chiến, tiên ngọc, thư, luyện đan vì chưa có thật. Thử: `bo-ve/thu_sanh.js`.
 
-**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. **Chờ Khang chọn trước khi làm tiệm:** mỗi ô trang bị tăng thứ gì, tên và công dụng đan, phù (gợi ý ở `docs/he-thong-ngoai-tran.md`, mục Trang bị, đan, phù). Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). Chưa có: mặc món khác ngoài áo, ba ô đan, phù, bán đồ; chờ tiệm. **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. **Tiếp theo:** tiệm mua bán ở Thanh Hà thành.
+**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. Khang muốn hình kiểu tiên hiệp hơn: Gemini đang vẽ lại 37 hình vào `icon-tui-sua/`, về thì chạy lại script là thay. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. 
+
+**Tiệm ở Thanh Hà thành, 28/12, đã vào game, chờ Khang chơi thử:** `choi/do.js` (bảng món, giá, công dụng, nút đan, phù, pháp bảo). Người bán hàng rong bán đan, phù, đồ mặc; Thợ rèn bán vũ khí, nhẫn, Càn Khôn Quyển; cả hai mua da, nanh. Thử: `bo-ve/thu_tiem.js`. **Số Claude tự đặt, chờ Khang chơi rồi chỉnh:** mức tăng từng món, sức phù, phần bớt giá theo danh tiếng (3, 6, 10, 15%), tên phù và tên món, đan độc mất 2 khí huyết mỗi giây trong 15 giây. **Chưa có:** mặc mũ, quần, giày, vũ khí thì hình người chưa đổi (chưa vẽ đồ rời); quái chưa gây độc nên Thanh Lộ Tán mới chỉ giải đan độc. **Tiếp theo:** đài thu đồ và đoạn truyện Thành lớn; tinh anh rơi yêu đan.
 
 **Khang dặn trước đó: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
 
@@ -117,7 +119,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chưa làm:** đồng hành vào trận thật trên map; Túi đồ. Khung 11 màn đầu tiên chỉ là bản vẽ.
 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)
-- **Đã duyệt 28/12:** trang bị bảy ô, không nâng phẩm, sáu loại đan, ô phù riêng. Menu đã có đủ ô; món đồ, đan, phù chưa vào game.
+- **Đã duyệt 28/12:** trang bị bảy ô, không nâng phẩm, sáu loại đan, ô phù riêng. Đã vào game ở `choi/do.js`.
 - **Đã duyệt trên giấy:** PvP bằng chỉ số; ba loại kỹ năng; trang bị chung và trấn phái; linh căn tự chọn một hành ở đài thu đồ; học chiêu và thuần thục năm mức; quái và đồ rơi; đột phá Trúc Cơ ba mức; bí pháp, thiên kiếp có ở cả hai phần; bay ba mức tốn linh lực.
 - **Đã vào game:** bay ba mức, một phần quái và đồ rơi. Còn lại **chưa vào game**: linh căn, thuần thục, đột phá, trang bị, đan, phù, tâm pháp, luyện đan, trận pháp, thể chất, xuất thân, ngồi thiền.
 

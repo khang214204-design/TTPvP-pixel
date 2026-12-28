@@ -12,7 +12,7 @@ window.Truyen = (() => {
   let st = null, dang = false, S = null, khu = '', diem = [], dangChay = false, toiMan = false, san = false, luc = 0, dau = null, ban = null, nhacCua = 0, tNay = 0;
   const buocNay = () => KICH_BAN.buoc[st.buoc], thu = f => { try { return f(); } catch { return null; } };
   const daLuu = () => thu(() => { const s = JSON.parse(localStorage.getItem(KHO)); return s?.v === 1 && KICH_BAN.buoc[s.buoc] && s.nv ? s : null; });
-  const luu = () => { if (!st) return; if (S && san && !toiMan) { st.vt = { ma: khu, x: Math.round(ng.x), y: Math.round(ng.y) }; st.h = Buoi.h; st.thuoc = NutMap.thuoc; if (window.Chieu?.n.tui) st.tui = Chieu.n.tui; } thu(() => localStorage.setItem(KHO, JSON.stringify(st))); };
+  const luu = () => { if (!st) return; if (S && san && !toiMan) { st.vt = { ma: khu, x: Math.round(ng.x), y: Math.round(ng.y) }; st.h = Buoi.h; st.thuoc = NutMap.thuoc; if (window.Chieu?.n.tui) { st.tui = Chieu.n.tui; st.mac = Chieu.n.mac; } } thu(() => localStorage.setItem(KHO, JSON.stringify(st))); };
 
   // ---- đồ nghề cho kịch bản
   const T = {
@@ -41,7 +41,7 @@ window.Truyen = (() => {
     st = moi ? { v: 1, ...moi, buoc: MA[0], da: {}, chon: {}, mm: [], do: {}, dem: {}, hoi: [], ngay: 3, thuoc: 0, tui: {}, vt: { ma: 'lang', x: 1910, y: 1770 }, h: 16.4 } : daLuu(); dang = true; khung.classList.add('truyen'); luu();
     return { nv: { ...st.nv, ao: 'tho-ngan' }, ao: 'tho-ngan', ...st.vt, h: st.h };
   }
-  function sanSang() { if (!dang) return; const cu = thu(() => localStorage.getItem('canh-gioi')); Chieu.doiCanh('pham'); thu(() => cu === null ? localStorage.removeItem('canh-gioi') : localStorage.setItem('canh-gioi', cu)); NutMap.thuoc = st.thuoc; Chieu.n.tui = { ...st.tui }; HoiThoai.napSan('nguoi-choi'); san = true; xep(); }
+  function sanSang() { if (!dang) return; const cu = thu(() => localStorage.getItem('canh-gioi')); Chieu.doiCanh('pham'); thu(() => cu === null ? localStorage.removeItem('canh-gioi') : localStorage.setItem('canh-gioi', cu)); NutMap.thuoc = st.thuoc; Chieu.n.tui = { ...st.tui }; Chieu.n.mac = structuredClone(st.mac || {}); Do.tinh(); HoiThoai.napSan('nguoi-choi'); san = true; xep(); }
   async function vaoCanh(m, ma) { S = m; khu = ma; diem = []; ban = null; if (!dang) return; await m.xepNguoi(KICH_BAN.nguoi[ma]?.(T) || m.nguoiGoc); }
   const quai = m => (m.quai || []).filter(q => q[0] !== 'duong-khang' || st.buoc === 'duong-khang');
   function vaoXong() { if (dang && san) { xep(); luu(); } }
@@ -89,7 +89,7 @@ window.Truyen = (() => {
     if (dangChay || HoiThoai.dang) return; const b = buocNay(), ke = MA[MA.indexOf(st.buoc) + 1]; if (!ke) return NutMap.bao('Đã ở bước cuối'); await chay(async () => { if (b.boQua) await b.boQua(T); st.da[st.buoc] = 1; await T.sang(ke); const m = buocNay(), c = m.cho; if (c) { if (m.khu !== khu) await Di.qua({ canh: m.khu, den: c }); else await T.toi(() => T.dat(...c)); } });
   }
   return {
-    mo, daLuu, xoa: () => thu(() => localStorage.removeItem(KHO)), sanSang, vaoCanh, vaoXong, quai, chanCua, cham, buoc, vat, veTren, xep, quaBuoc, T,
+    mo, luu, daLuu, xoa: () => thu(() => localStorage.removeItem(KHO)), sanSang, vaoCanh, vaoXong, quai, chanCua, cham, buoc, vat, veTren, xep, quaBuoc, T,
     get dang() { return dang; }, get st() { return st; }, get ten() { return st?.ten; }, get dung() { return dang && (HoiThoai.dang || toiMan || NhiemVu.dangMo); }, get dangDau() { return !!dau; }, get dangChay() { return dangChay; }, diem: () => dang && !dau ? diem : [],
     nhoChon(g, i) { st.chon[g] = i; luu(); }, tomTat: s => { // cho sảnh: đang ở việc nào, chỗ nào, có manh mối gì
       const cu = st; st = s; const v = thu(() => KICH_BAN.buoc[s.buoc].viec(T)), GIOI = { nam: 'Nam', nu: 'Nữ' }, TUOI = { thieu: 'Thiếu niên', thanh: 'Thanh niên', trung: 'Trung niên', lao: 'Lão niên' }; st = cu;
