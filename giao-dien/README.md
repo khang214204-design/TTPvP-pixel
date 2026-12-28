@@ -4,7 +4,7 @@ Các màn thử, chạy bằng trình duyệt trên PC và Android, màn hình n
 
 | Màn | Thư mục | Tình trạng |
 | --- | --- | --- |
-| Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | đã duyệt 26/12/2026 (bản thử 5) |
+| Màn chính: chọn Lịch Luyện (cốt truyện) hoặc Luận Kiếm (PvP) | `man-chinh/` | bản thử 6 (28/12/2026), chờ duyệt; bản 5 đã duyệt 26/12 |
 | Tạo nhân vật | `tao-nhan-vat/` | cách bày đã duyệt; áo của sáu phái và hình bốn tộc vừa vẽ lại theo ảnh mẫu, chờ duyệt |
 | Hội thoại: nói chuyện với NPC, chọn câu trả lời | `hoi-thoai/` | Đã duyệt 26/12 (bản thử 2). Bản thử 3, 27/12: nét mặt là hình đứng yên, đã duyệt |
 | Nhiệm vụ: danh sách việc, bước kế tiếp, manh mối, mini map | `nhiem-vu/` | đã duyệt 26/12/2026 |
@@ -24,8 +24,8 @@ Rồi vào `http://localhost:8000`. Đổi thành `giao-dien/tao-nhan-vat/trang`
 
 ## Điều khiển màn chính
 
-- Chạm hoặc bấm chuột vào ô phần chơi, vuốt ngang trên cảnh, hoặc phím mũi tên trái phải để đổi phần.
-- Nút lớn (Enter) để vào. Chạm thêm lần nữa lúc máy quay đang bay thì tới luôn. Esc để về.
+- Chạm hoặc bấm chuột vào thẻ Lịch Luyện, Luận Kiếm, vuốt ngang trên cảnh, hoặc phím mũi tên trái phải để đổi phần.
+- Nút lớn (Enter) để vào: Lịch Luyện vào thẳng truyện, muốn xem bản đồ thì bấm mục Bản đồ; Luận Kiếm tới lôi đài. Sửa các mục ở `PHAN`, bảng nhỏ ở `BANG` trong `man.js`; dữ liệu thật do `choi/cong.js` gửi vào. Chạm thêm lần nữa lúc máy quay đang bay thì tới luôn. Esc để về.
 - Trong bản đồ: kéo để xem, phím mũi tên trái phải để đổi vùng.
 - Nền màn chính dời nhẹ theo độ nghiêng của điện thoại, theo ngón tay kéo hoặc theo chuột. Cảm biến nghiêng chỉ có khi trang chạy qua https.
 
