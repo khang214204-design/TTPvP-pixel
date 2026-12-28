@@ -6,6 +6,7 @@ window.DanhTieng = (() => {
   let d = { linhThach: 0, khu: {}, cong: {}, ngay: {} }; try { const c = JSON.parse(localStorage.getItem(NHO)); if (c?.khu) d = { linhThach: +c.linhThach || 0, khu: c.khu, cong: c.cong || {}, ngay: c.ngay || {} }; } catch { /* chưa lưu gì */ }
   const luu = () => { try { localStorage.setItem(NHO, JSON.stringify(d)); } catch { /* máy chặn lưu thì thôi */ } }, homNay = () => { const n = new Date(); return `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`; };
   const muc = x => MUC.findLastIndex(m => x >= m[0]), diem = k => +d.khu[k] || 0;
+  addEventListener('nhatdo', e => { if (e.detail === 'Linh thạch') { d.linhThach++; luu(); } }); // linh thạch quái rơi cũng vào ví này
   return {
     cong: k => +d.cong[k] || 0, themCong(k, lt, ch) { d.linhThach += lt; d.cong[k] = (+d.cong[k] || 0) + ch; luu(); }, // cống hiến của từng tông môn
     daLam: (k, viec) => d.ngay[k]?.ngay === homNay() && d.ngay[k].xong.includes(viec), lamXong(k, viec) { if (d.ngay[k]?.ngay !== homNay()) d.ngay[k] = { ngay: homNay(), xong: [] }; d.ngay[k].xong.push(viec); luu(); }, soLam: k => d.ngay[k]?.ngay === homNay() ? d.ngay[k].xong.length : 0, // việc mỗi ngày một lần

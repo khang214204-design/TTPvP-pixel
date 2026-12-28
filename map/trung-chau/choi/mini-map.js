@@ -14,7 +14,10 @@ window.miniMap = (c, { hinh, w, h, tam = 620 }) => {
     for (const [, a, b] of nguoi) { g.beginPath(); g.arc(...P(a, b), u * .46, 0, 7); g.fillStyle = '#9fe6b0'; g.strokeStyle = '#10241a'; g.lineWidth = u * .28; g.stroke(); g.fill(); }
     if (viec) { let [a, b] = P(...viec); const d = Math.hypot(a - R, b - R), k = Math.min(1, R * .8 / d); a = R + (a - R) * k; b = R + (b - R) * k; g.beginPath(); g.arc(a, b, u * .75, 0, 7); g.fillStyle = '#ffd34d'; g.strokeStyle = '#2a1f0c'; g.lineWidth = u * .34; g.stroke(); g.fill(); } // người qua đường đang nhờ việc
     if (dich) { // đích ở xa thì nằm ở mép, kèm mũi chỉ hướng
-      let [a, b] = P(...dich); const d = Math.hypot(a - R, b - R), xa = d > R * .8, n2 = Math.atan2(b - R, a - R); if (xa) { a = R + Math.cos(n2) * R * .76; b = R + Math.sin(n2) * R * .76; }
+      let [a, b] = P(...dich); const d = Math.hypot(a - R, b - R), xa = d > R * .8; let n2 = Math.atan2(b - R, a - R); if (xa && duong.length) { // đang tự đi: dấu nằm đúng chỗ đường chấm cắt mép vòng, không chỉ thẳng xuyên nhà
+        let u0 = R, v0 = R; for (const p of duong) { const [u1, v1] = P(...p); if (Math.hypot(u1 - R, v1 - R) > R * .76) { let lo = 0, hi = 1; for (let i = 0; i < 12; i++) { const k = (lo + hi) / 2; Math.hypot(u0 + (u1 - u0) * k - R, v0 + (v1 - v0) * k - R) > R * .76 ? hi = k : lo = k; } n2 = Math.atan2(v0 + (v1 - v0) * hi - R, u0 + (u1 - u0) * hi - R); break; } u0 = u1; v0 = v1; }
+      }
+      if (xa) { a = R + Math.cos(n2) * R * .76; b = R + Math.sin(n2) * R * .76; }
       const nh = it ? 0 : (t * 1.1) % 1; g.globalAlpha = 1 - nh; g.strokeStyle = '#ff8a5c'; g.lineWidth = u * .3; g.beginPath(); g.arc(a, b, u * (.8 + nh * 1.5), 0, 7); g.stroke(); g.globalAlpha = 1;
       if (xa) { g.save(); g.translate(a, b); g.rotate(n2); g.fillStyle = '#ff6a48'; g.beginPath(); g.moveTo(u * 1.9, 0); g.lineTo(u * 1.05, -u * .55); g.lineTo(u * 1.05, u * .55); g.fill(); g.restore(); }
       thoi(a, b, u, '#ff6a48', '#fff0cc');

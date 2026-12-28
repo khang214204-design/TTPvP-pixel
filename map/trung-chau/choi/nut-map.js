@@ -3,15 +3,15 @@
 window.NutMap = (() => {
   { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif:wght@700&display=swap'; document.head.append(l); }
   const goc = document.createElement('div'), $ = s => goc.querySelector(s), { ng } = Chung, S16 = 16; goc.id = 'di-map';
-  goc.innerHTML = `<div id="goc-trai"><img src="icon/anh-dai-dien.webp" alt="Người chơi"><div class="than"><b>Phàm nhân</b><div class="thanh mau" role="img" aria-label="Máu"><i></i></div><div class="thanh linh" role="img" aria-label="Linh lực"><i></i></div></div><button id="theo"><b></b><span></span><small></small></button></div>
+  goc.innerHTML = `<div id="goc-trai"><img src="icon/anh-dai-dien.webp" alt="Người chơi"><div class="than"><b>Phàm nhân</b><div class="thanh mau" role="img" aria-label="Máu"><i></i></div><div class="thanh linh" role="img" aria-label="Linh lực"><i></i></div></div><button id="theo"><b></b><span></span><small></small></button><button id="mo-thu" aria-expanded="false" aria-controls="nut">Thử</button></div>
     <div id="goc-phai"><div id="bang-nut"><div><button id="m-viec" aria-label="Nhiệm vụ" title="Nhiệm vụ (L)"><img src="icon/sach.webp" alt=""></button><button id="m-tui" aria-label="Túi đồ" title="Túi đồ"><img src="icon/tui.webp" alt=""></button><button id="m-nguoi" aria-label="Nhân vật" title="Nhân vật"><img src="icon/nguoi.webp" alt=""></button></div><p><b></b><br><span></span><em hidden></em></p></div><button id="mini" aria-label="Mini map, chạm để xem cả khu" title="Xem cả khu"><canvas></canvas></button></div>
-    <button class="nn" id="n-thuoc" aria-label="Uống thuốc trị thương" style="--x:304;--y:68;--d:53;--m:#e88a7a"><img src="icon/dan.webp" alt="" draggable="false"><i class="cho"></i><kbd>1</kbd><em></em></button>
-    <button id="mo-thu" aria-expanded="false" aria-controls="nut">Thử</button><button id="noi-chuyen" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span></span></button><p id="bao" role="status"></p>`;
+    <button class="nn" id="n-thuoc" aria-label="Uống thuốc trị thương" style="--x:243;--y:52;--d:40;--m:#e88a7a"><img src="icon/dan.webp" alt="" draggable="false"><i class="cho"></i><kbd>1</kbd><em></em></button>
+    <button id="noi-chuyen" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span></span></button><p id="bao" role="status"></p>`;
   document.getElementById('noi').before(goc);
   // việc đang theo dõi (truyện đã duyệt, docs/cot-truyen); KE: muốn tới khu kia thì qua khu nào trước
   const VIEC_THU = { ten: 'Người mua không lộ mặt', buoc: 'Đem gói bã thuốc đi hỏi trong thành (2/3)', khu: 'thanh', nguoi: 'Chủ tửu quán' }, KE = { lang: { ruong: 'ruong', thanh: 'ruong', hang: 'hang', kiem: 'ruong' }, ruong: { lang: 'lang', thanh: 'thanh', hang: 'lang', kiem: 'thanh' }, thanh: { lang: 'ruong', ruong: 'ruong', hang: 'hang', kiem: 'kiem' }, hang: { lang: 'lang', ruong: 'lang', thanh: 'lang', kiem: 'lang' }, kiem: { lang: 'thanh', ruong: 'thanh', thanh: 'thanh', hang: 'thanh' } };
   const VIEC = () => window.Truyen?.dang ? Truyen.viec() : VIEC_THU; // việc đang theo dõi: { ten, buoc, khu, nguoi: tên người } hoặc { ..., x, y }
-  let S, mini, bang = {}, duong = [], tuDi = false, gan = null, hen = 0, mauRieng = 100, thuoc = 3, hoi = 0, tgCu = 0, cuGhi = '', luoi;
+  let S, mini, bang = {}, duong = [], tuDi = false, gan = null, hen = 0, henXo = 0, mauRieng = 100, thuoc = 3, hoi = 0, tgCu = 0, cuGhi = '', luoi;
   const mau = { get v() { return window.Chieu?.n?.mau ?? mauRieng; }, set v(x) { if (window.Chieu?.n && 'mau' in Chieu.n) Chieu.n.mau = x; else mauRieng = x; } };
   function bao(s, lau = 1700) { const b = $('#bao'); b.textContent = s; b.classList.add('hien'); clearTimeout(hen); hen = setTimeout(() => b.classList.remove('hien'), lau); }
   function dich() { // đích trong khu đang đứng: người cần gặp, hoặc lối ra dẫn về phía đó
@@ -33,7 +33,7 @@ window.NutMap = (() => {
     const d = dich(); if (!d) return []; const cho = d.nguoi ? [[-60, 16], [60, 16], [-44, 36], [44, 36], [0, 46]].map(([a, b]) => timDuong([d.x + a, d.y + b], 14)).filter(q => q.length && Math.hypot(q.at(-1)[0] - d.x, q.at(-1)[1] - d.y) < 110).sort((a, b) => dai(a) - dai(b))[0] : null; return cho || timDuong([d.x, d.y], 12);
   }
   const dung = () => { if (tuDi) { tuDi = false; duong = []; theoDoi(); } };
-  function theoDoi() { const d = dich(), t = $('#theo').children, toi = d?.nguoi && Math.hypot(ng.x - d.x, (ng.y - d.y) * 1.4) < 120, V = VIEC(), s = tuDi ? 'Đang tự đi, đẩy cần để dừng' : !d ? '' : toi || !d.nguoi && Math.hypot(ng.x - d.x, (ng.y - d.y) * 1.4) < (V.tam || 60) ? 'Đã tới nơi' : 'Chạm để tự đi tới', k = V.ten + V.buoc + s; if (k === cuGhi) return; cuGhi = k; t[0].textContent = V.ten; t[1].textContent = V.buoc; t[2].textContent = s; }
+  function theoDoi() { const d = dich(), t = $('#theo').children, toi = d?.nguoi && Math.hypot(ng.x - d.x, (ng.y - d.y) * 1.4) < 120, V = VIEC(), s = tuDi ? 'Đang tự đi, đẩy cần để dừng' : !d ? '' : toi || !d.nguoi && Math.hypot(ng.x - d.x, (ng.y - d.y) * 1.4) < (V.tam || 60) ? 'Đã tới nơi' : 'Chạm để tự đi tới', k = V.ten + V.buoc + s; if (k === cuGhi) return; cuGhi = k; const o = $('#theo'); o.classList.add('xo'); clearTimeout(henXo); if (!tuDi) henXo = setTimeout(() => o.classList.remove('xo'), 5000); t[0].textContent = V.ten; t[1].textContent = V.buoc; t[2].textContent = s; }
 
   $('#theo').onclick = () => { if (tuDi) return dung(); tuDi = true; duong = tim(); if (!duong.length || dai(duong) < 12) { tuDi = false; duong = []; } theoDoi(); };
   $('#mini').onclick = () => document.getElementById('toan').click();
@@ -43,6 +43,7 @@ window.NutMap = (() => {
   const thu = document.getElementById('nut'), moThu = v => { thu.hidden = !v; $('#mo-thu').setAttribute('aria-expanded', v); }; $('#mo-thu').onclick = () => moThu(thu.hidden); moThu(false);
   addEventListener('keydown', e => { if (e.repeat || window.Truyen?.dung) return; if (e.code === 'Digit1') uong(); else if (e.code === 'KeyT' && gan) $('#noi-chuyen').click(); else if (e.code === 'KeyL') $('#m-viec').click(); });
 
+  document.getElementById('goiquai').onclick = () => { Chieu.goiQuai(); bao('Quái đã hạ sẽ trở lại khi bạn đi xa chỗ của nó'); };
   // trang thử: đổi cảnh giới để xem thân pháp và khiên mở dần
   const CANH = { pham: 'Phàm nhân', luyen: 'Luyện Khí', truc: 'Trúc Cơ' }, hc = document.createElement('div'); hc.id = 'canh-gioi'; hc.className = 'hang'; hc.setAttribute('role', 'group'); hc.setAttribute('aria-label', 'Cảnh giới');
   for (const [k, t] of Object.entries(CANH)) { const b = document.createElement('button'); b.textContent = t; b.dataset.canh = k; b.onclick = () => { Chieu.doiCanh(k); bao({ pham: 'Phàm nhân: chỉ bước tránh ngắn, chưa có khiên', luyen: 'Luyện Khí tầng 4: thân pháp của phái, Linh Khí Tráo giảm 30%', truc: 'Trúc Cơ: độn thuật xa hơn, Hộ Thể Linh Quang phản đòn' }[k], 3200); }; hc.append(b); }

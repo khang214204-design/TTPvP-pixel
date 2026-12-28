@@ -13,7 +13,7 @@ window.Quai = (() => {
   };
   // người đấu tập trong truyện: đánh nhẹ, hai nhịp xanh, thỉnh thoảng xông tới đòn đỏ để tập bước tránh. goc: chỗ để hình, tap: thua thì không trở lại
   LOAI['tieu-man'] = { goc: 'nguoi/tap/', tap: true, lui: .7, li: 2.4, ngo: 1.2, vong: true, nghe: 20, mau: 460, di: 70, duoi: 150, thay: 20, than: 24, cao: 116, gan: { bao: .8, nhip: 2, cach: .55, toi: 1.45, r: 1.8 * O, nua: .7, st: 7, day: .3 * O }, lao: { pha: true, bao: 1, dai: 4.2 * O, rong: 26, v: 560, st: 12, day: .8 * O }, roi: [] };
-  const TROLAI = 45, TOIDA = 2;                   // giây chờ trở lại (bản thật: một ngày trong game); số con đánh cùng lúc
+  const TOIDA = 2, NGAY = 1440, HA = new Map(), choLai = () => window.Truyen?.dang ? 45 : NGAY, nay = () => performance.now() / 1000; // TOIDA: số con đánh cùng lúc; NGAY: quái trở lại sau một ngày trong game (24 phút), nhớ cả khi ra khỏi khu rồi quay lại; đang làm truyện thì 45 giây để đủ số phải đánh
   async function nap(ma, goc) {
     soLieu[goc] ||= fetch(goc + 'quai.json').then(r => { if (!r.ok) throw Error('quai.json ' + r.status); return r.json(); });
     return HINH[ma] ||= (async () => { const dt = (await soLieu[goc]).quai[ma].dong_tac, ra = {}; await Promise.all(Object.entries(dt).flatMap(([k, v]) => { ra[k] = { ...v, im: {} }; return Object.entries(v.huong).map(async ([h, f]) => { ra[k].im[h] = await Chung.anh(goc + f); }); })); return ra; })();
@@ -28,12 +28,13 @@ window.Quai = (() => {
     const trongSuot = (x, y) => { const m = Math.ceil(moc(d, { x, y }) / 20); for (let i = 1; i < m; i++) if (chan(d.x + (x - d.x) * i / m, d.y + (y - d.y) * i / m)) return false; return true; }; // không húc xuyên tường, bờ ruộng
     const thayNguoi = xa => xa < L.thay * O && (xa < (L.nghe || 0) * O || trongSuot(ng.x, ng.y));
     function choMoi() { for (let i = 0; i < 12; i++) { const a = ngau(0, 6.28), q = Math.sqrt(Math.random()) * r, x = cx + Math.cos(a) * q, y = cy + Math.sin(a) * q * K; if (!chan(x, y)) return { x, y }; } return { x: d.x, y: d.y }; }
+    const khoa_ = [ma, cx, cy].join(), qua = nay() - HA.get(khoa_); if (!window.Truyen?.dang && qua < NGAY) { d.tt = 'vang'; d.t = qua; d.hien = 0; d.mo = 0; } d.goiVe = () => { HA.delete(khoa_); if (d.tt === 'vang') d.t = 1e9; };
     if (r) { const p = choMoi(); d.x = p.x; d.y = p.y; } let dich = null;
     function buocToi(a, v, dt) { // đi theo góc a, vướng thì trượt theo vật cản
       if (d.cham > 0) v *= .5; const b = v * dt; // thử lệch dần sang bên vừa trượt, rồi mới tới bên kia, để không đi tới đi lui trước vật cản
       for (const s of [d.phia, -d.phia]) for (const g of [0, .3, .6, .9, 1.2, 1.5, 1.8]) { const c = Math.cos(a + g * s), e = Math.sin(a + g * s) * .68; if (chan(d.x + c * b, d.y + e * b) || (g && chan(d.x + c * 12, d.y + e * 12))) continue; d.x += c * b; d.y += e * b; if (g) d.phia = s; d.ket = 0; return true; } d.ket += dt; return false;
     }
-    const nga = () => { d.don = null; d.hien = 0; d.thanh = 0; sang('nga', 'nga'); n.vuaHa = d; dispatchEvent(new CustomEvent('quaiha', { detail: { ma, x: d.x, y: d.y } })); L.roi.forEach(([ten, tyLe, mau], i) => { if (Math.random() < tyLe) d.roi.push({ ten, mau, x: d.x, y: d.y, a: i * 2.1 + ngau(0, 1), t: 0, nhat: 0 }); }); };
+    const nga = () => { d.don = null; d.hien = 0; d.thanh = 0; sang('nga', 'nga'); n.vuaHa = d; if (!L.tap && !window.Truyen?.dang) HA.set(khoa_, nay()); dispatchEvent(new CustomEvent('quaiha', { detail: { ma, x: d.x, y: d.y } })); L.roi.forEach(([ten, tyLe, mau], i) => { if (Math.random() < tyLe) d.roi.push({ ten, mau, x: d.x, y: d.y, a: i * 2.1 + ngau(0, 1), t: 0, nhat: 0 }); }); };
     const choang = (g = 1.5) => { d.don = null; sang('choang', 'trung'); d.lau = g; };
     d.trung = t => {
       if (d.tt === 'nga' || d.tt === 'vang') return; if (t.chay) { d.chay = Math.max(d.chay, t.chay); return; } if (t.khoa) { d.khoa = t.khoa; if (d.don?.lao) choang(.8); return; }
@@ -49,7 +50,7 @@ window.Quai = (() => {
       for (const v of d.roi) { v.t += dt; if (v.nhat) v.nhat += dt; else if (v.t > .6 && (moc(ng, v) < 1.2 * O || n.ban && moc(n.ban, v) < 40)) { v.nhat = .001; BC.bao(n, '+1 ' + v.ten, v.mau, 24); n.tui = { ...n.tui, [v.ten]: (n.tui?.[v.ten] || 0) + 1 }; dispatchEvent(new CustomEvent('nhatdo', { detail: v.ten })); } } d.roi = d.roi.filter(v => v.t < 60 && v.nhat < .3);
       if (!H) return; const A = H[d.dt]; d.i += dt * A.fps * (d.cham > 0 ? .5 : 1); d.t += dt;
       if (d.tt === 'nga') { d.i = Math.min(d.i, A.so_khung - 1); if (d.t > 1.6) d.mo = Math.max(0, 1 - (d.t - 1.6) * 1.6); if (d.t > 2.4) sang('vang'); }
-      else if (d.tt === 'vang') { if (L.tap) return; if (d.t > TROLAI && Math.hypot(ng.x - cx, (ng.y - cy) / K) > Math.min(r, 200) + 3 * O) { const p = choMoi(); Object.assign(d, p, { mau: L.mau, hien: 1, mo: 1, chay: 0, khoa: 0, vx: 0, vz: 0, nghi: 1 }); sang('loang'); } return; }
+      else if (d.tt === 'vang') { if (L.tap) return; if (d.t > choLai() && Math.hypot(ng.x - cx, (ng.y - cy) / K) > Math.min(r, 200) + 3 * O) { const p = choMoi(); Object.assign(d, p, { mau: L.mau, hien: 1, mo: 1, chay: 0, khoa: 0, vx: 0, vz: 0, nghi: 1 }); sang('loang'); } return; }
       if (d.chay > 0 && d.hien) { d.no = (d.no || 0) + dt; if (d.no > .5) { d.no = 0; const v = 6; d.mau -= v; d.thanh = 6; BC.bao(d, String(v), '#ffb060', 22); if (d.mau <= 0) return nga(); } }
       const x = d.x + d.vx * dt, y = d.y + d.vz * dt * K, f = Math.exp(-7 * dt); if (!chan(x, d.y)) d.x = x; if (!chan(d.x, y)) d.y = y; d.vx *= f; d.vz *= f; if (d.tt === 'nga') return;
       for (const e of dan()) if (e !== d && e.rieng && e.hien) { const q = moc(d, e); const g = 12 + d.than + e.than; if (q < g && q > .1) { const a = toi(e) + PI, v = (g - q) * 1.6 * dt, X = d.x + Math.cos(a) * v, Y = d.y + Math.sin(a) * v * K; if (!chan(X, Y)) { d.x = X; d.y = Y; } } } // không đứng chồng lên nhau
