@@ -1,0 +1,7 @@
+KIỂM THỬ ĐỢT 3 (ngắn)
+
+Lấy mã mới nhất ở nhánh claude/relaxed-mayer-8igmtb, từ commit 1fc2a3b trở đi. Luật như trước. Báo cáo vào kiem-thu/dot-3.md, nhánh handoff/kiem-thu-3, mở PR.
+
+1. Kiểm lại 3 lỗi đợt 2. Bài thử: map/trung-chau/bo-ve/thu_dot_2.js.
+2. Soi kỹ hai thẻ cùng mở truyện: thẻ cũ có bị khoá hẳn không; mua, bán, nhặt đồ, xoá truyện, đổi thẻ lúc tiệm đang mở; sảnh mở sẵn ở thẻ khác; mua rượu rồi thoát giữa chừng.
+3. Khoá thẻ cũ có làm người chơi một thẻ bị khoá nhầm không: tải lại trang, khoá màn hình rồi mở lại, chuyển ứng dụng.
