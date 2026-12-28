@@ -7,4 +7,4 @@
 - **Mỗi khu một bảng màu riêng** (Khang chốt 28/12/2026): thôn mộc mạc, thành thị phồn hoa, tiên môn thanh thoát, cấm địa u ám. Góc chéo 2:1 và kiểu nét pixel giữ giống nhau. Bảng màu nằm ở `BANG_MAU` trong `map/trung-chau/bo-ve/khu.py`.
 - `chieu/` là bản gốc của bộ chiêu, `map/trung-chau/choi/chieu/` là bản chép: sửa bản gốc rồi chép đè.
 - `sao-luu/` chỉ để tra cứu, không sửa, không nạp vào game.
-- Ba AI cùng làm dự án. Chỉ Claude sửa kho; AI khác giao tệp mới cho Khang. Xem `docs/tiep-tuc/chia-viec-ba-ai.md`.
+- Ba AI cùng làm dự án. Chỉ Claude sửa tệp đã có; AI khác chỉ thêm tệp mới trên nhánh `handoff/*` và mở PR, không tự gộp. Claude code xong thì ChatGPT kiểm thử, ghi lỗi vào `kiem-thu/`, Claude sửa (Khang chốt 28/12/2026). Xem `docs/tiep-tuc/chia-viec-ba-ai.md`.

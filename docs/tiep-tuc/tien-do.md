@@ -1,10 +1,10 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 20:32. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 20:39. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
-**Ba AI cùng làm:** Claude, Gemini, ChatGPT. Ai làm gì, giao thế nào: [chia việc](chia-viec-ba-ai.md).
+**Ba AI cùng làm:** Claude, Gemini, ChatGPT. Code xong phần nào thì nhắn phiên giao việc kèm commit, để ChatGPT kiểm thử. Ai làm gì, giao thế nào: [chia việc](chia-viec-ba-ai.md).
 
 ## Đang làm (Khang giao 28/12/2026)
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
@@ -16,6 +16,10 @@ Cập nhật lần cuối: 28/12/2026, 20:32. Giờ Việt Nam.
 **Sảnh (Màn chính) bản thử 6, 28/12, chờ Khang duyệt:** giữ cảnh sơn môn và cảnh bay của bản 5, bày lại hết phần nút. Bảng bên phải gồm hai thẻ Lịch Luyện, Luận Kiếm, đang tới đâu, nút lớn; Chơi tiếp vào thẳng truyện. Có bảng Nhân vật, Sổ manh mối, Cài đặt; Công pháp, Tông môn, Xếp hạng đang khoá, bấm thì nói khi nào mở. Đã bỏ lực chiến, tiên ngọc, thư, luyện đan vì chưa có thật. Thử: `bo-ve/thu_sanh.js`.
 
 **Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. 37 hình đã thay bằng bản Gemini vẽ lại kiểu tiên hiệp (`icon-tui-sua/`, PR #33), chờ Khang xem trong menu. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. 
+
+**Sửa map xong phải chạy `node bo-ve/thu_duong.js`** (Khang dặn 28/12 kiểm tra các map khi làm): kiểm chỗ tới sau khi qua cửa, đường tới mọi cửa, người, điểm bấm, và lối hẹp mới, cho cả năm khu, khoảng 20 giây.
+
+**Ba lỗi Khang báo tối 28/12, đã sửa, chờ Khang thử:** ô đang chọn trong Túi đồ, Trang bị giờ sáng viền; xe chở bao ở Ruộng dời lên bãi cỏ; từ Thành sang Ruộng ra đúng đầu cầu (trước đó xe đè lên chỗ tới nên bị đưa về giữa map).
 
 **Người chơi chỉ còn Nhân tộc, Ma tộc, 28/12, Khang chốt, đã vào game:** danh sách ở `TOC_CHOI` trong `giao-dien/tao-nhan-vat/trang/cau.js` và `map/trung-chau/choi/tao/tao.js`. Ai đang chơi dở bằng tộc khác thì được mời tạo lại người, giữ nguyên truyện. Hình tộc khác vẫn trong kho cho NPC; lời theo 12 tộc vẫn trong kịch bản, chờ sửa thành lời NPC. Thử: `bo-ve/thu_toc.js`. **Tiếp:** NPC các tộc có việc hằng ngày và truyện ẩn, [bản thử chờ Khang duyệt](../cot-truyen/npc-cac-toc.md). Vùng Yêu tộc, Long tộc: để sau.
 
