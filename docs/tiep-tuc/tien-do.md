@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 09:54. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 10:14. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -15,8 +15,8 @@ Khang 28/12: gác Kiếm tông, làm ba map đầu trước. Claude hiểu ba ma
 
 | Map | Đã có | Còn thiếu |
 |---|---|---|
-| 1. Làng | Cảnh, truyện chương 1 | Người qua đường; rìa làng thêm suối, cầu, ruộng rau, miếu, đá, lối mòn; nhà kho; đường bộ lên hang |
-| 2. Ruộng bậc thang | Cảnh, truyện chương 1, quái, Đương Khang | Người làm ruộng; chòi canh, bù nhìn, đống rơm, xe, guồng, cây lẻ |
+| 1. Làng | Cảnh (28/12 thêm suối, cầu, miếu thổ địa, nhà kho, ruộng rau, đống rơm), lối đi bộ lên hang, truyện chương 1, 8 người dân, 5 việc nhờ. Thử: `bo-ve/thu_lang.js` | Khang chơi thử; Khang duyệt lời dân làng ở `choi/dan-lang.js` |
+| 2. Ruộng bậc thang | Cảnh (28/12 thêm hai chòi canh, bù nhìn, đống rơm, xe, nông cụ, trâu, vịt), truyện chương 1, 7 người làm ruộng, 5 việc nhờ. Trong truyện, mọi người lánh đi tới khi hết heo rừng | Khang chơi thử; Khang duyệt lời ở `choi/dan-ruong.js` |
 | 3. Hang linh thạch | Cảnh, quái | Mạch linh thạch, thạch nhũ, suối ngầm, lán thợ mỏ, đèn; thợ mỏ; đá rơi, vách nứt |
 | 4. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Đoạn truyện Thành lớn, đài thu đồ; tiệm mua bán |
 | 5. Kiếm tông (tạm gác) | Cảnh bản 3, 8 người, 8 việc mỗi ngày, ba thanh kiếm chạm được | Khang chơi thử; đấu kiếm linh (đoạn Sơn môn của truyện) |
@@ -39,6 +39,8 @@ Việc không thuộc map, làm xen khi map cần tới: linh căn, thuần th�
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
 | Đan tông đủ 28 cuốn: đánh thấy sao (6 cuốn đầu Khang nói tạm chưa cần chỉnh) | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
+| Làng bản đầy đủ: cảnh rìa làng, 8 người dân và lời của họ, lối lên hang; xem toàn cảnh còn lag không | trang đi thử, khu Làng |
+| Ruộng bậc thang bản đầy đủ: cảnh, 7 người làm ruộng và lời của họ | trang đi thử, khu Ruộng |
 | Map Kiếm tông bản 3, nét màu của Làng, cảnh riêng của núi kiếm: đúng ý chưa, còn lag không | trang đi thử, bảng Thử có nút sang khu; hoặc đi qua cổng bắc Thanh Hà thành |
 | Kiếm tông: 16 câu nhờ việc, cảm ơn và 5 mẩu trò chuyện Claude tự viết, được chưa | trang đi thử, `map/trung-chau/choi/dan-kiem.js` |
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
@@ -60,7 +62,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 ### Map (`map/`)
 - **Đã duyệt:** sơ đồ 9 vùng, 69 khu; bố cục 9 khu Trung Châu; cả map cốt truyện góc chéo (ô thoi 2:1), trận 1v1 góc thẳng; cảnh vẽ bằng mã theo ảnh mẫu; bốn buổi trong ngày; khu Làng (Vãn Hòa thôn); Thành lớn (Thanh Hà thành); mini map và nút.
 - **Chờ:** Ruộng bậc thang, Hang linh thạch.
-- **Chưa làm:** 4 khu còn lại của Trung Châu là Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
+- **Chưa làm:** 4 khu còn lại của Trung Châu là Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); đá rơi, vách nứt trong hang; núi để bay qua.
 - **Khang nói "tạm ổn" 27/12:** người qua đường ở Thanh Hà thành: 16 người đi lại theo buổi, trò chuyện, chào, nhờ việc (dấu ? rồi dấu !). Mã `choi/dan.js`, dữ liệu `choi/dan-thanh.js`, vẽ hình `bo-ve/xuat_dan.js`, thử `bo-ve/thu_dan.js`. Chưa thử trên điện thoại thật; giúp xong được 3 linh thạch, 5 danh tiếng (`choi/danh-tieng.js`, nhớ trong máy). Số điểm, tên năm mức danh tiếng chờ duyệt; giảm giá theo mức làm khi có cửa hàng; linh thạch rơi từ quái chưa cộng vào.
 - **Luật nét chung (Khang dặn 28/12):** mọi map giữ nét vẽ và màu của Làng, nhưng **mỗi nơi có nét riêng** về cây, đá, công trình, địa hình; không bê nguyên cảnh của Làng sang. Ví dụ Kiếm tông: rừng tùng, vách núi đá, kiếm cắm, dải mây. Quanh lối đi để cỏ trống, cây gom ở rìa cho khỏi rối. Không phủ sương mờ lớn trôi động, vì nặng máy.
 - **Kiếm tông bản 3, chờ Khang duyệt:** góc chéo, lên từ cổng bắc Thanh Hà thành; mã ở `map/trung-chau/kiem-tong/ma-ve/`, thử `bo-ve/thu_kiem.js`. 8 người đi lại theo buổi, lời chào Khang đã duyệt; mỗi người nhờ một việc mỗi ngày, được 3 linh thạch, 5 cống hiến; chạm ba thanh kiếm thì kiếm nói. Dữ liệu `choi/dan-kiem.js`, hình đồ nhặt `bo-ve/xuat_do_nhat.py`, thử `bo-ve/thu_viec_ngay.js` và `bo-ve/thu_dan.js <thư mục ảnh> kiem`. Chưa vào được trong nhà.
