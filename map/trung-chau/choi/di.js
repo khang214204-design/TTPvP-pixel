@@ -25,7 +25,7 @@ function buocNguoi(dt) {
   if (Math.abs(x) > Math.abs(y) * (ng.h === 'ngang' ? .75 : 1.05)) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; } // đẩy cần chéo thì giữ dáng đang có, không lật qua lật lại
   const c = chonHuong(x, y, v, tuDi); if (!c) { truot = null; return; } let [h, g] = c;
   if (truot) { const k = 1 - Math.exp(-dt * 22), a = truot[0] + (h[0] - truot[0]) * k, b = truot[1] + (h[1] - truot[1]) * k, m = Math.hypot(a, b); if (m > .3 && !vuong(ng.x + a / m * v, ng.y + b / m * v * .82)) h = [a / m, b / m]; }
-  truot = g || (truot && h[0] * x + h[1] * y < .995) ? h : null; const w = v * (.5 + .5 * Math.max(0, h[0] * x + h[1] * y)); ng.x += h[0] * w; ng.y += h[1] * w * .82;
+  truot = g || (truot && h[0] * x + h[1] * y < .995) ? h : null; const w = v * (.5 + .5 * Math.max(0, h[0] * x + h[1] * y)); const k = vuong(ng.x + h[0] * w, ng.y + h[1] * w * .82) ? v : w; ng.x += h[0] * k; ng.y += h[1] * k * .82; // chỗ đã xem là cách v; bước ngắn hơn mà rơi trúng góc vật cản thì đi đủ v
 }
 // dt 0: nhảy thẳng tới chỗ người. Độ trễ tính theo thời gian thật, nên khung hình dài ngắn khác nhau thì người vẫn đứng yên một chỗ trên màn, không giật
 function theo(dt) {

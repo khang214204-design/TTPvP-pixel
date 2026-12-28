@@ -12,7 +12,9 @@ window.Truyen = (() => {
   let st = null, dang = false, S = null, khu = '', diem = [], daTha = new Set(), dangChay = false, toiMan = false, san = false, luc = 0, nhin = 0, dau = null, ban = null, nhacCua = 0, tNay = 0;
   const buocNay = () => KICH_BAN.buoc[st.buoc], thu = f => { try { return f(); } catch { return null; } };
   const daLuu = () => thu(() => { const s = JSON.parse(localStorage.getItem(KHO)); return s?.v === 1 && KICH_BAN.buoc[s.buoc] && s.nv ? s : null; });
-  const luu = () => { if (!st) return; if (S && san && !toiMan) { st.vt = { ma: khu, x: Math.round(ng.x), y: Math.round(ng.y) }; st.h = Buoi.h; st.thuoc = NutMap.thuoc; if (window.Chieu?.n.tui) { st.tui = Chieu.n.tui; st.mac = Chieu.n.mac; } } thu(() => localStorage.setItem(KHO, JSON.stringify(st))); };
+  // mở truyện ở thẻ khác thì thẻ này thôi lưu, để không ghi đè đoạn đang chơi bên kia
+  const CHU = 'truyen-chu'; let maThe = '', nhuong = false; addEventListener('storage', e => { if (e.key === CHU && dang && e.newValue !== maThe && !nhuong) { nhuong = true; NutMap.bao('Truyện đang mở ở thẻ khác. Tải lại trang này để chơi tiếp ở đây', 6e5); } });
+  const luu = () => { if (!st || nhuong) return; if (S && san && !toiMan) { st.vt = { ma: khu, x: Math.round(ng.x), y: Math.round(ng.y) }; st.h = Buoi.h; st.thuoc = NutMap.thuoc; if (window.Chieu?.n.tui) { st.tui = Chieu.n.tui; st.mac = Chieu.n.mac; } } thu(() => localStorage.setItem(KHO, JSON.stringify(st))); };
 
   // ---- đồ nghề cho kịch bản
   const T = {
@@ -47,7 +49,7 @@ window.Truyen = (() => {
 
   // ---- trang gọi
   function mo(moi) { // moi: { nv, ten } là bắt đầu từ đầu; không có thì chơi tiếp
-    st = moi ? { v: 1, ...moi, buoc: MA[0], da: {}, chon: {}, mm: [], do: {}, dem: {}, hoi: [], ngay: 3, thuoc: 0, tui: {}, vt: { ma: 'lang', x: 1910, y: 1770 }, h: 16.4 } : daLuu(); dang = true; khung.classList.add('truyen'); luu();
+    st = moi ? { v: 1, ...moi, buoc: MA[0], da: {}, chon: {}, mm: [], do: {}, dem: {}, hoi: [], ngay: 3, thuoc: 0, tui: {}, vt: { ma: 'lang', x: 1910, y: 1770 }, h: 16.4 } : daLuu(); dang = true; maThe = `${Date.now()}-${Math.random()}`; thu(() => localStorage.setItem(CHU, maThe)); khung.classList.add('truyen'); luu();
     return { nv: { ...st.nv, ao: st.phai || 'tho-ngan' }, ao: st.phai || 'tho-ngan', ...st.vt, h: st.h };
   }
   function sanSang() { if (!dang) return; datCanh(); NutMap.thuoc = st.thuoc; Chieu.n.tui = { ...st.tui }; Chieu.n.mac = structuredClone(st.mac || {}); Do.tinh(); HoiThoai.napSan('nguoi-choi'); san = true; xep(); thaQuai(); }

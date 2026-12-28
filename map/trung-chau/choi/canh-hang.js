@@ -6,14 +6,14 @@ CANH.hang = (() => {
   const NGACH = [[2060, 730], [2200, 600], [2360, 510], [2580, 470], [2760, 560], [2870, 740]], BAO = 1.1, NAM = 2.6; let da = [], choDa = 2, dl = 0;
   const xaNgach = (x, y) => { let d = 1e9; for (let i = 1; i < NGACH.length; i++) { const [a, b] = NGACH[i - 1], [c, e] = NGACH[i], u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(x - a - t * u, (y - b - t * v) * 1.6)); } return d; };
   // ---- vách nứt: đánh vỡ thì chui qua được, bên trong có rương ẩn. Vách nhớ trong lúc chơi, rương nhớ trong máy
-  const KHO = 'ruong-hang', daMo = () => { try { return !!localStorage.getItem(KHO); } catch { return RUONG.mo; } }, RUONG = { mo: false }; let vo = 0, voT = 9;
+  const KHO = 'ruong-hang', daMo = () => { if (window.Truyen?.dang) return !!Truyen.st.ruongHang; try { return !!localStorage.getItem(KHO); } catch { return RUONG.mo; } }, RUONG = { mo: false }; let vo = 0, voT = 9;
   const sang = (x, y, h) => { ng.x = x; ng.y = y; ng.h = h; NutMap.dung(); };
   const DIEM = [
     ['vach-nut', 'Đánh vách nứt', 2362, 505], ['trong-khe', 'Chui ra ngoài', 2395, 290], ['ruong-an', 'Mở rương', 2262, 292],
   ].map(d => Object.assign(d, { vat: true }));
   DIEM[0].lam = () => { if (vo > 2) return sang(2350, 288, 0); vo++; voT = 0; window.Chieu?.BC?.lac(vo > 2 ? 8 : 4); window.Am?.phat(vo > 2 ? 'trung-manh' : 'trung-nhe'); if (vo > 2) { DIEM[0][1] = 'Chui qua khe'; NutMap.bao('Vách đá sập, lộ ra một khe hẹp', 2600); } };
   DIEM[1].lam = () => sang(2366, 496, 0);
-  DIEM[2].lam = () => { if (daMo()) return NutMap.bao('Rương đã trống'); RUONG.mo = true; try { localStorage.setItem(KHO, '1'); } catch { /* máy chặn lưu thì chỉ nhớ trong lượt này */ } window.DanhTieng?.them('hang', 10, 0); NutMap.thuoc += 2; window.Am?.phat('phan-don'); NutMap.bao('Rương ẩn: +10 linh thạch, +2 thuốc trị thương', 3600); };
+  DIEM[2].lam = () => { if (daMo()) return NutMap.bao('Rương đã trống'); const truyen = window.Truyen?.dang; if (truyen) Truyen.st.ruongHang = 1; else { RUONG.mo = true; try { localStorage.setItem(KHO, '1'); } catch { /* máy chặn lưu thì chỉ nhớ trong lượt này */ } } window.DanhTieng?.them('hang', 10, 0); NutMap.thuoc += 2; if (truyen) Truyen.luu(); window.Am?.phat('phan-don'); NutMap.bao('Rương ẩn: +10 linh thạch, +2 thuốc trị thương', 3600); };
   return taoCanh({
     ten: 'Hang linh thạch', camBay: true, diem: DIEM, duong: 've/hang/', gioi: [36, 60, 3800, 2130], batDau: [330, 1850], sang: 'kiem', tam: 760, anhThem: ['lua-xanh'], troi: { mau: [.70, .70, .80], nang: [0, 0, 0], bong: .75, den: 1, suong: 0 },
     cua: [{ o: [0, 1840, 90, 2140], canh: 'lang', den: [2590, 215], huong: 'xuong' }],
