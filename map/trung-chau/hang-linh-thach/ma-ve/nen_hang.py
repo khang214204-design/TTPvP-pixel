@@ -3,7 +3,7 @@ Mặt bằng lấy từ phac.py (toạ độ 1920x1080, nhân đôi). Toạ đ�
 Chạy: python3 nen_hang.py  -> ra/nen0.png, ra/nhieu.npz, ra/o.json (dùng cho hang.py)"""
 import sys, os, json; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
 from nen_cheo import *
-from do_hang import linh_thach
+from do_hang import linh_thach, mang_da
 W, H, CX, CY, CAO = 3840, 2160, 1920, 1080, 184
 DAT_H = ramp('#2b2624', '#413a35', '#574e45', '#6d6255', '#837665', '#9a8c77'); SAN = ramp('#2c2c2e', '#42423f', '#585850', '#6e6e63', '#858577', '#9c9c8b'); VACH = ramp('#19181b', '#2a2829', '#3d3a37', '#524d46', '#696257', '#827968', '#9d927d')
 DINH = ramp('#141417', '#1c1c1f', '#252527', '#2f2e2e'); LOP = ramp('#151416', '#211f1f', '#302c2a', '#423c36', '#575046', '#6e6555'); BE = ramp('#2f3a34', '#46534a', '#5e6c5f', '#778676', '#92a08d', '#aebaa4'); REU = ramp('#26361f', '#3a5228', '#547234', '#769446', '#a0b65e'); NANG = ramp('#6a5b43', '#8a7755', '#a9946a', '#c8b181', '#e2cd9c', '#f5e6bd')
@@ -11,6 +11,8 @@ XY = lambda u, v: (u - v + CX, (u + v) / 2 + CY)
 UV = lambda X, Y: ((Y - CY) + (X - CX) / 2, (Y - CY) - (X - CX) / 2)
 BE_LO, HO = UV(2940, 1290), UV(3494, 856)        # giữa bệ lò thuốc, giữa hồ linh nhũ
 R_BE, R_HO = 262, 118
+SONG_NGAM = [[(1180, 1330), (1420, 1390), (1700, 1370), (1960, 1310), (2200, 1330)], [(2360, 600), (2520, 640), (2660, 690)], [(840, 780), (850, 930), (760, 1090), (620, 1130)], [(900, 2010), (1260, 1960), (1640, 2010), (2050, 1950), (2480, 1850), (2900, 1780), (3300, 1760)], [(2960, 180), (3180, 330), (3420, 380), (3800, 420)], [(-40, 1080), (90, 1210), (120, 1400)]]
+MACH_NGOAI = [(160, 420, 260, -.5), (640, 180, 220, -.4), (900, 560, 120, .5), (1500, 160, 240, .2), (3000, 480, 160, .5), (3380, 120, 260, .4), (3700, 1000, 100, .3), (180, 700, 160, .1), (2500, 2040, 260, -.2), (3400, 1950, 260, -.6), (1500, 1480, 130, .1), (1900, 1400, 120, -.3), (560, 1960, 160, .2)]
 MACH = [(1240, 500, 150, -.10), (1480, 470, 330, .02), (1900, 520, 90, .1), (2420, 300, 260, .08), (2790, 420, 80, .9), (1240, 1590, 200, .05), (1700, 1600, 330, -.02), (640, 1290, 230, .02), (3300, 600, 0, 0), (2440, 900, 120, -.1), (420, 830, 200, 0)]      # mạch linh thạch trên vách: x, y, dài, độ dốc
 SUOI = [(1530, 1712), (1512, 1760), (1470, 1800), (1440, 1850), (1420, 1930)]
 
@@ -100,6 +102,25 @@ if __name__ == '__main__':
     n.to(DINH, .52 + n.n1 * .6 + n.n2 * .5 + n.n3 * .3 + n.n4 * .16, T); e, id_, *_ = o_da((x + n.n2 * 160 + n.n3 * 60) / 330, (y + n.n2 * 110 + n.n3 * 50) / 190, 33); n.px[T & (e < .009) & (n.n2 > -.02)] = (10, 10, 12)
     dl = ngoai + n.n1 * 240 + n.n2 * 60; day = 74; lp = np.floor((dl - 170) / day); f = (dl - 170) / day - lp; g = np.arctan2(y - 1080, x - 1920) * 11 + lp * .37 + n.n2 * .7; c = np.floor(g); fx = np.minimum(g - c, 1 - g + c); m = T & (dl > 170)
     s = .36 + (bam(c, lp, 6) - .5) * .34 + np.where(f > .72, .20, 0) - np.where(f < .22, .16, 0) + n.n3 * .4 + n.n4 * .25 - np.clip((dl - 260) / 900, 0, .2); n.to(LOP, s, m); n.px[m & ((f < .06) | (fx < .022))] = LOP[0]
+    # thêm 28/12/2026 theo anh-goc/ngay-them.webp: lấp mảng đen bằng tảng đá chồng, sông ngầm và mạch linh thạch
+    KHOI = ramp('#0f1116', '#191c23', '#252a32', '#343a43', '#454c55', '#5a626a'); e, id_, hx, hy = o_da((x + n.n3 * 34 + n.n2 * 30) / 128, (y + n.n3 * 26) / 84, 41, .85); e2, i2, h2, v2 = o_da((x + n.n4 * 6 + 40 * id_) / 58, (y + 30 * id_) / 34, 45, .85)
+    s = .30 + (id_ - .5) * .26 - hy * .42 + np.where(hx + hy * .4 + n.n4 * .1 > .02, .08, -.07) + (i2 - .5) * .10 - v2 * .10 + n.n4 * .12 + n.n1 * .2; s -= np.clip((ngoai - 120) / 1500, 0, .10); n.to(KHOI, s.clip(0, .99), T); n.px[T & (e < .07)] = KHOI[0]; n.px[T & (e2 < .035) & (e > .12) & (i2 > .45)] = KHOI[0]; q = T & (e >= .07) & (e < .12) & (hy < -.05); n.px[q] = np.minimum(255, n.px[q] * 1.35).astype(np.uint8)
+    song = np.full((H, W), 1e9, np.float32)
+    for P in SONG_NGAM:
+        for i, ((a, b), (c, d)) in enumerate(zip(P, P[1:])): dx, dy = c - a, (d - b) * 1.7; hep = lambda k: 46 if k in (0, len(P) - 1) and 0 < P[k][0] < W - 60 else 0; h0, h1 = hep(i), hep(i + 1); t_ = np.clip(((x - a) * dx + (y - b) * 1.7 * dy) / (dx * dx + dy * dy + 1e-6), 0, 1); song = np.minimum(song, np.hypot(x - a - t_ * dx, (y - b) * 1.7 - t_ * dy) + h0 * (1 - t_) + h1 * t_)
+    song = song - 50 + n.n3 * 46 + n.n2 * 40 + (id_ - .5) * 24; NN = ramp('#0b1722', '#102637', '#183b50', '#275668', '#4d8794'); m = T & (song < 0) & (xa(F | V, 60) > 12); n.px[T & (song >= 0) & (song < 9)] = KHOI[4]; n.to(NN, (.34 + n.n3 * .5 + n.n1 * .3 + np.clip(-song / 90, 0, .25)).clip(0, .75), m); n.px[m & (song > -4)] = NN[4]; n.px[m & (np.abs((y + n.n2 * 60) % 19 - 3) < 1.1) & (n.n3 > .05)] = NN[4]
+    q = np.random.default_rng(31); im = Image.fromarray(n.px); d = ImageDraw.Draw(im); L = Image.new('L', (W, H)); dl = ImageDraw.Draw(L)
+    for X0, Y0, dai, ng in MACH_NGOAI:
+        P = [(X0, Y0)]
+        while P[-1][0] < X0 + dai: P.append((P[-1][0] + q.uniform(14, 36), P[-1][1] + ng * 25 + q.uniform(-18, 18)))
+        nh = [[a, (a[0] + q.uniform(-20, 24), a[1] + q.choice((-1, 1)) * q.uniform(20, 46))] for a in P[1:-1:2]]
+        for w, c in ((9, '#0c1c34'), (4, '#2f79cc'), (2, '#86d0fb')):
+            for l in [P] + nh: d.line(l, fill=c, width=w, joint='curve')
+        for l in [P] + nh: dl.line(l, fill=255, width=80)
+    n.px = np.where((T & (song > 6))[..., None], np.array(im), n.px); h = np.asarray(L.resize((W // 8, H // 8)).resize((W, H), Image.BICUBIC), np.float32) / 255; tron_mau(n.px, T, '#3f8fe0', h * .16)
+    for i in range(150):
+        a, b = int(q.uniform(60, W - 60)), int(q.uniform(90, H - 20)); w = int(q.uniform(38, 66)); g, (gx, gy) = mang_da(w, int(w * q.uniform(1.4, 2.0)), i); x0, y0 = a - w // 2 - 6, b - g.height
+        if y0 > 0 and T[y0:b + 6, x0:x0 + w + 12].all() and song[b, a] > 12: q_ = np.array(g); q_[..., :3] = (q_[..., :3] * .58).astype(np.uint8); n.dan_(Image.fromarray(q_), int(a - gx), int(b - gy))
     # viền sáng mỏng quanh miệng phòng, rồi nét tối
     q = T & (xa(F | V, 24) < 9); n.px[q] = (n.px[q] * .4 + np.array(rgb('#6a655a')) * .6).astype(np.uint8); q = T & dilate(dilate(~T)); n.px[q] = (12, 11, 13)
     # rêu, nắng trên vách và đá ở cửa hang

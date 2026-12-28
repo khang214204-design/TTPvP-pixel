@@ -276,3 +276,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 09:22 **Khang:** Giữ nét màu thôi còn mỗi chỗ đều có nét riêng (nói về luật map giống Làng)
 - 09:34 **Khang:** Các map khoan hả thêm vô đợi làm từng map hoàn chỉnh trước r làm tiếp (thay thứ tự cũ: làm khu mới trước, tách Kiếm trủng thành map nhỏ)
 - 09:54 **Khang** (gửi clip Kiếm tông): Đây b vẫn còn lag, chắc để khoan hả làm để làm 3 map đầu trước đã
+- 10:02 **Khang** (gõ ở phiên giao việc, câu trong ảnh là "Mỗi khu cũng nên có bảng màu riêng. Thôn mộc mạc, thành thị phồn hoa, tiên môn thanh thoát, cấm địa u ám"): Mình chốt câu cuối trong ảnh mỗi khu có 1 bản màu riêng, thôn mộc mạc thành thi...... Nhớ not lại để sau làm không bị sai (thay luật mọi map giữ màu của Làng)
+- 28/12 chiều **Khang** (gõ ở phiên giao việc, trả lời ba câu về tài liệu 41 trang: 1 menu 4 thẻ, 2 bỏ rèn gia cố, 3 thêm tinh anh mỗi khu rơi yêu đan): Giao diện của mình còn khá bự nên cho nhỏ như các game khác thì làm menu theo game hiệp sĩ đó dễ hơn,2,3 duyệt

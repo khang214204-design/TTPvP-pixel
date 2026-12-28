@@ -2,7 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
 from dat_cheo import *
 from nha_lang import *
-from do_lang import dong_rom, mieu, cau_go
+from do_lang import dong_rom, mieu, tho_dia, cau_go
 from nen_lang import W, H, CX, CY, CONG, SAN, VIEN_LANG, UV, SUOI, CAU, RSUOI, LOI_MIEU, LOI_HANG, MIEU, KHO, curve
 o = np.load('ra/o.npy').copy(); mo_khu(o, CX, CY); r = np.random.default_rng(8)
 def dac(u, v, w, h, mau, sd): x, y = XY(u, v); dcay(x, y, w, h, mau, sd)
@@ -46,7 +46,7 @@ khoi('den-da', den_da, 300, -190); khoi('den-da', den_da, 1010, 150); khoi('den-
 # rìa làng: cầu gỗ qua suối, miếu thổ địa, nhà kho, đống rơm, xe, biển chỉ lối lên hang
 cu, cv = UV(*CAU); khoi('cau', cau_go, cu, cv, 'san', 112, 40, guong=True, chan=False, dy=-150)
 for p in ('sau', 'truoc'): khoi('cau', cau_go, cu, cv, p, 112, 40, guong=True)
-mu, mv = UV(*MIEU); khoi('mieu', mieu, mu - 40, mv - 40); khoi('den-da', den_da, mu + 60, mv + 112); khoi('ghe-da', ghe_da_cheo, mu + 165, mv - 15, guong=True); khoi('chum', chum_cheo, mu - 130, mv + 60, 2)
+mu, mv = UV(*MIEU); khoi('mieu', mieu, mu - 40, mv - 40); dat('tho-dia', tho_dia(), MIEU[0] - 40 - 10, MIEU[1] - 40 + 11, None, None, dy=34); khoi('den-da', den_da, mu + 128, mv + 40); khoi('ghe-da', ghe_da_cheo, mu + 165, mv - 15, guong=True); khoi('chum', chum_cheo, mu - 130, mv + 60, 2)
 khoi('nha-kho', nha_nho, *KHO, 96, 70, 'xam', cao=112); khoi('thung', thung_cheo, KHO[0] + 145, KHO[1] + 70, 1); khoi('thung', thung_cheo, KHO[0] - 150, KHO[1] + 84, 2)
 for u, v, w, h, sd in ((1080, -90, 130, 120, 0), (1150, -140, 96, 88, 3), (1500, 200, 130, 120, 1), (1430, 240, 96, 88, 4), (-900, 330, 120, 110, 2)): x, y = XY(u, v); do('rom', dong_rom, x, y, w * .40, w * .15, w, h, sd)
 khoi('bien', bien_go, *UV(2830, 500), -1); khoi('bien', bien_go, *UV(1035, 1440), -1, guong=True); dday(rao_tre, 645, -22, 210, buoc=105)
@@ -81,4 +81,4 @@ for j, y0 in enumerate(range(60, H + 190, 92)):
         dcay(x, y, *K[TT[i % len(TT)]]); i += 1
 for i, (x, y, w) in enumerate(((250, 1660, 62), (560, 1640, 50), (890, 1930, 66), (1010, 1880, 52), (1140, 1960, 60), (330, 1540, 56), (2470, 380, 66), (2790, 250, 58), (2690, 200, 44))): dat('da', mot(da_tang, w, 3 + i % 8), x, y, nho(w * .48, w * .16), (0, -6, w * .42, 9))
 dtruc(230, 1900, 180, 270, 51); dtruc(1130, 1800, 190, 260, 53)
-if __name__ == '__main__': dong_goi(W, H, dict(o=luoi_o(), tam=[CX, CY], suoi=[[int(a), int(b)] for a, b in curve(SUOI, False, 4)], rSuoi=RSUOI), RW=3000, nua=2); Image.open('ra/xem.png').resize((1800, 1100), 1).save('/tmp/cheo/x.png')
+if __name__ == '__main__': dong_goi(W, H, dict(o=luoi_o(), tam=[CX, CY], suoi=[[int(a), int(b)] for a, b in curve(SUOI, False, 4)], rSuoi=RSUOI), RW=3000, nua=2, mau='moc'); Image.open('ra/xem.png').resize((1800, 1100), 1).save('/tmp/cheo/x.png')

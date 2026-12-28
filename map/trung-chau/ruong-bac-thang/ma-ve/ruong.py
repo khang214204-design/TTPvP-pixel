@@ -67,7 +67,7 @@ for j, y0 in enumerate(range(60, H + 190, 92)):
         elif ngoai < 480 or (i + j) % 3: dcay(x, y, *K[TT[i % len(TT)]])
         i += 1
 if __name__ == '__main__':
-    CHU[np.array([list(h) for h in luoi_o()]) == '#'] = '#'; G = IG[0].size; sh = Image.new('RGBA', (G[0] * 6, G[1])); [sh.paste(g, (i * G[0], 0)) for i, g in enumerate(IG)]; J.update(o=[''.join(h) for h in CHU], guong=[*G, 6], tam=[CX, CY]); dong_goi(W, H, J, RW=3000, nua=2); sh.save('ra/web/guong.webp', lossless=True, method=4)
+    CHU[np.array([list(h) for h in luoi_o()]) == '#'] = '#'; G = IG[0].size; sh = Image.new('RGBA', (G[0] * 6, G[1])); [sh.paste(g, (i * G[0], 0)) for i, g in enumerate(IG)]; J.update(o=[''.join(h) for h in CHU], guong=[*G, 6], tam=[CX, CY]); dong_goi(W, H, J, RW=3000, nua=2, mau='moc'); to_mau(sh, 'moc').save('ra/web/guong.webp', lossless=True, method=4)
     Image.open('ra/xem.png').resize((1800, 1100), 1).save('/tmp/cheo/x.png')
     P = lambda u, w: [round(c) for c in UW(u, w)]
     print(dict(lang=P(-5, 1560), tuLang=P(30, 1330), thanh=P(1420, 612), tay=P(-1290, 592), nho=P(200, -1330), choi=P(-420, 1010), ong=P(-395, 1000), duoi=P(430, 620), giua=P(-470, 215), tren=P(610, -820), vuon=P(560, 200), guong=[round(GX), round(GY)], cau=[round(c) for c in XY(CU, CV)], tren1=P(262, -560), nuoc=P(-250, -450), chin=P(-420, -790), non=P(-1000, 200), qua=P(1080, 612), song=P(885, 200), thuoc=P(520, 180), ruongDuoi=P(300, 900)))

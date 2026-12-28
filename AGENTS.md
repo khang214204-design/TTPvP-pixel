@@ -4,6 +4,7 @@
 - Trả lời bằng tiếng Việt. Chỗ chưa rõ thì hỏi Khang, đừng tự nghĩ ra.
 - Xong mỗi bước: đẩy lên GitHub, sửa dòng của phần đó trong `docs/tiep-tuc/tien-do.md`, và ghi lời Khang vừa quyết vào cuối `docs/tiep-tuc/nhat-ky-quyet-dinh.md`.
 - **Game thuần tiên hiệp** (Khang chốt 27/12/2026): không thêm cơ chế, tên chiêu, lời thoại kiểu võ hiệp (nội công, khinh công, điểm huyệt, giang hồ). Khang nói gì lệch kiểu tiên hiệp thì nhắc Khang ngay, kèm cách làm theo tiên hiệp.
+- **Mỗi khu một bảng màu riêng** (Khang chốt 28/12/2026): thôn mộc mạc, thành thị phồn hoa, tiên môn thanh thoát, cấm địa u ám. Góc chéo 2:1 và kiểu nét pixel giữ giống nhau. Bảng màu nằm ở `BANG_MAU` trong `map/trung-chau/bo-ve/khu.py`.
 - `chieu/` là bản gốc của bộ chiêu, `map/trung-chau/choi/chieu/` là bản chép: sửa bản gốc rồi chép đè.
 - `sao-luu/` chỉ để tra cứu, không sửa, không nạp vào game.
 - Ba AI cùng làm dự án. Chỉ Claude sửa kho; AI khác giao tệp mới cho Khang. Xem `docs/tiep-tuc/chia-viec-ba-ai.md`.

@@ -25,6 +25,17 @@ def mieu():
     k.sat = [hv(-a - 26, -b - 22, a + 26, b + 34)]; return k
 
 
+def tho_dia():
+    """Tượng đá ông Thổ Địa: ông lão bụng tròn ngồi, mũ vải, râu dài, tay chống gậy, tay ôm thỏi vàng. Gốc giữa chân."""
+    s = Sprite(76, 104); e = lambda x, y, a, b: s.poly([(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 6.28, 22)]); V = VIEN; p = lambda m, k=.5, R=DA: s.part(m, R, V, base=k, vol=1.4, round_=5)
+    p(s.poly([(8, 84), (38, 74), (68, 84), (68, 92), (38, 102), (8, 92)]), .45); p(e(38, 76, 25, 12), .42); p(e(38, 60, 19, 20), .56); p(e(24, 82, 9, 5), .5); p(e(52, 82, 9, 5), .5)
+    p(s.stroke([(61, 22), (60, 86)], 4, 4), .5, GO); p(e(62, 20, 5, 5), .6, GO); p(s.stroke([(22, 50), (20, 62), (33, 66)], 9, 7), .6); p(s.stroke([(53, 50), (57, 58), (60, 56)], 9, 7), .6)
+    p(s.poly([(27, 64), (31, 68), (45, 68), (49, 64), (44, 72), (32, 72)]), .8, TRANH); p(e(38, 34, 13, 13), .68); p(e(24, 36, 3, 5), .6); p(e(52, 36, 3, 5), .6)
+    p(s.poly([(29, 39), (47, 39), (44, 52), (38, 62), (32, 52)]), .92); p(s.poly([(24, 28), (28, 12), (38, 8), (48, 12), (52, 28), (38, 24)]), .4)
+    for x in (32, 41): s.fill(s.poly([(x, 33), (x + 4, 33), (x + 4, 35), (x, 35)]), DA[0])
+    return xong(s, (38, 92))
+
+
 if __name__ == '__main__':
     q = Image.new('RGBA', (1100, 420), '#5f8a4c'); X = 10
     for g in (dong_rom()[0], dong_rom(96, 88, 3)[0], mieu().ve(), nha_nho(96, 70, 'xam', cao=112).ve()): g = g.crop(g.getbbox()); q.alpha_composite(g, (X, 400 - g.height)); X += g.width + 20
