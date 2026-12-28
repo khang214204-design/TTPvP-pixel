@@ -17,8 +17,8 @@ window.Cong = (() => {
         if (v === 'san') { const nguoi = st && await hinhNguoi({ ...st.nv, ao: st.phai || st.nv.ao }); cua.postMessage({ man: 'game', ten: st?.ten, canh: st?.phai ? 'Luyện Khí' : 'Phàm nhân', coTruyen: !!st, tin: st && Truyen.tomTat(st), linhThach: window.DanhTieng?.xem('thanh').linhThach || 0, am: window.Am?.co, nguoi }, '*'); document.getElementById('tai').hidden = true; return; }
         if (v === 'am') { window.Am?.dat(d.k, d.bat); return; } if (v === 'lam-lai') { Truyen.xoa(); return v; } if (v === 'vao' || v === 'di-thu' || v === 'luyen-tap') return v;
       });
-      if (viec === 'di-thu') return { che: 'thu' }; if (viec === 'luyen-tap') return { che: 'thu', tap: true }; if (viec === 'vao' && st) return { che: 'truyen' };
-      const moi = await khung('tao-nhan-vat', (v, d) => v === 'xong' && d.nv && typeof d.ten === 'string' ? { nv: d.nv, ten: d.ten.slice(0, 24) } : v === 've' ? null : undefined); if (moi) return { che: 'truyen', moi };
+      if (viec === 'di-thu') return { che: 'thu' }; if (viec === 'luyen-tap') return { che: 'thu', tap: true }; const cu = viec === 'vao' && st; if (cu && Tao.TOC_CHOI.includes(st.nv.toc_nguoi)) return { che: 'truyen' };
+      const moi = await khung('tao-nhan-vat', (v, d) => v === 'xong' && d.nv && typeof d.ten === 'string' ? { nv: d.nv, ten: d.ten.slice(0, 24) } : v === 've' ? null : undefined); if (moi && cu) { Truyen.doiNguoi(moi); return { che: 'truyen' }; } if (moi) return { che: 'truyen', moi }; // cu: đang chơi dở bằng tộc không còn chọn được thì chỉ tạo lại người, giữ nguyên truyện
     }
   }
   return { mo };

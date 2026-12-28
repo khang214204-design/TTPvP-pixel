@@ -2,6 +2,8 @@
 
 *Cập nhật 25/12/2026. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf).*
 
+> **28/12/2026, Khang chốt:** người chơi chỉ chọn Nhân tộc hoặc Ma tộc. Tộc khác thành NPC, xem [NPC các tộc](cot-truyen/npc-cac-toc.md).
+
 Một nhân vật được ghép từ bốn lựa chọn: **tộc** cho đặc điểm bẩm sinh, **kiểu tu** cho bộ chiêu chính, **vũ khí** cho nhịp đánh thường, **môn phái** cho nơi thuộc về và cốt truyện.
 
 Ý có link lấy từ nguồn đó. Ý không có link là hiểu biết chung về thể loại. Các cột “trong game” là đề xuất, chưa có con số cân bằng.

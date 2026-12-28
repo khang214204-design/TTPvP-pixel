@@ -6,7 +6,7 @@
 
 Game pixel **tu tiên**, màn ngang, nhìn chếch từ trên xuống, chạy trên trình duyệt, PC và Android. Chủ dự án là Khang; mọi quyết định do Khang đưa ra. Game có hai phần, chọn ở màn chính:
 
-- **Lịch Luyện:** cốt truyện trên bản đồ mở. Tạo nhân vật (12 tộc), làm nhiệm vụ, đánh quái, gia nhập một trong 16 phái, đột phá cảnh giới để mở vùng mới. Truyện theo kiểu mỗi chương một vụ án.
+- **Lịch Luyện:** cốt truyện trên bản đồ mở. Tạo nhân vật (Nhân tộc hoặc Ma tộc), làm nhiệm vụ, đánh quái, gia nhập một trong 16 phái, đột phá cảnh giới để mở vùng mới. Truyện theo kiểu mỗi chương một vụ án.
 - **Luận Kiếm:** đấu 1v1 bằng những thứ đã học. Hai bên bằng máu, bằng sát thương; chơi lâu chỉ có nhiều chiêu và trang bị để chọn hơn. Chưa có đấu mạng, mới đấu với máy.
 
 Đang làm **Lịch Luyện, chương 1, vùng Trung Châu**. Phần trong trận 1v1 tạm dừng từ 26/12.
