@@ -284,3 +284,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 16:45 **Khang** (kèm ảnh Vãn Hòa thôn): Ok, làm tiếp menu bốn thẻ đi, có chiêu bị lỗi ngay nút hủy chiêu mỗi lần kéo đều bị hủy
 - 17:21 **Khang** (gõ ở phiên giao việc, xem 55 biểu tượng túi đồ Gemini vẽ): E xem và bảo nó làm theo kiểu tiên hiệp nha
 - 17:48 **Khang:** Duyệt (cả ba phần: mỗi ô trang bị tăng một thứ; sáu loại đan; bốn loại phù, theo gợi ý ở docs/he-thong-ngoai-tran.md)
+- 18:08 **Khang:** Có, cho nhện gây độc đi, rồi làm tiếp đài thu đồ (nhện ở Hang linh thạch cắn trúng thì trúng độc, Thanh Lộ Tán giải được)

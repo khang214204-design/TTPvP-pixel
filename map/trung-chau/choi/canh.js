@@ -35,7 +35,7 @@ window.taoCanh = khu => {
   let luotXep = 0;
   o.xepNguoi = async ds => {
     const l = ++luotXep, them = await Promise.all((ds || []).map(async ([ma, , X, Y, co]) => {
-      const [fw, fh, ox, oy] = co || [208, 176, 104, 144], b = co ? 2.4 : 1, im = await anh(`nguoi/npc/${ma}.webp`), n = im.width / fw, p = Math.abs(Math.sin(X * 12.9898)) * 6;
+      const [fw, fh, ox, oy] = co || [208, 176, 104, 144], b = co ? 2.4 : 1, im = await anh(`nguoi/npc/${window.NGUOI_TRUYEN?.[ma]?.hinh || ma}.webp`), n = im.width / fw, p = Math.abs(Math.sin(X * 12.9898)) * 6;
       return [Object.assign([X, Y - 4, 12 * (co ? 4 : 1), 5 * (co ? 3 : 1), !!co], { npc: true }), { t: 'npc', x: X - ox, y: Y - oy, c: Y, rong: fw, cao: fh, mo: 1, tuVe(q, tg) { q.save(); q.fillStyle = 'rgba(40,34,58,.34)'; q.beginPath(); q.ellipse(X - 3, Y, 24 * b, 8 * b, 0, 0, 7); q.fill(); q.drawImage(im, Math.floor(Chung.it ? 0 : tg * 5 + p) % n * fw, 0, fw, fh, X - ox, Y - oy, fw, fh); q.restore(); } }];
     })); if (l !== luotXep) return; // có lần xếp mới hơn thì bỏ lần này
     L.va = L.va.filter(v => !v.npc).concat(them.map(t => t[0])); L.vat = L.vat.filter(q => q.t !== 'npc').concat(them.map(t => t[1])); o.nguoiDung = ds || [];

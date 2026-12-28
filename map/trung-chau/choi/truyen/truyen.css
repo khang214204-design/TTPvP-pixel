@@ -5,3 +5,7 @@
 .dang-noi #di-map,.dang-noi #chieu,.dang-noi #nut,.dang-noi #noi,.dang-noi #can{opacity:0!important;pointer-events:none!important;visibility:hidden}
 #noi-chuyen.vat svg{display:none}
 .truyen .chuakhien .nutchieu.do{display:none}
+/* sổ kho ở Thanh Hà thành */
+#so-kho{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:#0b1020b8}#so-kho .trang{width:min(620px,94%);padding:10px 14px 14px;background:#e9dcb8;color:#33241a;border:3px solid #5a3a22;box-shadow:0 0 0 3px #1a0c12,inset 0 0 0 2px #c9b484}
+#so-kho h2{margin:0 0 6px;font-size:16px;text-align:center}#so-kho .dau,#so-kho button{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1.9fr;gap:8px;align-items:center;width:100%;text-align:left;padding:0 10px;font:inherit;font-size:14px}#so-kho .dau{font-size:12px;color:#7a5a3a;padding-bottom:4px}
+#so-kho button{min-height:46px;background:none;color:inherit;border:0;border-top:1px solid #b89a68;cursor:pointer}#so-kho button:hover,#so-kho button:focus-visible{background:#d8c490;outline:2px solid #8c2f2a;outline-offset:-2px}

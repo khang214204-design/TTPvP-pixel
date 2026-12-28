@@ -14,7 +14,7 @@ window.Cong = (() => {
   async function mo() {
     for (;;) {
       const st = Truyen.daLuu(), viec = await khung('man-chinh', async (v, d, cua) => {
-        if (v === 'san') { const nguoi = st && await hinhNguoi(st.nv); cua.postMessage({ man: 'game', ten: st?.ten, canh: 'Phàm nhân', coTruyen: !!st, tin: st && Truyen.tomTat(st), linhThach: window.DanhTieng?.xem('thanh').linhThach || 0, am: window.Am?.co, nguoi }, '*'); document.getElementById('tai').hidden = true; return; }
+        if (v === 'san') { const nguoi = st && await hinhNguoi({ ...st.nv, ao: st.phai || st.nv.ao }); cua.postMessage({ man: 'game', ten: st?.ten, canh: st?.phai ? 'Luyện Khí' : 'Phàm nhân', coTruyen: !!st, tin: st && Truyen.tomTat(st), linhThach: window.DanhTieng?.xem('thanh').linhThach || 0, am: window.Am?.co, nguoi }, '*'); document.getElementById('tai').hidden = true; return; }
         if (v === 'am') { window.Am?.dat(d.k, d.bat); return; } if (v === 'lam-lai') { Truyen.xoa(); return v; } if (v === 'vao' || v === 'di-thu' || v === 'luyen-tap') return v;
       });
       if (viec === 'di-thu') return { che: 'thu' }; if (viec === 'luyen-tap') return { che: 'thu', tap: true }; if (viec === 'vao' && st) return { che: 'truyen' };
