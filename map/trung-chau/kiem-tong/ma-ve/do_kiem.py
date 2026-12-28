@@ -3,9 +3,9 @@ Chạy thử: python3 do_kiem.py -> /tmp/cheo/dk.png"""
 import sys, os; sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), p) for p in ('../../bo-ve', '../../lang/ma-ve')]
 from nha_cheo import *
 from nha_lang import moc_nhan_cheo, chum_cheo, cui_cheo, phoi_ao
-NUI = ramp('#1e1f38', '#2d3052', '#40456c', '#575e86', '#7279a0', '#959cba', '#bcc3d4'); VIEND = ramp('#3d3c52', '#57576c', '#767688', '#9796a4', '#b8b4bc', '#d8d3d2'); RONG = ramp('#1c3a34', '#2a5238', '#3f703c', '#5f9244', '#8cb452', '#bcd473')
-TUNG = ramp('#10202e', '#17333e', '#21494c', '#33645a', '#578a70', '#a6cbb0'); MAY = ramp('#7f8cc0', '#98a4d2', '#b2bde2', '#cbd4ef', '#e2e8f8', '#f6f8ff'); THEP = ramp('#3a4256', '#5d6880', '#8893a8', '#b4bdca', '#dde4ea', '#ffffff')
-NGOI['tong'] = ramp('#0f2c3a', '#174453', '#22616e', '#358490', '#62aaae', '#a6d6d0'); LA['do-quyen'] = ramp('#4c2350', '#7c3a76', '#ad5a9c', '#d683bc', '#f0b2d6', '#ffdcee'); LA['reu'] = ramp('#1a3432', '#264c36', '#376a3a', '#548c40', '#83b04c', '#bcd66c')
+NUI = ramp('#2f343a', '#474e52', '#626a6a', '#7f8680', '#9c9f94', '#b8b8a8', '#d4d0bf'); VIEND = ramp('#4a4648', '#66625f', '#858076', '#a39d8e', '#c0b9a7', '#ddd6c2'); RONG = ramp('#1c3a34', '#2a5238', '#3f703c', '#5f9244', '#8cb452', '#bcd473')
+TUNG = ramp('#18313a', '#214740', '#2f6147', '#477f4e', '#6b9d56', '#99bd66'); MAY = ramp('#7f8cc0', '#98a4d2', '#b2bde2', '#cbd4ef', '#e2e8f8', '#f6f8ff'); THEP = ramp('#3a4256', '#5d6880', '#8893a8', '#b4bdca', '#dde4ea', '#ffffff')
+NGOI['tong'] = NGOI['xanh']; LA['do-quyen'] = ramp('#4c2350', '#7c3a76', '#ad5a9c', '#d683bc', '#f0b2d6', '#ffdcee'); LA['reu'] = ramp('#1a3432', '#264c36', '#376a3a', '#548c40', '#83b04c', '#bcd66c')
 d_phang = lambda b=.58, **o: vl('phang', VIEND, b, nhieu=.24, **o)
 
 

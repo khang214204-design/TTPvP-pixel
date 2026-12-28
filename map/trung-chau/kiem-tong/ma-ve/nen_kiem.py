@@ -5,8 +5,8 @@ import nen_cheo
 from nen_cheo import *
 from nen_hang import o_da
 W, H, CX, CY = 4096, 2304, 1816, 1336
-nen_cheo.LAT = LAT = ramp('#5b5566', '#777083', '#948c9b', '#aca5ae', '#c2bbc0', '#d5cfd0', '#e7e2df')
-NUI = ramp('#1e1f38', '#2d3052', '#40456c', '#575e86', '#7279a0', '#959cba', '#bcc3d4'); CAT = ramp('#8a6440', '#a97f51', '#c49a66', '#d8b37c', '#e6c893', '#f1dbae'); TRUNG = ramp('#2c2542', '#3e3459', '#534672', '#6a5b8a', '#8475a0', '#a597ba'); CO_NUI = ramp('#1c3f38', '#28563c', '#3a7140', '#558d46', '#7aaa50', '#a5c65e')
+# đá lát, cỏ, cát lấy đúng bảng màu của Làng (Khang dặn 28/12/2026)
+NUI = ramp('#2f343a', '#474e52', '#626a6a', '#7f8680', '#9c9f94', '#b8b8a8', '#d4d0bf'); CAT = ramp('#8a6a50', '#a98560', '#c5a172', '#dcbc88', '#ecd3a2'); TRUNG = ramp('#363b46', '#484e59', '#5e646c', '#777c80', '#909391', '#aaaaa2'); CO_NUI = CO
 R_SAN, R_VIEN, R_HO = 350, 392, 292; TC = (1060, -260)              # sân luyện kiếm, vành đá, Kiếm trủng
 # sân đá: tên: (u0, v0, u1, v1, bề cao vách dưới mép)
 SAN = dict(dien=(-400, -1860, 380, -1000, 140), detu=(-1540, -640, -850, 100, 124), ren=(-770, 330, -270, 810, 86), dong=(600, -1420, 880, -1050, 96), tay=(250, -800, 560, -480, 66), nam=(480, 230, 830, 570, 96))
@@ -20,8 +20,8 @@ AO = (1876, 838, 175, 66)                                           # ao dưới
 if __name__ == '__main__':
     n = Nen(W, H, CX, CY, 77); u, v = n.u, n.v; y, x = np.mgrid[:H, :W].astype(np.float32); r0 = np.hypot(u, v); rt = np.hypot(u - TC[0], v - TC[1]); lan = n.n3 * 10 + n.n4 * 4
     hop = lambda q: n.chu_nhat(*q[:4])
-    # ---- sườn núi: cỏ xen đá
-    n.to(CO_NUI, .44 + n.n1 * .5 + n.n2 * .5 + n.n3 * .42 + n.n4 * .34, np.ones((H, W), bool)); e, id_, hx, hy = o_da((x + n.n3 * 30) / 74, (y + n.n3 * 24) / 52, 41, .8); da_ = (n.n1 * .9 + n.n2 * .8 + n.n3 * .3 > .17); n.to(NUI, .46 + (id_ - .5) * .3 + (hx - hy) * .34 + n.n4 * .2, da_); n.px[da_ & (e < .07)] = NUI[0]
+    # ---- sườn núi: cỏ dày như Làng
+    n.co_day()
     # ---- mặt đi được
     S = np.zeros((H, W), bool); CAO = np.zeros((H, W), np.float32)
     for q in SAN.values(): m = hop(q) < 0; S |= m; CAO[m] = q[4]
@@ -39,7 +39,7 @@ if __name__ == '__main__':
     for j in range(H - 1, -1, -1): c = np.where(trung[j], 0, c + 1); D[j] = c
     dv = 150 + n.n2 * 50 + n.n3 * 16; vt = ~F & (D <= dv) & (rt < R_HO + 210); vach |= vt; t = np.where(vt, 1 - np.clip(D / dv, 0, 1), t)
     e, id_, hx, hy = o_da((x + n.n3 * 20 + n.n2 * 16) / 44, (y + n.n3 * 20) / 92, 21, .8); e2, i2, *_ = o_da((x + n.n4 * 6) / 19, y / 40, 27, .8)
-    s = .50 + (id_ - .5) * .24 + np.where(hx + hy * .22 + n.n4 * .16 > .04, .16, -.07) + (i2 - .5) * .12 + n.n4 * .16 - t * .22; n.to(NUI, s, vach); n.px[vach & (e < .085)] = NUI[0]; q = vach & (e >= .085) & (e < .15) & (hx < 0); n.px[q] = np.minimum(255, n.px[q] * 1.2).astype(np.uint8)
+    s = .52 + (id_ - .5) * .14 + np.where(hx + hy * .22 + n.n4 * .16 > .04, .11, -.05) + (i2 - .5) * .05 + n.n4 * .10 - t * .24; n.to(NUI, s, vach); n.px[vach & (e < .06)] = NUI[1]; q = vach & (e >= .085) & (e < .15) & (hx < 0); n.px[q] = np.minimum(255, n.px[q] * 1.2).astype(np.uint8)
     q = vach & ~vt & (B > 40) & (T < 24); k = np.floor(T / 12); a = np.floor((x + (k % 2) * 17) / 34); n.to(LAT, .44 + (bam(a, k, 2) - .5) * .22 + n.n4 * .2 - np.where(hx > 0, 0, .05), q); n.toi(q & (((T % 12) < 1.8) | (((x + (k % 2) * 17) % 34) < 2)), .55)      # hai hàng đá xây dưới mép sân
     q = vach & ~vt & (B <= 40); n.to(LAT, .34 + n.n4 * .2 + (bam(np.floor(x / 30), 1) - .5) * .15, q); n.toi(q & (((x % 30) < 2) | (T > B - 2)), .55)
     xanh = vach & (n.n3 * .9 + n.n4 * .5 + n.n2 * .5 > .24) & ((T > 24) | vt); n.to(CO_NUI, .42 + n.n3 * .7 + n.n4 * .5 - t * .15, xanh)
@@ -73,4 +73,4 @@ if __name__ == '__main__':
     n.px[ao & (np.hypot(x - 1876, (y - 800) * 1.9) < 66 + n.n3 * 60)] = (238, 250, 250); q = np.hypot((x - 1840) / 1.9, y - 506) < 20 + n.n3 * 26; n.px[q] = (226, 244, 246)
     # ---- rêu ở kẽ đá sân, cỏ mọc sát chân tường
     n.reu(F & ~trung & ((n.n2 + n.n3 > .30)))
-    n.luu(); np.savez('ra/mat.npz', F=F, S=S, vach=vach, trung=trung, vt=vt, ao=ao, bac=bac, B=B * vach); Image.fromarray(n.px).resize((2048, 1152), 1).save('/tmp/cheo/kn.png')
+    n.rai(np.random.default_rng(9), ~F & ~vach & ~ao & ~bo & ~chan); n.luu(); np.savez('ra/mat.npz', F=F, S=S, vach=vach, trung=trung, vt=vt, ao=ao, bac=bac, B=B * vach); Image.fromarray(n.px).resize((2048, 1152), 1).save('/tmp/cheo/kn.png')

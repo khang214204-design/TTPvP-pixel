@@ -1,7 +1,6 @@
 // Khu 4, Kiếm tông, góc chéo: sân đá kê trên núi giữa biển mây. Toạ độ sàn u (xuống phải), v (xuống trái), gốc ở giữa sân luyện kiếm. Lối vào từ cổng bắc Thanh Hà thành.
 CANH.kiem = (() => {
-  const { it, SUONG } = Chung, bam = i => (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1, P = (u, v) => [u - v + 1816, (u + v) / 2 + 1336];
-  const MAY = Array.from({ length: 12 }, (_, i) => ({ x: bam(i), k: i % 3, r: 230 + bam(i + .4) * 190, p: bam(i + .7) * 6.3 })); // mây trôi sát mép núi
+  const { it } = Chung, bam = i => (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1, P = (u, v) => [u - v + 1816, (u + v) / 2 + 1336];
   return taoCanh({
     ten: 'Kiếm tông', duong: 've/kiem/', gioi: [20, 60, 4070, 2280], batDau: P(0, 1480), sang: 'lang', tam: 760,
     hinhNom: [P(-70, -70), P(-20, -150), P(-150, -20)],
@@ -18,7 +17,6 @@ CANH.kiem = (() => {
     veSang({ g, tg, trong }, L) {
       const t = it ? 0 : tg, [, x, y] = L.kiem[0]; // thanh kiếm sáng nhất: đốm linh quang bay lên
       if (trong(x, y - 90, 200)) { for (let k = 0; k < 14; k++) { const p = (bam(k) + t * (.18 + bam(k + .2) * .16)) % 1; g.globalAlpha = Math.sin(p * 3.14) * .9; g.fillStyle = k % 3 ? '#a8ecff' : '#ffffff'; g.fillRect(Math.round(x + (bam(k + .6) - .5) * 90 + Math.sin(t + k) * 6), Math.round(y - 10 - p * 190), 3, 3); } g.globalAlpha = 1; }
-      const cu = g.imageSmoothingEnabled; g.imageSmoothingEnabled = true; for (const m of MAY) { const d = Math.sin(t * .05 + m.p) * 150, a = m.k === 0 ? m.x * L.w : m.k === 1 ? 40 : L.w - 40, b = m.k === 0 ? L.h - 30 : m.x * L.h; if (!trong(a + d, b, m.r)) continue; g.globalAlpha = .5; g.drawImage(SUONG, a + d - m.r, b - m.r * .3, m.r * 2, m.r * .6); } g.imageSmoothingEnabled = cu; g.globalAlpha = 1;
     },
   });
 })();

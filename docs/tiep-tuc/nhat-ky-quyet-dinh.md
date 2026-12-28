@@ -271,3 +271,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 07:56 **Khang** (gõ ở phiên giao việc): Mình có đề xuất mày mỗi 1 vị trí là 1 map nhỏ nữa để map như rộng hơn và thật hơn được không ví dụ đi qua chọn kiếm thì qua 1 map nhỏ để nhìn nó giống truyện hơn chứ hiện tại nhìn không thật
 - 08:20 **Khang** (gõ ở phiên giao việc, trả lời ý chỉ tách Kiếm trủng rồi Chính điện thành map nhỏ, nhà đệ tử để sau, sân và cổng giữ ở map chung): ổn, làm thử Kiếm trủng trước đi em
 - 08:40 **Khang** (gõ ở phiên giao việc): 1. Được 2. Cần tham khảo các game để học phần tài nguyên cho hợp lý, với mình hỏi sao con heo lại tên Đương khang (1: đổi "Kiếm khách phương xa" thành "Kiếm tu phương xa"; 2: phần thưởng việc nhỏ chưa duyệt)
+- 08:57 **Khang:** Mình test map kiếm tông bị lag, với màu sắc nhìn khá rối, nên giữ nguyên nét từ map làng theo tài liệu

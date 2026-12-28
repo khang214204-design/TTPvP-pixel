@@ -85,30 +85,36 @@ def vach_chem():
     g, p = da_nui(420, 520, 71, .6); a = np.array(g); d = ImageDraw.Draw(L := Image.new('L', g.size))
     for i in range(3): x, y = 120 + i * 34, 210 + i * 62; P = [(x, y + 74), (x + 80, y + 34), (x + 190, y - 34), (x + 96, y + 48)]; d.polygon(P, fill=1)
     m = (np.array(L) > 0) & (a[..., 3] > 0); a[m, :3] = rgb('#12122a'); tr = m & shift(m, 0, 4) & shift(m, 0, -4); a[tr, :3] = rgb('#2f79cc'); tr = m & shift(m, 0, 7) & shift(m, 0, -7); a[tr, :3] = rgb('#a8ecff'); q = shift(m, 0, 3) & ~m & (a[..., 3] > 0); a[q, :3] = NUI[6]; return Image.fromarray(a), p
-for X, Y, w, h, s in ((2250, 170, 300, 300, 72), (2440, 200, 260, 280, 73), (1360, 190, 300, 280, 74), (1180, 130, 260, 220, 75), (1560, 330, 230, 270, 76), (2790, 150, 260, 220, 77), (620, 240, 300, 280, 78), (380, 380, 280, 260, 79), (3900, 260, 280, 260, 80), (130, 560, 260, 260, 81)): dat('da', mot(da_nui, w, h, s, .7), X, Y, nho(w * .4, w * .1)); CH.append((X, Y, w * .30))
+for X, Y, w, h, s in ((2250, 170, 300, 300, 72), (2440, 200, 260, 280, 73), (1560, 330, 230, 270, 76)): dat('da', mot(da_nui, w, h, s, .7), X, Y, nho(w * .4, w * .1)); CH.append((X, Y, w * .30))
 dat('da', mot(vach_chem), 2260, 520, nho(180, 40)); CH.append((2260, 500, 170))
-for lan in range(9000):
-    X, Y = r.uniform(-30, W + 30), r.uniform(30, H + 60); q = r.uniform(); y = min(Y, H - 1); L = len_(X, y, 120); b_ = bien(X, Y); i = lan
-    if q < .30:
-        w = int(r.choice([110, 150, 200, 250])); h = int(w * r.uniform(.62, 1.0) + (60 if Y < 500 else 0)); h = int(min(h, L + 26))
-        if h < 50 or vuong_thac(X, Y, w, h) or not cho(X, y, w) or not trong_(X, Y, w * .40): continue
-        dat('da', mot(da_nui, w, h // 20 * 20 + 6, 100 + i % 9, .6), int(X), int(Y), nho(w * .44, w * .13)); CH.append((X, Y, w * .30))
-    elif q < .62:
-        w = int(r.choice([150, 190, 230, 260])); h = int(w * 1.16)
-        if h > L + 40 or vuong_thac(X, Y, w, h) or not cho(X, y, 40) or not trong_(X, Y, w * .34): continue
-        dat('tung', mot(tung, w, h, i % 6), int(X), int(Y), ('tan', w * .40, w * .14), (0, -4, 12, 8)); CH.append((X, Y, w * .24))
-    else:
-        w = int(r.choice([60, 80, 100])); h = int(w * .68)
-        if h > L + 26 or not cho(X, y, w) or not trong_(X, Y, w * .42): continue
-        m = ['reu', 'reu', 'do-quyen', 'reu', 'gia'][i % 5]; dat('bui', goc_giua(bui, w, h, m, 3 + i % 3, [None, '#fbf4ea', None][i % 3] if m != 'do-quyen' else None), int(X), int(Y), ('tan', w * .44, h * .2), (0, -6, w * .34, 9)); CH.append((X, Y, w * .36))
+# rừng, bụi, đá: dùng đúng cây của Làng. Rừng gom thành khối ở rìa, quanh sân và lối đi để cỏ trống cho mắt nghỉ.
+ys, xs = np.mgrid[:H:16, :W:16]; g_ = F[::16, ::16]; GAN = np.full(g_.shape, 999., np.float32)       # GAN: khoảng cách tới chỗ đi được (tính trên màn, chiều dọc nhân đôi)
+for i in range(1, 26): m = shift(g_, i, 0) | shift(g_, -i, 0) | shift(g_, 0, i // 2) | shift(g_, 0, -(i // 2)) | shift(g_, int(i * .7), int(i * .35)) | shift(g_, -int(i * .7), int(i * .35)) | shift(g_, int(i * .7), -int(i * .35)) | shift(g_, -int(i * .7), -int(i * .35)); GAN = np.where(m & (GAN > i * 16), i * 16, GAN)
+gan = lambda X, Y: GAN[min(H - 1, max(0, int(Y))) // 16, min(W - 1, max(0, int(X))) // 16]
+K = [(230, 270, 'gia', 100), (250, 290, 'xanh', 101), (200, 236, 'gia', 102), (240, 276, 'xanh', 103), (170, 200, 'xanh', 105), (200, 236, 'dao', 107)]; TT = (0, 1, 2, 3, 0, 4, 1, 2, 3, 0, 1, 5, 2, 4, 3, 1, 0, 2, 3)
+i = 0
+for j, y0 in enumerate(range(40, H + 200, 84)):
+    for x0 in range(-20 + (j % 2) * 66, W + 80, 132):
+        X, Y = x0 + r.uniform(-26, 26), y0 + r.uniform(-20, 20); L = len_(X, Y, 130); w, h, m, c = K[TT[i % len(TT)]]; i += 1
+        if gan(X, Y) < 96 or CX - 900 < X < CX - 420 and CY + 330 < Y < CY + 620 or not cho(X, min(Y, H - 1), 60): continue
+        if h > L + 36: w, h, m, c = K[4]
+        if h > L + 36 or vuong_thac(X, Y, w, h) or not trong_(X, Y, w * .22): continue
+        dcay(X, Y, w, h, m, c)
+CB = []
+for lan in range(700):         # bụi thấp, ít đá lẻ ở bìa rừng và chân vách
+    X, Y = r.uniform(0, W), r.uniform(30, H - 10); w = int(r.choice([72, 90, 100])); h = int(w * .68)
+    if not 40 < gan(X, Y) < 260 or h > len_(X, Y, w) + 10 or not cho(X, Y, w) or vuong_thac(X, Y, w, h) or any(math.hypot(X - a, (Y - b) * 2) < 190 for a, b in CB): continue
+    CB.append((X, Y)); k = len(CB)
+    if k % 5 == 0: dat('da', mot(da_tang, 70, 3 + k % 4), int(X), int(Y), nho(34, 11))
+    else: dbui(int(X), int(Y), w, h, ['xanh', 'gia'][k % 2], 60 + k % 3, [None, '#f4b4bd', None, '#fbf4ea'][k % 4])
 # mây quanh chân núi: dày ở mép khu, chừa lối vào
 QM = []
 for lan in range(2400):
-    X, Y = r.uniform(-80, W + 80), r.uniform(-30, H + 90); m = min(X, W - X, (H - Y) * 1.25, Y * 1.5); g = 110 + 90 * math.sin(X / 310 + 1) * math.sin(Y / 230)
+    X, Y = r.uniform(-80, W + 80), r.uniform(-30, H + 90); m = min(X, W - X, (H - Y) * 1.25, Y * 1.5); g = 74 + 46 * math.sin(X / 310 + 1) * math.sin(Y / 230 + X / 700)
     if m > g or abs(UV(X, Y)[0]) < 330 and UV(X, Y)[1] > 1250: continue
     w = int(r.choice([300, 380, 460])); h = int(w * .46); y0, y1, x0, x1 = max(0, int(Y - h * .9)), min(H, int(Y + h * .1)), max(0, int(X - w / 2)), min(W, int(X + w / 2))
     if y1 <= y0 or x1 <= x0 or F[y0:y1, x0:x1].any() or vuong_thac(X, Y, w, h) or X < KX + 300 and KY - 560 < Y < KY + 150 and X > 130 or any(((X - a) / 130) ** 2 + ((Y - c) / 60) ** 2 < 1 for a, c in QM): continue
-    O.append(dict(ten='may', g=mot(may, w, h, lan % 5)[0], goc=(w / 2, h * .9), x=int(X - w / 2), y=int(Y - h * .9), X=int(X), Y=int(Y), yb=int(Y) + 60, bong=None, chan=None, dong=None)); QM.append((X, Y))
+    O.append(dict(ten='may', g=mot(may, w, h, lan % 5)[0], goc=(w / 2, h * .9), x=int(X - w / 2), y=int(Y - h * .9), X=int(X), Y=int(Y), yb=int(Y) + 3000, bong=None, chan=None, dong=None)); QM.append((X, Y))
 
 
 def nuong_nen():
@@ -116,15 +122,22 @@ def nuong_nen():
     A = np.array(Image.open('ra/nen0.png').convert('RGB')); che = np.zeros((H, W), bool); giu, nuong = [], []
     di = F.copy()
     for i in range(1, 30): di |= shift(F, 0, -i) if i % 6 == 0 else False       # người cao, đứng sát mép sân
+    ld = np.array([[c == '.' for c in h] for h in LUOI])       # ô đi được sau khi đặt đủ đồ
+    def sau_lung(a, x0, y0):       # có chỗ nào người đứng phía sau món này không: xét từng cột, từ đỉnh tới chân của cột đó
+        for x in range(x0 // 8, (x0 + a.shape[1] - 1) // 8 + 1):
+            c = np.flatnonzero(a[:, max(0, x * 8 - x0):max(1, x * 8 + 8 - x0)].any(1))
+            if len(c) and x < ld.shape[1] and ld[(y0 + c[0]) // 8:max(0, (y0 + c[-1] - 14) // 8), x].any(): return True
+        return False
     for q in sorted(O, key=lambda q: q['yb']):
         a = np.array(q['g'])[..., 3] > 0; X, Y = q['x'], q['y']; x0, y0, x1, y1 = max(0, X), max(0, Y), min(W, X + a.shape[1]), min(H, Y + a.shape[0])
         if x1 <= x0 or y1 <= y0: continue
         a = a[y0 - Y:y1 - Y, x0 - X:x1 - X]; k = np.s_[y0:y1, x0:x1]
-        if q['ten'] in ('da', 'tung', 'bui', 'may', 'kiem-cu') and not (a & (di[k] | che[k])).any(): nuong.append((q, a, k, X, Y))
+        if q['ten'] in ('da', 'cay', 'bui', 'may', 'kiem-cu') and not (a & (di[k] | che[k])).any() or q['ten'] == 'vien-da' and not (a & che[k]).any() and not sau_lung(a, x0, y0): nuong.append((q, a, k, X, Y))
         else: che[k] |= a; giu.append(q)
     y, x = np.mgrid[:H, :W]
     for q, *_ in nuong:
         if not q['bong']: continue
+        if q['bong'][0] == 'hinh': m, (a, c) = q['bong'][1:]; h, w = m.shape; x0, y0, x1, y1 = max(0, a), max(0, c), min(W, a + w), min(H, c + h); k = np.s_[y0:y1, x0:x1]; m = m[y0 - c:y1 - c, x0 - a:x1 - a]; A[k][m] = (A[k][m] * np.array([.60, .62, .76])).astype(np.uint8); continue
         _, a, b = q['bong']; X, Y = q['X'], q['Y']; k = np.s_[max(0, int(Y - b * 2)):max(0, int(Y + b * 2)), max(0, int(X - a * 1.6)):max(0, int(X + a * 1.4))]
         if A[k].size: m = np.hypot((x[k] - X + a * .18) / a, (y[k] - Y - b * .25) / b) < 1; A[k][m] = (A[k][m] * np.array([.60, .62, .76])).astype(np.uint8)
     for q, a, k, X, Y in nuong: g = np.array(q['g'])[k[0].start - Y:k[0].stop - Y, k[1].start - X:k[1].stop - X]; A[k][a] = g[a][:, :3]
@@ -132,5 +145,5 @@ def nuong_nen():
 
 
 if __name__ == '__main__':
-    import shutil; shutil.copy('ra/nen0.png', 'ra/nen-goc.png'); nuong_nen()
-    dong_goi(W, H, dict(o=luoi_o(), tam=[CX, CY], denMau=DEN_, thac=THAC, ao=AO, kiem=CHU), RW=3000, nua=2); shutil.copy('ra/nen-goc.png', 'ra/nen0.png'); Image.open('ra/xem.png').resize((2048, 1152), 1).save('/tmp/cheo/kx.png')
+    import shutil; LUOI = luoi_o(); shutil.copy('ra/nen0.png', 'ra/nen-goc.png'); nuong_nen()
+    dong_goi(W, H, dict(o=LUOI, tam=[CX, CY], denMau=DEN_, thac=THAC, ao=AO, kiem=CHU), RW=3000, nua=2); shutil.copy('ra/nen-goc.png', 'ra/nen0.png'); Image.open('ra/xem.png').resize((2048, 1152), 1).save('/tmp/cheo/kx.png')
