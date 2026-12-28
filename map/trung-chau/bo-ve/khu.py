@@ -49,7 +49,24 @@ def dat_khoi(ten, k, X, Y, dy=0, soc=48, kho={}, dai={}):
 def do(ten, f, X, Y, rx, ry, *a, bong=None, **k): dat(ten, mot(f, *a), X, Y, nho(rx * 1.08, max(6, ry)) if bong is None else bong, (0, -ry * .6, rx, ry) if rx else None, **k)
 
 
-def dong_goi(W, H, them=None, RW=2048, nua=1):
+# bảng màu riêng từng loại khu (Khang chốt 28/12/2026): thôn mộc mạc, thành phồn hoa, tiên môn thanh thoát, cấm địa u ám.
+# Mỗi bảng có phần 'nen' và 'do': sắc cũ (HSV 0-255) -> sắc mới, hệ số đậm; rồi hai đường sáng tối cho sắc lá và sắc đất.
+# 'moc' lấy theo ảnh mẫu lang/anh-goc/ngay-them.webp và ruong-bac-thang/anh-goc/ngay-them.webp.
+BANG_MAU = {'moc': dict(
+    nen=dict(sac=([0, 14, 20, 26, 45, 66, 78, 91, 110, 125, 146, 155, 175, 200, 255], [0, 18, 21, 23, 48, 54, 57, 70, 104, 132, 137, 141, 165, 198, 255], [.76, .74, .68, .66, .70, .70, .70, .70, .62, .52, .50, .48, .6, .76, .8]),
+             la=([0, 40, 70, 100, 130, 170, 255], [0, 48, 84, 108, 128, 148, 176]), dat=([0, 60, 110, 150, 190, 255], [0, 66, 130, 176, 206, 255])),
+    do=dict(sac=([0, 14, 20, 26, 45, 66, 78, 91, 110, 125, 146, 155, 175, 200, 255], [0, 18, 20, 22, 52, 60, 65, 80, 106, 128, 137, 140, 165, 198, 255], [.78, .78, .78, .74, .74, .76, .78, .76, .68, .54, .42, .40, .55, .72, .78]),
+            la=([0, 60, 100, 130, 170, 215, 255], [0, 52, 84, 106, 132, 156, 172]), dat=([0, 255], [0, 250])))}
+def to_mau(im, ten, phan='do'):
+    if not ten: return im
+    B = BANG_MAU[ten][phan]; H0, H1, KS = B['sac']; a = np.array(im.convert('RGBA')); m = a[..., 3] > 0; h = np.array(Image.fromarray(a[..., :3]).convert('HSV')).astype(np.float32); q, v = h[..., 0], h[..., 2]
+    la = np.interp(q, [34, 48, 108, 120], [0, 1, 1, 0]); dat = np.interp(q, [6, 12, 30, 36], [0, 1, 1, 0]) * np.interp(h[..., 1], [20, 50], [0, 1])
+    v = v + la * (np.interp(v, *B['la']) - v) + dat * (np.interp(v, *B['dat']) - v)
+    lam = np.interp(q, [116, 128, 160, 170], [0, 1, 1, 0]) * np.interp(h[..., 1], [30, 60], [0, 1]); v = v - lam * v * .12
+    b = np.stack([np.interp(q, H0, H1), h[..., 1] * np.interp(q, H0, KS), v], -1).clip(0, 255).round().astype(np.uint8); r = np.array(Image.fromarray(b, 'HSV').convert('RGB')); a[..., :3][m] = r[m]; ra = Image.fromarray(a); return ra if im.mode == 'RGBA' else ra.convert(im.mode)
+
+
+def dong_goi(W, H, them=None, RW=2048, nua=1, mau=None, nung=0):
     """them: dữ liệu riêng của khu, ghi thêm vào khu.json. nua=2: lớp bóng nhỏ bằng nửa, đỡ tốn bộ nhớ điện thoại."""
     os.makedirs('ra/web', exist_ok=True); x, y = grid(W, H); z = np.load('ra/nhieu.npz'); n3, n4 = z['n3'].astype(np.float32), z['n4'].astype(np.float32)
     # bóng: nguồn sáng trên phải, bóng ngả xuống trái
@@ -66,7 +83,7 @@ def dong_goi(W, H, them=None, RW=2048, nua=1):
         q = np.s_[y0:y1, x0:x1]; X, Y = x[q], y[q]
         bg[q] |= np.hypot((X - cx + a * .18) / a + n3[q] * .25, (Y - yb - c * .25) / c + n4[q] * .2) < 1 if k == 'tan' else (Y > yb - 60) & (Y < yb + c * .55) & (X > cx - a - 44 + (Y - yb) * .5) & (X < cx + a - 8)
     if 'song' in z: bg &= ~z['song']      # bóng cây không đổ thành mảng trên mặt sông
-    nen0 = Image.open('ra/nen0.png').convert('RGB')
+    nen0 = to_mau(Image.open('ra/nen0.png').convert('RGB'), mau, 'nen')
     # đóng gói hình: mỗi hình một ô trong tấm do.webp, phần tự sáng ở cùng ô trong sang.webp (cỡ riêng)
     def xep(ds, RW=RW):
         P, X, Y, hh = {}, 0, 0, 0
@@ -95,12 +112,13 @@ def dong_goi(W, H, them=None, RW=2048, nua=1):
         if getattr(g, 'lua', None): v['lua'] = [round(o['X'] + g.lua[0]), round(o['Y'] + g.lua[1])]
         vat.append(v)
     json.dump(dict(w=W, h=H, hinh=hinh, vat=vat, **(them or {})), open('ra/web/khu.json', 'w'), separators=(',', ':'))
-    b2 = bg[::nua, ::nua]; bo = np.zeros((*b2.shape, 4), np.uint8); bo[b2] = (153, 158, 194, 255)
+    t1 = to_mau(t1, mau); b2 = bg[::nua, ::nua]; bo = np.zeros((*b2.shape, 4), np.uint8); bo[b2] = (153, 158, 194, 255)
+    if nung: a_ = np.array(nen0).astype(np.float32); a_[bg] *= 1 - nung + nung * np.array([153, 158, 194], np.float32) / 255; nen0 = Image.fromarray(a_.round().astype(np.uint8)); bo = bo[:1, :1] * 0      # khu không có ngày đêm: in luôn bóng vào nền, đỡ một lượt phủ cả màn
     nen0.save('ra/web/nen.webp', lossless=True, quality=60, method=3); Image.fromarray(bo).save('ra/web/bong.webp', lossless=True); t1.save('ra/web/do.webp', lossless=True, quality=60, method=3); t2.save('ra/web/sang.webp', lossless=True)
     # ảnh xem trước
     A = np.array(nen0); A[bg] = (A[bg] * np.array([.60, .62, .76])).astype(np.uint8); full = Image.fromarray(A).convert('RGBA'); E_ = Image.new('RGBA', (W, H))
     for o in sorted(O, key=lambda o: o['yb']):
         g, X, Y = o['g'], o['x'], o['y']; c = (max(0, -X), max(0, -Y), min(g.width, W - X), min(g.height, H - Y))
         if c[2] <= c[0] or c[3] <= c[1]: continue
-        full.alpha_composite(g.crop(c), (max(0, X), max(0, Y)))
+        i = vi[id(g)]; full.alpha_composite(t1.crop((P1[i][0] + c[0], P1[i][1] + c[1], P1[i][0] + c[2], P1[i][1] + c[3])), (max(0, X), max(0, Y)))
     full.convert('RGB').save('ra/xem.png'); print(len(O), len(H_), t1.size, t2.size, {f: os.path.getsize('ra/web/' + f) // 1024 for f in os.listdir('ra/web')})

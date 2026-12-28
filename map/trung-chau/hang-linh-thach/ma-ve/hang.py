@@ -38,4 +38,4 @@ for i, (x, y, w, h) in enumerate(((1330, 440, 200, 120), (1700, 425, 260, 150), 
 DEN_ += [[round(x + l / 2), round(y + k * l / 2) + 30, round(110 + l * .5), .5, 'lam'] for x, y, l, k in MACH if l > 150]
 DEN_ += [[60, 1960, 760, 1, 'nang'], [300, 1840, 620, .85, 'nang'], [560, 1700, 460, .5, 'nang']]
 if __name__ == '__main__':
-    J.update(o=luoi_o(), tam=[CX, CY], denMau=DEN_, lo=[round(LX), round(LY)], ho=[round(HX), round(HY)], suoi=SUOI); dong_goi(W, H, J, RW=2048, nua=2); lua_xanh().save('ra/web/lua-xanh.webp', lossless=True, method=6); Image.open('ra/xem.png').resize((1920, 1080), 1).save('/tmp/cheo/hx.png')
+    J.update(o=luoi_o(), tam=[CX, CY], denMau=DEN_, lo=[round(LX), round(LY)], ho=[round(HX), round(HY)], suoi=SUOI); dong_goi(W, H, J, RW=2048, nua=2, nung=.75); lua_xanh().save('ra/web/lua-xanh.webp', lossless=True, method=6); Image.open('ra/xem.png').resize((1920, 1080), 1).save('/tmp/cheo/hx.png')

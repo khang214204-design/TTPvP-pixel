@@ -6,18 +6,19 @@
 .nutchieu { position: absolute; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; }
 #chieu .nutchieu { border-color: color-mix(in srgb, var(--mau) 55%, #c99a4a); }
 #chieu .nutchieu.tk { border-color: #ffd98a; background: #4a1c2ad8; }
-.nutchieu .hinh, .nutchieu .hinh canvas { display: block; width: calc(40px * var(--s)); height: calc(40px * var(--s)); image-rendering: pixelated; }
-.nutchieu.dt .hinh, .nutchieu.dt .hinh canvas { width: calc(60px * var(--s)); height: calc(60px * var(--s)); }
+.nutchieu .hinh, .nutchieu .hinh canvas { display: block; width: calc(var(--d) * .76px * var(--s)); height: calc(var(--d) * .76px * var(--s)); image-rendering: pixelated; }
+.nutchieu.dt .hinh, .nutchieu.dt .hinh canvas { width: calc(46px * var(--s)); height: calc(46px * var(--s)); }
+.nutchieu::before { content: ""; position: absolute; border-radius: 50%; inset: min(0px, calc((var(--d) * var(--s) * 1px - 50px) / 2)); } /* nút nhìn nhỏ (Khang bảo thu nhỏ 28/12/2026) nhưng vùng chạm vẫn ít nhất 46 px */
 .nutchieu .hinh img { display: block; width: 100%; image-rendering: pixelated; }
 #chieu .nutchieu.ne { border-color: #7cc4f4; }
 #chieu .nutchieu.do { border-color: #8ee0c0; }
 .nutchieu.het .hinh { opacity: .45; }
-.suc { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); display: flex; gap: 4px; pointer-events: none; }
-.suc i { width: calc(11px * var(--s)); height: calc(5px * var(--s)); background: #1b2440; border: 1px solid #8cc8f0; }
+.suc { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); display: flex; gap: 4px; pointer-events: none; }
+.suc i { width: calc(9px * var(--s)); height: calc(4px * var(--s)); background: #1b2440; border: 1px solid #8cc8f0; }
 .suc i.day { background: #8cd4ff; }
 .nutchieu .cho { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#0b1020d0 var(--p, 0deg), transparent 0); }
-.nutchieu b { position: absolute; font-weight: 400; font-size: 28px; text-shadow: 2px 0 #0b1020, -2px 0 #0b1020, 0 2px #0b1020, 0 -2px #0b1020; }
-.nutchieu kbd { position: absolute; left: -4px; top: -4px; min-width: 20px; font: 17px/20px VT323, monospace; text-align: center; color: #131c33; background: #f6ead0; }
+.nutchieu b { position: absolute; font-weight: 400; font-size: calc(22px * var(--s)); text-shadow: 2px 0 #0b1020, -2px 0 #0b1020, 0 2px #0b1020, 0 -2px #0b1020; }
+.nutchieu kbd { position: absolute; left: -4px; top: -4px; min-width: 16px; font: 14px/16px VT323, monospace; text-align: center; color: #131c33; background: #f6ead0; }
 .cham kbd { display: none; }
 .nutchieu.giu { transform: scale(.93); filter: brightness(1.35); }
 .nutchieu.dangho .hinh { opacity: .55; }
@@ -27,13 +28,13 @@
 @media (prefers-reduced-motion: reduce) { #chieu .nutchieu.lai { animation: none; filter: brightness(1.25); } }
 #chieu .phai { position: absolute; left: 14px; top: 122px; }
 #chieu .phai.bo { top: 164px; } #chieu .phai[hidden] { display: none; }
-#chieu .huy { position: absolute; z-index: 2; right: calc(18px * var(--s)); bottom: calc(174px * var(--s)); width: calc(56px * var(--s)); height: calc(56px * var(--s)); border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #5a1c1cd8; border: 2px solid #ff8a7a; }
+#chieu .huy { position: absolute; z-index: 2; right: calc(22px * var(--s)); bottom: calc(172px * var(--s)); width: calc(48px * var(--s)); height: calc(48px * var(--s)); border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: #5a1c1cd8; border: 2px solid #ff8a7a; }
 #chieu .huy[hidden], .kiemy[hidden] { display: none; }
 #chieu .huy.vao { background: #d8402f; transform: scale(1.12); }
 #chieu .loi { position: absolute; left: 14px; top: 178px; max-width: 290px; padding: 6px 14px; background: #131c33e0; border: 2px solid #c99a4a; opacity: 0; transition: opacity .15s; }
 #chieu .loi.hien { opacity: 1; }
-.kiemy { position: absolute; right: calc(24px * var(--s)); bottom: calc(132px * var(--s)); display: flex; gap: 7px; }
-.kiemy i { width: 11px; height: 11px; transform: rotate(45deg); background: #131c33; border: 2px solid var(--mau, #8fc4fa); }
+.kiemy { position: absolute; right: calc(30px * var(--s)); bottom: calc(168px * var(--s)); display: flex; gap: 7px; }
+.kiemy i { width: 9px; height: 9px; transform: rotate(45deg); background: #131c33; border: 2px solid var(--mau, #8fc4fa); }
 .kiemy i.day { background: #d6eeff; box-shadow: 0 0 8px 2px var(--mau, #8fc4fa); }
 #mau-trum { position: absolute; left: 48%; top: max(6px, 1.6cqh); width: 27cqw; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
 #mau-trum.hien { opacity: 1; }

@@ -81,6 +81,8 @@ Trận đấu nhìn chếch từ trên xuống, thấy trọn mặt lôi đài, 
 
 ![Màn đấu 1v1 nhìn từ trên xuống: máu ở mép trên, cần bên trái, cụm nút bên phải](anh/ux-ui/3-tran-dau.png)
 
+**Đổi 28/12/2026 (Khang bảo thu nhỏ như các game khác):** cỡ nhìn thấy trên màn 844 x 390 giờ là Đánh 66, Né và Đỡ 48, tuyệt chiêu 46, chiêu 42, thuốc 40, mini map 82, ba nút trên 32 px. Vùng chạm của mọi nút vẫn từ 44 px. Bảng dưới là cỡ cũ, giữ để xem cách bấm.
+
 | Nút | Cỡ | Điện thoại | PC |
 | --- | --- | --- | --- |
 | Di chuyển | 116 px | Cần bên trái, đẩy 360 độ, đẩy nhẹ là đi chậm | W, A, S, D |
