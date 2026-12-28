@@ -1,0 +1,22 @@
+TÀI LIỆU ĐỀ XUẤT: CÁC TỘC ĐỐI XỬ VỚI NHAU THẾ NÀO
+
+Dự án TTPvP-pixel, kho khang214204-design/TTPvP-pixel, nhánh claude/relaxed-mayer-8igmtb. Đọc README.md, docs/cot-truyen/, docs/the-gioi-truyen.md và sơ đồ map/the-gioi/so-do-vung-5.png.
+
+Tham khảo nhiều truyện tu tiên, tiên hiệp: người, ma, yêu, long và các tộc khác đối xử với nhau ra sao. Ghi nguồn. Chỉ học cách làm, không lấy tên nhân vật, tông môn, cốt truyện riêng của truyện nào.
+
+ĐÃ CHỐT, KHÔNG ĐỔI
+- Người chơi chỉ chọn Nhân tộc hoặc Ma tộc. Tộc khác là NPC.
+- Mỗi tộc ở vùng của tộc mình; map Trung Châu chỉ còn Nhân tộc.
+- Yêu tộc, Long tộc phát triển thành vùng rộng lớn riêng, có điều kiện mới tới được.
+- Game thuần tiên hiệp, không võ hiệp. Luận Kiếm công bằng, tộc không cho sức mạnh hơn.
+
+CẦN TRẢ LỜI
+1. Tộc nào thù nhau, tộc nào giao thương, vì sao (bảng từng cặp).
+2. Gặp nhau trên map thì đánh, tránh hay nói chuyện.
+3. Tộc nào được vào Trung Châu, vào bằng cách nào; có qua lại giữa các vùng không.
+4. Người chơi Ma tộc đi trong map Nhân tộc thì bị đối xử ra sao, truyện chương 1 đổi gì.
+5. Sảnh (màn chính) nên có những ai.
+6. Ý tưởng map và cốt truyện nảy ra từ các quan hệ đó, chia "làm được ngay với năm khu đang có" và "để sau".
+
+CÁCH GIAO
+Một tệp mới docs/de-xuat-chatgpt/cac-toc.md trên nhánh handoff/cac-toc, mở PR. Không sửa tệp nào đang có, không viết mã. Mọi thứ là đề xuất, mình duyệt mới làm. Chỗ có nhiều cách thì đưa 2-3 lựa chọn kèm ý bạn chọn cái nào.
