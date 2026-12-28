@@ -12,3 +12,9 @@ Cả hai không có người, chữ, giao diện.
 - Màu nhạt và ít chi tiết hơn game: **giữ màu và đồ đang có trong game**, chỉ thêm suối, cầu, miếu.
 - Tượng trong miếu giống tượng Phật: đổi thành ông Thổ Địa.
 - Thêm ít hơn đã xin (chưa có đá rêu, lối mòn rìa, đống rơm ngoài rìa): phiên code tự thêm vài món ở rìa.
+
+## Đổi màu (Khang gửi ảnh chụp trò chuyện với ChatGPT, đã bấm "Duyệt" bên đó)
+Thay dòng "giữ màu và đồ đang có trong game" ở trên:
+- Làng: 80% màu trầm, mộc mạc của ảnh ChatGPT; 20% chiều sâu, bóng đổ, chi tiết "của bản 3". Chưa rõ "bản 3" là ảnh nào, chờ ảnh cập nhật.
+- Mỗi khu một bảng màu: thôn mộc mạc, thành phồn hoa, tiên môn thanh thoát, cấm địa u ám.
+- Chưa dựng lại Làng cho tới khi có ảnh mới.
