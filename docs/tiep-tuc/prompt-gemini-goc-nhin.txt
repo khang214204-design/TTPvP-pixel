@@ -1,0 +1,17 @@
+BẢN THỬ GÓC NHÌN TỪ TRÊN CHẾCH XUỐNG: PHẦN HÌNH CỦA GEMINI
+
+Kho khang214204-design/TTPvP-pixel, nhánh claude/relaxed-mayer-8igmtb. Đọc docs/tiep-tuc/kiem-goc-nhin-vfx-ban-giao.md ở nhánh claude/beautiful-davinci-ycsn9u, làm phần "Gemini".
+Ảnh gốc cụm giếng Vãn Hòa thôn (kèm đường biên vật cản, điểm đặt chân): Claude đưa vào docs/tiep-tuc/goc-nhin/. Chưa thấy ảnh thì dừng và báo, đừng tự dựng cảnh khác.
+
+LUẬT
+- Chỉ thêm tệp mới vào thư mục thu-goc-nhin/ trên nhánh handoff/goc-nhin, mở PR. Không sửa tệp đang có, không viết mã game.
+- Pixel, màu trầm mộc mạc như Làng hiện tại, thuần tiên hiệp.
+- Không chép hình, nhân vật hay công trình của game tham khảo.
+
+LÀM
+1. Vẽ lại đúng cụm giếng: miệng giếng mở hơn, thấy mặt ghế, đỉnh đầu và vai nhân vật. Giữ vị trí chân, hướng sáng, tỷ lệ cửa so với người, độ nét.
+2. Ruộng bậc thang: một hình ghép cho thấy ba lớp (lúa sát máy, nền giao chiến, bờ xa); cây che người thì mờ đi; bụi ở đất khô, bùn và gợn nước ở ruộng ướt.
+3. Xuyên Vân Kiếm: khung hình lấy đà, gom sáng ở mũi kiếm, vệt kiếm, va chạm; bản trượt không có chớp va chạm.
+
+GIAO
+Ảnh PNG và một tệp ghi.md: phần nào dùng lại được, phần nào phải vẽ thêm, ước lượng phải vẽ bao nhiêu hình nếu làm cho cả Làng, Ruộng và nhân vật. Chỉ dừng ở hai cảnh này để Khang duyệt.
