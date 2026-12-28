@@ -11,8 +11,15 @@ Danh sách rút từ [tiến độ](tien-do.md). Phiên code làm phần A; ph�
 4. UX/UI: nối Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ thành một game.
 5. Phần đã duyệt trên giấy, chưa vào game: linh căn, thuần thục năm mức, đột phá Trúc Cơ.
 
+## Đã chốt 28/12: trang bị, đan, phù (Khang chọn trên thẻ)
+- **Trang bị: 7 ô như đề xuất** (vũ khí, mũ, áo, quần, giày, nhẫn, pháp bảo).
+- **Đồ mạnh lên: "Không nâng".** Muốn mạnh hơn thì kiếm món mới. Bỏ bốn phẩm và rèn nâng phẩm.
+- **Đan: "6 loại, 3 ô bấm"**, quá năm viên một trận thì trúng đan độc.
+- **Phù: "Ô phù riêng".** Mang cả pháp bảo lẫn phù.
+
+Phần còn lại lấy theo [đề xuất](de-xuat-cho-duyet.md#trang-bị-đan-phù). Màn Túi đồ làm được.
+
 ## B. Cần Khang quyết trước, không tự nghĩ
-- Trang bị, đan, phù (Khang từng nói "Gần đúng, cần sửa") và màn Túi đồ đi theo.
 - Hướng toàn truyện, cách rẽ nhánh, cách trùm xuất hiện.
 - Duyệt Ruộng, Hang, Kiếm tông; duyệt màn Tông môn, Đồng hành, Bản đồ.
 
