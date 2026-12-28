@@ -1,0 +1,11 @@
+KIỂM THỬ ĐỢT 2
+
+Lấy mã mới nhất ở nhánh claude/relaxed-mayer-8igmtb, từ commit 0998bf7 trở đi. Luật như đợt 1: không sửa tệp nào đang có, báo cáo vào tệp mới kiem-thu/dot-2.md trên nhánh handoff/kiem-thu-2, mở PR. Ghi rõ "đã chạy thử" hay "chỉ đọc mã".
+
+1. Kiểm lại 5 lỗi của đợt 1. Bài thử: map/trung-chau/bo-ve/thu_dot_1.js.
+2. Soi kỹ chỗ vừa sửa:
+- Nút nói chuyện ở cả các khu, có còn che khung nhiệm vụ hay nút khác không.
+- Hai thẻ cùng mở truyện: thẻ cũ có thôi lưu và báo ra màn không, có mất tiến độ không.
+- Thuốc và rương ẩn ở Hang trong truyện, tải lại trang, chơi lại từ đầu.
+- Chạm các nút đan, phù, pháp bảo, thuốc ở màn nhỏ nhất: có còn bấm nhầm không.
+- Thanh Hà thành: không còn người tộc khác.

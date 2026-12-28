@@ -51,7 +51,8 @@ Cập nhật 28/12/2026.
 | ChatGPT | [Thêm chi tiết Làng, Ruộng, Hang](prompt-chatgpt-map-cu.txt) | Đã nhận đủ Làng, Ruộng, Hang ([đạt](kiem-anh-lang-kiem-trung.md)), chờ phiên code dựng lại |
 | ChatGPT | [Ảnh map nhỏ Kiếm trủng](prompt-chatgpt-kiem-trung.txt), Khang duyệt làm thử trước | Đã nhận, [kiểm đạt](kiem-anh-lang-kiem-trung.md), chờ phiên code dựng |
 | Gemini | [Biểu tượng cho màn Túi đồ](prompt-gemini-icon.txt) | Đã nhận (PR #32), [kiểm đạt](kiem-gemini-icon.md); vẽ lại 37 hình (PR #33) đạt, chờ phiên code ghép |
-| ChatGPT | [Kiểm thử đợt 1: Làng tới Thành](prompt-chatgpt-kiem-thu.txt) | Đã viết, chờ Khang gửi |
+| ChatGPT | [Kiểm thử đợt 1: Làng tới Thành](prompt-chatgpt-kiem-thu.txt) | Đã nhận (PR #34), [nhận](kiem-chatgpt-kiem-thu-1.md), 5 lỗi đã sửa ở 0998bf7 |
+| ChatGPT | [Kiểm thử đợt 2](prompt-chatgpt-kiem-thu-2.txt) | Đã viết, chờ Khang gửi |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 
