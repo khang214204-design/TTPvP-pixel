@@ -1,0 +1,72 @@
+GÓI KỸ NĂNG, ĐỢT 4 (đợt phái cuối)
+
+Đợt 3 đã nhận, đạt. Đợt này làm 4 phái: Phật môn, Trận tông, Âm luật môn, Huyết sát tông. Giao một thư mục mới dot-4/, không sửa tệp nào đang có (kể cả tu-tien-skills/). Xong thì dừng. Không làm mã hiệu ứng.
+
+1. LUẬT CHUNG (như đợt 1)
+- Mỗi phái 28 cuốn: Một mục tiêu 6; Đường thẳng 3; Quạt 3; Vùng 4; Quanh mình 3; Bẫy 2 (gồm cả vật gọi ra); Hộ thân 3; Tuyệt kỹ 4. Đánh thường và lướt để riêng, không tính vào 28.
+- Trong một phái không có hai cuốn giống cả kiểu lẫn nét riêng.
+- Mỗi phái một dấu riêng, tối đa 5, mất sau 8 giây. Khoảng 8 cuốn gieo dấu, 3 cuốn ăn dấu để mạnh lên.
+- Tổng sát thương: một mục tiêu quanh 100%, đường và quạt quanh 80%, vùng và quanh mình quanh 60%.
+- Khống chế tối đa 1,2 giây, mỗi phái không quá 4 cuốn.
+- Góc nhìn chéo từ trên xuống, đánh được mọi hướng, tầm 1 đến 7 ô.
+
+2. LUẬT THÊM, RÚT TỪ ĐỢT 1
+- Tên chiêu, tên dấu toàn bộ là Hán Việt, 3 đến 5 chữ. Không lẫn chữ thuần Việt như kéo, bẫy, ném, xoay, nhanh.
+- Game thuần tiên hiệp: không dùng nội công, khinh công, điểm huyệt, giang hồ.
+- Không dùng luật game không có: chí mạng, phá giáp, sát thương chuẩn.
+- Khiên phải ghi "khien" từ 20 đến 35 máu; hồi máu ghi "hoiMau" tối đa 30 (người chơi có 100 máu).
+- Đẩy, hất, kéo phải ghi "dayO", tối đa 1,5 ô, kéo lại thì số âm. Mỗi phái không quá 5 cuốn có đẩy hoặc kéo.
+- Số trong câu miêu tả phải khớp với số liệu.
+- Biểu tượng có chữ Hán thì chữ phải đúng và đọc ra khi thu còn 32 px. Không chắc thì vẽ vật, đừng vẽ chữ.
+- Không trùng tên với chiêu đang có trong chieu/ky-nang/goi.json, chieu/ky-nang/bo-sung.json, dot-1/ (nhánh claude/relaxed-mayer-8igmtb), dot-1-sua/ (nhánh handoff/dot-1-sua) dot-2/ (nhánh handoff/dot-2-sach-chieu) và dot-3/ (nhánh handoff/dot-3-sach-chieu). Nhánh main chưa có đủ.
+
+3. BỐN PHÁI
+Các chiêu ghi tên dưới đây phải có trong 28 cuốn, giữ tên và cách đánh. Đánh thường và lướt để riêng. Được lấy ý từ kỹ năng của phái tương ứng trong tu-tien-skills/data/skills.json, nhưng tên và chữ phải theo luật trên. Tuyệt đối không dùng: Sư Tử Hống, Kim Chung Tráo, Lăng Ba Huyễn Bộ, khinh công, nội lực.
+
+PHẬT MÔN (tệp phat-mon.json, id bắt đầu bằng phat_)
+- Lối đánh: thủ rồi phản đòn. Đỡ đúng nhịp thì sáng 1 điểm Phật Quang; đủ 3 điểm thì chiêu kế mạnh hơn và không bị ngắt.
+- Tài nguyên: Phật Quang, "max" 3. Màu: vàng kim, trắng ngà.
+- Lướt, tự đặt tên: gần như đứng yên, thân hoá vàng, đẩy đối thủ lùi.
+- Phật Quang Phổ Chiếu (Quanh mình): vòng phật quang bán kính 2 ô.
+- Bất Động Pháp Tướng (Hộ thân): pháp tướng vàng che mọi hướng 1 giây, chặn một đòn và dội lại.
+- Chân Ngôn Chú Ấn (Quạt): chữ Phạn vàng tỏa quạt 150 độ xa 2,5 ô, làm choáng.
+- Kim Cang Đại Thủ (Vùng): bàn tay vàng giáng xuống hai vòng bán kính 2 ô nối nhau.
+
+TRẬN TÔNG (tệp tran-tong.json, id bắt đầu bằng tran_)
+- Lối đánh: cắm cờ chiếm sân. Tối đa 3 trận kỳ, đối thủ đánh gãy được; hai cờ nối thành dải, ba cờ thành tam giác.
+- Tài nguyên: Trận Kỳ, "max" 3. Màu: xanh lam, trắng, đỏ cờ.
+- Lướt, tự đặt tên: chỗ cũ mọc một lá cờ, giữ chân 0,5 giây.
+- Liệt Địa Trận Kỳ (Vùng): cắm cờ, dải rộng 1 ô nối hai cờ làm chậm.
+- Bát Quái Khốn (Bẫy): vòng bát quái bán kính 1 ô, giẫm phải bị giữ chân 1 giây.
+- Di Hình Hoán Vị (Hộ thân): đổi chỗ với một lá cờ.
+- Bát Môn Sát Trận (Tuyệt kỹ): mọi cờ cùng nổ, sáng cả khoảng giữa.
+- Cuốn nào cần có cờ trên sân thì thêm "canCo": số cờ tối thiểu.
+
+ÂM LUẬT MÔN (tệp am-luat-mon.json, id bắt đầu bằng amluat_)
+- Lối đánh: sóng âm tầm xa. Một vòng sáng co lại quanh đàn, bấm đúng lúc vòng khép thì chiêu mạnh hơn.
+- "taiNguyen" để null, "tieu" và "them" bằng 0. Cuốn nào được lợi khi đúng nhịp thì thêm "dungNhip", hệ số từ 1.15 đến 1.3, khoảng 12 cuốn.
+- Màu: lục ngọc, hồng đào, bạc.
+- Lướt, tự đặt tên: hai bước ngắn liền nhau, bước hai đúng nhịp thì không tốn sức.
+- Cung Âm Nhận (Đường thẳng): lưỡi âm cong rộng 2 ô, bay 7 ô.
+- Giác Âm Chấn (Quanh mình): gảy mạnh, bán kính 1,5 ô, đẩy lùi.
+- Lưu Ảnh Cầm (Bẫy): để lại bóng gảy đàn, lặp lại chiêu kế tiếp; bóng tan khi bị đánh một cái.
+- Bát Âm Phá Trận (Tuyệt kỹ): tám vòng sóng lan tới 6 ô, lách giữa các vòng được.
+
+HUYẾT SÁT TÔNG (tệp huyet-sat-tong.json, id bắt đầu bằng huyet_)
+- Lối đánh: đổi máu lấy đòn, trúng thì hút lại; càng ít máu càng mạnh.
+- "taiNguyen" để null, "tieu" và "them" bằng 0. Thêm "traMau" (số phần trăm máu phải trả, tối đa 10) và "hutMau" (số máu hút lại khi trúng, tối đa 15). Khoảng 14 cuốn trả máu. Không chiêu nào tự làm mình gục.
+- Màu: đỏ máu, đen, tím sẫm. Không vẽ hay tả cảnh máu me rùng rợn.
+- Lướt, tự đặt tên: hết sức vẫn né được, trả bằng 3% máu.
+- Ẩm Huyết Trảm (Quạt): trả 5% máu, chém quạt 180 độ xa 2,5 ô, trúng hút lại gấp đôi.
+- Huyết Thuẫn (Hộ thân): trả 10% máu đổi khiên.
+- Huyết Ảnh Độn (Hộ thân): hoá vệt máu lướt 4 ô, hiện ra sau lưng đối thủ.
+- Ma Hóa Chân Thân (Tuyệt kỹ): chỉ mở khi dưới nửa máu, 8 giây đòn thường thành đao lớn quạt 150 độ xa 3 ô, hết giờ kiệt sức.
+
+4. GIAO GÌ
+- dot-4/phat-mon.json, dot-4/tran-tong.json, dot-4/am-luat-mon.json, dot-4/huyet-sat-tong.json: đúng mẫu các tệp trong dot-3/.
+- dot-4/icons/<id>.png: mỗi cuốn một biểu tượng 48 x 48, nền trong suốt, cùng kiểu khung.
+
+5. TRƯỚC KHI GIAO, tự kiểm và gửi kết quả
+- Đủ 28 cuốn mỗi phái, đúng số lượng từng loại; JSON đọc được; đủ biểu tượng; không trùng id, không trùng tên.
+- Đếm cho từng phái: gieo dấu, ăn dấu, khống chế, đẩy hoặc kéo, và trường riêng của phái.
+- Chưa rõ chỗ nào thì hỏi lại, đừng tự đổi thiết kế.
