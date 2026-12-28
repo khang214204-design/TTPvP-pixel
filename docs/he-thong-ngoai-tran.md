@@ -182,6 +182,30 @@ Khang chọn 28/12/2026: "7 ô như đề xuất", "Không nâng", "6 loại, 3 
 - Tên đan: Hồi Tuyền Đan, Ngưng Sương Tán, Thanh Lộ Tán, Liệt Dương Hoàn, Thạch Tâm Hoàn, Khinh Phong Hoàn. Ba loại hoàn kéo dài 60 giây, một loại một lúc.
 - Phù ra tức thì, ba lá mỗi trận, hết phải mua; bốn loại: tấn công, hộ thân, di chuyển, phù bảo.
 - PvP: chỉ số trang bị không tính, hình vẫn hiện; mỗi trận một đan, một lá phù.
-- Da, nanh trước định dùng để rèn phẩm, giờ chưa có chỗ dùng.
 
 Tham khảo: [Terraria, ô thời trang](https://terraria.wiki.gg/wiki/vanity_items), [Where Winds Meet, nâng theo ô](https://www.bluestacks.com/blog/game-guides/where-winds-meet/wwm-equipments-guide-en.html), [Mịch Trường Sinh, đan dược](https://wiki.biligame.com/mcs/%E4%B8%B9%E8%8D%AF), [phù bảo](https://www.bilibili.com/opus/1108308764528738328).
+
+## Tài nguyên
+
+Khang duyệt 28/12/2026: "duyệt bảng này đi em". Chơi thử rồi chỉnh số.
+
+| Thứ | Kiếm từ | Tiêu vào |
+| --- | --- | --- |
+| Linh thạch | Đánh quái, giúp người, bán da và nanh | Đan, phù, trang bị ở tiệm |
+| Cống hiến | Chỉ từ việc của tông môn | Đổi sách chiêu, lên bậc |
+| Danh tiếng | Giúp người phàm ở làng, thành | Lên mức, không tiêu |
+
+| Việc | Được |
+| --- | --- |
+| Giúp người qua đường ở thành | 3 linh thạch, 5 danh tiếng (đang chạy) |
+| Việc nhỏ ở sơn môn, mỗi việc một lần một ngày | 3 linh thạch, 5 cống hiến |
+| Bán da / nanh | 1 / 2 linh thạch |
+
+| Mua | Giá (linh thạch) |
+| --- | --- |
+| Đan hồi khí huyết, hồi linh lực, giải độc | 6 |
+| Đan tăng công, thủ, tốc | 12 |
+| Phù | 15 |
+| Trang bị thường | 100 đến 300 |
+
+Tham khảo: [cống hiến đổi công pháp ở Quỷ Cốc Bát Hoang](https://www.toutiao.com/zixun/7504448449182861339/), [bán đan ở Mịch Trường Sinh](https://www.bilibili.com/opus/818438887650099286), [phải có cả chỗ kiếm và chỗ tiêu](https://unity.com/how-to/what-is-in-game-economy-guide-part-1).

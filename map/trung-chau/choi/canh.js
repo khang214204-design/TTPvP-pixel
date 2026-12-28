@@ -5,15 +5,15 @@ window.taoCanh = khu => {
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng', 'den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc', 'ho-lo']), LUA = [26, 40];
   const o = { ...khu, nguoiDung: khu.nguoi, nguoiGoc: khu.nguoi, gioiHan: khu.gioi }, [loiC, lg] = vai(120, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
   const TAM = ['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])], duong = t => `${khu.duong}${t}.webp`;
-  o.nap = () => Promise.all(TAM.map(async t => { HINH[t] ||= await anh(duong(t)); }));
-  o.tha = () => { for (const t of TAM) { delete HINH[t]; Chung.quen(duong(t)); } }; // khu đi qua lâu rồi thì trả bộ nhớ (mỗi khu khoảng 60 đến 80 MB), quay lại thì nạp lại
+  o.nap = async () => { await Promise.all(TAM.map(async t => { HINH[t] ||= await anh(duong(t)); })); if (o.L) dungXa(); };
+  o.tha = () => { if (xaC) xaC.width = xaC.height = 0; xaC = null; for (const t of TAM) { delete HINH[t]; Chung.quen(duong(t)); } }; // khu đi qua lâu rồi thì trả bộ nhớ (mỗi khu khoảng 60 đến 80 MB), quay lại thì nạp lại
   o.mo = async () => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), o.nap(), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
     L.ga = L.vat.filter(q => q.dong === 'ga'); L.va = L.vat.flatMap(q => (q.va || []).map(v => [...v, TRON.has(q.t)])); L.khoi = L.vat.find(q => q.khoi)?.khoi[0]; L.den = L.vat.flatMap(q => (q.den || []).map((d, i) => [...d, !!q.lua, q.x + i * 2.1, d[2] < 120])); for (const [x, y, r, a, mau] of L.denMau || []) L.den.push([x, y, r, a, false, x * .7, true, MAU_DEN[mau]]);
     L.nhom = []; for (const q of L.vat) if (q.n >= 0) (L.nhom[q.n] ||= { mo: 1, cao: 0, manh: [] }).manh.push(q); for (const n of L.nhom) n.cao = Math.max(...n.manh.map(q => q.cao)); // nhà góc chéo cắt thành nhiều dải, mờ cùng nhau
     await o.xepNguoi(o.nguoiDung);
-    await khu.moThem?.(L, HINH);
+    await khu.moThem?.(L, HINH); dungXa();
   };
   // người, thú đứng yên trong khu: dải khung thở; co = [rộng, cao, chân x, chân y] của một khung. Truyện gọi lại lúc đổi cảnh để thay người (ds cùng dạng khu.nguoi).
   let luotXep = 0;
@@ -45,13 +45,26 @@ window.taoCanh = khu => {
     lg.globalCompositeOperation = 'source-in'; lg.drawImage(HINH.nen, x, y - 40, w, 48, 0, 0, w, 48); g.drawImage(loiC, 0, 0, w, 48, x, y - 40, w, 48);
     if (uot) { g.strokeStyle = '#c9eeea'; for (const k of [0, 1]) { const p = (tg * (chay ? 1.6 : .5) + k * .5) % 1; g.globalAlpha = (1 - p) * .8; g.beginPath(); g.ellipse(X, y - ngap + 1, w * .22 + p * 20, 4 + p * 6, 0, 0, 7); g.stroke(); } g.globalAlpha = 1; }
   }
+  // Tấm toàn cảnh cỡ nửa: nền, bóng, nhà, cây vẽ sẵn một lần lúc vào khu. Xem cả khu mà vẽ từng món thì điện thoại chỉ được 3 đến 5 hình mỗi giây (clip Khang gửi 28/12/2026).
+  // Vẽ từng ô cỡ thật rồi mới thu nhỏ, để các dải của một căn nhà không hở đường nối.
+  let xaC = null;
+  function dungXa() {
+    if (xaC || !HINH.nen || !L) return; const C = 1024, [oC, q] = vai(C, C), [c, x] = vai(Math.ceil(L.w / 2), Math.ceil(L.h / 2)), tb = HINH.bong.width / L.w, vat = L.vat.filter(v => !v.tuVe && !v.dong).sort((a, b) => a.c - b.c); x.imageSmoothingQuality = 'medium';
+    for (let Y = 0; Y < L.h; Y += C) for (let X = 0; X < L.w; X += C) {
+      const w = Math.min(C, L.w - X), h = Math.min(C, L.h - Y); q.setTransform(1, 0, 0, 1, -X, -Y); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.drawImage(HINH.nen, X, Y, w, h, X, Y, w, h); q.globalCompositeOperation = 'multiply'; q.globalAlpha = .85; q.drawImage(HINH.bong, X * tb, Y * tb, w * tb, h * tb, X, Y, w, h); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1;
+      for (const v of vat) if (v.x < X + w && v.x + v.rong > X && v.y < Y + h && v.y + v.cao > Y && !khu.veVat?.(v, q, 0, HINH)) veHinh(q, v.h, Math.round(v.x), Math.round(v.y), v.lat);
+      x.drawImage(oC, 0, 0, w, h, X / 2, Y / 2, w / 2, h / 2);
+    }
+    oC.width = oC.height = 0; xaC = c;
+  }
   o.ve = ({ g, VW, VH, z, cx, cy, W, H, tg, toan, dt }) => {
     if (sangC.width !== VW || sangC.height !== VH) { sangC.width = VW; sangC.height = VH; denC.width = Math.ceil(VW / 4) + 1; denC.height = Math.ceil(VH / 4) + 1; }
     const T = khu.troi || Buoi.troi(Buoi.h), dat = q => q.setTransform(z, 0, 0, z, -cx * z, -cy * z), trong = (x, y, r) => x + r > cx && x - r < cx + W && y + r > cy && y - r < cy + H;
     g.imageSmoothingEnabled = sg.imageSmoothingEnabled = z !== 1; dat(g); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    g.drawImage(HINH.nen, cx, cy, W, H, cx, cy, W, H); g.globalCompositeOperation = 'multiply'; g.globalAlpha = T.bong; const tb = HINH.bong.width / L.w; g.drawImage(HINH.bong, cx * tb, cy * tb, W * tb, H * tb, cx, cy, W, H); const tren = window.BayCao?.tren; if (tren) { /* bay trên mái nhà, ngọn cây: bóng và người vẽ sau cùng */ } else if (window.Bay && Bay.pha !== 'dat') { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; Bay.veDat(g); } else if (ngap < 4) Chung.bong(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; khu.matNuoc?.({ g, tg, trong, cy, H }, L); window.VatLy?.veDat(g, trong); window.Chieu?.veDat(g);
+    const tren = window.BayCao?.tren, xa = xaC && (toan || z < .95 && !(window.Bay?.leo > 1)); // xa: dùng tấm toàn cảnh, chỉ vẽ thêm người, thú và đèn
+    if (xa) g.drawImage(xaC, cx / 2, cy / 2, W / 2, H / 2, cx, cy, W, H); else g.drawImage(HINH.nen, cx, cy, W, H, cx, cy, W, H); g.globalCompositeOperation = 'multiply'; g.globalAlpha = T.bong; const tb = HINH.bong.width / L.w; if (!xa) g.drawImage(HINH.bong, cx * tb, cy * tb, W * tb, H * tb, cx, cy, W, H); if (tren) { /* bay trên mái nhà, ngọn cây: bóng và người vẽ sau cùng */ } else if (window.Bay && Bay.pha !== 'dat') { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; Bay.veDat(g); } else if (ngap < 4) Chung.bong(g); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; khu.matNuoc?.({ g, tg, trong, cy, H }, L); window.VatLy?.veDat(g, trong); window.Chieu?.veDat(g);
     const thap = T.den > .02; if (thap) { sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, VW, VH); dat(sg); }
-    const thay = L.vat.filter(q => q.vl?.tt || q.x < cx + W && q.x + q.rong > cx && q.y < cy + H && q.y + q.cao > cy).concat(window.Chieu?.vatDung() || [], window.DanCu?.vat(trong) || [], window.Truyen?.vat() || []).sort((a, b) => a.c - b.c), oSang = []; let daVe = false; // oSang: khung các phần tự sáng đã vẽ, để vật đứng trước che lại
+    const thay = L.vat.filter(q => xa && !(q.tuVe || q.dong || q.lua || L.hinh[q.h].length > 4) ? false : q.vl?.tt || q.x < cx + W && q.x + q.rong > cx && q.y < cy + H && q.y + q.cao > cy).concat(window.Chieu?.vatDung() || [], window.DanCu?.vat(trong) || [], window.Truyen?.vat() || []).sort((a, b) => a.c - b.c), oSang = []; let daVe = false; // oSang: khung các phần tự sáng đã vẽ, để vật đứng trước che lại
     const che = (x, y, w, h, veLai) => { if (thap && oSang.some(s => x < s[0] + s[2] && x + w > s[0] && y < s[1] + s[3] && y + h > s[1])) { sg.globalCompositeOperation = 'destination-out'; veLai(sg); sg.globalCompositeOperation = 'source-over'; } };
     for (const n of L.nhom) { const khuat = !toan && !tren && n.cao > 150 && n.manh.some(q => q.x < ng.x + 14 && q.x + q.rong > ng.x - 14 && q.c > ng.y && ng.y - 70 > q.y && ng.y - 30 < q.y + q.cao); n.mo += ((khuat ? 0 : 1) - n.mo) * Math.min(1, dt * 10); if (n.mo < .02) n.mo = 0; for (const q of n.manh) q.mo = n.mo; }
     const veBay = q => window.Bay ? Bay.veNguoi(q, () => veNguoi(q)) : veNguoi(q), nguoi = () => { daVe = true; veBay(g); if (!ng.bay) cheChan(g, tg); { const len = window.Bay?.cao || 0; che(ng.x - 80, ng.y - 175 - len, 160, 190 + len, veBay); } };
@@ -60,7 +73,7 @@ window.taoCanh = khu => {
       const khuat = !tren && q.n === undefined && q.lon && q.c > ng.y && ng.x > q.x + q.rong * .1 && ng.x < q.x + q.rong * .9 && ng.y - 70 > q.y && ng.y - 40 < q.y + q.cao * (q.t === 'cay' ? .72 : .9); if (q.n === undefined) { q.mo += ((khuat && !toan ? 0 : 1) - q.mo) * Math.min(1, dt * 10); if (q.mo < .02) q.mo = 0; } if (!q.mo && !q.tuVe) continue; // vật che người thì tắt hẳn (Khang chốt 28/12/2026)
      
       if (q.tuVe) { q.tuVe(g, tg); if (q.loi) cheChan(g, tg, q.loi[0], q.loi[1], Math.min(120, q.loi[2]), LUN[O(q.loi[0], q.loi[1])] || 0, q.loi[3]); if (q.sang) { if (thap) q.tuVe(sg, tg); } else if (q.rong) che(q.x, q.y, q.rong, q.cao, c => q.tuVe(c, tg)); continue; }
-      const x = Math.round(q.x), y = Math.round(q.y - (q.nhay || 0)); g.globalAlpha = q.mo; const thuong = c => veHinh(c, q.h, x, y, q.lat), veQ = c => q.vl ? VatLy.veVat(q, c, thuong) : thuong(c); if (!khu.veVat?.(q, g, tg, HINH)) veQ(g); g.globalAlpha = 1; che(q.x, q.y, q.rong, q.cao, c => { c.globalAlpha = q.mo; veQ(c); c.globalAlpha = 1; });
+      const x = Math.round(q.x), y = Math.round(q.y - (q.nhay || 0)); g.globalAlpha = q.mo; const thuong = c => veHinh(c, q.h, x, y, q.lat), veQ = c => q.vl ? VatLy.veVat(q, c, thuong) : thuong(c); if (xa && !q.dong) { /* đã có trong tấm toàn cảnh */ } else if (!khu.veVat?.(q, g, tg, HINH)) veQ(g); g.globalAlpha = 1; if (!xa) che(q.x, q.y, q.rong, q.cao, c => { c.globalAlpha = q.mo; veQ(c); c.globalAlpha = 1; });
       const s = L.hinh[q.h]; if (thap && s.length > 4) { sg.globalAlpha = q.mo; sg.drawImage(HINH.sang, s[4], s[5], s[6], s[7], x + s[8], y + s[9], s[6], s[7]); sg.globalAlpha = 1; oSang.push([x + s[8], y + s[9], s[6], s[7]]); }
       if (q.lua && T.den > .25) { const i = Math.floor(tg * 10 + q.x) % 8, b = [q.lua[0] - 13, q.lua[1] - 34, ...LUA]; for (const c of [g, sg]) c.drawImage(HINH.lua, i * 26, 0, ...LUA, ...b); oSang.push(b); }
     }
@@ -75,7 +88,11 @@ window.taoCanh = khu => {
     }
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (T.nang.some(v => v >= 1)) { g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgb(${T.nang.map(Math.round)})`; g.fillRect(0, 0, VW, VH); } g.globalCompositeOperation = 'source-over';
-    if (thap) { g.globalAlpha = T.den; g.drawImage(sangC, 0, 0); dat(g); g.globalCompositeOperation = 'lighter'; for (const [x, y, , a, , , nho] of L.den) if (!nho && trong(x, y, 60)) { g.globalAlpha = T.den * a * .34; g.drawImage(QUANG, x - 46, y - 46, 92, 92); } if (khu.troi) for (const [x, y, r, a, , p, , mau] of L.den) if (mau && trong(x, y, r)) { g.globalAlpha = a * .24 * (it ? 1 : .88 + .12 * Math.sin(tg * 1.3 + p)); g.drawImage(mau, x - r * .6, y - r * .45, r * 1.2, r * .9); } if (!khu.troi) Chung.veDom(g, T.den, L, tg, trong); }
+    if (thap) { g.globalAlpha = T.den; g.drawImage(sangC, 0, 0); dat(g); g.globalCompositeOperation = 'lighter'; for (const [x, y, , a, , , nho] of L.den) if (!nho && trong(x, y, 60)) { g.globalAlpha = T.den * a * .34; g.drawImage(QUANG, x - 46, y - 46, 92, 92); } if (khu.troi) { // quầng màu lớn trong hang: cộng ở tấm nhỏ bằng 1/4 rồi mới đưa lên màn, đỡ phải tô đi tô lại cả màn
+        dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = 1; dg.fillStyle = '#000'; dg.fillRect(0, 0, denC.width, denC.height); dg.setTransform(z / 4, 0, 0, z / 4, -cx * z / 4, -cy * z / 4); dg.globalCompositeOperation = 'lighter'; let co = 0;
+        for (const [x, y, r, a, , p, , mau] of L.den) if (mau && trong(x, y, r)) { co = 1; dg.globalAlpha = a * .24 * (it ? 1 : .88 + .12 * Math.sin(tg * 1.3 + p)); dg.drawImage(mau, x - r * .6, y - r * .45, r * 1.2, r * .9); }
+        if (co) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.drawImage(denC, 0, 0, denC.width * 4, denC.height * 4); dat(g); }
+      } if (!khu.troi) Chung.veDom(g, T.den, L, tg, trong); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = z !== 1; dat(g); khu.veSang?.({ g, tg, trong }, L); window.Chieu?.veSang(g); window.Bay?.veSang(g); if (!toan) { window.DanCu?.veSang(g, trong); window.Truyen?.veTren(g, tg); }
     const quen = !toan && (o.nguoiDung || []).filter(q => q[4] || !window.NutMap).map(q => [Math.hypot(q[2] - ng.x, (q[3] - ng.y) * 1.6), q]).sort((a, b) => a[0] - b[0])[0]; // lại gần thì hiện tên; tên người thì nút nói chuyện đã ghi
     const gan = quen?.[1]?.[4] ? 220 : 120; if (quen?.[0] < gan) { const [, [, ten, X, y0, co]] = quen, Y = y0 - (co ? 70 : 0); g.globalAlpha = Math.min(1, (gan - quen[0]) / 30); g.font = '26px VT323, monospace'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#131c33'; g.strokeText(ten, Math.round(X), Math.round(Y - 116)); g.fillStyle = '#ffe9b0'; g.fillText(ten, Math.round(X), Math.round(Y - 116)); }

@@ -3,9 +3,9 @@ Chạy thử: python3 do_kiem.py -> /tmp/cheo/dk.png"""
 import sys, os; sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), p) for p in ('../../bo-ve', '../../lang/ma-ve')]
 from nha_cheo import *
 from nha_lang import moc_nhan_cheo, chum_cheo, cui_cheo, phoi_ao
-NUI = ramp('#1e1f38', '#2d3052', '#40456c', '#575e86', '#7279a0', '#959cba', '#bcc3d4'); VIEND = ramp('#3d3c52', '#57576c', '#767688', '#9796a4', '#b8b4bc', '#d8d3d2'); RONG = ramp('#1c3a34', '#2a5238', '#3f703c', '#5f9244', '#8cb452', '#bcd473')
-TUNG = ramp('#10202e', '#17333e', '#21494c', '#33645a', '#578a70', '#a6cbb0'); MAY = ramp('#7f8cc0', '#98a4d2', '#b2bde2', '#cbd4ef', '#e2e8f8', '#f6f8ff'); THEP = ramp('#3a4256', '#5d6880', '#8893a8', '#b4bdca', '#dde4ea', '#ffffff')
-NGOI['tong'] = ramp('#0f2c3a', '#174453', '#22616e', '#358490', '#62aaae', '#a6d6d0'); LA['do-quyen'] = ramp('#4c2350', '#7c3a76', '#ad5a9c', '#d683bc', '#f0b2d6', '#ffdcee'); LA['reu'] = ramp('#1a3432', '#264c36', '#376a3a', '#548c40', '#83b04c', '#bcd66c')
+NUI = ramp('#2f343a', '#474e52', '#626a6a', '#7f8680', '#9c9f94', '#b8b8a8', '#d4d0bf'); VIEND = ramp('#4a4648', '#66625f', '#858076', '#a39d8e', '#c0b9a7', '#ddd6c2'); RONG = ramp('#1c3a34', '#2a5238', '#3f703c', '#5f9244', '#8cb452', '#bcd473')
+TUNG = ramp('#18313a', '#214740', '#2f6147', '#477f4e', '#6b9d56', '#99bd66'); MAY = ramp('#7f8cc0', '#98a4d2', '#b2bde2', '#cbd4ef', '#e2e8f8', '#f6f8ff'); THEP = ramp('#3a4256', '#5d6880', '#8893a8', '#b4bdca', '#dde4ea', '#ffffff')
+NGOI['tong'] = NGOI['xanh']; LA['do-quyen'] = ramp('#4c2350', '#7c3a76', '#ad5a9c', '#d683bc', '#f0b2d6', '#ffdcee'); LA['reu'] = ramp('#1a3432', '#264c36', '#376a3a', '#548c40', '#83b04c', '#bcd66c')
 d_phang = lambda b=.58, **o: vl('phang', VIEND, b, nhieu=.24, **o)
 
 
@@ -29,15 +29,15 @@ def da_nui(w, h, sd, co=.5, sam=0.):
 
 
 def tung(w, h, sd):
-    """Tùng cổ thân uốn, tán lá xếp tầng, ngọn sương trắng. Gốc giữa chân."""
+    """Tùng cổ thân uốn, tán lá xếp tầng, ngọn sáng. Gốc giữa chân."""
     r = np.random.default_rng(sd); s = Sprite(w, h); g = 1 if sd % 2 else -1; c = w / 2; b = h - 7; t = max(5, w * .045); P = [(c, b), (c + g * w * .10, b - h * .20), (c - g * w * .04, b - h * .42), (c + g * w * .07, b - h * .64), (c + g * w * .01, h * .16)]; tex = (noise(w, h, 4, 18, sd, 3) - .5) * .9
     s.part(s.stroke(P, t * 2.5, t * .7) | s.poly([(c - t * 2.4, b + 3), (c - t, b - t * 3), (c + t, b - t * 3), (c + t * 2.4, b + 3)]), GOTOI, VIEN, base=.52, vol=2., tex=tex)
     TANG = [(.90, .30, -g), (.74, .42, g), (.58, .44, -g), (.42, .40, g), (.27, .30, -g), (.13, .22, 0)]; x, y = grid(w, h); e, val = o_voronoi(w, h, 5.5, sd + 1, .8); kim = noise(w, h, 2, 7, sd + 2, 2) - .5; q = np.array(curve(P, False)); PX = s.px
     for i, (cy, rx, k) in enumerate(TANG):
-        yy = 14 + (h * .70) * cy; j = np.argmin(np.abs(q[:, 1] - yy)); xt = q[j, 0]; X = xt + k * w * (.20 + .06 * r.uniform()); R = w * rx * r.uniform(.50, .60)
+        yy = 14 + (h * .70) * cy; j = np.argmin(np.abs(q[:, 1] - yy)); xt = q[j, 0]; X = xt + k * w * (.20 + .06 * r.uniform()); R = w * rx * r.uniform(.56, .66)
         if k: s.part(s.stroke([(xt, yy + 14), (X, yy + 5), (X + k * R * .5, yy)], t * .9, t * .4), GOTOI, VIEN, base=.42)
         for a, dy, z in sorted([(X + u * R * .78, yy + (abs(u) ** 1.5 * 9) + r.uniform(-5, 5), R * (.52 - .16 * abs(u))) for u in np.linspace(-1, 1, 7)], key=lambda p: p[1]):
-            u, v = (x - a) / z, (y - dy) / (z * .66); D = np.hypot(u, v) + (val - .5) * .30 + kim * .42; m = D < 1; L = .40 + .15 * u - .36 * v + (val - .5) * .22 + kim * .5 - np.where(v > .45, .10, 0); mau_hoa(L, m, TUNG, PX); PX[m & (D > .86) & (v > .1), :3] = TUNG[0]; k2 = m & (v < -.42) & (kim > .10); PX[k2, :3] = rgb('#e4f0ee')
+            u, v = (x - a) / z, (y - dy) / (z * .74); D = np.hypot(u, v) + (val - .5) * .30 + kim * .26; m = D < 1; L = .50 + .13 * u - .40 * v + (val - .5) * .20 + kim * .22; mau_hoa(L, m, TUNG, PX); PX[m & (D > .90) & (v > .25), :3] = TUNG[0]
     s.outline('#0e1626'); return s.image(), (c, b)
 
 

@@ -1,20 +1,29 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 08:21. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 09:54. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
 **Ba AI cùng làm:** Claude, Gemini, ChatGPT. Ai làm gì, giao thế nào: [chia việc](chia-viec-ba-ai.md).
 
 ## Đang làm (Khang giao 28/12/2026)
-"Bổ sung các phần còn thiếu, sửa lại map, làm hoàn chỉnh cơ chế cũng như ux/ui". Danh sách: [việc còn thiếu](kiem-viec-con-thieu.md). Thứ tự Claude chọn:
-1. Nối Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ thành một game; chương 1 chạy thật trên map. **Xong Làng và Ruộng bậc thang**, chờ Khang chơi thử. Còn Thành lớn, Sơn môn, Kết.
-2. Linh căn, thuần thục năm mức, đột phá Trúc Cơ.
-3. Map Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu).
-   Khu cũ giờ được thêm chi tiết: Làng, Ruộng, Hang chờ ảnh mẫu; Kiếm tông làm mây mỏng hơn, vách đá gồ ghề hơn (bản rà của phiên giao việc, nhánh `claude/beautiful-davinci-ycsn9u`).
-   Map nhỏ (Khang duyệt 28/12): tách Kiếm trủng làm thử trước, rồi Chính điện; nhà đệ tử để sau; sân, cổng giữ ở map chung. Kiếm trủng chờ ảnh mẫu; chuyển cảnh dùng sẵn `cua` trong `choi/canh-kiem.js`.
-   Lời 24 người ở ba sơn môn: ChatGPT đã giao, bản kiểm `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md` ở nhánh phiên giao việc. Gắn khi có map; đã đổi "Kiếm khách phương xa" thành "Kiếm tu phương xa". Phần thưởng việc nhỏ và số liệu tài nguyên **chưa duyệt, đừng làm trước**: đề xuất ở `docs/tiep-tuc/kiem-tai-nguyen.md`, cùng nhánh đó.
-4. Chiêu: Khí tông, Ngự thú tông, rồi `dot-2/`, `dot-3/` (PR #29, #30); Đạo môn đủ 28 cuốn.
+**Khang dặn mới nhất: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
+
+Một map gọi là xong khi: cảnh đủ chi tiết và có nét riêng; chỗ nào nhìn như đi được thì đi được; có người, lời thoại, việc để làm; đoạn truyện của khu đó chạy được; nhẹ máy; Khang chơi thử nói ổn.
+
+Khang 28/12: gác Kiếm tông, làm ba map đầu trước. Claude hiểu ba map đầu là Làng, Ruộng, Hang. Thứ tự:
+
+| Map | Đã có | Còn thiếu |
+|---|---|---|
+| 1. Làng | Cảnh, truyện chương 1 | Người qua đường; rìa làng thêm suối, cầu, ruộng rau, miếu, đá, lối mòn; nhà kho; đường bộ lên hang |
+| 2. Ruộng bậc thang | Cảnh, truyện chương 1, quái, Đương Khang | Người làm ruộng; chòi canh, bù nhìn, đống rơm, xe, guồng, cây lẻ |
+| 3. Hang linh thạch | Cảnh, quái | Mạch linh thạch, thạch nhũ, suối ngầm, lán thợ mỏ, đèn; thợ mỏ; đá rơi, vách nứt |
+| 4. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Đoạn truyện Thành lớn, đài thu đồ; tiệm mua bán |
+| 5. Kiếm tông (tạm gác) | Cảnh bản 3, 8 người, 8 việc mỗi ngày, ba thanh kiếm chạm được | Khang chơi thử; đấu kiếm linh (đoạn Sơn môn của truyện) |
+
+Xong năm map mới làm: Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu; lời 16 người đã có ở `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md`, nhánh `claude/beautiful-davinci-ycsn9u`), rồi map nhỏ Kiếm trủng.
+
+Việc không thuộc map, làm xen khi map cần tới: linh căn, thuần thục năm mức, đột phá Trúc Cơ; Túi đồ và tiệm theo [số tài nguyên đã duyệt](../he-thong-ngoai-tran.md#tài-nguyên); chiêu Khí tông, Ngự thú tông, `dot-2/`, `dot-3/`, `dot-4/` (PR #29, #30, #31; ghi chú ghép ở các tệp `kiem-gemini-dot-*.md`, nhánh phiên giao việc); Đạo môn đủ 28 cuốn. Danh sách gốc: [việc còn thiếu](kiem-viec-con-thieu.md).
 
 ## Đang chờ Khang trả lời
 
@@ -30,7 +39,8 @@ Cập nhật lần cuối: 28/12/2026, 08:21. Giờ Việt Nam.
 | Né và Đỡ: Khang nói "Đúng hướng, sửa vài chỗ", chưa nói chỗ nào | sân tập ở Làng |
 | Hồ lô bản người ngồi; đài sen có ngồi luôn không | clip `sao-luu/nhan-vat-tuy-bien/ho-lo-ngoi.mp4` |
 | Đan tông đủ 28 cuốn: đánh thấy sao (6 cuốn đầu Khang nói tạm chưa cần chỉnh) | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
-| Map Kiếm tông: đúng ý chưa | trang đi thử, bảng Thử có nút sang khu; hoặc đi qua cổng bắc Thanh Hà thành |
+| Map Kiếm tông bản 3, nét màu của Làng, cảnh riêng của núi kiếm: đúng ý chưa, còn lag không | trang đi thử, bảng Thử có nút sang khu; hoặc đi qua cổng bắc Thanh Hà thành |
+| Kiếm tông: 16 câu nhờ việc, cảm ơn và 5 mẩu trò chuyện Claude tự viết, được chưa | trang đi thử, `map/trung-chau/choi/dan-kiem.js` |
 | Kiếm tông đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
 | Khiên và né theo cảnh giới: đánh thấy sao | trang đi thử, nút Thử, ba nút Phàm nhân, Luyện Khí, Trúc Cơ |
 | Nho môn đủ 28 cuốn: đánh thấy sao | trang đi thử, sân tập ở Làng; bảng Công pháp, nút Đổi chiêu |
@@ -39,7 +49,6 @@ Cập nhật lần cuối: 28/12/2026, 08:21. Giờ Việt Nam.
 | Màn Tông môn bản thử 3, theo luật lần 3 | [trang thử](https://claude.ai/artifact/BXQk9BXaYtT2Sa4bNYNGYH) |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
-| Da, nanh heo dùng làm gì, khi không còn rèn phẩm | [trang bị](../he-thong-ngoai-tran.md#trang-bị-đan-phù) |
 | Truyện rẽ đường sớm, ở giữa hay muộn; ai là người đứng sau | [rẽ sớm](../cot-truyen/re-duong-som.md), [toàn truyện](../cot-truyen/toan-truyen.md) |
 | Cách trùm xuất hiện | [tài liệu](../cot-truyen/trum-xuat-hien.md) |
 
@@ -53,9 +62,9 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chờ:** Ruộng bậc thang, Hang linh thạch.
 - **Chưa làm:** 4 khu còn lại của Trung Châu là Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (mặt bằng ở `map/trung-chau/mat-bang-9-khu-1.png`); 8 vùng khác; thêm nhiều NPC cho map sống như thế giới mở (Khang dặn làm về sau, xem [đề xuất](de-xuat-cho-duyet.md#map-đông-npc-như-thế-giới-mở)); nhà kho ở Làng; đường đi bộ từ Làng lên hang; đá rơi, vách nứt trong hang; núi để bay qua.
 - **Khang nói "tạm ổn" 27/12:** người qua đường ở Thanh Hà thành: 16 người đi lại theo buổi, trò chuyện, chào, nhờ việc (dấu ? rồi dấu !). Mã `choi/dan.js`, dữ liệu `choi/dan-thanh.js`, vẽ hình `bo-ve/xuat_dan.js`, thử `bo-ve/thu_dan.js`. Chưa thử trên điện thoại thật; giúp xong được 3 linh thạch, 5 danh tiếng (`choi/danh-tieng.js`, nhớ trong máy). Số điểm, tên năm mức danh tiếng chờ duyệt; giảm giá theo mức làm khi có cửa hàng; linh thạch rơi từ quái chưa cộng vào.
-- **Kiếm tông, vẽ xong, chờ Khang duyệt:** góc chéo, lên từ cổng bắc Thanh Hà thành; mã ở `map/trung-chau/kiem-tong/ma-ve/`, thử `bo-ve/thu_kiem.js`. Chưa đặt NPC, chưa vào được trong nhà, ba thanh kiếm ở Kiếm trủng chưa bấm được.
-- **Đạo môn, Nho môn, Phường thị biên:** đã có ảnh mẫu ChatGPT (hai phái là bản vẽ lại), ở `map/trung-chau/<khu>/anh-goc/ngay.webp`, chưa vẽ map. Làm xong khu mới rồi mới quay lại vẽ lại Làng, Ruộng, Thành lớn, Hang.
-- **Việc kế:** Khang duyệt Ruộng và Hang thì phác khu tiếp theo, kèm prompt xin một ảnh ban ngày.
+- **Luật nét chung (Khang dặn 28/12):** mọi map giữ nét vẽ và màu của Làng, nhưng **mỗi nơi có nét riêng** về cây, đá, công trình, địa hình; không bê nguyên cảnh của Làng sang. Ví dụ Kiếm tông: rừng tùng, vách núi đá, kiếm cắm, dải mây. Quanh lối đi để cỏ trống, cây gom ở rìa cho khỏi rối. Không phủ sương mờ lớn trôi động, vì nặng máy.
+- **Kiếm tông bản 3, chờ Khang duyệt:** góc chéo, lên từ cổng bắc Thanh Hà thành; mã ở `map/trung-chau/kiem-tong/ma-ve/`, thử `bo-ve/thu_kiem.js`. 8 người đi lại theo buổi, lời chào Khang đã duyệt; mỗi người nhờ một việc mỗi ngày, được 3 linh thạch, 5 cống hiến; chạm ba thanh kiếm thì kiếm nói. Dữ liệu `choi/dan-kiem.js`, hình đồ nhặt `bo-ve/xuat_do_nhat.py`, thử `bo-ve/thu_viec_ngay.js` và `bo-ve/thu_dan.js <thư mục ảnh> kiem`. Chưa vào được trong nhà.
+- **Đạo môn, Nho môn, Phường thị biên:** đã có ảnh mẫu ChatGPT (hai phái là bản vẽ lại), ở `map/trung-chau/<khu>/anh-goc/ngay.webp`, chưa vẽ map. Gác lại tới khi năm map đang có đều xong (Khang đổi thứ tự 28/12).
 
 ### Nhân vật, NPC, quái (`nhan-vat/`)
 - **Đã duyệt:** ba nhân vật mẫu; 12 tộc, 21 kiểu tóc, 25 áo, chân dung vẽ bằng mã; NPC dùng tranh Gemini của Khang; người tự tạo đi trên map; 10 NPC, nhân vật chương 1; bốn quái; đòn đánh của hộ vệ, sư huynh, kiếm linh, Đương Khang; phi kiếm với ba kiểu gọi; danh sách vật bay 16 phái.
@@ -99,6 +108,9 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 
 ### Trận 1v1 (`game/`)
 Tạm dừng. Xem [game/README.md](../../game/README.md).
+
+## Lag trên điện thoại
+Clip Khang quay 28/12 ở Kiếm tông: đi bộ khoảng 30 hình mỗi giây; chạm map nhỏ xem cả khu còn 3 đến 5. Đã sửa ở `choi/canh.js` (`dungXa`): cả khu vẽ sẵn thành một tấm cỡ nửa lúc vào khu, nhanh hơn khoảng 5 lần khi đo trên máy tính, mọi map đều được hưởng. Chờ Khang thử lại trên điện thoại. Khi thêm đồ vào map, đo cả lúc đi, lúc đánh, lúc xem toàn cảnh.
 
 ## Chưa kiểm được
 Chưa trang nào thử trên điện thoại thật, mới giả lập trong trình duyệt máy tính. Khang từng báo giật hình khi đi (27/12 07:45), đã sửa; trong bảng Thử có dòng đo khung hình để chụp lại nếu còn giật.

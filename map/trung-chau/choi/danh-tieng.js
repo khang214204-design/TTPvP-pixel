@@ -3,10 +3,13 @@
 // Số điểm và tên mức là bản thử, chờ Khang duyệt. Giảm giá theo mức (Khang chốt 27/12) làm khi có cửa hàng.
 window.DanhTieng = (() => {
   const NHO = 'danh-tieng', MUC = [[0, 'Khách lạ'], [15, 'Quen mặt'], [40, 'Được lòng người'], [80, 'Có tiếng'], [150, 'Danh vang']];
-  let d = { linhThach: 0, khu: {} }; try { const c = JSON.parse(localStorage.getItem(NHO)); if (c?.khu) d = { linhThach: +c.linhThach || 0, khu: c.khu }; } catch { /* chưa lưu gì */ }
+  let d = { linhThach: 0, khu: {}, cong: {}, ngay: {} }; try { const c = JSON.parse(localStorage.getItem(NHO)); if (c?.khu) d = { linhThach: +c.linhThach || 0, khu: c.khu, cong: c.cong || {}, ngay: c.ngay || {} }; } catch { /* chưa lưu gì */ }
+  const luu = () => { try { localStorage.setItem(NHO, JSON.stringify(d)); } catch { /* máy chặn lưu thì thôi */ } }, homNay = () => { const n = new Date(); return `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`; };
   const muc = x => MUC.findLastIndex(m => x >= m[0]), diem = k => +d.khu[k] || 0;
   return {
+    cong: k => +d.cong[k] || 0, themCong(k, lt, ch) { d.linhThach += lt; d.cong[k] = (+d.cong[k] || 0) + ch; luu(); }, // cống hiến của từng tông môn
+    daLam: (k, viec) => d.ngay[k]?.ngay === homNay() && d.ngay[k].xong.includes(viec), lamXong(k, viec) { if (d.ngay[k]?.ngay !== homNay()) d.ngay[k] = { ngay: homNay(), xong: [] }; d.ngay[k].xong.push(viec); luu(); }, soLam: k => d.ngay[k]?.ngay === homNay() ? d.ngay[k].xong.length : 0, // việc mỗi ngày một lần
     xem(k) { const x = diem(k), m = muc(x); return { linhThach: d.linhThach, diem: x, ten: MUC[m][1], ke: MUC[m + 1]?.[0] ?? null }; },
-    them(k, lt, dt) { const cu = muc(diem(k)); d.linhThach += lt; d.khu[k] = diem(k) + dt; try { localStorage.setItem(NHO, JSON.stringify(d)); } catch { /* máy chặn lưu thì thôi */ } const m = muc(d.khu[k]); return m > cu ? MUC[m][1] : ''; },
+    them(k, lt, dt) { const cu = muc(diem(k)); d.linhThach += lt; d.khu[k] = diem(k) + dt; luu(); const m = muc(d.khu[k]); return m > cu ? MUC[m][1] : ''; },
   };
 })();
