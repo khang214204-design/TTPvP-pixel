@@ -4,7 +4,7 @@ CANH.hang = (() => {
   let BUI = [];
   return taoCanh({
     ten: 'Hang linh thạch', camBay: true, duong: 've/hang/', gioi: [36, 60, 3800, 2130], batDau: [330, 1850], sang: 'kiem', tam: 760, anhThem: ['lua-xanh'], troi: { mau: [.70, .70, .80], nang: [0, 0, 0], bong: .75, den: 1, suong: 0 },
-    cua: [{ o: [0, 1840, 90, 2140], canh: 'lang', den: [2760, 540], huong: 'xuong' }],
+    cua: [{ o: [0, 1840, 90, 2140], canh: 'lang', den: [2590, 215], huong: 'xuong' }],
     loiRa: [[150, 1960, 190, 'Lối ra Vãn Hòa thôn']],
     noi: [['Cửa hang', 640, 1620, 330], ['Ngã rẽ cụt', 480, 1200, 220], ['Mỏ linh thạch', 1600, 960, 480], ['Ngách tối', 2480, 490, 330], ['Lò luyện đan', 2940, 1290, 430], ['Hồ linh nhũ', 3490, 856, 240], ['Lối tắt', 1700, 1790, 420]],
     quai: [['dao-da', 1330, 1010, 70], ['dao-da', 1560, 880, 80], ['dao-da', 1800, 800, 80], ['dao-da', 1700, 1180, 80], ['dao-da', 1420, 1150, 70], ['dao-da', 1960, 960, 70], ['nhen-hang', 2330, 560, 50], ['nhen-hang', 2640, 520, 50], ['nhen-hang', 2850, 720, 50]], // sáu quái đào đá ở mỏ theo truyện, ba nhện hang ở ngách tối (đề xuất)

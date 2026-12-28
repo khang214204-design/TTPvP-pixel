@@ -2,7 +2,8 @@
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../bo-ve'))
 from dat_cheo import *
 from nha_lang import *
-from nen_lang import W, H, CX, CY, CONG, SAN, VIEN_LANG
+from do_lang import dong_rom, mieu, cau_go
+from nen_lang import W, H, CX, CY, CONG, SAN, VIEN_LANG, UV, SUOI, CAU, RSUOI, LOI_MIEU, LOI_HANG, MIEU, KHO, curve
 o = np.load('ra/o.npy').copy(); mo_khu(o, CX, CY); r = np.random.default_rng(8)
 def dac(u, v, w, h, mau, sd): x, y = XY(u, v); dcay(x, y, w, h, mau, sd)
 def dday(f, u, v, dai, doc=False, buoc=160, cua=(), ten='rao', *a):
@@ -42,25 +43,42 @@ for i, (u, v) in enumerate(((520, 325), (620, 325), (720, 325))): khoi('moc-nhan
 khoi('bia', bia_cheo, 840, 340); khoi('vu-khi', gia_vk, 900, 610, guong=True); khoi('co', phuon, 445, 725); khoi('co', phuon, 915, 320); khoi('co', phuon, 445, 310, 'kem', 'xanh')
 for u, v in ((375, 335), (375, 515), (925, 735), (925, 470)): khoi('duoc', duoc_cheo, u, v)
 khoi('den-da', den_da, 300, -190); khoi('den-da', den_da, 1010, 150); khoi('den-da', den_da, 130, -470)
+# rìa làng: cầu gỗ qua suối, miếu thổ địa, nhà kho, đống rơm, xe, biển chỉ lối lên hang
+cu, cv = UV(*CAU); khoi('cau', cau_go, cu, cv, 'san', 112, 40, guong=True, chan=False, dy=-150)
+for p in ('sau', 'truoc'): khoi('cau', cau_go, cu, cv, p, 112, 40, guong=True)
+mu, mv = UV(*MIEU); khoi('mieu', mieu, mu - 40, mv - 40); khoi('den-da', den_da, mu + 60, mv + 112); khoi('ghe-da', ghe_da_cheo, mu + 165, mv - 15, guong=True); khoi('chum', chum_cheo, mu - 130, mv + 60, 2)
+khoi('nha-kho', nha_nho, *KHO, 96, 70, 'xam', cao=112); khoi('thung', thung_cheo, KHO[0] + 145, KHO[1] + 70, 1); khoi('thung', thung_cheo, KHO[0] - 150, KHO[1] + 84, 2)
+for u, v, w, h, sd in ((1080, -90, 130, 120, 0), (1150, -140, 96, 88, 3), (1500, 200, 130, 120, 1), (1430, 240, 96, 88, 4), (-900, 330, 120, 110, 2)): x, y = XY(u, v); do('rom', dong_rom, x, y, w * .40, w * .15, w, h, sd)
+khoi('bien', bien_go, *UV(2830, 500), -1); khoi('bien', bien_go, *UV(1035, 1440), -1, guong=True); dday(rao_tre, 645, -22, 210, buoc=105)
 # thú
 for u, v, k, l in ((-1010, -350, 0, False), (-960, -400, 1, True), (-1060, -330, 1, False), (-430, -130, 0, False), (-640, -110, 1, True), (-480, -60, 0, True)): x, y = XY(u, v); do('ga', ga, x, y, 0, 0, k, l, bong=False, dong='ga')
 for u, v, k, l in ((-250, 420, 0, False), (520, -210, 1, True), (-720, -40, 0, True)): x, y = XY(u, v); do('cho', cho, x, y, 24, 7, k, l)
 x, y = XY(690, -330); do('meo', meo, x, y, 14, 6)
 # cây trong làng
-for c in ((420, -650, 330, 380, 'gia', 8), (-230, -440, 210, 250, 'dao', 5), (-200, -760, 260, 310, 'xanh', 3), (520, -800, 260, 300, 'xanh', 13), (1130, -620, 230, 270, 'dao', 15), (1230, -60, 250, 300, 'xanh', 21), (300, 690, 220, 260, 'vang', 32), (-820, 420, 270, 320, 'gia', 33), (-560, 340, 220, 260, 'dao', 34), (-360, -640, 240, 290, 'gia', 35), (700, 170, 190, 230, 'dao', 36), (1150, 330, 240, 290, 'vang', 37), (-760, -640, 250, 300, 'xanh', 39)): dac(*c)
-for i, (u, v, w, h) in enumerate(((-330, -590, 180, 270), (-790, 580, 190, 270), (170, 900, 190, 260), (1240, -420, 180, 270), (-60, 1080, 190, 260), (640, -930, 170, 250))): dtruc(*XY(u, v), w, h, 50 + i)
-for i, (u, v, w, h, m, c) in enumerate(((120, -190, 90, 62, 'xanh', '#f4b4bd'), (-130, -300, 96, 64, 'gia', None), (150, -560, 100, 66, 'xanh', '#fbf4ea'), (-420, 260, 104, 70, 'xanh', '#b9a6ec'), (620, -30, 90, 60, 'gia', None), (900, 170, 100, 66, 'xanh', '#f4b4bd'), (200, 430, 90, 62, 'gia', '#fbf4ea'), (1040, 760, 96, 64, 'xanh', None), (-20, 640, 96, 62, 'xanh', None), (560, 850, 100, 66, 'gia', None), (820, 860, 90, 62, 'xanh', '#f4b4bd'), (1130, 520, 100, 66, 'xanh', None), (-700, 260, 92, 62, 'gia', '#f6d35c'), (1280, -230, 96, 64, 'xanh', '#fbf4ea'), (-150, -900, 100, 66, 'gia', None), (170, -960, 96, 64, 'xanh', '#f4b4bd'))): dbui(*XY(u, v), w, h, m, 60 + i % 5, c)
+for c in ((420, -650, 330, 380, 'gia', 8), (-230, -440, 210, 250, 'dao', 5), (-200, -760, 260, 310, 'xanh', 3), (520, -800, 260, 300, 'xanh', 13), (1130, -620, 230, 270, 'dao', 15), (300, 690, 220, 260, 'vang', 32), (-820, 420, 270, 320, 'gia', 33), (-560, 340, 220, 260, 'dao', 34), (-360, -640, 240, 290, 'gia', 35), (700, 170, 190, 230, 'dao', 36), (1330, 400, 240, 290, 'vang', 37), (-760, -640, 250, 300, 'xanh', 39)): dac(*c)
+for i, (u, v, w, h) in enumerate(((-330, -590, 180, 270), (-790, 580, 190, 270), (1240, -420, 180, 270), (-60, 1080, 190, 260), (640, -930, 170, 250))): dtruc(*XY(u, v), w, h, 50 + i)
+for i, (u, v, w, h, m, c) in enumerate(((120, -190, 90, 62, 'xanh', '#f4b4bd'), (-130, -300, 96, 64, 'gia', None), (150, -560, 100, 66, 'xanh', '#fbf4ea'), (-420, 260, 104, 70, 'xanh', '#b9a6ec'), (620, -30, 90, 60, 'gia', None), (900, 170, 100, 66, 'xanh', '#f4b4bd'), (200, 430, 90, 62, 'gia', '#fbf4ea'), (1040, 760, 96, 64, 'xanh', None), (-20, 640, 96, 62, 'xanh', None), (560, 850, 100, 66, 'gia', None), (820, 860, 90, 62, 'xanh', '#f4b4bd'), (1130, 520, 100, 66, 'xanh', None), (-700, 260, 92, 62, 'gia', '#f6d35c'), (-150, -900, 100, 66, 'gia', None), (170, -960, 96, 64, 'xanh', '#f4b4bd'))): dbui(*XY(u, v), w, h, m, 60 + i % 5, c)
 for i, (u, v, w) in enumerate(((210, -240, 64), (430, -90, 54), (-300, 330, 60), (-520, 420, 76), (960, -120, 70), (250, 830, 72), (1200, 190, 60), (-1000, 380, 66))): x, y = XY(u, v); dat('da', mot(da_tang, w, i + 3), x, y, nho(w * .48, w * .16), (0, -6, w * .42, 9))
 # rừng quanh làng: dày ở ngoài ranh, chừa hai con đường
-PAD = 300; im = Image.new('1', (W + 2 * PAD, H + 2 * PAD)); ImageDraw.Draw(im).polygon([(a + PAD, b + PAD) for a, b in VIEN_LANG], fill=1); TRONG = np.array(im); K = [(250, 290, 'gia', 100), (270, 310, 'xanh', 101), (230, 270, 'gia', 102), (285, 320, 'xanh', 103), (240, 280, 'vang', 104), (260, 300, 'gia', 105), (276, 290, 'xanh', 106), (230, 270, 'dao', 107)]; TT = (3, 0, 1, 5, 2, 6, 0, 1, 5, 3, 4, 2, 6, 1, 0, 5, 3, 2, 6, 7, 1, 0, 5, 3); i = 0
+PAD = 300; im = Image.new('1', (W + 2 * PAD, H + 2 * PAD)); ImageDraw.Draw(im).polygon([(a + PAD, b + PAD) for a, b in VIEN_LANG], fill=1); TRONG = np.array(im); K = [(250, 290, 'gia', 100), (270, 310, 'xanh', 101), (230, 270, 'gia', 102), (285, 320, 'xanh', 103), (240, 280, 'vang', 104), (260, 300, 'gia', 105), (276, 290, 'xanh', 106), (230, 270, 'dao', 107)]; RIA = [p for P in (LOI_MIEU, LOI_HANG) for p in curve(P, False, 6)]; NUOC_ = curve(SUOI, False, 10)
+def ria(x, y, w, h):     # chỗ này có vướng lối mòn, suối, sân miếu không: 2 là không trồng gì, 1 là chỉ bụi thấp (cây cao sẽ che mất)
+    if any(math.hypot(x - a, (y - b) * 2) < 92 for a, b in RIA) or any(math.hypot(x - a, (y - b) * 2) < 128 for a, b in NUOC_) or math.hypot(x - MIEU[0], (y - MIEU[1]) * 2) < 250: return 2
+    return int(any(abs(x - a) < w * .5 + e and 0 < y - b < h * .80 for P, e in ((RIA, 26), (NUOC_, 20), ([MIEU, (MIEU[0] - 110, MIEU[1]), (MIEU[0] + 110, MIEU[1])], 40)) for a, b in P))
+TT = (3, 0, 1, 5, 2, 6, 0, 1, 5, 3, 4, 2, 6, 1, 0, 5, 3, 2, 6, 7, 1, 0, 5, 3); i = 0
 for j, y0 in enumerate(range(60, H + 190, 92)):
     for x0 in range(-20 + (j % 2) * 72, W + 80, 146):
         x, y = x0 + r.uniform(-26, 26), y0 + r.uniform(-22, 22); u, v = (y - CY) + (x - CX) / 2, (y - CY) - (x - CX) / 2
         if TRONG[int(y) + PAD, int(x) + PAD] or (abs(u) < 170 and v < 0) or (abs(v - 55) < 165 and u > 0): continue
+        q = ria(x, y, 260, 300)
+        if q:
+            if q == 1 and r.uniform() < .62: dbui(x, y, *[(100, 66), (90, 60), (110, 72)][i % 3], ['xanh', 'gia'][i % 2], 60 + i % 5, [None, '#f4b4bd', None, '#fbf4ea'][i % 4])
+            i += 1; continue
         if (0 < u < 440 and v < 0) or (0 < v < 470 and u > 0):       # phía trước hai con đường chỉ để bụi thấp cho khỏi che
             if r.uniform() < .55: dbui(x, y, *[(100, 66), (90, 60), (110, 72)][i % 3], ['xanh', 'gia'][i % 2], 60 + i % 5, [None, '#f4b4bd', None, '#fbf4ea'][i % 4])
             i += 1; continue
         xa = min(math.hypot(x - a, (y - b) * 1.6) for a, b in ((X * (1 - t) + X2 * t, Y * (1 - t) + Y2 * t) for (X, Y), (X2, Y2) in zip(VIEN_LANG, VIEN_LANG[1:] + VIEN_LANG[:1]) for t in (0, .25, .5, .75)))
         if (H - 330 < y < H - 40 and 1500 < x < 2500) or (xa > 520 and (i + j) % 3 == 0): i += 1; continue
         dcay(x, y, *K[TT[i % len(TT)]]); i += 1
-if __name__ == '__main__': dong_goi(W, H, dict(o=luoi_o(), tam=[CX, CY]), RW=3000, nua=2); Image.open('ra/xem.png').resize((1800, 1100), 1).save('/tmp/cheo/x.png')
+for i, (x, y, w) in enumerate(((250, 1660, 62), (560, 1640, 50), (890, 1930, 66), (1010, 1880, 52), (1140, 1960, 60), (330, 1540, 56), (2470, 380, 66), (2790, 250, 58), (2690, 200, 44))): dat('da', mot(da_tang, w, 3 + i % 8), x, y, nho(w * .48, w * .16), (0, -6, w * .42, 9))
+dtruc(230, 1900, 180, 270, 51); dtruc(1130, 1800, 190, 260, 53)
+if __name__ == '__main__': dong_goi(W, H, dict(o=luoi_o(), tam=[CX, CY], suoi=[[int(a), int(b)] for a, b in curve(SUOI, False, 4)], rSuoi=RSUOI), RW=3000, nua=2); Image.open('ra/xem.png').resize((1800, 1100), 1).save('/tmp/cheo/x.png')
