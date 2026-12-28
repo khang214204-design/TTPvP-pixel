@@ -10,3 +10,9 @@ Ghép: thay hình tạm trong `choi/icon/`, tên tệp giữ như cũ.
 
 ## Khang xem (28/12)
 "E xem và bảo nó làm theo kiểu tiên hiệp nha". Phiên giao việc xem lại: 37 hình giống đồ hiện đại hoặc phương Tây (áo, quần, giày, mũ, nhẫn, bình thuốc, yêu đan, phù). Lời nhắn vẽ lại: [prompt-gemini-icon-sua.txt](prompt-gemini-icon-sua.txt). Kiếm, pháp bảo, đồ truyện và phần lớn nguyên liệu giữ nguyên.
+
+## Bản vẽ lại (PR #33): đạt
+Đủ 37 tệp, đúng tên, đúng lưới, không trùng. Đã ra kiểu tu tiên: áo cổ chéo, quần bó gấu, hài mũi cong, viên đan trên đế, yêu đan là châu có vòng khí, bùa vàng nét đỏ.
+Còn hơi yếu, chưa cần làm lại: `mu-2` (nón trúc) dễ nhìn thành mái đình; ba lá phù chỉ khác dấu nhỏ ở giữa.
+
+**Ghép:** lấy `icon-tui/`, chép `icon-tui-sua/` đè lên.
