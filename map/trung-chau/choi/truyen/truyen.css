@@ -1,0 +1,7 @@
+/* Lúc chơi truyện: ẩn nút chỉ dùng để thử; lúc đang nói chuyện: ẩn mọi nút trên map */
+.chi-truyen{display:none!important}.truyen .chi-truyen{display:flex!important}
+.truyen #tao,.truyen #ao,.truyen #khu,.truyen #vaothanh,.truyen #tap,.truyen #bay,.truyen #kieubay,.truyen #mocao,.truyen #tua,.truyen #canh-gioi,.truyen #buoi,.truyen #nut .phai{display:none!important}
+#di-map,#chieu{transition:opacity .2s}
+.dang-noi #di-map,.dang-noi #chieu,.dang-noi #nut,.dang-noi #noi,.dang-noi #can{opacity:0!important;pointer-events:none!important;visibility:hidden}
+#noi-chuyen.vat svg{display:none}
+.truyen .chuakhien .nutchieu.do{display:none}

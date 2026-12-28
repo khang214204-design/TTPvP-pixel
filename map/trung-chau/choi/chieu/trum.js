@@ -25,7 +25,7 @@ window.Trum = (() => {
   }
 
   function tao([ma, cx, cy, r], { BC, n, ng, chan, goc = 'chieu/trum/' }) {
-    const L = LOAI[ma]; let H = null, dangNap = false; const manh = [], dat = [], khoi = []; // manh: đất đá văng; dat: tảng đất trồi lên khi giậm; khoi: khói đen
+    const L = n.canh === 'pham' ? { ...LOAI[ma], mau: Math.round(LOAI[ma].mau * .6) } : LOAI[ma]; let H = null, dangNap = false; const manh = [], dat = [], khoi = []; // manh: đất đá văng; dat: tảng đất trồi lên khi giậm; khoi: khói đen
     const d = { rieng: true, trum: true, ma, x: cx, y: cy, x0: cx, y0: cy, hien: 1, mo: 1, chay: 0, khoa: 0, cam: 0, cham: 0, than: L.than, day: L.day, mau: L.mau, mauDay: L.mau, goc: -PI / 2, dt: 'dung', i: 0, tt: 'ngu', t: 0, nghi: 0, nhay: 0, don: null, cuong: false, truoc: '', dem: 0, phia: 1 };
     const moc = (v, x) => Math.hypot(v.x - x.x, (v.y - x.y) / K), toi = p => Math.atan2((p.y - d.y) / K, p.x - d.x), sang = (tt, dt = 'dung') => { d.tt = tt; d.t = 0; if (d.dt !== dt || dt !== 'di') { d.dt = dt; d.i = 0; } }, bao = luc => dispatchEvent(new CustomEvent('trum', { detail: { ma, luc } }));
     const nhanh = () => d.cuong ? L.cuong.bao : 1, choang = (g, dt = 'choang') => { d.don = null; sang('choang', dt); d.lau = g; };
@@ -62,7 +62,7 @@ window.Trum = (() => {
       const xa = moc(d, ng), nha = Math.hypot(ng.x - cx, (ng.y - cy) / K); if (!H) { if (!dangNap && xa < 22 * O) { dangNap = true; nap(ma, goc).then(h => { H = h; }).catch(e => { console.error(e); setTimeout(() => { dangNap = false; }, 5000); }); } return; }
       vienDa(dt); const khuat = ng.y < d.y && ng.y > d.y - 190 && Math.abs(ng.x - d.x) < (huong(d.goc)[0] === 'ngang' ? 125 : 75); d.mo += ((khuat ? .5 : 1) - d.mo) * Math.min(1, dt * 9); // người đứng sau lưng thì trùm mờ đi cho thấy người
       d.nhay -= dt; for (const k of ['chay', 'khoa', 'cam', 'cham']) d[k] = Math.max(0, d[k] - dt); const A = H.dong_tac[d.dt]; if (d.cham > 0) dt *= .75; d.i += dt * A.fps * (d.cuong && d.dt === 'di' ? 1.3 : 1); d.t += dt;
-      if (d.tt === 'nam') { if (moc(ng, d) > 15 * O) lamLai(); return; } if (d.tt === 'guc') { if (d.t > A.so_khung / A.fps + .1) { sang('nam', 'nam'); BC.bao(d, 'Đương Khang nằm xuống, thở nặng', '#d8e6ff', 24); } return; } // bản thử: đi xa rồi quay lại là đánh lại được
+      if (d.tt === 'nam') { if (!d.giu && moc(ng, d) > 15 * O) lamLai(); return; } if (d.tt === 'guc') { if (d.t > A.so_khung / A.fps + .1) { sang('nam', 'nam'); if (!d.giu) BC.bao(d, 'Đương Khang nằm xuống, thở nặng', '#d8e6ff', 24); } return; } // bản thử: đi xa rồi quay lại là đánh lại được
       if (d.chay > 0) { d.no = (d.no || 0) + dt; if (d.no > .5) { d.no = 0; d.mau -= 6; BC.bao(d, '6', '#ffb060', 22); if (d.mau <= 0) return guc(); } }
       const so = n.tat || n.kiet > 0 || nha > r + 5 * O; if (d.tt === 'ngu') { d.mau = Math.min(L.mau, d.mau + 200 * dt); if (!so && xa < L.thay * O) vao(); return; }
       hienThanh(d, H.ten); if (so && d.tt !== 've' && d.tt !== 'lao') { d.don = null; sang('ve', 'di'); bao('ve'); hienThanh(null); }

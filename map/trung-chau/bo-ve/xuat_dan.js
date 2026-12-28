@@ -2,7 +2,7 @@
 // Ra choi/nguoi/dan/<khu>.png và .json; mỗi người 8 cột, 6 hàng (đứng, đi; mỗi dáng ba hướng xuống, ngang, lên). Không ghép trong máy người chơi vì mỗi người ghép đủ khung chiếm 10 MB.
 const { chromium } = require('playwright'), fs = require('fs'), { execFileSync } = require('child_process'), khu = process.argv[2] || 'thanh', RA = __dirname + '/../choi/nguoi/dan/';
 (async () => {
-  fs.mkdirSync(RA, { recursive: true }); const b = await chromium.launch(), p = await b.newPage(); await p.goto('http://localhost:8123/'); await p.waitForFunction(() => window.Di);
+  fs.mkdirSync(RA, { recursive: true }); const b = await chromium.launch(), p = await b.newPage(); await p.goto('http://localhost:8123/#lang'); await p.waitForFunction(() => window.Di);
   const r = await p.evaluate(async khu => {
     const G = await taoGhep(KHO), D = await taoDi(window.nguonDi), hinh = []; let x0 = 208, y0 = 176, x1 = 0, y1 = 0;
     for (const [i, { ve }] of DAN[khu].nguoi.entries()) {

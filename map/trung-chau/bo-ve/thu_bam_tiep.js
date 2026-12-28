@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), ANH = __dirname + '/../ma-ve/anh/'; require('fs').mkdirSync(ANH, { recursive: true });
 (async () => {
   const b = await chromium.launch(), loi = [], sai = [], p = await (await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 })).newPage(); p.on('pageerror', e => loi.push(String(e)));
-  await p.goto(process.argv[2] || 'http://localhost:8123/'); await p.waitForFunction(() => window.Di?.canh() && window.Chieu?.BC && KyNang.du); await p.evaluate(async () => { await Di.sangCanh('lang'); await Chieu.doi('kiem-tong'); });
+  await p.goto(process.argv[2] || 'http://localhost:8123/#lang'); await p.waitForFunction(() => window.Di?.canh() && window.Chieu?.BC && KyNang.du); await p.evaluate(async () => { await Di.sangCanh('lang'); await Chieu.doi('kiem-tong'); });
   const thu = (tre, lam = '') => p.evaluate(([tre, lam]) => { // đâm trúng, chờ tre giây rồi bấm lại; lam: việc làm trong lúc chờ
     const B = Chieu.BC, n = Chieu.n, d = Chieu.nom[0], b = i => { for (; i > 0; i--) Di.buoc(1 / 60); }; B.xoa(); Chieu.doiO(0, 'cu0'); B.xoa(); n.khoa = false; n.dt = null; n.suc = 3; Object.assign(d, { x: d.x0, y: d.y0, vx: 0, vz: 0, hien: 1 }); if (!d.ghi) { d.ghi = 1; const cu = d.trung; d.trung = function (e) { this.tong += e.st || 0; return cu.call(this, e); }; } d.tong = 0; Di.ng.x = d.x - 150; Di.ng.y = d.y;
     Chieu.tung(0, 0, d); let i = 0; while (!d.tong && i++ < 60) b(1); const m = d.tong; if (lam === 'trật') { return { lai: B.lai('kiem-tong', 0) }; } b(Math.round((tre - .15) * 60)); if (lam === 'đánh') { Chieu.tung(4, 0); } if (lam === 'né') { Chieu.ne(); b(20); } if (lam === 'chiêu') { Chieu.tung(1, 0, d); } b(9);

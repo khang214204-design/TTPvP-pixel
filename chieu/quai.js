@@ -1,7 +1,7 @@
 // Quái trên map: đi loanh quanh bãi, thấy người thì đuổi, báo vòng rồi đánh, ngã thì rơi đồ, một lúc sau trở lại. Nạp sau bo-chieu.js, trước choi-chieu.js.
 // choi-chieu.js gọi Quai.tao(['heo-rung', x, y, r], ctx) với x, y là tâm bãi, r là bán kính bãi. Vật trả về là một mục tiêu như hình nộm, có rieng: true và tự lo buoc, veDat, ve, veTren.
 window.Quai = (() => {
-  const O = 52, K = .5, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, ngau = (a, b) => a + Math.random() * (b - a), XANH = '#5aa8ff', DO = '#ff5a4a', HINH = {}; let soLieu;
+  const O = 52, K = .5, soLieu = {}, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, ngau = (a, b) => a + Math.random() * (b - a), XANH = '#5aa8ff', DO = '#ff5a4a', HINH = {};
   // Số thử, chờ Khang chơi. di, duoi: điểm mỗi giây; thay: ô thấy người; gan: đòn xanh đánh gần; lao: đòn đỏ chạy thẳng
   // toi: khoảng cách mở đòn gần; nhip, cach: đòn gần có mấy nhịp, nhịp sau cách nhịp trước mấy giây; lui: phần lực đẩy phải chịu; li: số giây lì đòn sau một lần khựng; ngo: số giây choáng khi húc trúng vật cản
   const LOAI = {
@@ -11,16 +11,18 @@ window.Quai = (() => {
     'dao-da': { lui: .6, li: 2.8, ngo: 1.6, dap: true, mau: 300, di: 34, duoi: 94, thay: 4.2, than: 26, cao: 92, gan: { bao: .7, toi: 1.4, r: 1.7 * O, nua: .75, st: 14, day: .5 * O }, dam: { pha: true, bao: 1.05, r: 2.4 * O, st: 20, day: 1.1 * O }, roi: [['Linh thạch', 1, '#8fe0ff'], ['Linh thạch', .5, '#8fe0ff'], ['Da quái đào đá', .6, '#b8bcc8']] },
     'nhen-hang': { lui: 1.1, li: 1.6, ngo: 1.1, vong: true, nghe: 3, mau: 180, di: 58, duoi: 185, thay: 5, than: 26, cao: 74, gan: { bao: .55, nhip: 2, cach: .36, toi: 1.5, r: 1.8 * O, nua: .6, st: 8, day: .25 * O }, lao: { pha: true, bao: .8, dai: 4.4 * O, rong: 26, v: 760, st: 18, day: O }, roi: [['Linh thạch', 1, '#8fe0ff'], ['Nanh nhện', .6, '#e8f4ee'], ['Da nhện', .4, '#6a8a9a']] },
   };
+  // người đấu tập trong truyện: đánh nhẹ, hai nhịp xanh, thỉnh thoảng xông tới đòn đỏ để tập bước tránh. goc: chỗ để hình, tap: thua thì không trở lại
+  LOAI['tieu-man'] = { goc: 'nguoi/tap/', tap: true, lui: .7, li: 2.4, ngo: 1.2, vong: true, nghe: 20, mau: 460, di: 70, duoi: 150, thay: 20, than: 24, cao: 116, gan: { bao: .8, nhip: 2, cach: .55, toi: 1.45, r: 1.8 * O, nua: .7, st: 7, day: .3 * O }, lao: { pha: true, bao: 1, dai: 4.2 * O, rong: 26, v: 560, st: 12, day: .8 * O }, roi: [] };
   const TROLAI = 45, TOIDA = 2;                   // giây chờ trở lại (bản thật: một ngày trong game); số con đánh cùng lúc
   async function nap(ma, goc) {
-    soLieu ||= fetch(goc + 'quai.json').then(r => { if (!r.ok) throw Error('quai.json ' + r.status); return r.json(); });
-    return HINH[ma] ||= (async () => { const dt = (await soLieu).quai[ma].dong_tac, ra = {}; await Promise.all(Object.entries(dt).flatMap(([k, v]) => { ra[k] = { ...v, im: {} }; return Object.entries(v.huong).map(async ([h, f]) => { ra[k].im[h] = await Chung.anh(goc + f); }); })); return ra; })();
+    soLieu[goc] ||= fetch(goc + 'quai.json').then(r => { if (!r.ok) throw Error('quai.json ' + r.status); return r.json(); });
+    return HINH[ma] ||= (async () => { const dt = (await soLieu[goc]).quai[ma].dong_tac, ra = {}; await Promise.all(Object.entries(dt).flatMap(([k, v]) => { ra[k] = { ...v, im: {} }; return Object.entries(v.huong).map(async ([h, f]) => { ra[k].im[h] = await Chung.anh(goc + f); }); })); return ra; })();
   }
   const [toC, tq] = Chung.vai(208, 176);
   const huong = a => { const c = Math.cos(a), s = Math.sin(a) * K; return Math.abs(c) > Math.abs(s) * .9 ? ['ngang', c < 0] : [s > 0 ? 'xuong' : 'len', false]; };
 
   function tao([ma, cx, cy, r], { BC, n, ng, chan, dan, goc = 'nguoi/quai/' }) { // dan: () => mọi quái trong khu
-    const L = LOAI[ma]; let H = null; nap(ma, goc).then(h => { H = h; }).catch(console.error);
+    const L = LOAI[ma]; let H = null; nap(ma, L.goc || goc).then(h => { H = h; }).catch(console.error);
     const d = { rieng: true, ma, x: cx, y: cy, x0: cx, y0: cy, vx: 0, vz: 0, hien: 1, mo: 1, chay: 0, khoa: 0, cam: 0, cham: 0, than: L.than, mau: L.mau, goc: ngau(0, 6.28), dt: 'dung', i: 0, tt: 'loang', t: 0, nghi: ngau(.5, 2), nhay: 0, thanh: 0, ben: 0, don: null, roi: [], ket: 0, phia: 1, khuat: 0 };
     const moc = (v, x) => Math.hypot(v.x - x.x, (v.y - x.y) / K), sang = (tt, dt = 'dung') => { d.tt = tt; d.t = 0; if (d.dt !== dt) { d.dt = dt; d.i = 0; } }, toi = p => Math.atan2((p.y - d.y) / K, p.x - d.x);
     const trongSuot = (x, y) => { const m = Math.ceil(moc(d, { x, y }) / 20); for (let i = 1; i < m; i++) if (chan(d.x + (x - d.x) * i / m, d.y + (y - d.y) * i / m)) return false; return true; }; // không húc xuyên tường, bờ ruộng
@@ -31,7 +33,7 @@ window.Quai = (() => {
       if (d.cham > 0) v *= .5; const b = v * dt; // thử lệch dần sang bên vừa trượt, rồi mới tới bên kia, để không đi tới đi lui trước vật cản
       for (const s of [d.phia, -d.phia]) for (const g of [0, .3, .6, .9, 1.2, 1.5, 1.8]) { const c = Math.cos(a + g * s), e = Math.sin(a + g * s) * .68; if (chan(d.x + c * b, d.y + e * b) || (g && chan(d.x + c * 12, d.y + e * 12))) continue; d.x += c * b; d.y += e * b; if (g) d.phia = s; d.ket = 0; return true; } d.ket += dt; return false;
     }
-    const nga = () => { d.don = null; d.hien = 0; d.thanh = 0; sang('nga', 'nga'); L.roi.forEach(([ten, tyLe, mau], i) => { if (Math.random() < tyLe) d.roi.push({ ten, mau, x: d.x, y: d.y, a: i * 2.1 + ngau(0, 1), t: 0, nhat: 0 }); }); };
+    const nga = () => { d.don = null; d.hien = 0; d.thanh = 0; sang('nga', 'nga'); n.vuaHa = d; dispatchEvent(new CustomEvent('quaiha', { detail: { ma, x: d.x, y: d.y } })); L.roi.forEach(([ten, tyLe, mau], i) => { if (Math.random() < tyLe) d.roi.push({ ten, mau, x: d.x, y: d.y, a: i * 2.1 + ngau(0, 1), t: 0, nhat: 0 }); }); };
     const choang = (g = 1.5) => { d.don = null; sang('choang', 'trung'); d.lau = g; };
     d.trung = t => {
       if (d.tt === 'nga' || d.tt === 'vang') return; if (t.chay) { d.chay = Math.max(d.chay, t.chay); return; } if (t.khoa) { d.khoa = t.khoa; if (d.don?.lao) choang(.8); return; }
@@ -44,10 +46,10 @@ window.Quai = (() => {
 
     d.buoc = dt => {
       d.nhay -= dt; d.thanh -= dt; d.song = Math.max(0, (d.song || 0) - dt); d.ben -= dt; for (const k of ['chay', 'khoa', 'cam', 'cham']) d[k] = Math.max(0, d[k] - dt);
-      for (const v of d.roi) { v.t += dt; if (v.nhat) v.nhat += dt; else if (v.t > .6 && moc(ng, v) < 1.2 * O) { v.nhat = .001; BC.bao(n, '+1 ' + v.ten, v.mau, 24); n.tui = { ...n.tui, [v.ten]: (n.tui?.[v.ten] || 0) + 1 }; dispatchEvent(new CustomEvent('nhatdo', { detail: v.ten })); } } d.roi = d.roi.filter(v => v.t < 60 && v.nhat < .3);
+      for (const v of d.roi) { v.t += dt; if (v.nhat) v.nhat += dt; else if (v.t > .6 && (moc(ng, v) < 1.2 * O || n.ban && moc(n.ban, v) < 40)) { v.nhat = .001; BC.bao(n, '+1 ' + v.ten, v.mau, 24); n.tui = { ...n.tui, [v.ten]: (n.tui?.[v.ten] || 0) + 1 }; dispatchEvent(new CustomEvent('nhatdo', { detail: v.ten })); } } d.roi = d.roi.filter(v => v.t < 60 && v.nhat < .3);
       if (!H) return; const A = H[d.dt]; d.i += dt * A.fps * (d.cham > 0 ? .5 : 1); d.t += dt;
       if (d.tt === 'nga') { d.i = Math.min(d.i, A.so_khung - 1); if (d.t > 1.6) d.mo = Math.max(0, 1 - (d.t - 1.6) * 1.6); if (d.t > 2.4) sang('vang'); }
-      else if (d.tt === 'vang') { if (d.t > TROLAI && Math.hypot(ng.x - cx, (ng.y - cy) / K) > Math.min(r, 200) + 3 * O) { const p = choMoi(); Object.assign(d, p, { mau: L.mau, hien: 1, mo: 1, chay: 0, khoa: 0, vx: 0, vz: 0, nghi: 1 }); sang('loang'); } return; }
+      else if (d.tt === 'vang') { if (L.tap) return; if (d.t > TROLAI && Math.hypot(ng.x - cx, (ng.y - cy) / K) > Math.min(r, 200) + 3 * O) { const p = choMoi(); Object.assign(d, p, { mau: L.mau, hien: 1, mo: 1, chay: 0, khoa: 0, vx: 0, vz: 0, nghi: 1 }); sang('loang'); } return; }
       if (d.chay > 0 && d.hien) { d.no = (d.no || 0) + dt; if (d.no > .5) { d.no = 0; const v = 6; d.mau -= v; d.thanh = 6; BC.bao(d, String(v), '#ffb060', 22); if (d.mau <= 0) return nga(); } }
       const x = d.x + d.vx * dt, y = d.y + d.vz * dt * K, f = Math.exp(-7 * dt); if (!chan(x, d.y)) d.x = x; if (!chan(d.x, y)) d.y = y; d.vx *= f; d.vz *= f; if (d.tt === 'nga') return;
       for (const e of dan()) if (e !== d && e.rieng && e.hien) { const q = moc(d, e); const g = 12 + d.than + e.than; if (q < g && q > .1) { const a = toi(e) + PI, v = (g - q) * 1.6 * dt, X = d.x + Math.cos(a) * v, Y = d.y + Math.sin(a) * v * K; if (!chan(X, Y)) { d.x = X; d.y = Y; } } } // không đứng chồng lên nhau

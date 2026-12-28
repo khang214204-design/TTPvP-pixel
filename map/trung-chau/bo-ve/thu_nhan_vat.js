@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), ANH = __dirname + '/../ma-ve/anh/';
   const b = await chromium.launch(), sai = [], loi = [];
   await Promise.all([[844, 390], [667, 375], [1366, 768], [390, 844]].map(async ([width, height]) => {
     const p = await (await b.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true })).newPage(), dung = (d, s) => d || sai.push(`${width}x${height} ${s}`); p.on('pageerror', e => loi.push(String(e)));
-    await p.goto(process.argv[2] || 'http://localhost:8123/'); await p.waitForFunction(() => window.Di?.canh() && window.KyNang?.du);
+    await p.goto(process.argv[2] || 'http://localhost:8123/#lang'); await p.waitForFunction(() => window.Di?.canh() && window.KyNang?.du);
     for (const f of ['kiem-tong', 'dan-tong', 'nho-mon', 'dao-mon']) {
       await p.evaluate(async f => { await Di.sangCanh('lang'); await Chieu.doi(f); }, f); await p.waitForTimeout(400); await p.locator('#m-nguoi').tap(); dung(await p.locator('#nhan-vat').isVisible(), 'không mở được');
       const n = p.locator('#nhan-vat .ds button'); dung(await n.count() === 7, 'thiếu chiêu');

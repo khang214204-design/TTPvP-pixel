@@ -29,7 +29,7 @@ from pix import ramp
 HUONG = di_map.HUONG
 KHUNG = {h: [(k, i, q) for k, qs in di_map.bang(h).items() for i, q in enumerate(qs)] for h in HUONG}
 DT_DANH = ('dung', 'chay', 'danh1', 'danh2', 'danh3', 'dam', 'phep', 'tuyet', 'ne', 'do', 'trung')  # đúng thứ tự hàng của bộ chiêu
-VU_KHI = {'kiem-tong': 'kiem', 'dan-tong': 'truong', 'nho-mon': 'but', 'dao-mon': None}  # None: tay không
+VU_KHI = {'kiem-tong': 'kiem', 'dan-tong': 'truong', 'nho-mon': 'but', 'dao-mon': None, 'tho-ngan': 'kiem'}  # None: tay không
 GOC = {k: getattr(tb, k) for k in ('toc_sau', 'dau_day_du', 'duoi', 'canh_vu', 'mat_ngang', 'rau_ngang', 'toc_ngang')}
 CHAM = []
 TRONG = lambda *a, **k: None

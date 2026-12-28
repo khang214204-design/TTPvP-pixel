@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 07:35. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 08:10. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -8,7 +8,7 @@ Cập nhật lần cuối: 28/12/2026, 07:35. Giờ Việt Nam.
 
 ## Đang làm (Khang giao 28/12/2026)
 "Bổ sung các phần còn thiếu, sửa lại map, làm hoàn chỉnh cơ chế cũng như ux/ui". Danh sách: [việc còn thiếu](kiem-viec-con-thieu.md). Thứ tự Claude chọn:
-1. Nối Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ thành một game; chương 1 chạy thật trên map. **Đang làm.**
+1. Nối Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ thành một game; chương 1 chạy thật trên map. **Xong Làng và Ruộng bậc thang**, chờ Khang chơi thử. Còn Thành lớn, Sơn môn, Kết.
 2. Linh căn, thuần thục năm mức, đột phá Trúc Cơ.
 3. Map Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu).
 4. Chiêu: Khí tông, Ngự thú tông, rồi `dot-2/`, `dot-3/` (PR #29, #30); Đạo môn đủ 28 cuốn.
@@ -17,6 +17,7 @@ Cập nhật lần cuối: 28/12/2026, 07:35. Giờ Việt Nam.
 
 | Câu hỏi | Xem ở đâu |
 |---|---|
+| Chơi truyện từ Màn chính tới hết Ruộng: thấy sao; vài câu Claude tự đổi cách xưng hô theo tuổi (xem mục Cốt truyện) | trang đi thử, mở ra là Màn chính |
 | Ruộng bậc thang vẽ lại góc chéo, đúng ý chưa | trang đi thử, nút Thử |
 | Hang linh thạch, đúng ý chưa | trang đi thử |
 | Đánh thử quái đào đá, nhện hang | trang đi thử, trong hang |
@@ -77,14 +78,17 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 ### Cốt truyện (`docs/cot-truyen/`)
 - **Đã duyệt:** chương 1 trọn vẹn, kể cả lời theo 12 tộc và 4 tuổi; tên Khương Bách Niên, Lục Tiểu Mãn, Tô Vân Nương, Chu Thủ Điền; giọng tu tiên, câu ngắn; trùm truyện hồi sinh thành huyễn ảnh để đánh lại.
 - **Chờ:** hướng toàn truyện, cách rẽ nhánh, cách trùm xuất hiện.
-- **Chưa làm:** đưa lời thoại và nhiệm vụ chương 1 chạy thật trên map; dàn ý chương 2.
+- **Chạy trên map, chờ Khang chơi thử:** đoạn Làng và Ruộng, đủ lời theo 12 tộc, 4 tuổi. Máy chạy `map/trung-chau/choi/truyen/truyen.js`, lời ở `kich-ban-lang.js`, `kich-ban-ruong.js`, bảng việc `nhiem-vu.js`, vào game `choi/cong.js`. Thử: `bo-ve/thu_truyen.js [địa chỉ] [tộc] [tuổi] [giới] [doc] [lang | ruong]`.
+- **Claude tự đổi, chờ Khang duyệt:** trung niên và lão niên thì Lục Tiểu Mãn, Tô Vân Nương đổi "ta, ngươi, nương" cho khớp bảng bốn tuổi ở cả những câu bảng không ghi; heo lớn đánh trước vườn thuốc vì chúng chắn lối lên.
+- **Chưa làm:** đoạn Thành lớn, Sơn môn, Kết; dàn ý chương 2.
 
 ### Giao diện (`giao-dien/`)
+- **Đã nối thành một game:** Màn chính, Tạo nhân vật, map, Hội thoại, Nhiệm vụ. Sửa màn gốc ở `giao-dien/` rồi chạy `map/trung-chau/bo-ve/chep_man.sh`. Địa chỉ thêm `#lang` thì vào thẳng bản đi thử.
 - **Đã duyệt:** Màn chính bản 5, Tạo nhân vật (cách bày), Hội thoại, Nhiệm vụ, mini map, nút.
 - **Đã duyệt 27/12:** Hội thoại với nét mặt đứng yên.
 - **Chờ:** Đồng hành bản thử 2 (thêm việc riêng, dấu hỏi nhờ giúp, quà đáp lễ); Bản đồ. Người chơi hiện dùng chung một hình cho nét lo và nét buồn.
 - **Có bản thử:** Tông môn bản 3 (`tong-mon/`) theo [luật lần 3](phai-choi-va-phai-npc.md): chức việc, luyện chiêu, ba tầng sách, bốn bậc, bổng lộc; chưa nối với map và bộ chiêu thật, chờ Khang xem; Thông tin nhân vật mục Công pháp, đã nằm trên map (`map/trung-chau/choi/nhan-vat.js`, thử `bo-ve/thu_nhan_vat.js`).
-- **Chưa làm:** đồng hành vào trận thật trên map; Túi đồ; nối các màn thành một game. Khung 11 màn đầu tiên chỉ là bản vẽ.
+- **Chưa làm:** đồng hành vào trận thật trên map; Túi đồ. Khung 11 màn đầu tiên chỉ là bản vẽ.
 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)
 - **Đã duyệt trên giấy:** PvP bằng chỉ số; ba loại kỹ năng; trang bị chung và trấn phái; linh căn tự chọn một hành ở đài thu đồ; học chiêu và thuần thục năm mức; quái và đồ rơi; đột phá Trúc Cơ ba mức; bí pháp, thiên kiếp có ở cả hai phần; bay ba mức tốn linh lực.

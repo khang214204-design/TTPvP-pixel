@@ -11,7 +11,7 @@
 // { hướng: { dáng: [hàng, cột, số khung] } }. Chỉ cần nạp khi người chơi đã lên Trúc Cơ. phi-hanh.js dùng tấm này.
 async function taoDi(nguon) {
   const tai = typeof nguon === 'function' ? nguon : ten => fetch(`${nguon}${ten}.json`).then(r => { if (!r.ok) throw new Error(`Thiếu file ${ten}`); return r.json(); });
-  const C = await tai('chung'), [W, H] = C.khung_hinh, nho = new Map(), DANG = ['dung', 'di', 'chay'], HUONG = ['xuong', 'ngang', 'len'], DANH = new Set(['kiem-tong', 'dan-tong', 'nho-mon', 'dao-mon']);
+  const C = await tai('chung'), [W, H] = C.khung_hinh, nho = new Map(), DANG = ['dung', 'di', 'chay'], HUONG = ['xuong', 'ngang', 'len'], DANH = new Set(['kiem-tong', 'dan-tong', 'nho-mon', 'dao-mon', 'tho-ngan']);
 
   async function mo(ten) { // mỗi file: nhiều lớp xếp chung một tấm, mỗi điểm là số thứ tự màu
     const j = await tai(ten), nhi = Uint8Array.from(atob(j.diem), c => c.charCodeAt(0));
