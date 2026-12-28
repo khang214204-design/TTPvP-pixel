@@ -16,3 +16,8 @@ Cả hai không có người, chữ, giao diện.
 - Giữ đúng bố cục, cùng màu mộc mạc với Làng.
 - Thêm chòi canh, hai bù nhìn, đống rơm, xe, nông cụ, cây cổ thụ, đá.
 - Dựng lại theo màu và nét ảnh này; bãi đất trên cùng bên phải vẫn để trống cho Đương Khang.
+
+## Hang linh thạch (`map/trung-chau/hang-linh-thach/anh-goc/ngay-them.webp`): đạt
+- Giữ đúng bố cục đường đi và các gian.
+- Lấp hết mảng đen: vách đá có mạch linh thạch, thạch nhũ, suối ngầm có thác, lán thợ mỏ, đèn lồng, khung gỗ cũ.
+- Màu: tối, linh thạch và đèn soi sáng. Lán thợ ở góc trên trái là cảnh ngoài vách, không phải chỗ đi được.
