@@ -13,6 +13,7 @@ Cập nhật lần cuối: 28/12/2026, 08:21. Giờ Việt Nam.
 3. Map Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu).
    Khu cũ giờ được thêm chi tiết: Làng, Ruộng, Hang chờ ảnh mẫu; Kiếm tông làm mây mỏng hơn, vách đá gồ ghề hơn (bản rà của phiên giao việc, nhánh `claude/beautiful-davinci-ycsn9u`).
    Map nhỏ (Khang duyệt 28/12): tách Kiếm trủng làm thử trước, rồi Chính điện; nhà đệ tử để sau; sân, cổng giữ ở map chung. Kiếm trủng chờ ảnh mẫu; chuyển cảnh dùng sẵn `cua` trong `choi/canh-kiem.js`.
+   Lời 24 người ở ba sơn môn: ChatGPT đã giao, bản kiểm `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md` ở nhánh phiên giao việc. Gắn khi có map; hai câu còn chờ Khang (đổi tên "Kiếm khách phương xa", phần thưởng việc nhỏ).
 4. Chiêu: Khí tông, Ngự thú tông, rồi `dot-2/`, `dot-3/` (PR #29, #30); Đạo môn đủ 28 cuốn.
 
 ## Đang chờ Khang trả lời
