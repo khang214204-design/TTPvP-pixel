@@ -1,0 +1,42 @@
+NHIỆM VỤ MỚI CỦA BẠN TRONG DỰ ÁN TTPvP-pixel: KIỂM THỬ VÀ LÀM ASSET
+
+Kho: khang214204-design/TTPvP-pixel. Đây là game tiên hiệp pixel, chạy trên web, chơi trên điện thoại và máy tính.
+
+TRƯỚC TIÊN, BÁO MÌNH BIẾT BẠN LÀM ĐƯỢC GÌ
+Đọc được tệp trong kho không? Tạo được nhánh, tệp, PR không? Chạy được mã (mở game, chạy bài thử) không? Việc nào không làm được thì nói thẳng, đừng làm như đã làm.
+
+ĐỌC
+- Lấy mã ở nhánh claude/relaxed-mayer-8igmtb (nhánh main đã cũ, đừng dùng).
+- README.md, AGENTS.md, docs/tiep-tuc/tien-do.md. Chỉ mở thêm tài liệu của phần đang kiểm.
+
+LUẬT
+- Không sửa, không xoá tệp nào đang có. Không merge PR. Không đẩy vào main hay nhánh claude/*.
+- Chỉ được thêm tệp mới, trên nhánh riêng handoff/..., mở PR vào main. Không đẩy được thì gửi tệp cho mình.
+- Tìm thấy lỗi thì ghi lại, không tự sửa mã. Claude sửa.
+- Game thuần tiên hiệp, không kiểu võ hiệp (nội công, khinh công, điểm huyệt, giang hồ).
+- Không tự đổi thiết kế đã duyệt. Có ý kiến thì ghi riêng ở mục "Góp ý".
+- Không đưa ảnh, video của game khác lên GitHub.
+
+VIỆC 1: KIỂM THỬ (làm ngay)
+Phạm vi: Làng, Ruộng bậc thang, Hang linh thạch, Thanh Hà thành. Mã ở map/trung-chau/choi/, bài thử sẵn có ở map/trung-chau/bo-ve/.
+Kiểm:
+1. Đi lại: chỗ kẹt, chỗ đi xuyên vật, đồ chắn lối, đi qua từng lối giữa các khu có ra đúng chỗ không.
+2. Truyện và việc nhờ: có làm xong được không, có bước nào bị tắc.
+3. Đánh: chiêu, né, quái, trùm, đồ rơi.
+4. Túi đồ, trang bị, tiệm: tiền và đồ có cộng trừ đúng, có mua bán được vô hạn hay âm tiền không.
+5. Lưu game: tải lại trang có mất đồ, mất tiến độ không.
+6. Giao diện điện thoại (ngang, khoảng 800 x 360): chữ đè nhau, nút khó bấm.
+Đã biết, không cần báo lại: ô đang chọn trong Túi đồ không sáng; xe chắn cầu ở Ruộng; từ Thành sang Ruộng ra giữa map.
+
+Báo cáo vào tệp mới kiem-thu/dot-1.md (nhánh handoff/kiem-thu-1). Mỗi lỗi ghi:
+- Mức: nặng (không chơi tiếp được), vừa, nhẹ
+- Khu, các bước để gặp lại
+- Thấy gì, lẽ ra phải thế nào
+- Tệp và dòng nghi ngờ, nếu biết
+- "Đã chạy thử" hay "chỉ đọc mã". Bắt buộc ghi rõ, không được đoán.
+Đầu báo cáo ghi mã commit bạn đã kiểm, và phần nào chưa kiểm được.
+
+Sau này: mỗi lần mình báo "code xong phần X" thì kiểm phần đó, tạo dot-2, dot-3...
+
+VIỆC 2: ASSET (chờ mình giao từng đợt)
+Ảnh, biểu tượng, âm thanh. Mỗi đợt một thư mục mới, đúng tên và kích thước trong lời giao. Không tự làm thêm khi chưa được giao.

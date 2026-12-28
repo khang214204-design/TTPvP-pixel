@@ -1,12 +1,12 @@
 # Chia việc cho ba AI
 
-**Quy tắc chính: chỉ Claude sửa kho.** Gemini và ChatGPT giao tệp mới cho Khang, Khang gửi cho Claude ghép. Không ai trả về một tệp có sẵn của game đã sửa, nên không thể ghi đè lẫn nhau.
+**Quy tắc chính: chỉ Claude sửa tệp đã có.** Gemini và ChatGPT đã nối với GitHub (ChatGPT: Khang nối 28/12): chỉ thêm tệp mới trên nhánh `handoff/*` và mở PR, không sửa tệp có sẵn, không merge. Claude kiểm rồi mới ghép.
 
 | AI | Làm gì | Giao gì | Không đụng |
 |---|---|---|---|
-| **Claude** | Toàn bộ mã game: đánh, map, giao diện, ghép đồ hai bên gửi, thử, cập nhật trang | Mã trong kho | Không sửa `tu-tien-skills/` khi Gemini chưa giao xong |
-| **Gemini** | Nội dung chiêu của các phái mới: tên, miêu tả, số liệu, biểu tượng | Một thư mục mới `dot-1/`, theo [prompt](prompt-gemini-dot-1.txt) | Mã trong `chieu/`, `map/`, `giao-dien/`; 118 kỹ năng cũ |
-| **ChatGPT** | Tiếng động; nhạc nền; ảnh mẫu cho 5 khu map còn thiếu; lời người qua đường | Tệp WAV theo [prompt âm thanh](prompt-chatgpt-am-thanh.txt); ảnh và một tệp chữ theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
+| **Claude** | Mã game, sửa lỗi, ghép đồ hai bên gửi, thử, cập nhật trang | Mã trong kho | |
+| **Gemini** | Nội dung chiêu, biểu tượng | Thư mục mới theo từng lời giao | Tệp có sẵn |
+| **ChatGPT** | Kiểm thử, tìm lỗi sau mỗi phần code xong; làm asset (ảnh, âm thanh) ([lời giao](prompt-chatgpt-kiem-thu.txt)) | `kiem-thu/dot-N.md`; asset trong thư mục mới | Tệp có sẵn; không tự sửa lỗi |
 
 ## Màu mỗi khu (Khang chốt 28/12, làm map nào cũng theo)
 Mỗi khu có **một bảng màu riêng**. Góc chéo 2:1 và kiểu nét pixel giữ giống nhau ở mọi khu.
@@ -51,6 +51,7 @@ Cập nhật 28/12/2026.
 | ChatGPT | [Thêm chi tiết Làng, Ruộng, Hang](prompt-chatgpt-map-cu.txt) | Đã nhận đủ Làng, Ruộng, Hang ([đạt](kiem-anh-lang-kiem-trung.md)), chờ phiên code dựng lại |
 | ChatGPT | [Ảnh map nhỏ Kiếm trủng](prompt-chatgpt-kiem-trung.txt), Khang duyệt làm thử trước | Đã nhận, [kiểm đạt](kiem-anh-lang-kiem-trung.md), chờ phiên code dựng |
 | Gemini | [Biểu tượng cho màn Túi đồ](prompt-gemini-icon.txt) | Đã nhận (PR #32), [kiểm đạt](kiem-gemini-icon.md); vẽ lại 37 hình (PR #33) đạt, chờ phiên code ghép |
+| ChatGPT | [Kiểm thử đợt 1: Làng tới Thành](prompt-chatgpt-kiem-thu.txt) | Đã viết, chờ Khang gửi |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 
