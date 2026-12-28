@@ -18,5 +18,12 @@ CẦN TRẢ LỜI
 5. Sảnh (màn chính) nên có những ai.
 6. Ý tưởng map và cốt truyện nảy ra từ các quan hệ đó, chia "làm được ngay với năm khu đang có" và "để sau".
 
+MA TỘC CÓ MAP CỐT TRUYỆN RIÊNG (ý đang tính)
+Hiện người chơi Ma tộc bắt đầu ở Vãn Hòa thôn, đi chung chương 1 với Nhân tộc. Sơ đồ 9 vùng để Ma Vực mở ở Nguyên Anh, nhưng người chơi Ma tộc cần chỗ bắt đầu từ Phàm nhân. Đề xuất:
+- Người chơi Ma tộc bắt đầu ở đâu.
+- Chương 1 riêng kể gì (khu nào, ai, mâu thuẫn gì), bám được truyện chính đang có.
+- Hai bên gặp nhau ở đoạn nào.
+- Cần vẽ thêm những khu nào, ít nhất là mấy khu.
+
 CÁCH GIAO
 Một tệp mới docs/de-xuat-chatgpt/cac-toc.md trên nhánh handoff/cac-toc, mở PR. Không sửa tệp nào đang có, không viết mã. Mọi thứ là đề xuất, mình duyệt mới làm. Chỗ có nhiều cách thì đưa 2-3 lựa chọn kèm ý bạn chọn cái nào.
