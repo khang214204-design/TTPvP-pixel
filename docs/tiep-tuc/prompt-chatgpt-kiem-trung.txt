@@ -1,0 +1,9 @@
+ẢNH MẪU MAP NHỎ: KIẾM TRỦNG
+
+Gửi kèm: ảnh 1 là map Kiếm tông, ảnh 2 là ảnh Phường thị biên (mẫu mức chi tiết).
+
+Create a finished game map picture, landscape 16:9, highest resolution. This is the INSIDE of the sword tomb seen at the lower right of image 1, now as its own full map. Image 1 and image 2 are only references for the pixel art style, level of detail and the diagonal isometric 2:1 view from above. Do not copy their buildings.
+
+Scene: a hidden sword tomb valley in an ancient Chinese cultivation (xianxia) world, where ancient swords wait to choose a master. Lower left: the only entrance, a narrow stone stair coming down between two giant stone swords, with broken seals. A stone path winds through a forest of thousands of swords of different ages stuck in dark rock: rusted ones, broken ones, giant ones taller than a house. Along the way: stone tablets without letters, sealing chains, a small ruined shrine, a dark pool reflecting sword light. Upper right: a wide round stone altar where the finest sword floats in blue light, with several lesser glowing swords on pedestals around it. Cold mist, faint blue glow, dark violet rock cliffs all around.
+
+The path and the altar floor stay wide, empty and easy to read, because characters walk and fight there. No people, no animals, no monsters, no text, no letters, no UI, no border, no watermark. No horizon, no sky.
