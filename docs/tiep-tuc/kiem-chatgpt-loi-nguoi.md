@@ -3,8 +3,8 @@
 Kiểm ngày 28/12/2026. Bản giao ghi Khang đã duyệt. Đủ 24 người (mỗi sơn môn 8), 79 câu, câu nào cũng dưới 60 chữ cái. Ô đêm trống: người đó vào nhà, không phát lại câu chiều.
 
 ## Chỗ cần lưu ý trước khi gắn
-- "Kiếm khách phương xa" nghe kiểu võ hiệp: chờ Khang cho đổi thành "Kiếm tu phương xa".
-- 24 việc nhỏ chưa có phần thưởng, điều kiện: chờ Khang quyết.
+- "Kiếm khách phương xa" đổi thành "Kiếm tu phương xa" (Khang đồng ý 28/12; bảng dưới đã sửa).
+- 24 việc nhỏ: Khang muốn tham khảo game trước, xem [đề xuất tài nguyên](kiem-tai-nguyen.md), chờ duyệt.
 - Kiếm trủng nay làm thành map nhỏ riêng: ba thanh kiếm, kiếm linh và trưởng lão giữ kiếm đặt theo map đó.
 - Truyện cần năm đèn tắt ở năm núi Đạo môn; ảnh mẫu chỉ có đỉnh đồng cạnh tháp. Lấy chỗ đó đặt đèn.
 - Chấp sự ở ba nơi trùng tên gọi: phân biệt theo sơn môn.
@@ -20,7 +20,7 @@ Kiểm ngày 28/12/2026. Bản giao ghi Khang đã duyệt. Đủ 24 người (m
 | Kiếm tông | Trưởng lão giữ kiếm | Nam | Lão | Kiếm trủng | Nghe kỹ, gió đang lùa qua kiếm. | Kiếm chọn chủ, ngươi cứ thong thả. | Thanh kia đã lâu chẳng chịu rung. | Đêm xuống, kiếm cũng nhớ người xưa. | Quét lá quanh kiếm |
 | Kiếm tông | Thợ rèn | Nam | Trung | Lò rèn | Than khô đâu cả rồi? | Lửa chưa đủ, thép còn non. | Mài giúp ta vài lượt nào. |  | Chuyển than |
 | Kiếm tông | Đệ tử tạp dịch | Nữ | Thanh | Nhà đệ tử | Áo vừa giặt, chớ làm vấy bùn. | Cơm chín rồi, gọi các sư huynh đi. | Còn ai chưa nhận áo không? |  | Thu áo phơi |
-| Kiếm tông | Kiếm khách phương xa | Nữ | Trung | Kiếm đá | Thanh kiếm này cao thật. | Ta từng gặp bao nhiêu kỳ kiếm rồi nhỉ? | Chuyến này quả chẳng uổng công. |  | Tìm túi hành lý |
+| Kiếm tông | Kiếm tu phương xa | Nữ | Trung | Kiếm đá | Thanh kiếm này cao thật. | Ta từng gặp bao nhiêu kỳ kiếm rồi nhỉ? | Chuyến này quả chẳng uổng công. |  | Tìm túi hành lý |
 | Đạo môn | Tiểu đạo đồng | Nam | Thiếu | Cổng | Ngươi cũng tới cầu đạo sao? | Sư thúc lại sai ta chạy việc rồi. | Hôm nay ta đi hết năm núi đấy! |  | Chuyển thư |
 | Đạo môn | Chấp sự | Nữ | Trung | Chính điện | Hôm nay ai trực điện? | Qua cầu nhớ giữ bước chân. | Đếm lại đèn trước khi về. |  | Kiểm tra đèn |
 | Đạo môn | Trưởng lão trận pháp | Nam | Lão | Trận đồ | Sớm nay gió đổi hướng rồi. | Ngươi đứng lệch một bước đấy. | Bóng nắng vừa chạm cung Khôn. | Đêm nay sao trời sáng lạ. | Nhặt trận thạch |
