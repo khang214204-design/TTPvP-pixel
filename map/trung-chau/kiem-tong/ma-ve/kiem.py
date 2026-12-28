@@ -40,7 +40,10 @@ for i, (u, v) in enumerate(((310, -1080), (310, -1370), (-330, -1330))): X, Y = 
 # ---- khu đệ tử: bốn nhà quanh sân giếng, hành lang nối
 for u, v, a, b, k in ((-1400, -270, 74, 98, dict(cua='u', truc='v', gian=(2, 3))), (-1290, -520, 100, 66, dict(gian=(3, 2))), (-985, -500, 66, 88, dict(truc='v', gian=(2, 3))), (-1130, -74, 98, 62, dict(cua='u', gian=(3, 2)))): khoi('nha-de-tu', lau, u, v, a, b, 'tong', **k, **BEN)
 khoi('hanh-lang', hanh_lang, -1130, -560, 70, noi=2); khoi('hanh-lang', hanh_lang, -935, -350, 190, guong=True, noi=2)
-khoi('gieng', gieng_cheo, -1165, -300); khoi('phoi-lua', phoi_ao, -1400, 30); khoi('vu-khi', gia_kiem, -1470, -60, guong=True); khoi('ban', ban_ghe, -1050, -225)
+def phoi_thoang():
+    """Dây phơi áo, chỉ hai chân cột chặn đường: đi luồn dưới áo vào sân sau được."""
+    k = phoi_ao(); k.xep = k.sat; k.sat = [hv(-107, -7, -93, 7), hv(93, -7, 107, 7)]; return k
+khoi('gieng', gieng_cheo, -1165, -300); khoi('phoi-lua', phoi_thoang, -1400, 30); khoi('vu-khi', gia_kiem, -1470, -60, guong=True); khoi('ban', ban_ghe, -1050, -225)
 for i, (u, v) in enumerate(((-1240, -390), (-1500, -560))): X, Y = XY(u, v); vat('bui', goc_giua(bui, 92, 62, 'reu', 4 + i), X, Y, 40, 14, (0, -6, 34, 10))
 # ---- lò rèn
 khoi('ren', ren, -590, 470, 'tong'); khoi('vu-khi', gia_kiem, -380, 400); khoi('vu-khi', gia_kiem, -650, 740)
