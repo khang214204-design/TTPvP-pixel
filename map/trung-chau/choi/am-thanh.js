@@ -7,13 +7,15 @@ window.Am = (() => {
   const TIENG = { 'trung-nhe': ['Trúng nhẹ', 3], 'trung-manh': ['Trúng mạnh'], 'phan-don': ['Phản đòn'], 'lua-phut': ['Lửa phụt'], bam: ['Bấm nút'] };
   const KHU = { lang: 'nhac-lang', ruong: 'nhac-da-ngoai', thanh: 'nhac-thanh', hang: 'nhac-hang', kiem: 'nhac-son-mon' }, YEN = ['loang', 'dap', 'da', 've', 'nga', 'vang', 'ngu', 'guc', 'nam'];
   const nho = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) !== '0'; localStorage.setItem(k, v ? '1' : '0'); } catch { /* không nhớ được thì thôi */ } return true; };
-  let ac = null, busNhac, busTieng, coNhac = nho('am-nhac'), coTieng = nho('am-tieng'), dang = null, nghe = null, chienDen = 0, trumDen = 0; const tieng = {}, bai = {}, cho = {}, luc = {}, dem = {};
+  function docMuc(k) { let v = null; try { v = localStorage.getItem(k); } catch { /* không nhớ được thì để mức đầy */ } return v === null || !(+v >= 0) ? 100 : Math.min(100, +v); } // 0 đến 100, kéo trong Cài đặt
+  let ac = null, busNhac, busTieng, coNhac = nho('am-nhac'), coTieng = nho('am-tieng'), mucNhac = docMuc('am-nhac-muc'), mucTieng = docMuc('am-tieng-muc'), dang = null, nghe = null, chienDen = 0, trumDen = 0; const tieng = {}, bai = {}, cho = {}, luc = {}, dem = {};
+  const toNhac = () => .7 * ((mucNhac || 100) / 100) ** 1.6, toTieng = () => .8 * ((mucTieng || 100) / 100) ** 1.6; // kéo về 0 rồi bật lại thì to đủ mức
   const muc = db => 10 ** (db / 20), doi = (b, co, v) => b?.gain.setTargetAtTime(co ? v : 0, ac.currentTime, .08);
   const doc = async f => { const r = await fetch('am-thanh/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return ac.decodeAudioData(await r.arrayBuffer()); };
   function mo() {
     if (!ac) {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); const nen = ac.createDynamicsCompressor(); nen.threshold.value = -10; nen.ratio.value = 6; nen.connect(ac.destination); // nhiều tiếng cùng lúc thì không rè
-      busNhac = ac.createGain(); busTieng = ac.createGain(); busNhac.connect(nen); busTieng.connect(nen); busNhac.gain.value = coNhac ? .7 : 0; busTieng.gain.value = coTieng ? .8 : 0;
+      busNhac = ac.createGain(); busTieng = ac.createGain(); busNhac.connect(nen); busTieng.connect(nen); busNhac.gain.value = coNhac ? toNhac() : 0; busTieng.gain.value = coTieng ? toTieng() : 0;
       for (const [k, [, so]] of Object.entries(TIENG)) for (let i = 1; i <= (so || 1); i++) doc(k + (so ? '-' + i : '') + '.wav').then(b => (tieng[k] ||= []).push(b)).catch(console.warn);
       setInterval(xet, 250);
     }
@@ -45,11 +47,12 @@ window.Am = (() => {
 
   // bảng Thử: tắt mở nhạc, tiếng, và nghe từng bài
   const thu = document.getElementById('nut'), tao = (t, cha, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; cha.append(b); return b; }, h = document.createElement('div'), ds = document.createElement('div'); h.id = 'am-nut'; ds.id = 'am-nghe'; h.className = ds.className = 'hang'; ds.hidden = true;
-  const bNhac = tao('', h, () => { coNhac = !coNhac; nho('am-nhac', coNhac); if (!coNhac) nghe = null; doi(busNhac, coNhac, .7); xet(); nut(); }), bTieng = tao('', h, () => { coTieng = !coTieng; nho('am-tieng', coTieng); doi(busTieng, coTieng, .8); nut(); }), bNghe = tao('Nghe từng bài', h, () => { ds.hidden = !ds.hidden; if (ds.hidden) { nghe = null; xet(); } nut(); });
-  for (const [k, [t]] of Object.entries(NHAC)) { const b = tao('♪ ' + t, ds, () => { nghe = nghe === k ? null : k; if (nghe && !coNhac) { coNhac = true; nho('am-nhac', true); doi(busNhac, true, .7); } xet(); nut(); }); b.dataset.nghe = k; }
+  const bNhac = tao('', h, () => { coNhac = !coNhac; nho('am-nhac', coNhac); if (!coNhac) nghe = null; doi(busNhac, coNhac, toNhac()); xet(); nut(); }), bTieng = tao('', h, () => { coTieng = !coTieng; nho('am-tieng', coTieng); doi(busTieng, coTieng, toTieng()); nut(); }), bNghe = tao('Nghe từng bài', h, () => { ds.hidden = !ds.hidden; if (ds.hidden) { nghe = null; xet(); } nut(); });
+  for (const [k, [t]] of Object.entries(NHAC)) { const b = tao('♪ ' + t, ds, () => { nghe = nghe === k ? null : k; if (nghe && !coNhac) { coNhac = true; nho('am-nhac', true); doi(busNhac, true, toNhac()); } xet(); nut(); }); b.dataset.nghe = k; }
   for (const [k, [t]] of Object.entries(TIENG)) { const b = tao(t, ds, () => { if (!coTieng) bTieng.onclick(); phat(k); }); b.dataset.nghe = k; }
   function nut() { bNhac.textContent = 'Nhạc: ' + (coNhac ? 'bật' : 'tắt'); bTieng.textContent = 'Tiếng: ' + (coTieng ? 'bật' : 'tắt'); bNghe.setAttribute('aria-pressed', !ds.hidden); for (const b of ds.children) if (NHAC[b.dataset.nghe]) b.setAttribute('aria-pressed', nghe === b.dataset.nghe); }
   thu.querySelector('.hang').after(h, ds); nut();
-  function dat(k, v) { if (k === 'nhac') { coNhac = v; nho('am-nhac', v); if (ac) { doi(busNhac, v, .7); xet(); } } else { coTieng = v; nho('am-tieng', v); if (ac) doi(busTieng, v, .8); } nut(); } // sảnh bật tắt giúp
-  return { phat, xet, dat, get co() { return { nhac: coNhac, tieng: coTieng }; }, get bai() { return dang?.k || null; }, get dem() { return dem; }, get giu() { return Object.keys(bai); }, get ac() { return ac; }, get bus() { return [busNhac, busTieng]; } };
+  function dat(k, v) { if (k === 'nhac') { coNhac = v; nho('am-nhac', v); if (ac) { doi(busNhac, v, toNhac()); xet(); } } else { coTieng = v; nho('am-tieng', v); if (ac) doi(busTieng, v, toTieng()); } nut(); } // sảnh bật tắt giúp
+  function datMuc(k, v) { try { localStorage.setItem(`am-${k}-muc`, v); } catch { /* không nhớ được thì thôi */ } if (k === 'nhac') mucNhac = v; else mucTieng = v; dat(k, v > 0); }
+  return { phat, xet, dat, datMuc, get muc() { return { nhac: coNhac ? mucNhac : 0, tieng: coTieng ? mucTieng : 0 }; }, get co() { return { nhac: coNhac, tieng: coTieng }; }, get bai() { return dang?.k || null; }, get dem() { return dem; }, get giu() { return Object.keys(bai); }, get ac() { return ac; }, get bus() { return [busNhac, busTieng]; } };
 })();

@@ -52,15 +52,15 @@ const lech = { x: 0, y: 0 }; // khoảng cách người tới góc máy quay, t�
 function chot(t, v, m) { // máy quay chạm mép khu thì đứng yên, còn lại đi đúng theo bước của người
   const p = Math.round(ng[t]), d = p - v, mep = v <= 0 || v >= m; if (mep || Math.abs(d - lech[t]) > .8) lech[t] = Math.round(d); return mep ? v : p - lech[t];
 }
-function ve(dt = 0) { const z = may.z, tr = z === 1 ? Math.round : v => v, [lx, ly] = (window.Bay?.toi > 0 && window.Bay.rung()) || window.Chieu?.rung() || [0, 0], giu = (v, m) => m < 0 ? v : Math.max(0, Math.min(m, v)); S.ve({ g, VW, VH, z, cx: tr(giu((z === 1 && S.L.w > VW ? chot('x', may.x, S.L.w - VW) : may.x) + lx, S.L.w - VW / z)), cy: tr(giu((z === 1 && S.L.h > VH ? chot('y', may.y, S.L.h - VH) : may.y) + ly, S.L.h - VH / z)), W: VW / z, H: VH / z, tg, toan, dt }); NutMap.ve(may, VW, VH, tg, toan); }
+function ve(dt = 0) { const z = may.z, tr = z === 1 ? Math.round : v => v, [lx, ly] = (window.Bay?.toi > 0 && window.Bay.rung()) || window.Chieu?.rung() || [0, 0], rung = window.CaiDat?.lay('rung') === false ? 0 : 1, giu = (v, m) => m < 0 ? v : Math.max(0, Math.min(m, v)); S.ve({ g, VW, VH, z, cx: tr(giu((z === 1 && S.L.w > VW ? chot('x', may.x, S.L.w - VW) : may.x) + lx * rung, S.L.w - VW / z)), cy: tr(giu((z === 1 && S.L.h > VH ? chot('y', may.y, S.L.h - VH) : may.y) + ly * rung, S.L.h - VH / z)), W: VW / z, H: VH / z, tg, toan, dt }); NutMap.ve(may, VW, VH, tg, toan); }
 const nhip = []; let tDo = 0; // đo nhịp hình trong 10 giây gần nhất, hiện ở bảng Thử để biết máy có bị khựng không
 function doNhip(t) {
   if (cu && t - cu < 2000) nhip.push([t, t - cu]); while (nhip[0]?.[0] < t - 10000) nhip.shift(); if (t - tDo < 1000 || $('nut').hidden) return; tDo = t;
   const gan = nhip.filter(n => n[0] > t - 1000).length; $('nhip').textContent = `Hình: ${gan} khung/giây, khựng lâu nhất ${Math.round(Math.max(0, ...nhip.map(n => n[1])))} ms`;
 }
-let hong = 0; // số khung liên tiếp bị lỗi
+let soKhung = 0, hong = 0; // số khung liên tiếp bị lỗi
 function vong(t) { // hẹn khung sau trước đã: một khung lỗi thì bỏ khung đó, game không đứng
-  requestAnimationFrame(vong); doNhip(t); const dt = Math.min(.05, (t - cu) / 1000 || 0); cu = t; if (dangMo || document.hidden || matHinh) return;
+  requestAnimationFrame(vong); if (window.CaiDat?.lay('nhe') && t - cu < 30 && t > cu) return; soKhung++; doNhip(t); const dt = Math.min(.05, (t - cu) / 1000 || 0); cu = t; if (dangMo || document.hidden || matHinh) return;
   try { buoc(dt); ve(dt); if (hong) { hong = 0; if (!$('tai').dataset.giu) $('tai').hidden = true; } } catch (e) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (++hong === 1) console.error(e); if (hong === 30) { $('tai').textContent = 'Lỗi, chụp màn này gửi Claude: ' + String(e.stack || e).slice(0, 260); $('tai').hidden = false; } }
 }
 // Điện thoại thiếu bộ nhớ hình thì trình duyệt xoá sạch mọi tấm vẽ, màn thành đen. Lúc đó nhớ chỗ đứng rồi tự mở lại trang.
@@ -74,8 +74,8 @@ man.addEventListener('contextlost', () => setTimeout(moLai, 300)); setInterval((
 // ---- điều khiển: chạm ở đâu cần hiện ở đó; máy tính dùng mũi tên hoặc WASD
 const khung = $('khung'), PHIM = { ArrowUp: 'l', KeyW: 'l', ArrowDown: 'x', KeyS: 'x', ArrowLeft: 't', KeyA: 't', ArrowRight: 'p', KeyD: 'p' };
 addEventListener('keydown', e => { if (PHIM[e.code]) { phim.add(PHIM[e.code]); e.preventDefault(); } }); addEventListener('keyup', e => phim.delete(PHIM[e.code])); addEventListener('blur', () => { phim.clear(); thaCan(); });
-khung.addEventListener('pointerdown', e => { if (e.target.closest('button') || can.id !== null || toan || window.Truyen?.dung) return; const [x, y] = ngang.diem(e), c = $('can'); can.id = e.pointerId; can.goc = [x, y]; c.hidden = false; c.style.left = x + 'px'; c.style.top = y + 'px'; try { khung.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } });
-khung.addEventListener('pointermove', e => { if (e.pointerId !== can.id) return; const [x, y] = ngang.diem(e); let dx = (x - can.goc[0]) / 46, dy = (y - can.goc[1]) / 46; const d = Math.max(1, Math.hypot(dx, dy)); dx /= d; dy /= d; can.x = dx; can.y = dy; $('can').firstElementChild.style.transform = `translate(${dx * 40}px,${dy * 40}px)`; });
+khung.addEventListener('pointerdown', e => { if (e.target.closest('button') || can.id !== null || toan || window.Truyen?.dung) return; const [x, y] = ngang.diem(e), c = $('can'), yen = window.CaiDat?.lay('can') === 'yen', tam = yen ? [c.offsetLeft + 58, c.offsetTop + 58] : [x, y]; if (yen && Math.hypot(x - tam[0], y - tam[1]) > 120) return; can.id = e.pointerId; can.goc = tam; c.hidden = false; c.style.left = x + 'px'; c.style.top = y + 'px'; try { khung.setPointerCapture(e.pointerId); } catch { /* con trỏ giả lập */ } if (yen) keoCan(e); });
+const keoCan = e => { if (e.pointerId !== can.id) return; const [x, y] = ngang.diem(e); let dx = (x - can.goc[0]) / 46, dy = (y - can.goc[1]) / 46; const d = Math.max(1, Math.hypot(dx, dy)); dx /= d; dy /= d; can.x = dx; can.y = dy; $('can').firstElementChild.style.transform = `translate(${dx * 40}px,${dy * 40}px)`; }; khung.addEventListener('pointermove', keoCan);
 function thaCan(e) { if (e && e.pointerId !== can.id) return; can.id = null; can.x = can.y = 0; $('can').hidden = true; $('can').firstElementChild.style.transform = ''; }
 khung.addEventListener('pointerup', thaCan); khung.addEventListener('pointercancel', thaCan); document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 $('buoi').append(...Buoi.TEN.map(b => { const n = document.createElement('button'); n.textContent = b.ten; n.dataset.ma = b.ma; n.onclick = () => Buoi.sang(b.ma); return n; }));
@@ -113,7 +113,7 @@ async function mo(luu) {
   let che = luu.che || (CANH[location.hash.slice(1)] || luu.ma ? 'thu' : ''), moi, tap; $('tai').textContent = 'Đang mở…'; if (!che) ({ che, moi, tap } = await Cong.mo()); if (che === 'truyen') { luu = { ...luu, ...Truyen.mo(moi) }; } $('tai').hidden = false; if (!moi && che === 'thu' && !luu.ma && Tao.lay()?.ao === 'tho-ngan') luu.ao = 'kiem-tong';
   if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : CANH[location.hash.slice(1)] ? location.hash.slice(1) : 'lang', luu); ngang.khi = doCo; doCo();
   window.claude?.hot?.snapshot?.(chup);
-  window.Di = { ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang(); if (tap) $('tap').click();
+  window.Di = { get soKhung() { return soKhung; }, ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang(); if (tap) $('tap').click();
 }
 const daLuu = () => { try { const d = JSON.parse(sessionStorage.getItem(KHO) || 'null'); if (d && !d.dung && Date.now() - d.luc < 30000) { sessionStorage.setItem(KHO, JSON.stringify({ ...d, dung: 1 })); return d; } } catch { /* không có thì vào như thường */ } };
 const bat = d => mo(d || daLuu() || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);

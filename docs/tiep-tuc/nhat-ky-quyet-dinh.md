@@ -291,3 +291,6 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 20:29 **Khang** (gõ ở phiên giao việc, kèm bốn ảnh chụp màn hình): E xem phần chọn trang bị vật phẩm không thể hiện được đang chọn cái nào, map chỗ này xe bọ lỗi chắn đường (hãy kiểm tra các map khi làm tránh lỗi), và khi chuyển từ thành ra map ruộng bị lỗi xuất hiện giữa map
 - 20:36 **Khang** (gõ ở phiên giao việc): A vừa kiêu bên chatgpt kết nối với dự án trên github của mình để tiện làm việc trực tiếp hơn là để a chép qua lại, bên Gemini thì kết nối sẳn từ đầu rồi, giờ phân nhiệm vụ cho chatgpt nhiệm vụ không như( bên mình code xong thì kiêu bên chatgpt kiểm thử tìm lỗi...vân vân, và chatgpt làm asset luôn)
 - 21:34 **Khang** (gõ ở phiên giao việc): 6 tộc tộc thì tộc nào cho về vùng đó lun, hiện tại ở map nhân tộc chỉ còn nhân tộc thôi, chatgpt đã bàn giao việc
+- 21:45 **Khang** (gõ ở phiên giao việc): E xem để sửa chỗ phần bấm mini map nhìn hơi kì phải là như tài liệu tham khảo là mở bản đồ chứ mở bản đồ của vùng đó phải không
+- 21:46 **Khang** (gõ ở phiên giao việc): Trong game cũng không có nút cài đặt( phần cài đặt cũng tham khảo luôn) cần làm phần tài khoản luôn không
+- 21:48 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi về tài khoản và nút sao chép mã lưu): Không cần nha
