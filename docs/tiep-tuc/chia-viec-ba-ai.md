@@ -8,6 +8,18 @@
 | **Gemini** | Nội dung chiêu của các phái mới: tên, miêu tả, số liệu, biểu tượng | Một thư mục mới `dot-1/`, theo [prompt](prompt-gemini-dot-1.txt) | Mã trong `chieu/`, `map/`, `giao-dien/`; 118 kỹ năng cũ |
 | **ChatGPT** | Tiếng động; nhạc nền; ảnh mẫu cho 5 khu map còn thiếu; lời người qua đường | Tệp WAV theo [prompt âm thanh](prompt-chatgpt-am-thanh.txt); ảnh và một tệp chữ theo [prompt](prompt-chatgpt-dot-1.txt); ảnh phác ở `map/trung-chau/<khu>/phac-1.png` | Mọi mã |
 
+## Màu mỗi khu (Khang chốt 28/12, làm map nào cũng theo)
+Mỗi khu có **một bảng màu riêng**. Góc chéo 2:1 và kiểu nét pixel giữ giống nhau ở mọi khu.
+
+| Loại khu | Màu | Khu |
+| --- | --- | --- |
+| Thôn | Mộc mạc | Vãn Hòa thôn, Ruộng bậc thang |
+| Thành thị | Phồn hoa | Thanh Hà thành |
+| Tiên môn | Thanh thoát | Kiếm tông, Đạo môn, Nho môn |
+| Cấm địa | U ám | Kiếm trủng, Hẻm Phong Ấn |
+
+Cột "Khu" do phiên giao việc xếp. Hang linh thạch, Phường thị biên chưa xếp loại, hỏi Khang khi làm tới. Viết prompt ảnh cho khu nào thì ghi rõ màu của loại đó.
+
 ## Hai phiên Claude
 Khang chia ngày 27/12/2026.
 
