@@ -37,9 +37,9 @@ window.NutMap = (() => {
 
   $('#theo').onclick = () => { if (tuDi) return dung(); tuDi = true; duong = tim(); if (!duong.length || dai(duong) < 12) { tuDi = false; duong = []; } theoDoi(); };
   $('#mini').onclick = () => document.getElementById('toan').click();
-  $('#m-viec').onclick = () => window.Truyen?.dang ? NhiemVu.mo() : bao('Vào Lịch Luyện ở Màn chính để làm nhiệm vụ'); $('#m-tui').onclick = () => bao('Màn Túi đồ sẽ làm sau'); $('#m-nguoi').onclick = () => window.NhanVat?.mo();
+  $('#m-viec').onclick = () => window.Truyen?.dang ? NhiemVu.mo() : bao('Vào Lịch Luyện ở Màn chính để làm nhiệm vụ'); $('#m-tui').onclick = () => window.NhanVat?.mo('tui'); $('#m-nguoi').onclick = () => window.NhanVat?.mo('trang-bi');
   $('#noi-chuyen').onclick = () => !gan || window.Truyen?.cham(gan) ? 0 : gan.lam && !window.Truyen?.dang ? gan.lam() : gan.dan ? DanCu.noi(gan) : bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
-  const uong = () => { if (hoi > 0 || !thuoc) return; if (mau.v >= 100) return bao('Máu đang đầy'); thuoc--; mau.v = Math.min(100, mau.v + 22); hoi = 6; bao('Uống thuốc trị thương, hồi máu'); }; $('#n-thuoc').onclick = uong;
+  const uong = () => { if (hoi > 0 || !thuoc) return thuoc ? 'Vừa uống xong, chờ vài giây' : 'Hết thuốc rồi'; if (mau.v >= 100) { bao('Khí huyết đang đầy'); return 'Khí huyết đang đầy'; } thuoc--; mau.v = Math.min(100, mau.v + 22); hoi = 6; bao('Uống thuốc trị thương, hồi khí huyết'); return 'Đã uống, hồi 22 khí huyết'; }; $('#n-thuoc').onclick = uong;
   const thu = document.getElementById('nut'), moThu = v => { thu.hidden = !v; $('#mo-thu').setAttribute('aria-expanded', v); }; $('#mo-thu').onclick = () => moThu(thu.hidden); moThu(false);
   addEventListener('keydown', e => { if (e.repeat || window.Truyen?.dung) return; if (e.code === 'Digit1') uong(); else if (e.code === 'KeyT' && gan) $('#noi-chuyen').click(); else if (e.code === 'KeyL') $('#m-viec').click(); });
 
@@ -58,7 +58,7 @@ window.NutMap = (() => {
     const d = dich(); mini?.ve({ x: ng.x, y: ng.y, goc: { ngang: ng.lat ? Math.PI : 0, len: -Math.PI / 2, xuong: Math.PI / 2 }[ng.h], nguoi: (S.nguoiDung || []).map(q => [q[1], q[2], q[3]]), cong: S.loiRa.map(q => [q[3], q[0], q[1]]), dich: d && [d.x, d.y], duong, viec: window.DanCu?.dau(), t: tg });
   }
   return {
-    ve, bao, dung, mau, tuDiToi() { if (!tuDi) $('#theo').click(); }, get thuoc() { return thuoc; }, set thuoc(v) { thuoc = v; }, xoaLuoi() { luoi?.o.fill(0); if (tuDi) duong = tim(); cuGhi = ''; }, get tuDi() { return tuDi; }, get duong() { return duong; },
+    ve, bao, dung, mau, uong, tuDiToi() { if (!tuDi) $('#theo').click(); }, get thuoc() { return thuoc; }, set thuoc(v) { thuoc = v; }, xoaLuoi() { luoi?.o.fill(0); if (tuDi) duong = tim(); cuGhi = ''; }, get tuDi() { return tuDi; }, get duong() { return duong; },
     co() { document.getElementById('khung').style.setProperty('--s', Math.max(.85, Math.min(1.45, ngang.h / 400, ngang.w / 700)).toFixed(3)); },
     async vaoCanh(s) {
       thu.querySelector('.hang').append(...document.querySelectorAll('#chieu .phai')); // nút đổi phái chỉ để thử

@@ -281,3 +281,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 15:42 **Khang** (gõ ở phiên giao việc, kèm clip Kiếm tông): Ok hiện tại map kiếm tông mình đi qua vẫn còn lag không biết lý do sao nhưng điện thoại mình máy mạnh chứ không yếu, tạm thời không làm tiếp map nữa làm tới thành được rồi để test chức năng hoàn chỉnh hết rồi làm tiếp, nhưng cũng phải xem lý do lag nha
 - 16:18 **Khang:** Mỗi lần đổi map bị đứng hình vài giây
 - 16:30 **Khang:** Ok, và thiết kế lại giao diện sảnh game luôn nha
+- 16:45 **Khang** (kèm ảnh Vãn Hòa thôn): Ok, làm tiếp menu bốn thẻ đi, có chiêu bị lỗi ngay nút hủy chiêu mỗi lần kéo đều bị hủy

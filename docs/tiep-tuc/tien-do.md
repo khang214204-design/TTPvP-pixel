@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 16:30. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 17:01. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -14,6 +14,8 @@ Cập nhật lần cuối: 28/12/2026, 16:30. Giờ Việt Nam.
 **Đứng hình khi đổi map (Khang báo 28/12), đã sửa, chờ Khang thử:** ảnh giải nén ở luồng phụ, khu kế bên nạp trước khi người chơi tới gần cửa, tấm toàn cảnh vẽ sẵn thành `ve/<khu>/xa.webp`. **Vẽ lại khu nào thì chạy thêm `node bo-ve/chup_xa.js <khu>`.** Trên máy giả chậm 4 lần, màn đứng lâu nhất từ 4,8 giây còn khoảng 0,3 giây. Thử: `bo-ve/thu_qua_cua.js`, `bo-ve/do_doi_khu.js`.
 
 **Sảnh (Màn chính) bản thử 6, 28/12, chờ Khang duyệt:** giữ cảnh sơn môn và cảnh bay của bản 5, bày lại hết phần nút. Bảng bên phải gồm hai thẻ Lịch Luyện, Luận Kiếm, đang tới đâu, nút lớn; Chơi tiếp vào thẳng truyện. Có bảng Nhân vật, Sổ manh mối, Cài đặt; Công pháp, Tông môn, Xếp hạng đang khoá, bấm thì nói khi nào mở. Đã bỏ lực chiến, tiên ngọc, thư, luyện đan vì chưa có thật. Thử: `bo-ve/thu_sanh.js`.
+
+**Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ `bo-ve/ve_icon_do.py`. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). Chưa có: mặc món khác ngoài áo, ba ô đan, phù, bán đồ; chờ tiệm. **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. **Tiếp theo:** tiệm mua bán ở Thanh Hà thành.
 
 **Khang dặn trước đó: "Các map khoan hãy thêm vô, đợi làm từng map hoàn chỉnh trước rồi làm tiếp".** Không vẽ map mới, kể cả map nhỏ tách riêng (Kiếm trủng, Chính điện), tới khi năm map đang có đều xong. Làm từng map một.
 
@@ -31,7 +33,7 @@ Khang 28/12: gác Kiếm tông, làm ba map đầu trước. Claude hiểu ba ma
 
 Xong năm map mới làm: Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu; lời 16 người đã có ở `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md`, nhánh `claude/beautiful-davinci-ycsn9u`), rồi map nhỏ Kiếm trủng.
 
-**Giao diện (Khang duyệt 28/12):** đã thu nhỏ nút, mini map, thanh máu, khung việc theo số đo trong `kiem-tai-lieu-41-trang.md` (nhánh phiên giao việc); vùng chạm vẫn từ 44 px, chữ từ 12 px, thử bằng `bo-ve/thu_giao_dien.js`. Tiếp theo: menu bốn thẻ Túi đồ, Trang bị, Chỉ số, Công pháp; mỗi khu thêm một tinh anh rơi yêu đan; bỏ rèn gia cố, chỉ giữ đúc nanh Đương Khang theo truyện. Linh thạch quái rơi đã vào ví; quái trở lại sau một ngày trong game (24 phút), lúc chạy truyện vẫn 45 giây; thử bằng `bo-ve/thu_quai_roi.js`.
+**Giao diện (Khang duyệt 28/12):** đã thu nhỏ nút, mini map, thanh máu, khung việc theo số đo trong `kiem-tai-lieu-41-trang.md` (nhánh phiên giao việc); vùng chạm vẫn từ 44 px, chữ từ 12 px, thử bằng `bo-ve/thu_giao_dien.js`. Tiếp theo: mỗi khu thêm một tinh anh rơi yêu đan; bỏ rèn gia cố, chỉ giữ đúc nanh Đương Khang theo truyện. Linh thạch quái rơi đã vào ví; quái trở lại sau một ngày trong game (24 phút), lúc chạy truyện vẫn 45 giây; thử bằng `bo-ve/thu_quai_roi.js`.
 
 Việc không thuộc map, làm xen khi map cần tới: linh căn, thuần thục năm mức, đột phá Trúc Cơ; Túi đồ và tiệm theo [số tài nguyên đã duyệt](../he-thong-ngoai-tran.md#tài-nguyên); chiêu Khí tông, Ngự thú tông, `dot-2/`, `dot-3/`, `dot-4/` (PR #29, #30, #31; ghi chú ghép ở các tệp `kiem-gemini-dot-*.md`, nhánh phiên giao việc); Đạo môn đủ 28 cuốn. Danh sách gốc: [việc còn thiếu](kiem-viec-con-thieu.md).
 
@@ -115,7 +117,7 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 - **Chưa làm:** đồng hành vào trận thật trên map; Túi đồ. Khung 11 màn đầu tiên chỉ là bản vẽ.
 
 ### Hệ thống tu luyện (`docs/he-thong-*.md`)
-- **Đã duyệt 28/12:** trang bị bảy ô, không nâng phẩm, sáu loại đan, ô phù riêng. Chưa vào game; làm được màn Túi đồ.
+- **Đã duyệt 28/12:** trang bị bảy ô, không nâng phẩm, sáu loại đan, ô phù riêng. Menu đã có đủ ô; món đồ, đan, phù chưa vào game.
 - **Đã duyệt trên giấy:** PvP bằng chỉ số; ba loại kỹ năng; trang bị chung và trấn phái; linh căn tự chọn một hành ở đài thu đồ; học chiêu và thuần thục năm mức; quái và đồ rơi; đột phá Trúc Cơ ba mức; bí pháp, thiên kiếp có ở cả hai phần; bay ba mức tốn linh lực.
 - **Đã vào game:** bay ba mức, một phần quái và đồ rơi. Còn lại **chưa vào game**: linh căn, thuần thục, đột phá, trang bị, đan, phù, tâm pháp, luyện đan, trận pháp, thể chất, xuất thân, ngồi thiền.
 
