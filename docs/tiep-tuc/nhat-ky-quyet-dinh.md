@@ -285,3 +285,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 17:21 **Khang** (gõ ở phiên giao việc, xem 55 biểu tượng túi đồ Gemini vẽ): E xem và bảo nó làm theo kiểu tiên hiệp nha
 - 17:48 **Khang:** Duyệt (cả ba phần: mỗi ô trang bị tăng một thứ; sáu loại đan; bốn loại phù, theo gợi ý ở docs/he-thong-ngoai-tran.md)
 - 18:08 **Khang:** Có, cho nhện gây độc đi, rồi làm tiếp đài thu đồ (nhện ở Hang linh thạch cắn trúng thì trúng độc, Thanh Lộ Tán giải được)
+- 18:54 **Khang** (gõ ở phiên giao việc, kèm hai ảnh game khác, ảnh không đưa lên kho): 1 ảnh là học cách xếp nút và giao diện hãy xếp như họ cho dễ, 1 ảnh là xếp skill như theo công pháp tâm pháp....... Phái...... Chẳng hạn
+- 20:15 **Khang:** Nút né tạm ở đó, còn về tộc nhân trong game thì bạn tham khảo game khác xem có bao nhiêu tộc để mình làm theo và gỡ bớt hoặc cho thành npc nhiệm vụ

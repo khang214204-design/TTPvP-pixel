@@ -110,7 +110,7 @@ window.Chieu = (() => {
 
   // ---------------------------------------------------------------- nút
   // [mã, cách mép phải, cách đáy, cỡ, phím] theo bộ nút Khang đã duyệt (giao-dien/nhiem-vu/trang/di-map.js), khung 844x390, phóng theo --s
-  const NUT = [['c1', 190, 52, 42, 'Q'], ['c2', 174, 107, 42, 'E'], ['c3', 139, 160, 42, 'R'], ['tk', 54, 136, 46, 'F'], ['dt', 62, 60, 66, 'J'], ['ne', 134, 54, 48, 'Cách'], ['do', 113, 112, 48, 'K']], HUY = [92, 272], nut = []; let co = 1, suc; let bang, huy, loi, nPhai, kiemY, ghiLoi = 0;
+  const NUT = [['c1', 152, 47, 44, 'Q'], ['c2', 143, 101, 44, 'E'], ['c3', 105, 141, 44, 'R'], ['tk', 51, 151, 48, 'F'], ['dt', 62, 60, 70, 'J'], ['ne', 209, 50, 44, 'Cách'], ['do', 202, 104, 44, 'K']], HUY = [110, 290], nut = []; let co = 1, suc; let bang, huy, loi, nPhai, kiemY, ghiLoi = 0;
   function bieuTuong(k, m = k < 4 ? cuaPhai()[k] : null) { if (m && !m.hinhNut) k = m.goc ?? k; // chiêu cũ: hình theo ô gốc của nó
     const [c, q] = Chung.vai(48, 48), kiem = (x, y, a, s) => { q.save(); q.translate(x, y); q.rotate(a); q.scale(s, s); q.drawImage(HINH.kiem, -35, -7); q.restore(); }, net = (x0, y0, x1, y1, w, m) => { q.strokeStyle = m; q.lineWidth = w; q.beginPath(); q.moveTo(x0, y0); q.lineTo(x1, y1); q.stroke(); }, cungTron = (r, a0, a1, w, m, x = 24, y = 24) => { q.strokeStyle = m; q.lineWidth = w; q.beginPath(); q.arc(x, y, r, a0, a1); q.stroke(); }; q.imageSmoothingEnabled = false;
     if (m?.hinhNut) m.hinhNut(q);
