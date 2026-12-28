@@ -11,3 +11,5 @@ Nút bánh răng ở hàng nút phải trên, mở khi đang chơi; dùng lại 
 
 ## Tài khoản: chưa làm (ý phiên giao việc, Khang quyết)
 Chơi một mình thì lưu trong máy là đủ để thử. Tài khoản cần máy chủ, đăng nhập, xoá tài khoản; nên làm khi chức năng đã thử ổn và trước khi làm Luận Kiếm online. Rủi ro hiện tại: xoá dữ liệu trình duyệt hoặc đổi máy là mất bản lưu. Có thể thêm "Sao chép mã lưu / Nhập mã lưu" trong Cài đặt để giữ tiến độ.
+
+**Khang trả lời (28/12):** "Không cần nha". Chưa làm tài khoản, không thêm nút mã lưu.
