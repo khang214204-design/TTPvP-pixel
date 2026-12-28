@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 08:57. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 08:58. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -13,8 +13,8 @@ Cập nhật lần cuối: 28/12/2026, 08:57. Giờ Việt Nam.
 3. Map Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu).
    Khu cũ giờ được thêm chi tiết: Làng, Ruộng, Hang chờ ảnh mẫu; Kiếm tông đã vẽ lại theo nét Làng (bản rà của phiên giao việc, nhánh `claude/beautiful-davinci-ycsn9u`).
    Map nhỏ (Khang duyệt 28/12): tách Kiếm trủng làm thử trước, rồi Chính điện; nhà đệ tử để sau; sân, cổng giữ ở map chung. Kiếm trủng chờ ảnh mẫu; chuyển cảnh dùng sẵn `cua` trong `choi/canh-kiem.js`.
-   Lời 24 người ở ba sơn môn: ChatGPT đã giao, bản kiểm `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md` ở nhánh phiên giao việc. Gắn khi có map; đã đổi "Kiếm khách phương xa" thành "Kiếm tu phương xa". Phần thưởng việc nhỏ và số liệu tài nguyên **chưa duyệt, đừng làm trước**: đề xuất ở `docs/tiep-tuc/kiem-tai-nguyen.md`, cùng nhánh đó.
-4. Chiêu: Khí tông, Ngự thú tông, rồi `dot-2/`, `dot-3/` (PR #29, #30); Đạo môn đủ 28 cuốn.
+   Lời 24 người ở ba sơn môn: ChatGPT đã giao, bản kiểm `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md` ở nhánh phiên giao việc. Gắn khi có map; đã đổi "Kiếm khách phương xa" thành "Kiếm tu phương xa". Phần thưởng việc nhỏ theo [số tài nguyên đã duyệt](../he-thong-ngoai-tran.md#tài-nguyên).
+4. Chiêu: Khí tông, Ngự thú tông, rồi `dot-2/`, `dot-3/`, `dot-4/` (PR #29, #30, #31); Đạo môn đủ 28 cuốn. Gemini đã giao đủ chiêu; ghi chú ghép đợt 4, gồm hai tên trùng, ở `docs/tiep-tuc/kiem-gemini-dot-4.md` nhánh phiên giao việc.
 
 ## Đang chờ Khang trả lời
 
@@ -39,7 +39,6 @@ Cập nhật lần cuối: 28/12/2026, 08:57. Giờ Việt Nam.
 | Màn Tông môn bản thử 3, theo luật lần 3 | [trang thử](https://claude.ai/artifact/BXQk9BXaYtT2Sa4bNYNGYH) |
 | Màn Đồng hành bản thử 2: ba ý vừa thêm đúng ý chưa | [trang thử](https://claude.ai/artifact/AVB83UH8NX136DCUxEc52h) |
 | Màn Bản đồ bản thử 1, kèm luật truyền tống | `giao-dien/nhiem-vu/trang/` |
-| Da, nanh heo dùng làm gì, khi không còn rèn phẩm | [trang bị](../he-thong-ngoai-tran.md#trang-bị-đan-phù) |
 | Truyện rẽ đường sớm, ở giữa hay muộn; ai là người đứng sau | [rẽ sớm](../cot-truyen/re-duong-som.md), [toàn truyện](../cot-truyen/toan-truyen.md) |
 | Cách trùm xuất hiện | [tài liệu](../cot-truyen/trum-xuat-hien.md) |
 
