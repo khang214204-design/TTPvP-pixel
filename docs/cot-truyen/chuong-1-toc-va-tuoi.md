@@ -2,6 +2,8 @@
 
 *Cập nhật 26/12/2026. Đã duyệt. Bản đang chỉnh sửa: [Claude Docs](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).*
 
+> **28/12/2026, Khang chốt:** người chơi chỉ còn Nhân tộc và Ma tộc. Phần các tộc khác giữ lại để sửa thành lời NPC, xem [NPC các tộc](npc-cac-toc.md).
+
 Ai cũng vào cùng một vụ án ở Vãn Hòa thôn. Tộc đổi chỗ đứng của bạn trong thôn, tuổi đổi quan hệ của bạn với từng người.
 
 Dòng *in nghiêng* là hình ảnh trên màn, không phải lời đọc.

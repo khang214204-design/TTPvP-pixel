@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 20:15. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 20:32. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -17,7 +17,7 @@ Cập nhật lần cuối: 28/12/2026, 20:15. Giờ Việt Nam.
 
 **Menu bốn thẻ, 28/12, đã vào game, chờ Khang xem:** `choi/nhan-vat.js`, hình món đồ là 55 hình Gemini giao (`icon-tui/`, PR #32, kiểm đạt), ghép bằng `bo-ve/ve_icon_do.py`. 37 hình đã thay bằng bản Gemini vẽ lại kiểu tiên hiệp (`icon-tui-sua/`, PR #33), chờ Khang xem trong menu. Túi đồ (xem, uống thuốc), Trang bị (7 ô và ô phù, mới có áo), Chỉ số, Công pháp (đổi chiêu như cũ). **Nút huỷ chiêu** Khang báo kéo là huỷ: đã dời cách mọi nút chiêu trên 100 điểm, kéo ngắm 40 đến 95 điểm mọi hướng đều ra chiêu. Thử cả hai: `bo-ve/thu_menu.js`. 
 
-**Rút bớt tộc, đề xuất, chưa duyệt, chưa sửa mã:** game khác cho chọn 3 đến 6 tộc. Đề xuất giữ 5 tộc để chơi: Nhân, Yêu (gộp Hồ, Bán yêu thành kiểu tai và đuôi), Long, Ma, Quỷ. Năm tộc thành NPC nhiệm vụ: Vũ, Giao nhân, Linh, Vu, Cự nhân. Chờ Khang chọn.
+**Người chơi chỉ còn Nhân tộc, Ma tộc, 28/12, Khang chốt, đã vào game:** danh sách ở `TOC_CHOI` trong `giao-dien/tao-nhan-vat/trang/cau.js` và `map/trung-chau/choi/tao/tao.js`. Ai đang chơi dở bằng tộc khác thì được mời tạo lại người, giữ nguyên truyện. Hình tộc khác vẫn trong kho cho NPC; lời theo 12 tộc vẫn trong kịch bản, chờ sửa thành lời NPC. Thử: `bo-ve/thu_toc.js`. **Tiếp:** NPC các tộc có việc hằng ngày và truyện ẩn, [bản thử chờ Khang duyệt](../cot-truyen/npc-cac-toc.md). Vùng Yêu tộc, Long tộc: để sau.
 
 **Xếp lại nút và thẻ Công pháp, bản thử 1, 28/12, chờ Khang xem:** theo hai ảnh Khang gửi, chỉ học cách xếp ([bảng tả ảnh ở nhánh phiên giao việc](https://github.com/khang214204-design/TTPvP-pixel/blob/claude/beautiful-davinci-ycsn9u/docs/tiep-tuc/kiem-bo-cuc-nut-va-cong-phap.md)). Ngoài map: hàng menu bốn nút có chữ ở phải trên, việc đang theo ngay dưới; nút đánh ở góc, vòng trong ba chiêu và tuyệt kỹ, vòng ngoài né, khiên, pháp bảo, phù, hàng trên là thuốc và đan. Thẻ Công pháp: ba thẻ con Công pháp, Tâm pháp (khoá, chưa có nội dung duyệt), Chung; mô tả bên trái, cây chiêu theo tầng bên phải, bấm Ô 1, 2, 3 để mang; trong truyện chiêu chưa học thì khoá. Tầng của từng cuốn lấy từ màn Tông môn (`bo-ve/xuat_tang_sach.js`). **Chưa có:** hai nhánh ở Tiểu thành.
 

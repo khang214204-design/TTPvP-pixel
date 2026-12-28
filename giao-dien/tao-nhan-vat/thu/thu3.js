@@ -9,6 +9,6 @@ const D = __dirname + '/../trang/', T = { html: 'text/html', js: 'text/javascrip
   const chup = async n => { await p.waitForTimeout(60); await p.screenshot({ path: `/tmp/ttpvp-v-${n}.png`, scale: 'device' }); };
   let q = 0;
   for (let i = 0; i < 4; i++) { await p.click(`[data-the="${i}"]`); const c = await p.$$eval('[data-con]', e => e.map(x => x.dataset.con)); for (const k of c) { await p.click(`[data-con="${k}"]`); await chup('m' + String(q++).padStart(2, '0')); } }
-  await p.click('[data-the="0"]'); await p.click('[data-con="toc_nguoi"]'); for (let i = 0; i < 12; i++) { await p.click(`#noi [data-i="${i}"]`); await chup('t' + String(i).padStart(2, '0')); }
+  await p.click('[data-the="0"]'); await p.click('[data-con="toc_nguoi"]'); for (let i = 0; i < 2; i++) { await p.click(`#noi [data-i="${i}"]`); await chup('t' + String(i).padStart(2, '0')); }
   await b.close(); sv.close();
 })();

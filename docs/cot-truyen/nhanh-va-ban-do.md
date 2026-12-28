@@ -42,7 +42,7 @@ Mỗi chương có vài lựa chọn cộng dần vào ba đường. Chương 1 
 | Truyện | Nội dung | Mở khi nào |
 | --- | --- | --- |
 | Truyện phái, 16 truyện | Chuyện riêng trong sơn môn của phái bạn theo | Vào sơn môn |
-| Truyện tộc, 12 truyện | Quê của từng tộc. Tộc của bạn có thêm cảnh riêng | Xong vụ án ở vùng đó |
+| Truyện tộc | Truyện ẩn của [NPC các tộc](npc-cac-toc.md) (Khang chốt 28/12) | Xong vụ án ở vùng đó |
 | Truyện của thành, 9 thành | Chuyện dân thường, đổi theo việc bạn đã làm | Xong vụ án ở vùng đó |
 | Đại hội các phái | Tỉ thí ở bốn map đấu, mỗi mùa một câu chuyện | Từ Trúc Cơ |
 | Kỳ ngộ | Gặp bất ngờ ở dã ngoại, vài phút là xong | Bất cứ lúc nào |
