@@ -13,7 +13,7 @@ CANH.hang = (() => {
   ].map(d => Object.assign(d, { vat: true }));
   DIEM[0].lam = () => { if (vo > 2) return sang(2350, 288, 0); vo++; voT = 0; window.Chieu?.BC?.lac(vo > 2 ? 8 : 4); window.Am?.phat(vo > 2 ? 'trung-manh' : 'trung-nhe'); if (vo > 2) { DIEM[0][1] = 'Chui qua khe'; NutMap.bao('Vách đá sập, lộ ra một khe hẹp', 2600); } };
   DIEM[1].lam = () => sang(2366, 496, 0);
-  DIEM[2].lam = () => { if (daMo()) return NutMap.bao('Rương đã trống'); const truyen = window.Truyen?.dang; if (truyen) Truyen.st.ruongHang = 1; else { RUONG.mo = true; try { localStorage.setItem(KHO, '1'); } catch { /* máy chặn lưu thì chỉ nhớ trong lượt này */ } } window.DanhTieng?.them('hang', 10, 0); NutMap.thuoc += 2; if (truyen) Truyen.luu(); window.Am?.phat('phan-don'); NutMap.bao('Rương ẩn: +10 linh thạch, +2 thuốc trị thương', 3600); };
+  DIEM[2].lam = () => { if (daMo()) return NutMap.bao('Rương đã trống'); const truyen = window.Truyen?.dang; if (truyen && !Truyen.giu()) return; if (truyen) Truyen.st.ruongHang = 1; else { RUONG.mo = true; try { localStorage.setItem(KHO, '1'); } catch { /* máy chặn lưu thì chỉ nhớ trong lượt này */ } } window.DanhTieng?.them('hang', 10, 0); NutMap.thuoc += 2; if (truyen) Truyen.luu(); window.Am?.phat('phan-don'); NutMap.bao('Rương ẩn: +10 linh thạch, +2 thuốc trị thương', 3600); };
   return taoCanh({
     ten: 'Hang linh thạch', camBay: true, diem: DIEM, duong: 've/hang/', gioi: [36, 60, 3800, 2130], batDau: [330, 1850], sang: 'kiem', tam: 760, anhThem: ['lua-xanh'], troi: { mau: [.70, .70, .80], nang: [0, 0, 0], bong: .75, den: 1, suong: 0 },
     cua: [{ o: [0, 1840, 90, 2140], canh: 'lang', den: [2590, 215], huong: 'xuong' }],
