@@ -36,7 +36,7 @@ window.taoCanh = khu => {
     q.x += dx / d * 26 * dt; q.y += dy / d * 26 * dt; q.c = q.y + q.cao; q.lat = dx < 0; q.nhay = Math.abs(Math.sin(tgG * 11 + q.x0)) * 3;
   }
   const LUN = { x: 15, v: 30, n: 9 };
-  o.buoc = dt => { tgG += dt; ngap += (LUN[O(ng.x, ng.y)] - ngap || -ngap) * Math.min(1, dt * 12); const dem = (khu.troi || Buoi.troi(Buoi.h)).den; for (const q of L.ga) buocGa(q, dt, dem); Chung.buocKhoi(dt, L.khoi); };
+  o.buoc = dt => { tgG += dt; khu.buoc?.(dt, L); ngap += (LUN[O(ng.x, ng.y)] - ngap || -ngap) * Math.min(1, dt * 12); const dem = (khu.troi || Buoi.troi(Buoi.h)).den; for (const q of L.ga) buocGa(q, dt, dem); Chung.buocKhoi(dt, L.khoi); };
   function veHinh(q, i, x, y, lat) { const h = L.hinh[i]; if (lat) { q.save(); q.translate(x + h[2], y); q.scale(-1, 1); q.drawImage(HINH.do, h[0], h[1], h[2], h[3], 0, 0, h[2], h[3]); q.restore(); } else q.drawImage(HINH.do, h[0], h[1], h[2], h[3], x, y, h[2], h[3]); }
   function cheChan(g, tg, X = ng.x, y0 = ng.y, w = 64, lun = ngap, chay = ng.chay) { // lội ruộng: vẽ lại một mảnh nền lên chân, mép trên lởm chởm như ngọn lúa
     if (lun < 2) return; const ngap = lun, x = Math.round(X) - w / 2, y = Math.round(y0), uot = O(X, y0) === 'n';

@@ -101,6 +101,25 @@ def cuoc_chim():
     k = Khoi(160, 200, 80, 160); k.thanh((0, 0, 0), (-44, 6, 70), 7, 6, vl('go', GO, .56)); k.thanh((-62, -20, 54), (-44, 6, 72), 8, 8, vl('phang', SAT, .62)); k.thanh((-44, 6, 72), (-22, 34, 62), 8, 8, vl('phang', SAT, .62)); k.sat = [hv(-8, -8, 8, 8)]; return k
 
 
+def lan_tho():
+    """Lán thợ mỏ: bốn cọc gỗ, mái vải bạt vá, trong có sạp nằm và thùng đồ. Thêm 28/12/2026."""
+    a, b = 92, 62; k = Khoi(460, 380, None, 290); g = vl('go', GO, .52, doc=1)
+    k.hop(-a - 8, -b - 8, 0, a + 8, b + 8, 5, vl('van', GO, .44, p=16)); k.hop(-a + 8, -b + 8, 5, 8, -b + 52, 22, vl('van', GO, .58, p=10)); k.hop(-a + 12, -b + 12, 22, 4, -b + 48, 29, vl('vai', VAI['xanh'], .5)); k.hop(-a + 14, -b + 14, 29, -a + 40, -b + 46, 37, vl('vai', VAI['kem'], .7)); k.hop(30, -b + 8, 5, 74, -b + 44, 40, vl('van', GO, .62, p=9))
+    for u in (-a, a):
+        for v in (-b, b): k.hop(u - 6, v - 6, 0, u + 6, v + 6, 112, g)
+    mai_cong(k, -a, -b, a, b, 106, (b + 22) * .86, 24, vl('vai', VAI['kem'], .56), 'u', rg=1, nhac=0, vach=vl('vai', VAI['kem'], .34), bo=GO, dau=False); treo(k, (a - 4, b + 12, 100), 'vang', .95, 1, 250, .9)
+    k.sat = [hv(-a + 4, -b + 4, 80, -b + 56)] + [hv(u - 7, v - 7, u + 7, v + 7) for u in (-a, a) for v in (-b, b)]; return k
+def mang_da(w, h, seed):
+    """Măng đá mọc từ sàn: hai ba chóp cao thấp. Gốc giữa đáy."""
+    s = Sprite(w + 8, h + 14); q = np.random.default_rng(seed); X, Y = w / 2 + 4, h + 4; rp = ramp('#24252a', '#3a3c42', '#565a60', '#757a7e', '#979c9c', '#b9bdb8')
+    for d, t, r in ((-.28, .56, .20), (.30, .44, .19), (0, 1, .27)):
+        x, r, t = X + d * w, r * w, t * h * q.uniform(.86, 1); m = s.poly([(x - r, Y - 3), (x - r * .62, Y - t * .34), (x - r * .34, Y - t * .7), (x + q.uniform(-2, 2), Y - t), (x + r * .3, Y - t * .68), (x + r * .66, Y - t * .32), (x + r, Y - 2), (x, Y + 4)]); xx, yy = grid(s.w, s.h); s.part(m, rp, VIEN, base=.5, vol=2, tex=(noise(s.w, s.h, 16, 5, seed, 2) - .5) * .5 - np.where(np.mod(yy + (xx - x) ** 2 * .02, 13) < 1.6, .12, 0))
+    return s.image(), (X, Y)
+def den_tho():
+    """Đèn thợ mỏ: cọc gỗ ngắn, móc treo đèn lồng vàng."""
+    k = Khoi(140, 190, 60, 160); k.hop(-5, -5, 0, 5, 5, 118, vl('go', GO, .54, doc=1)); k.thanh((0, 0, 112), (30, 0, 116), 5, 6, vl('go', GO, .6)); k.thanh((0, 0, 92), (20, 0, 112), 4, 5, vl('go', GO, .5)); treo(k, (28, 0, 114), 'vang', 1.05, 1, 270, .95); k.sat = [hv(-7, -7, 7, 7)]; return k
+
+
 def lua_xanh(n=8, w=200, h=190):
     """Tám khung ngọn lửa xanh trên miệng lò, nối vòng liền nhau."""
     y, x = np.mgrid[:h, :w].astype(np.float32); X = (x - w / 2) / (w * .40); T = (h - 34 - y) / (h - 46); ra = Image.new('RGBA', (w * n, h)); r = np.random.default_rng(4); PH = r.uniform(0, 6.28, 9)
