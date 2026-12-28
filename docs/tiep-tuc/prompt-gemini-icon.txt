@@ -1,0 +1,24 @@
+BIỂU TƯỢNG CHO MÀN TÚI ĐỒ
+
+Đẩy lên GitHub một thư mục mới icon-tui/ (một PR), không sửa tệp nào đang có. Xong thì dừng. Không viết mã game.
+
+LUẬT CHUNG
+- Mỗi biểu tượng một tệp PNG 48 x 48, nền trong suốt. Vẽ trên lưới 24 x 24 rồi phóng đúng 2 lần, nét pixel rõ, viền tối.
+- Vẽ vật, không viết chữ, không khung, không nền tròn hay vuông.
+- Game thuần tiên hiệp: đồ kiểu tu sĩ, không kiểu hiệp khách giang hồ, không đồ hiện đại.
+- Màu dịu, không sặc sỡ. Nhìn hình bóng là phân biệt được, không chỉ khác màu.
+- Không chép biểu tượng của game khác.
+- Tên tệp đúng như dưới đây.
+
+DANH SÁCH (52 biểu tượng)
+1. Ô trống, vẽ mờ một màu xám xanh (7): o-vu-khi, o-mu, o-ao, o-quan, o-giay, o-nhan, o-phap-bao
+2. Đồ mặc, mỗi loại 3 mẫu khác kiểu, từ mộc mạc tới quý (18): kiem-1..3, mu-1..3, ao-1..3, quan-1..3, giay-1..3, nhan-1..3
+3. Pháp bảo (3): can-khon-quyen (vòng kim loại phát sáng), phap-bao-chuong (chuông hộ thân), phap-bao-kinh (gương đồng)
+4. Đan, mỗi loại một bình hoặc viên khác dáng (6): dan-khi-huyet (đỏ), dan-linh-luc (lam), dan-giai-doc (lục), dan-tang-cong (cam), dan-tang-thu (nâu đá), dan-tang-toc (trắng xanh)
+5. Phù, lá bùa giấy (4): phu-tan-cong, phu-ho-than, phu-di-chuyen, phu-bao
+6. Nguyên liệu (6): linh-thach, da-heo, nanh-heo, da-dao-da, nanh-nhen, da-nhen
+7. Yêu đan, mỗi hành một viên (5): yeu-dan-kim, yeu-dan-moc, yeu-dan-thuy, yeu-dan-hoa, yeu-dan-tho
+8. Đồ truyện (3): goi-ba-thuoc (gói lá bọc bã thuốc), nanh-duong-khang (nanh lớn đã sứt), chuong-nho (chuông đồng nhỏ)
+
+TRƯỚC KHI GIAO
+Tự kiểm: đủ 52 tệp, đúng tên, 48 x 48, nền trong, không hai tệp giống nhau. Chưa rõ chỗ nào thì hỏi, đừng tự thêm món.

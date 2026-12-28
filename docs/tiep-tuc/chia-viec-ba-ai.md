@@ -31,7 +31,7 @@ Khang chia ngày 27/12/2026.
 Phiên này cần đổi tệp của phiên kia thì nhắn, không tự sửa.
 
 ## Đang giao
-Cập nhật 27/12/2026.
+Cập nhật 28/12/2026.
 
 | AI | Việc | Tình trạng |
 |---|---|---|
@@ -50,6 +50,7 @@ Cập nhật 27/12/2026.
 | ChatGPT | Lời người ở ba sơn môn | Đã nhận, [kiểm đạt](kiem-chatgpt-loi-nguoi.md); [tài nguyên đã duyệt](kiem-tai-nguyen.md), chờ phiên code gắn |
 | ChatGPT | [Thêm chi tiết Làng, Ruộng, Hang](prompt-chatgpt-map-cu.txt) | Đã nhận đủ Làng, Ruộng, Hang ([đạt](kiem-anh-lang-kiem-trung.md)), chờ phiên code dựng lại |
 | ChatGPT | [Ảnh map nhỏ Kiếm trủng](prompt-chatgpt-kiem-trung.txt), Khang duyệt làm thử trước | Đã nhận, [kiểm đạt](kiem-anh-lang-kiem-trung.md), chờ phiên code dựng |
+| Gemini | [Biểu tượng cho màn Túi đồ](prompt-gemini-icon.txt) | Đã viết, chờ Khang gửi |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 
