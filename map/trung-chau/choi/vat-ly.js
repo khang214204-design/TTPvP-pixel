@@ -26,7 +26,7 @@ window.VatLy = (() => {
     for (const m of M) if (LA[m.loai]) m.kin = M.some(k => k !== m && CAY.has(k.loai) && Math.abs(k.x - m.x) < (m.w + k.w) * .42 && Math.abs(k.y - m.y) < (m.w + k.w) * .2); // bóng dính bóng cây bên cạnh thì không xoá riêng được
     L.conChan = con; L.monVL = M;
   }
-  function vaoCanh(s) { kMau = {}; if (M.length) for (const m of M) lien(m); ho = []; dong.clear(); S = s; L = s.L; M = L.monVL || []; if (!L.monVL) dung(); }
+  function vaoCanh(s) { kMau = {}; if (M.length) for (const m of M) lien(m); ho = []; dong.clear(); S = s; L = s.L; M = L.monVL || []; if (!L.monVL) dung(); if (M[0]) chup(M[0])[1].getImageData(0, 0, 1, 1); /* giải nén sẵn tấm hình đồ vật lúc còn màn tải, để đòn đầu tiên làm vỡ đồ không khựng */ }
   const chanO = m => { for (const i of m.oc) L.conChan.set(i, L.conChan.get(i) - 1); for (const v of m.va) v.vo = true; }, traO = m => { for (const i of m.oc) L.conChan.set(i, L.conChan.get(i) + 1); for (const v of m.va) v.vo = false; };
   function lien(m) { if (m.trong) traO(m); m.trong = false; m.tt = ''; m.hu = m.rung = 0; m.vun = m.anh = null; for (const q of m.manh) q.vl = null; dong.delete(m); }
 

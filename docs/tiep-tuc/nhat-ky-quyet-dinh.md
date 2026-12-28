@@ -275,3 +275,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 08:54 **Khang** (gõ ở phiên giao việc, trả lời bảng tài nguyên): duyệt bảng này đi em
 - 09:22 **Khang:** Giữ nét màu thôi còn mỗi chỗ đều có nét riêng (nói về luật map giống Làng)
 - 09:34 **Khang:** Các map khoan hả thêm vô đợi làm từng map hoàn chỉnh trước r làm tiếp (thay thứ tự cũ: làm khu mới trước, tách Kiếm trủng thành map nhỏ)
+- 09:54 **Khang** (gửi clip Kiếm tông): Đây b vẫn còn lag, chắc để khoan hả làm để làm 3 map đầu trước đã

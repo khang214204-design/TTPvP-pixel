@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 28/12/2026, 09:34. Giờ Việt Nam.
+Cập nhật lần cuối: 28/12/2026, 09:54. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -11,15 +11,15 @@ Cập nhật lần cuối: 28/12/2026, 09:34. Giờ Việt Nam.
 
 Một map gọi là xong khi: cảnh đủ chi tiết và có nét riêng; chỗ nào nhìn như đi được thì đi được; có người, lời thoại, việc để làm; đoạn truyện của khu đó chạy được; nhẹ máy; Khang chơi thử nói ổn.
 
-Thứ tự Claude chọn:
+Khang 28/12: gác Kiếm tông, làm ba map đầu trước. Claude hiểu ba map đầu là Làng, Ruộng, Hang. Thứ tự:
 
 | Map | Đã có | Còn thiếu |
 |---|---|---|
-| 1. Kiếm tông | Cảnh bản 3, 8 người, 8 việc mỗi ngày, ba thanh kiếm chạm được | Khang chơi thử; đấu kiếm linh (đoạn Sơn môn của truyện) |
-| 2. Làng | Cảnh, truyện chương 1 | Người qua đường; rìa làng thêm suối, cầu, ruộng rau, miếu, đá, lối mòn; nhà kho; đường bộ lên hang |
-| 3. Ruộng bậc thang | Cảnh, truyện chương 1, quái, Đương Khang | Người làm ruộng; chòi canh, bù nhìn, đống rơm, xe, guồng, cây lẻ |
-| 4. Hang linh thạch | Cảnh, quái | Mạch linh thạch, thạch nhũ, suối ngầm, lán thợ mỏ, đèn; thợ mỏ; đá rơi, vách nứt |
-| 5. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Đoạn truyện Thành lớn, đài thu đồ; tiệm mua bán |
+| 1. Làng | Cảnh, truyện chương 1 | Người qua đường; rìa làng thêm suối, cầu, ruộng rau, miếu, đá, lối mòn; nhà kho; đường bộ lên hang |
+| 2. Ruộng bậc thang | Cảnh, truyện chương 1, quái, Đương Khang | Người làm ruộng; chòi canh, bù nhìn, đống rơm, xe, guồng, cây lẻ |
+| 3. Hang linh thạch | Cảnh, quái | Mạch linh thạch, thạch nhũ, suối ngầm, lán thợ mỏ, đèn; thợ mỏ; đá rơi, vách nứt |
+| 4. Thanh Hà thành | Cảnh dày nhất, 16 người, 5 việc | Đoạn truyện Thành lớn, đài thu đồ; tiệm mua bán |
+| 5. Kiếm tông (tạm gác) | Cảnh bản 3, 8 người, 8 việc mỗi ngày, ba thanh kiếm chạm được | Khang chơi thử; đấu kiếm linh (đoạn Sơn môn của truyện) |
 
 Xong năm map mới làm: Đạo môn, Nho môn, Phường thị biên, Hẻm Phong Ấn (đủ ảnh mẫu; lời 16 người đã có ở `docs/tiep-tuc/kiem-chatgpt-loi-nguoi.md`, nhánh `claude/beautiful-davinci-ycsn9u`), rồi map nhỏ Kiếm trủng.
 
@@ -108,6 +108,9 @@ Bay ba mức đã duyệt luật, đã lên trang 12:18, Khang chưa nói chơi 
 
 ### Trận 1v1 (`game/`)
 Tạm dừng. Xem [game/README.md](../../game/README.md).
+
+## Lag trên điện thoại
+Clip Khang quay 28/12 ở Kiếm tông: đi bộ khoảng 30 hình mỗi giây; chạm map nhỏ xem cả khu còn 3 đến 5. Đã sửa ở `choi/canh.js` (`dungXa`): cả khu vẽ sẵn thành một tấm cỡ nửa lúc vào khu, nhanh hơn khoảng 5 lần khi đo trên máy tính, mọi map đều được hưởng. Chờ Khang thử lại trên điện thoại. Khi thêm đồ vào map, đo cả lúc đi, lúc đánh, lúc xem toàn cảnh.
 
 ## Chưa kiểm được
 Chưa trang nào thử trên điện thoại thật, mới giả lập trong trình duyệt máy tính. Khang từng báo giật hình khi đi (27/12 07:45), đã sửa; trong bảng Thử có dòng đo khung hình để chụp lại nếu còn giật.
