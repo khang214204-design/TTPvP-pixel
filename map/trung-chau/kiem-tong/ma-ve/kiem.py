@@ -30,7 +30,7 @@ for i in range(N):
 # trụ đèn đầu bậc, cửa sân
 for u, v in ((-122, -660), (122, -660), (-122, -960), (122, -960), (-640, -166), (-640, 56), (-122, 520), (-122, 706), (660, -124), (690, 124), (410, -124), (410, 124), (122, 420), (-124, 420), (600, -1324), (600, -1126), (-124, 1700), (124, 1700), (124, 1240), (820, -205)): khoi('den-da', tru_den, u, v)
 # ---- cổng, kiếm đá khổng lồ
-khoi('cong-mon', cong_mon, 0, 900); X, Y = XY(-300, 1190); dat('kiem-da', mot(kiem_da), int(X), int(Y), nho(150, 46), (0, -10, 128, 34))
+khoi('cong-mon', cong_mon, 0, 900); X, Y = KX, KY = XY(-300, 1190); dat('kiem-da', mot(kiem_da), int(X), int(Y), nho(150, 46), (0, -10, 128, 34))
 # ---- chính điện và hai điện bên
 D_ = dict(cot=SON, da=True); khoi('chinh-dien', lau, -110, -1490, 186, 118, 'tong', cao2=74, gian=(5, 3), **D_); BEN = dict(tang=1, san=20, cao1=112, ra=42, **D_)
 khoi('dien-ben', lau, -270, -1120, 82, 60, 'tong', cua='u', gian=(2, 2), **BEN); khoi('dien-ben', lau, 236, -1660, 66, 92, 'tong', cua='u', truc='v', gian=(2, 3), **BEN)
@@ -38,10 +38,10 @@ khoi('dinh-huong', dinh_huong, -60, -1190)
 for u, v in ((-160, -1240), (60, -1240)): khoi('den-da', tru_den, u, v)
 for i, (u, v) in enumerate(((310, -1080), (310, -1370), (-330, -1330))): X, Y = XY(u, v); vat('cay', mot(tung_chau, i), X, Y, 70, 26, (0, -4, 52, 17))
 # ---- khu đệ tử: bốn nhà quanh sân giếng, hành lang nối
-for u, v, a, b, k in ((-1400, -270, 74, 98, dict(cua='u', truc='v', gian=(2, 3))), (-1290, -520, 100, 66, dict(gian=(3, 2))), (-985, -500, 66, 88, dict(truc='v', gian=(2, 3))), (-1130, -20, 98, 62, dict(cua='u', gian=(3, 2)))): khoi('nha-de-tu', lau, u, v, a, b, 'tong', **k, **BEN)
+for u, v, a, b, k in ((-1400, -270, 74, 98, dict(cua='u', truc='v', gian=(2, 3))), (-1290, -520, 100, 66, dict(gian=(3, 2))), (-985, -500, 66, 88, dict(truc='v', gian=(2, 3))), (-1130, -74, 98, 62, dict(cua='u', gian=(3, 2)))): khoi('nha-de-tu', lau, u, v, a, b, 'tong', **k, **BEN)
 khoi('hanh-lang', hanh_lang, -1130, -560, 70, noi=2); khoi('hanh-lang', hanh_lang, -935, -350, 190, guong=True, noi=2)
-khoi('gieng', gieng_cheo, -1170, -270); khoi('phoi-lua', phoi_ao, -1400, 30); khoi('vu-khi', gia_kiem, -900, -120 - 110, guong=True); khoi('ban', ban_ghe, -1060, -180)
-for i, (u, v) in enumerate(((-1240, -390), (-1290, -120))): X, Y = XY(u, v); vat('bui', goc_giua(bui, 92, 62, 'reu', 4 + i), X, Y, 40, 14, (0, -6, 34, 10))
+khoi('gieng', gieng_cheo, -1165, -300); khoi('phoi-lua', phoi_ao, -1400, 30); khoi('vu-khi', gia_kiem, -1470, -60, guong=True); khoi('ban', ban_ghe, -1050, -225)
+for i, (u, v) in enumerate(((-1240, -390), (-1500, -560))): X, Y = XY(u, v); vat('bui', goc_giua(bui, 92, 62, 'reu', 4 + i), X, Y, 40, 14, (0, -6, 34, 10))
 # ---- lò rèn
 khoi('ren', ren, -590, 470, 'tong'); khoi('vu-khi', gia_kiem, -380, 400); khoi('vu-khi', gia_kiem, -650, 740)
 for u, v, k in ((-330, 460, 3), (-330, 760, 1), (-420, 770, 2), (-730, 700, 0)): khoi('thung', thung_cheo, u, v, k)
@@ -49,8 +49,8 @@ khoi('cui', cui_cheo, -520, 740); khoi('xe', xe_hang, -400, 610)
 # ---- ba nhà lẻ
 khoi('nha-dong', lau, 740, -1290, 84, 62, 'tong', gian=(3, 2), **BEN); khoi('nha-tay', lau, 385, -690, 88, 58, 'tong', gian=(3, 2), **BEN); khoi('vu-khi', gia_kiem, 505, -540, guong=True)
 khoi('nha-nam', lau, 630, 370, 84, 62, 'tong', gian=(3, 2), **BEN)
-for u, v, k in ((540, 520, 0), (760, 470, 2), (800, 540, 1)): khoi('thung', thung_cheo, u, v, k)
-khoi('vu-khi', gia_vk, 780, 310, guong=True)
+for u, v, k in ((520, 535, 0), (570, 540, 2), (800, 540, 1)): khoi('thung', thung_cheo, u, v, k)
+khoi('vu-khi', gia_vk, 690, 548)
 # ---- sân luyện kiếm: mộc nhân quanh vành
 for i in range(7): a = (i + .28) * math.tau / 7 + .1; khoi('moc-nhan', moc_nhan_cheo, round(286 * math.cos(a)), round(286 * math.sin(a)), i % 2)
 # ---- Kiếm trủng: ba thanh kiếm chọn chủ, hàng trăm kiếm cũ
@@ -77,24 +77,25 @@ CH = []
 def trong_(X, Y, k):
     return all(((X - a) / (k + b)) ** 2 + ((Y - c) * 2 / (k + b)) ** 2 > 1 for a, c, b in CH)
 def len_(X, Y, w): a, b = max(0, int(X - w * .4)), min(W, int(X + w * .4) + 1); return LEN[min(H - 1, max(0, int(Y)))][a:b].min() if b > a else 0
+def vuong_thac(X, Y, w, h): return any(X + w * .5 > x0 - 26 and X - w * .5 < x1 + 26 and Y > y0 - 30 and Y - h < y0 + q + 40 for x0, y0, x1, _, q in THAC) or X + w * .5 > KX - 190 and X - w * .5 < KX + 190 and Y > KY - 20 and Y - h < KY + 40
 def cho(X, Y, w): y0 = int(min(max(Y, 0), H - 1)); a, b = max(0, int(X - w * .36)), min(W, int(X + w * .36) + 1); return b > a and free[max(0, y0 - 10):y0 + 1, a:b].all() and not cam[max(0, y0 - 40):y0 + 1, a:b].any()
 def bien(X, Y): return min(X, W - X, (H - Y) * 1.3, Y * 1.3 + 60)
 # vách có ba vết chém và cụm núi lớn phía sau
 def vach_chem():
     g, p = da_nui(420, 520, 71, .6); a = np.array(g); d = ImageDraw.Draw(L := Image.new('L', g.size))
     for i in range(3): x, y = 120 + i * 34, 210 + i * 62; P = [(x, y + 74), (x + 80, y + 34), (x + 190, y - 34), (x + 96, y + 48)]; d.polygon(P, fill=1)
-    m = (np.array(L) > 0) & (a[..., 3] > 0); a[m, :3] = rgb('#12122a'); q = shift(m, 0, 3) & ~m & (a[..., 3] > 0); a[q, :3] = NUI[6]; return Image.fromarray(a), p
+    m = (np.array(L) > 0) & (a[..., 3] > 0); a[m, :3] = rgb('#12122a'); tr = m & shift(m, 0, 4) & shift(m, 0, -4); a[tr, :3] = rgb('#2f79cc'); tr = m & shift(m, 0, 7) & shift(m, 0, -7); a[tr, :3] = rgb('#a8ecff'); q = shift(m, 0, 3) & ~m & (a[..., 3] > 0); a[q, :3] = NUI[6]; return Image.fromarray(a), p
 for X, Y, w, h, s in ((2250, 170, 300, 300, 72), (2440, 200, 260, 280, 73), (1360, 190, 300, 280, 74), (1180, 130, 260, 220, 75), (1560, 330, 230, 270, 76), (2790, 150, 260, 220, 77), (620, 240, 300, 280, 78), (380, 380, 280, 260, 79), (3900, 260, 280, 260, 80), (130, 560, 260, 260, 81)): dat('da', mot(da_nui, w, h, s, .7), X, Y, nho(w * .4, w * .1)); CH.append((X, Y, w * .30))
 dat('da', mot(vach_chem), 2260, 520, nho(180, 40)); CH.append((2260, 500, 170))
 for lan in range(9000):
     X, Y = r.uniform(-30, W + 30), r.uniform(30, H + 60); q = r.uniform(); y = min(Y, H - 1); L = len_(X, y, 120); b_ = bien(X, Y); i = lan
     if q < .30:
         w = int(r.choice([110, 150, 200, 250])); h = int(w * r.uniform(.62, 1.0) + (60 if Y < 500 else 0)); h = int(min(h, L + 26))
-        if h < 50 or not cho(X, y, w) or not trong_(X, Y, w * .40): continue
+        if h < 50 or vuong_thac(X, Y, w, h) or not cho(X, y, w) or not trong_(X, Y, w * .40): continue
         dat('da', mot(da_nui, w, h // 20 * 20 + 6, 100 + i % 9, .6), int(X), int(Y), nho(w * .44, w * .13)); CH.append((X, Y, w * .30))
     elif q < .62:
         w = int(r.choice([150, 190, 230, 260])); h = int(w * 1.16)
-        if h > L + 40 or not cho(X, y, 40) or not trong_(X, Y, w * .34): continue
+        if h > L + 40 or vuong_thac(X, Y, w, h) or not cho(X, y, 40) or not trong_(X, Y, w * .34): continue
         dat('tung', mot(tung, w, h, i % 6), int(X), int(Y), ('tan', w * .40, w * .14), (0, -4, 12, 8)); CH.append((X, Y, w * .24))
     else:
         w = int(r.choice([60, 80, 100])); h = int(w * .68)
@@ -106,7 +107,7 @@ for lan in range(2400):
     X, Y = r.uniform(-80, W + 80), r.uniform(-30, H + 90); m = min(X, W - X, (H - Y) * 1.25, Y * 1.5); g = 110 + 90 * math.sin(X / 310 + 1) * math.sin(Y / 230)
     if m > g or abs(UV(X, Y)[0]) < 330 and UV(X, Y)[1] > 1250: continue
     w = int(r.choice([300, 380, 460])); h = int(w * .46); y0, y1, x0, x1 = max(0, int(Y - h * .9)), min(H, int(Y + h * .1)), max(0, int(X - w / 2)), min(W, int(X + w / 2))
-    if y1 <= y0 or x1 <= x0 or F[y0:y1, x0:x1].any() or any(((X - a) / 130) ** 2 + ((Y - c) / 60) ** 2 < 1 for a, c in QM): continue
+    if y1 <= y0 or x1 <= x0 or F[y0:y1, x0:x1].any() or vuong_thac(X, Y, w, h) or X < KX + 300 and KY - 560 < Y < KY + 150 and X > 130 or any(((X - a) / 130) ** 2 + ((Y - c) / 60) ** 2 < 1 for a, c in QM): continue
     O.append(dict(ten='may', g=mot(may, w, h, lan % 5)[0], goc=(w / 2, h * .9), x=int(X - w / 2), y=int(Y - h * .9), X=int(X), Y=int(Y), yb=int(Y) + 60, bong=None, chan=None, dong=None)); QM.append((X, Y))
 
 

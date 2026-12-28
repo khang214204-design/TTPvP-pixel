@@ -5,7 +5,7 @@ window.Am = (() => {
   // dB: bù cho các bài to nhỏ chênh nhau (đo LUFS, đưa về khoảng -26, nhạc chiến và trùm -24)
   const NHAC = { 'nhac-man-chinh': ['Màn chính', 6], 'nhac-lang': ['Làng', 5.7], 'nhac-thanh': ['Thành lớn', -.4], 'nhac-da-ngoai': ['Ruộng, đường núi', .1], 'nhac-hang': ['Hang', 4.5], 'nhac-son-mon': ['Sơn môn', -1.1], 'nhac-chien': ['Đánh quái', .1], 'nhac-trum': ['Đánh trùm', -1.1] };
   const TIENG = { 'trung-nhe': ['Trúng nhẹ', 3], 'trung-manh': ['Trúng mạnh'], 'phan-don': ['Phản đòn'], 'lua-phut': ['Lửa phụt'], bam: ['Bấm nút'] };
-  const KHU = { lang: 'nhac-lang', ruong: 'nhac-da-ngoai', thanh: 'nhac-thanh', hang: 'nhac-hang' }, YEN = ['loang', 'dap', 'da', 've', 'nga', 'vang', 'ngu', 'guc', 'nam'];
+  const KHU = { lang: 'nhac-lang', ruong: 'nhac-da-ngoai', thanh: 'nhac-thanh', hang: 'nhac-hang', kiem: 'nhac-son-mon' }, YEN = ['loang', 'dap', 'da', 've', 'nga', 'vang', 'ngu', 'guc', 'nam'];
   const nho = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) !== '0'; localStorage.setItem(k, v ? '1' : '0'); } catch { /* không nhớ được thì thôi */ } return true; };
   let ac = null, busNhac, busTieng, coNhac = nho('am-nhac'), coTieng = nho('am-tieng'), dang = null, nghe = null, chienDen = 0, trumDen = 0; const tieng = {}, bai = {}, cho = {}, luc = {}, dem = {};
   const muc = db => 10 ** (db / 20), doi = (b, co, v) => b?.gain.setTargetAtTime(co ? v : 0, ac.currentTime, .08);
