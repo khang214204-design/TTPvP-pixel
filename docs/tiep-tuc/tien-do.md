@@ -4,7 +4,7 @@ Cập nhật lần cuối: 28/12/2026, 20:39. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
-**Ba AI cùng làm:** Claude, Gemini, ChatGPT. Ai làm gì, giao thế nào: [chia việc](chia-viec-ba-ai.md).
+**Ba AI cùng làm:** Claude, Gemini, ChatGPT. Code xong phần nào thì nhắn phiên giao việc kèm commit, để ChatGPT kiểm thử. Ai làm gì, giao thế nào: [chia việc](chia-viec-ba-ai.md).
 
 ## Đang làm (Khang giao 28/12/2026)
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
