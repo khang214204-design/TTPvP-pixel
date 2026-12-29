@@ -325,3 +325,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 15:58 **Khang** (gõ ở phiên giao việc): Chatgpt bàn giao
 - 16:23 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có ghép biểu tượng vẽ lại, PR #45, vào game không): Được, ghép đi em
 - 16:24 **Khang** (gõ ở phiên giao việc): Gemini bàn giao kiểm thử pr#46
+- **Khang** (hỏi sau khi có clip nhân vật 3D): Có kiểu 2d frame by frame nó giống 3d không
