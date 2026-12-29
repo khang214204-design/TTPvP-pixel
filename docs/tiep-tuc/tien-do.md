@@ -13,7 +13,7 @@ Cập nhật lần cuối: 29/12/2026, 15:48. Giờ Việt Nam.
 
 **Nhân vật pixel 3D, 29/12, chờ Khang duyệt mẫu:** dựng khối 3D rồi vẽ sẵn ra pixel, 16 khung, 8 hướng. Mẫu và clip so sánh: `nhan-vat/mau/pixel-3d/`. Chưa nối vào game.
 
-**Đã ghép PR #44 và #42 (Khang duyệt 29/12):** 40 biểu tượng nằm ở `map/trung-chau/bo-ve/hinh-do/`, vào `icon/do.webp`; món nào có trong game thì mới hiện. Giao diện: khung hội thoại, khung tiệm, ô túi, ô khóa, nút nói chuyện và Giám Thức, cuộn ngọc giản khi xem đồ. Hiệu ứng Hỏa, Thủy chạy qua `choi/hinh-he.js`. Hình gốc ở `asset-giao-dien-v1/`, chép vào game bằng `bo-ve/gop_giao_dien.py`. Chưa dùng vì game chưa có chức năng: khung sổ tay, cuộn lớn, các nút dịch dung, múc nước, nhặt đồ, tập thở, sổ tay, ba dấu tin. **Chưa quyết:** có vẽ lại biểu tượng, giao diện, hiệu ứng cũ không; ai kiểm thử.
+**Đã ghép PR #44 và #42 (Khang duyệt 29/12):** 40 biểu tượng nằm ở `map/trung-chau/bo-ve/hinh-do/`, vào `icon/do.webp`; món nào có trong game thì mới hiện. Giao diện: khung hội thoại, khung tiệm, ô túi, ô khóa, nút nói chuyện và Giám Thức, cuộn ngọc giản khi xem đồ. Hiệu ứng Hỏa, Thủy chạy qua `choi/hinh-he.js`. Hình gốc ở `asset-giao-dien-v1/`, chép vào game bằng `bo-ve/gop_giao_dien.py`. Chưa dùng vì game chưa có chức năng: khung sổ tay, cuộn lớn, các nút dịch dung, múc nước, nhặt đồ, tập thở, sổ tay, ba dấu tin. **Khang quyết 15:38:** ChatGPT vẽ lại đồ cũ và vẫn kiểm thử; Gemini kiểm thử thử một phần, ổn thì chia việc.
 
 **HM-01 (ChatGPT kiểm, PR #43) đã sửa:** đổi góc giữ nguyên lửa, vũng nước, độ ướt, vết cháy, tro.
 

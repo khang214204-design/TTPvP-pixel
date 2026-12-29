@@ -318,3 +318,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 15:15 **Khang** (xem ảnh bốn độ chúc): Lấy thử góc 40° , và giống với 2 clip tham khảo mình từng gửi chưa, với cần nâng cấp ngoại hình nhân vật cũng như làm cho mượt như nhân vật 3d hay làm luôn nv pixel 3d
 - 15:33 **Khang** (gõ ở phiên giao việc): Chatgpt bàn giao pr#44 giờ chatg phụ trách cả mấy việc này còn gemini phụ trách việc khác đi
 - 15:37 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có ghép PR #44 và #42 không): Được, ghép đi em, các biểu tượng giao diện hiệu ứng cũ cũng làm lại luôn không, hay là giao phần kiểm thử của chatgpt lại cho gemini
+- 15:38 **Khang** (gõ ở phiên giao việc): Được, giao chatgpt vẽ lại đi em, kiểm thử vẫn để chatgpt, đưa gemini kiểm thử thử ổn thì share việc
