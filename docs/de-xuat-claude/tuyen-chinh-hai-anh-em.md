@@ -32,7 +32,7 @@
 | Đoạn tuyệt | Vẫn phi thăng được, mỗi người một đường |
 
 ## 4. Em nghi ta không phải người cũ
-Tiếng huýt → chữ viết → chuyện ngày chạy. Mỗi dấu chỉ xảy ra khi thật có dịp (gõ, viết thư, nhắc chuyện). Nói thật được từ Đêm mở cổng.
+Ba dấu độc lập: tiếng huýt, chữ viết, chuyện ngày chạy. Mỗi dấu chỉ xảy ra khi thật có dịp (gõ, viết thư, nhắc chuyện). Nói thật được từ Đêm mở cổng.
 
 ## 5. Nhánh quan hệ
 Giữ bảy nhánh bản 4. Thêm hai kết: **cùng tìm đường phi thăng** (tình thân và lòng tin đủ); **mỗi người một đường** (vẫn tới được). Nhánh "em nhập ma" đổi nguyên nhân: em phá lệnh giữ mắt trận để cứu dân, bị hại hoặc tự chọn ma công khi cạn linh lực.

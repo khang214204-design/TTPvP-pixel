@@ -15,7 +15,7 @@ Một người mang nhiều nhãn: quen, bằng hữu, kết nghĩa, tri kỷ, �
 | Số người | **Một** người đi cùng |
 | Mời | Gặp mặt hoặc truyền âm; họ đến sau một lúc nếu cùng vùng |
 | Từ chối | Bế quan, bận, bị thương, xa, không tán thành, chưa đủ thân. Nói rõ lý do |
-| Vai | Đợt đầu chỉ kiếm tu (đánh gần) và đan sư (hồi) |
+| Vai | Đợt đầu của tính năng đồng hành chỉ có kiếm tu (đánh gần) và đan sư (hồi) |
 | Ra lệnh | Ba nút: theo, đứng đây, lui |
 | Gục | Rút lui, nghỉ dưỡng. **Không chết vì đánh thua** |
 | Chết hẳn | Chỉ từ lựa chọn truyện, được báo trước |

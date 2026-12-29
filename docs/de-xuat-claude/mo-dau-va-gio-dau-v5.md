@@ -1,5 +1,7 @@
 # Mở đầu và giờ đầu (bản 5)
 
+**Đã có [bản 5.1](mo-dau-va-gio-dau-v5-1.md), theo bản đó.**
+
 29/12/2026. Chỉ kịch bản, chưa làm hình. Theo [thế giới bản 5](the-gioi-v5.md).
 
 ## 1. Chương 0: truyện tranh chuyển động, khoảng 75 giây

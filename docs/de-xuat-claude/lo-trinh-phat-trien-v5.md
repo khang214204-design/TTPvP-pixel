@@ -3,7 +3,7 @@
 29/12/2026. Đề xuất chờ duyệt. Đợt làm **không trùng** chương truyện.
 
 ## Đợt 1: chơi thử ba khu
-Theo thứ tự, mỗi bước xong mới sang bước sau.
+Thứ tự ghép theo [sửa v5, mục 3](sua-v5-va-chuan-bi-dot-1.md): dựng khung giờ đầu (thở, xe, vòng khí, lưu) bằng hình tạm trước, thử đủ ba lượt rồi mới vẽ thật và thêm việc phụ. Bước 1: [kế hoạch thử góc B](ke-hoach-thu-goc-b.md).
 1. Thử góc B 40° ở hầm mỏ, đo lag trên điện thoại.
 2. Hầm, xóm, sân tuyển.
 3. Giờ đầu, trắc linh, chia tay. Chương 0 dùng **tranh phác tạm**.
