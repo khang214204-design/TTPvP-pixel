@@ -66,12 +66,11 @@ def to_mau(im, ten, phan='do'):
     b = np.stack([np.interp(q, H0, H1), h[..., 1] * np.interp(q, H0, KS), v], -1).clip(0, 255).round().astype(np.uint8); r = np.array(Image.fromarray(b, 'HSV').convert('RGB')); a[..., :3][m] = r[m]; ra = Image.fromarray(a); return ra if im.mode == 'RGBA' else ra.convert(im.mode)
 
 
-def dong_goi(W, H, them=None, RW=2048, nua=1, mau=None, nung=0):
-    """them: dữ liệu riêng của khu, ghi thêm vào khu.json. nua=2: lớp bóng nhỏ bằng nửa, đỡ tốn bộ nhớ điện thoại."""
-    os.makedirs('ra/web', exist_ok=True); x, y = grid(W, H); z = np.load('ra/nhieu.npz'); n3, n4 = z['n3'].astype(np.float32), z['n4'].astype(np.float32)
+def ve_bong(ds, W, H, x, y, n3, n4):
+    """Mặt nạ bóng đổ của các món trong ds lên cả khu."""
     # bóng: nguồn sáng trên phải, bóng ngả xuống trái
     bg = np.zeros((H, W), bool)
-    for o in O:
+    for o in ds:
         b = o['bong']
         if not b: continue
         if b[0] == 'hinh':        # bóng đúng hình của khối dựng chéo
@@ -82,6 +81,13 @@ def dong_goi(W, H, them=None, RW=2048, nua=1, mau=None, nung=0):
         if y1 <= y0 or x1 <= x0: continue
         q = np.s_[y0:y1, x0:x1]; X, Y = x[q], y[q]
         bg[q] |= np.hypot((X - cx + a * .18) / a + n3[q] * .25, (Y - yb - c * .25) / c + n4[q] * .2) < 1 if k == 'tan' else (Y > yb - 60) & (Y < yb + c * .55) & (X > cx - a - 44 + (Y - yb) * .5) & (X < cx + a - 8)
+    return bg
+
+
+def dong_goi(W, H, them=None, RW=2048, nua=1, mau=None, nung=0):
+    """them: dữ liệu riêng của khu, ghi thêm vào khu.json. nua=2: lớp bóng nhỏ bằng nửa, đỡ tốn bộ nhớ điện thoại."""
+    os.makedirs('ra/web', exist_ok=True); x, y = grid(W, H); z = np.load('ra/nhieu.npz'); n3, n4 = z['n3'].astype(np.float32), z['n4'].astype(np.float32)
+    bg = ve_bong(O, W, H, x, y, n3, n4)
     if 'song' in z: bg &= ~z['song']      # bóng cây không đổ thành mảng trên mặt sông
     nen0 = to_mau(Image.open('ra/nen0.png').convert('RGB'), mau, 'nen')
     # đóng gói hình: mỗi hình một ô trong tấm do.webp, phần tự sáng ở cùng ô trong sang.webp (cỡ riêng)

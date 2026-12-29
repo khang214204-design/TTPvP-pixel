@@ -5,7 +5,7 @@ window.taoCanh = khu => {
   const TRON = new Set(['cay', 'bui', 'truc', 'da', 'gieng', 'den-da', 'den-duong', 'co-phuon', 'co', 'bien', 'duoc', 'ho-lo']), LUA = [26, 40];
   const o = { ...khu, nguoiDung: khu.nguoi, nguoiGoc: khu.nguoi, gioiHan: khu.gioi }, [loiC, lg] = vai(120, 48), [lnC, ln] = vai(120, 48); let L, tgG = 0, ngap = 0; // ngap: phần chân đang bị lúa hoặc nước che
   const TAM = ['nen', 'bong', 'do', 'sang', ...(khu.anhThem || [])], duong = t => `${khu.duong}${t}.webp`;
-  o.nap = async () => { await Promise.all(TAM.map(async t => { HINH[t] ||= await anh(duong(t)); })); if (o.L) await catNho(); };
+  o.nap = async () => { await Promise.all(TAM.map(async t => { HINH[t] ||= await anh(duong(t)); })); if (o.L) { await catNho(); await o.doiGoc(); } };
   // Cắt ảnh nền và ảnh đồ vật thành mảnh nhỏ. Chrome chỉ giữ sẵn 64 MB ảnh cho một tấm vẽ; Thành và Kiếm tông cần 81 MB nên cứ vẽ vài món là phải dừng đẩy lệnh sang GPU (Kiếm tông 83 lần mỗi hình, Làng 6), máy mạnh cũng giật.
   // Nền: ô 512 vẽ lấn sang nhau 2 điểm cho khỏi hở đường nối. Đồ vật: tấm 1024, món đứng gần nhau nằm chung tấm. Đo bằng bo-ve/do_gpu.js.
   const OC = 512, CD = 1024, bmp = async (...a) => window.createImageBitmap ? createImageBitmap(...a) : (([im, x = 0, y = 0, w = im.width, h = im.height]) => { const [c, q] = vai(w, h); q.drawImage(im, x, y, w, h, 0, 0, w, h); return c; })(a);
@@ -22,14 +22,32 @@ window.taoCanh = khu => {
     NEN = { o: dem, cot }; O_ = cho.map(([p, x, y]) => [tam[p], x, y]); O_.tam = tam; for (const k of ['nen', 'do']) { Chung.quen(duong(k)); HINH[k] = true; } // ảnh gốc hết việc thì trả bộ nhớ
   }
   function veNen(q, x, y, w, h) { for (let b = Math.max(0, Math.floor(y / OC)), e = Math.min(Math.ceil(L.h / OC), Math.ceil((y + h) / OC)); b < e; b++) for (let a = Math.max(0, Math.floor(x / OC)), f = Math.min(NEN.cot, Math.ceil((x + w) / OC)); a < f; a++) q.drawImage(NEN.o[b * NEN.cot + a], a * OC, b * OC); }
-  o.tha = () => { hoiXa++; xaC = null; Chung.quen(duong('xa')); for (const b of [...(NEN?.o || []), ...(O_.tam || [])]) b.close?.(); NEN = null; O_ = []; for (const t of TAM) { delete HINH[t]; Chung.quen(duong(t)); } }; // khu đi qua lâu rồi thì trả bộ nhớ (mỗi khu khoảng 60 đến 80 MB), quay lại thì nạp lại
+  o.tha = () => { traGoc(); hoiXa++; boXa(); Chung.quen(duong('xa')); for (const b of [...(NEN?.o || []), ...(O_.tam || [])]) b.close?.(); NEN = null; O_ = []; for (const t of TAM) { delete HINH[t]; Chung.quen(duong(t)); } }; // khu đi qua lâu rồi thì trả bộ nhớ (mỗi khu khoảng 60 đến 80 MB), quay lại thì nạp lại
   o.mo = async () => {
     [L] = await Promise.all([fetch(khu.duong + 'khu.json').then(r => r.json()), o.nap(), anh('ve/lua.webp').then(i => { HINH.lua = i; })]); o.L = L;
     for (const q of L.vat) { const h = L.hinh[q.h]; q.rong = h[2]; q.cao = h[3]; q.mo = 1; q.lon = h[3] > 120 && !['co', 'duoc', 'su-tu'].includes(q.t); if (q.dong) Object.assign(q, { x0: q.x, y0: q.y, cho: Math.random() * 3 }); }
-    L.ga = L.vat.filter(q => q.dong === 'ga'); L.va = L.vat.flatMap(q => (q.va || []).map(v => [...v, TRON.has(q.t)])); L.khoi = L.vat.find(q => q.khoi)?.khoi[0]; L.den = L.vat.flatMap(q => (q.den || []).map((d, i) => [...d, !!q.lua, q.x + i * 2.1, d[2] < 120])); for (const [x, y, r, a, mau] of L.denMau || []) L.den.push([x, y, r, a, false, x * .7, true, MAU_DEN[mau]]);
+    L.ga = L.vat.filter(q => q.dong === 'ga'); L.va = L.vat.flatMap(q => (q.va || []).map(v => [...v, TRON.has(q.t)])); L.khoi = L.vat.find(q => q.khoi)?.khoi[0]; xepDen(); L.goc = khu.thu && L.vat.slice();
     L.nhom = []; for (const q of L.vat) if (q.n >= 0) (L.nhom[q.n] ||= { mo: 1, cao: 0, manh: [] }).manh.push(q); for (const n of L.nhom) n.cao = Math.max(...n.manh.map(q => q.cao)); // nhà góc chéo cắt thành nhiều dải, mờ cùng nhau
     await o.xepNguoi(o.nguoiDung);
-    await khu.moThem?.(L, HINH); await catNho();
+    await khu.moThem?.(L, HINH); await catNho(); await o.doiGoc();
+  };
+  const xepDen = () => { L.den = L.vat.flatMap(q => (q.den || []).map((d, i) => [...d, !!q.lua, q.x + i * 2.1, d[2] < 120])); for (const [x, y, r, a, mau] of L.denMau || []) L.den.push([x, y, r, a, false, x * .7, true, MAU_DEN[mau]]); };
+  // Bản thử góc nhìn (Cài đặt, Góc nhìn: Thử mới). Khu có 'thu' thì có thêm tấm ve/<khu>/thu.webp vẽ lại vài món thấp xuống, lộ mặt trên. Chỉ đổi hình, bóng, đèn;
+  // chỗ chặn chân và thứ tự trước sau vẫn của khu.json. Đổi qua lại ngay trong lúc chơi. Hình do <khu>/ma-ve/gieng_moi.py vẽ, mảnh toàn cảnh do bo-ve/chup_xa_thu.js chụp.
+  let thu = null, luotGoc = 0; const kieuGoc = () => window.CaiDat?.lay('goc') === 'moi';
+  const vaAnh = async (im, mieng, [a, b, w, h], x, y) => { const [c, q] = vai(im.width, im.height); q.drawImage(im, 0, 0); q.clearRect(x, y, w, h); q.drawImage(mieng, a, b, w, h, x, y, w, h); return bmp(c); };
+  function doiMon(moi) { // đổi hình các món tại chỗ, L.vat vẫn là những món cũ
+    thu.moi = moi; const ds = []; for (const m of thu.mon) { const q = L.goc[m.i], [k, d] = [moi ? m.moi : m.cu, L.hinh[moi ? m.moi.h : m.cu.h]]; Object.assign(q, k); q.rong = d[2]; q.cao = d[3]; ds.push(q); } for (const n of L.nhom) if (n) n.cao = Math.max(...n.manh.map(q => q.cao)); xepDen(); window.VatLy?.doiHinh(ds, L.monVL || []);
+  }
+  function traGoc() { luotGoc++; if (!thu) return; if (thu.moi) doiMon(false); L.hinh.length = thu.dau; thu.im.close?.(); if (thu.bongMoi) HINH.bong?.close?.(); thu = null; }
+  o.doiGoc = async () => {
+    if (!khu.thu || !NEN) return; const moi = kieuGoc(); if (moi === !!thu?.moi) { luotGoc++; return; } const l = ++luotGoc;
+    try {
+      if (!thu) { const [D, im] = await Promise.all([fetch(duong('thu').replace('.webp', '.json')).then(r => r.json()), anh(duong('thu')).then(i => bmp(i))]); Chung.quen(duong('thu')); if (l !== luotGoc) return im.close?.();
+        const dau = L.hinh.length; for (const m of D.mon) { const q = L.goc[m.i], s = m.s; m.cu = { h: q.h, x: q.x, y: q.y, den: q.den }; m.moi = { h: L.hinh.length, x: m.x, y: m.y, den: m.den }; O_[L.hinh.length] = [im, m.h[0], m.h[1]]; L.hinh.push([...m.h, ...(s || [])]); L.hinh.at(-1).tam = im; } thu = { ...D, im, dau, moi: false }; }
+      const b = await vaAnh(HINH.bong, thu.im, thu.bong[moi ? 'moi' : 'cu'], thu.bong.x, thu.bong.y); if (l !== luotGoc) return b.close?.();
+      if (thu.bongMoi) HINH.bong.close?.(); else Chung.quen(duong('bong')); HINH.bong = b; thu.bongMoi = true; doiMon(moi); if (xaC) await o.napXa();
+    } catch (e) { console.warn('chưa đổi được góc nhìn', e); }
   };
   // người, thú đứng yên trong khu: dải khung thở; co = [rộng, cao, chân x, chân y] của một khung. Truyện gọi lại lúc đổi cảnh để thay người (ds cùng dạng khu.nguoi).
   let luotXep = 0;
@@ -69,8 +87,8 @@ window.taoCanh = khu => {
   }
   // Tấm toàn cảnh cỡ nửa: nền, bóng, nhà, cây vẽ sẵn thành ảnh ve/<khu>/xa.webp. Xem cả khu mà vẽ từng món thì điện thoại chỉ được 3 đến 5 hình mỗi giây (clip Khang gửi 28/12/2026).
   // Trước đây vẽ lúc vào khu, làm màn đứng 1 đến 2 giây mỗi lần đổi khu. Vẽ lại khu nào thì chạy node bo-ve/chup_xa.js <khu> (gọi o.dungXa ở dưới).
-  let xaC = null, hoiXa = 0;
-  o.napXa = async () => { const l = ++hoiXa, i = await anh(duong('xa')).catch(() => null); if (l === hoiXa) xaC = i; };
+  let xaC = null, hoiXa = 0, xaVa = false; const boXa = () => { if (xaVa) xaC?.close?.(); xaC = null; xaVa = false; }; // xaVa: tấm đã vá theo góc nhìn thử, là bản riêng của khu
+  o.napXa = async () => { const l = ++hoiXa, i = await anh(duong('xa')).catch(() => null); if (l !== hoiXa) return; if (!i || !thu?.moi) { boXa(); xaC = i; return; } const m = await anh(duong('thu-xa')).catch(() => null), v = thu.xa, x = m && await vaAnh(i, m, [0, 0, v[2], v[3]], v[0], v[1]); if (l === hoiXa) { boXa(); xaC = x || i; if (x) { xaVa = true; Chung.quen(duong('xa')); Chung.quen(duong('thu-xa')); } } else x?.close?.(); };
   o.dungXa = () => { // vẽ từng ô cỡ thật rồi mới thu nhỏ, để các dải của một căn nhà không hở đường nối
     const C = 1024, [oC, q] = vai(C, C), [c, x] = vai(Math.ceil(L.w / 2), Math.ceil(L.h / 2)), tb = HINH.bong.width / L.w, vat = L.vat.filter(v => !v.tuVe && !v.dong).sort((a, b) => a.c - b.c); x.imageSmoothingQuality = 'medium';
     for (let Y = 0; Y < L.h; Y += C) for (let X = 0; X < L.w; X += C) {
@@ -97,7 +115,7 @@ window.taoCanh = khu => {
      
       if (q.tuVe) { q.tuVe(g, tg); if (q.loi) cheChan(g, tg, q.loi[0], q.loi[1], Math.min(120, q.loi[2]), LUN[O(q.loi[0], q.loi[1])] || 0, q.loi[3]); if (q.sang) { if (thap) q.tuVe(sg, tg); } else if (q.rong) che(q.x, q.y, q.rong, q.cao, c => q.tuVe(c, tg)); continue; }
       const x = Math.round(q.x), y = Math.round(q.y - (q.nhay || 0)); g.globalAlpha = q.mo; const thuong = c => veHinh(c, q.h, x, y, q.lat), veQ = c => q.vl ? VatLy.veVat(q, c, thuong) : thuong(c); if (xa && !q.dong) { /* đã có trong tấm toàn cảnh */ } else if (!khu.veVat?.(q, g, tg, HINH)) veQ(g); g.globalAlpha = 1; if (!xa) che(q.x, q.y, q.rong, q.cao, c => { c.globalAlpha = q.mo; veQ(c); c.globalAlpha = 1; });
-      const s = L.hinh[q.h]; if (thap && s.length > 4) { sg.globalAlpha = q.mo; sg.drawImage(HINH.sang, s[4], s[5], s[6], s[7], x + s[8], y + s[9], s[6], s[7]); sg.globalAlpha = 1; oSang.push([x + s[8], y + s[9], s[6], s[7]]); }
+      const s = L.hinh[q.h]; if (thap && s.length > 4) { sg.globalAlpha = q.mo; sg.drawImage(s.tam || HINH.sang, s[4], s[5], s[6], s[7], x + s[8], y + s[9], s[6], s[7]); sg.globalAlpha = 1; oSang.push([x + s[8], y + s[9], s[6], s[7]]); }
       if (q.lua && T.den > .25) { const i = Math.floor(tg * 10 + q.x) % 8, b = [q.lua[0] - 13, q.lua[1] - 34, ...LUA]; for (const c of [g, sg]) c.drawImage(HINH.lua, i * 26, 0, ...LUA, ...b); oSang.push(b); }
     }
     if (!daVe) { if (tren) Bay.veDat(g); nguoi(); } Chung.veKhoi(g); Chung.veSuong(g, T.suong, L, tg);
