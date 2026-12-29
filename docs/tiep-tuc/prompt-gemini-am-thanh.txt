@@ -1,7 +1,7 @@
 LÀM LẠI ÂM THANH
 
-Kho khang214204-design/TTPvP-pixel. Chỉ thêm thư mục mới am-thanh-v2/ trên nhánh handoff/am-thanh-v2, mở PR. Không sửa tệp đang có, không viết mã game, không tự gộp.
-Nghe bản cũ trong am-thanh/ và đọc am-thanh/ghi-chu.csv trên nhánh claude/relaxed-mayer-8igmtb. Game làm lại, người chơi chưa ưng: tiếng chiến đấu chưa hay, nhạc nền to, đè mất tiếng đánh.
+Đây là game tu tiên pixel chơi trên điện thoại. Game làm lại, người chơi chưa ưng âm thanh cũ: tiếng chiến đấu chưa hay, nhạc nền to, đè mất tiếng đánh. Hãy tạo bộ mới.
+KHÔNG cần đưa lên GitHub. Gửi thẳng tệp ngay trong khung trò chuyện để mình tải về (gói zip càng tốt).
 
 Không tạo hoặc xuất được tệp âm thanh thật thì nói thẳng rồi dừng, đừng gửi tệp rỗng. Không tải, không cắt tiếng từ game, phim hay thư viện khác; dùng gì tạo thì ghi rõ.
 
@@ -12,4 +12,4 @@ Nhạc: thoáng, ít nhạc cụ ở dải giữa để chừa chỗ cho tiếng
 GIAO ĐỢT THỬ TRƯỚC (đúng tên tệp):
 trung-nhe-1.wav, trung-nhe-2.wav, trung-nhe-3.wav, trung-manh.wav, phan-don.wav, lua-phut.wav, nhac-chien.ogg, nhac-hang.ogg
 WAV 44100 Hz 16 bit mono, đỉnh -3 dB trở xuống. Nhạc OGG, khoảng -26 LUFS (nhạc chiến -24).
-Kèm ghi-chu.md: thời lượng, đỉnh, độ to, cách tạo. Được duyệt mới làm tiếp.
+Kèm ghi chú: thời lượng, đỉnh, độ to, cách tạo. Được duyệt mới làm tiếp.
