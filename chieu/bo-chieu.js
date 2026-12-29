@@ -411,7 +411,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [], 
   // Đòn thường mượt: 30 tới 60 hình mỗi giây, nhát sau nối đúng chỗ nhát trước dừng, vệt chém chạy theo vũ khí. muot() trả về { dai, nhat } của phái đang dùng
   // (nguoi/muot.json, vẽ bằng ma-ve/danh_muot.py); trả về null thì đánh bằng hình cũ.
   const TOI = [1.32, 1.36, 1.6], MAUVET = { 'kiem-tong': ['#1d3f9a', '#5aa0f4', '#b8dcff', '#ffffff'], 'dan-tong': ['#a8261a', '#ff7a22', '#ffd45a', '#fff6cc'], 'nho-mon': ['#0e1228', '#1c3a40', '#4fd6a4', '#e8fff6'] };
-  const huongM = s => Math.abs(s.c) > Math.abs(s.s * K) * .9 ? s.c < 0 ? 'trai' : 'ngang' : s.s > 0 ? 'xuong' : 'len'; // cùng cách chia với huong() ở choi-chieu.js
+  const huongM = s => s.M?.luoi[7] ? window.Nguoi3D.goc(s.a) : Math.abs(s.c) > Math.abs(s.s * K) * .9 ? s.c < 0 ? 'trai' : 'ngang' : s.s > 0 ? 'xuong' : 'len'; // cùng cách chia với huong() ở choi-chieu.js
   const luoiVK = (l, t) => { const i = kep(t * 120, 0, l.length / 4 - 1.001), k = Math.floor(i), u = i - k; return [0, 1, 2, 3].map(q => lan(l[k * 4 + q], l[k * 4 + 4 + q], u)); }; // chỗ nắm tính từ chân, hướng vũ khí
   const hinhLuc = (M, t) => { let i = M.gio.length - 1; while (i > 0 && M.gio[i] > t + .004) i--; return M.dau + i; };
   const nhatM = s => s.M ??= muot?.()?.nhat[s.nhat] || null, dauVK = s => { const [x, y, a, b] = luoiVK(s.M.luoi[huongM(s)], s.t), L = muot().dai; return [s.n.x + x + a * L, s.n.y + y + b * L]; };
@@ -434,7 +434,7 @@ window.taoBoChieu = ({ K = .5, kiem, muot, chan = () => false, dich = () => [], 
       cung(cVet, q, TV, TV); g.imageSmoothingEnabled = false; g.globalAlpha = 1 - tan * tan; g.drawImage(cVet, tron(s.n.x / 2) * 2 - TV, tron(s.n.y / 2) * 2 - tron(TV * .62) * 2, TV * 2, TV * 2); g.globalAlpha = 1;
     }
   }
-  const vetSau = (s, ds) => { if (s.M && huongM(s) === 'len') ds.push({ y: s.n.y - .5, ve: () => vetVK(s) }); }, vetTruoc = s => { if (s.M && huongM(s) !== 'len') vetVK(s); }; // quay lưng thì vệt nằm sau người
+  const quayLung = s => { const h = huongM(s); return h === 'len' || h >= 3 && h <= 5; }, vetSau = (s, ds) => { if (s.M && quayLung(s)) ds.push({ y: s.n.y - .5, ve: () => vetVK(s) }); }, vetTruoc = s => { if (s.M && !quayLung(s)) vetVK(s); }; // quay lưng thì vệt nằm sau người
   const CANM = [0, 1, 2].map(j => ({ ten: 'Đánh', nhan: 'Đánh', hoi: 0, tay: CAN[j].tay, het: CAN[j].tay + .3, ngam: CAN[j].ngam, khungThat: 1, vao(s) {
       s.moc(nhatM(s).cham, () => { s.x = s.n.x; s.z = s.n.y / K; for (const d of LOC.quat(s, 78, 1)) { const a = Math.atan2(zz(d) - s.z, d.x - s.x); danh(s, d, j === 2 ? 44 : 28, { day: j === 2 ? O : 12, khung: j === 2 ? .075 : .04, rung: j === 2 ? 5 : 2, r: j === 2 ? 60 : 38, cs: MAUDT[s.phai], goc: a }); toe(d.x, zz(d) + 2, 48, j === 2 ? 16 : 8, ['#ffffff', '#bfe2ff', '#8fc4fa'], s.a, .8, 520); } });
       s.moc(nhatM(s).cham + .02, () => khiKiem(s, j === 2 ? { u0: 62, dai: 2.2 * O, st: 20, R: 42, lau: .32 } : { u0: 58, dai: 1.4 * O, st: 12, R: 28 })); s.moc(j === 2 ? .2 : .13, () => { const x = s.n.x + s.c * 58, z = s.n.y / K + s.s * 58; if (j === 2) { lac(3); vet({ loai: 'chem', x: s.n.x + s.c * 6, z: s.n.y / K + s.s * 6, r: 74, a0: s.a - .5, a1: s.a + .5, day: 5, mau: '#8fc4fa', doi: 3 }); buiVong(x, z, 10, 12, 90, 210, 8, 14, .45); for (let i = 0; i < 7; i++) da(x, z, s.a + rand(-1.2, 1.2), rand(60, 200), rand(120, 260), rand(2, 4)); } else for (let i = 0; i < 5; i++) bui(s.n.x - s.c * 12, s.n.y / K - s.s * 12, s.a + PI + rand(-.7, .7), rand(60, 150), rand(6, 10), .35); }); },

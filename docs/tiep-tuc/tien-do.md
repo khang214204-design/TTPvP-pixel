@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 15:48. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 16:45. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -9,11 +9,15 @@ Cập nhật lần cuối: 29/12/2026, 15:48. Giờ Việt Nam.
 ## Đang làm (Khang giao 28/12/2026)
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
 
-**Góc nhìn, 29/12, chờ Khang chơi thử rồi chốt:** Khang bảo lấy thử góc thẳng, chúc 40 độ. Đã dựng thành góc C của Hầm mỏ (`#ham-c`, phím V đổi A, B, C). Ảnh mẫu bốn độ chúc: `docs/tiep-tuc/goc-nhin/mau-goc-thang.png`. **Chưa chốt thì đừng vẽ map mới, đừng sửa luật góc chéo trong AGENTS.md.**
+**Góc nhìn, Khang chốt 29/12: thẳng, chúc 40°** cho cả game, thay góc chéo 2:1. Mẫu là góc C của Hầm mỏ (`#ham-c`); góc A, B đã gỡ khỏi nút, chỉ còn để bài thử chạy. Map cũ không đổi góc (đã bỏ, làm lại từ đầu), map mới làm theo góc này. Cài đặt, Hình ảnh có thêm **Tầm nhìn** (Gần, Vừa, Xa, Rất xa), dùng cho mọi khu.
+
+**Nhân vật pixel 3D, 29/12, chờ Khang chơi thử:** Khang duyệt làm, lấy nét gọn, dáng mạnh của ảnh kỵ sĩ Khang gửi làm đích. Dựng xương 3D rồi vẽ sẵn ra pixel, 8 hướng, đủ đi, chạy, ba nhát thường, chiêu, né, đỡ, trúng đòn; mã ở `nhan-vat/pixel-3d/`, trong game là `choi/nguoi-3d.js`, chạy trong Hầm mỏ (Cài đặt, Trò chơi có nút đổi về nhân vật cũ). Mới có áo Kiếm tông, một kiểu tóc và mặt. **Còn phải làm sau khi Khang duyệt dáng:** nối màn Tạo nhân vật, các áo và vũ khí khác, cưỡi kiếm bay, người trong map, quái. Bài thử `bo-ve/thu_nguoi_3d.js`.
 
 **Nhân vật pixel 3D, 29/12, chờ Khang duyệt mẫu:** dựng khối 3D rồi vẽ sẵn ra pixel, 16 khung, 8 hướng. Mẫu và clip so sánh: `nhan-vat/mau/pixel-3d/`. Chưa nối vào game.
 
 **Đã ghép PR #44 và #42 (Khang duyệt 29/12):** 40 biểu tượng nằm ở `map/trung-chau/bo-ve/hinh-do/`, vào `icon/do.webp`; món nào có trong game thì mới hiện. Giao diện: khung hội thoại, khung tiệm, ô túi, ô khóa, nút nói chuyện và Giám Thức, cuộn ngọc giản khi xem đồ. Hiệu ứng Hỏa, Thủy chạy qua `choi/hinh-he.js`. Hình gốc ở `asset-giao-dien-v1/`, chép vào game bằng `bo-ve/gop_giao_dien.py`. Chưa dùng vì game chưa có chức năng: khung sổ tay, cuộn lớn, các nút dịch dung, múc nước, nhặt đồ, tập thở, sổ tay, ba dấu tin. **Khang quyết 15:38:** ChatGPT vẽ lại đồ cũ và vẫn kiểm thử; Gemini kiểm thử thử một phần, ổn thì chia việc.
+
+**Âm thanh (Khang 29/12: nhạc đè tiếng đánh):** `choi/am-thanh.js` đã cho nhạc lùi 5 dB khi đang đánh, mỗi tiếng đòn lùi tới 11 dB trong chốc lát, hết đánh thì trở lại; mức kéo trong Cài đặt giữ nguyên. Tệp âm thanh mới và bản đồ khu vực giao Gemini làm, có tệp thì ghép. Chưa nghe bằng tai trên điện thoại.
 
 **HM-01 (ChatGPT kiểm, PR #43) đã sửa:** đổi góc giữ nguyên lửa, vũng nước, độ ướt, vết cháy, tro.
 
