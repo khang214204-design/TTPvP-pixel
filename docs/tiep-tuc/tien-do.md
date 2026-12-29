@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 16:58. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 18:15. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -17,9 +17,11 @@ Cập nhật lần cuối: 29/12/2026, 16:58. Giờ Việt Nam.
 
 **Đã ghép PR #44 và #42 (Khang duyệt 29/12):** 40 biểu tượng nằm ở `map/trung-chau/bo-ve/hinh-do/`, vào `icon/do.webp`; món nào có trong game thì mới hiện. Giao diện: khung hội thoại, khung tiệm, ô túi, ô khóa, nút nói chuyện và Giám Thức, cuộn ngọc giản khi xem đồ. Hiệu ứng Hỏa, Thủy chạy qua `choi/hinh-he.js`. Hình gốc ở `asset-giao-dien-v1/`, chép vào game bằng `bo-ve/gop_giao_dien.py`. Chưa dùng vì game chưa có chức năng: khung sổ tay, cuộn lớn, các nút dịch dung, múc nước, nhặt đồ, tập thở, sổ tay, ba dấu tin. **Khang quyết 15:38:** ChatGPT vẽ lại đồ cũ và vẫn kiểm thử; Gemini kiểm thử thử một phần, ổn thì chia việc.
 
-**Biểu tượng vẽ lại (ChatGPT, PR #45, Khang duyệt ghép 29/12), đã vào game, chờ Khang xem:** 55 món đồ ở `bo-ve/hinh-do/`, 5 chỉ số ở `bo-ve/hinh-chi-so/`, 6 nút menu ở `choi/icon/`. Thay hình đồ xong chạy `bo-ve/ve_icon_do.py`. Thấy khi ghép: Thuốc trị thương vẽ cuộn băng vải mà trong game là thuốc uống.
+**Biểu tượng vẽ lại (ChatGPT, PR #45, Khang duyệt ghép 29/12), đã vào game, chờ Khang xem:** 55 món đồ ở `bo-ve/hinh-do/`, 5 chỉ số ở `bo-ve/hinh-chi-so/`, 6 nút menu ở `choi/icon/`. Thay hình đồ xong chạy `bo-ve/ve_icon_do.py`. Thuốc trị thương đã thay bằng gói thuốc uống (ChatGPT sửa lại).
 
 **Ghép chiêu, 6 lỗi Gemini báo (PR #46), đã sửa, chờ kiểm lại:** màn 640x320 thấy đủ nút Thi triển; Phiến trúng đúng chỗ lửa chạm; bấm Thi triển trong bảng thì ra chiêu ngay, khỏi chờ hồi; khiên có Truy thêm bốn mũi nhọn dưới chân; khiên đỡ trọn đòn thì không hiện số 0; tên dài gọn hai dòng. Lỗi đổi góc mất hình: nút đổi góc đã bỏ, còn sửa thêm khiên thử theo người ra khỏi hầm. Kiểm bằng `bo-ve/thu_ghep.js`.
+
+**Đồ Hầm mỏ theo tiên hiệp, 29/12, đã vẽ lại trong mã, CHƯA cập nhật trang chơi thử:** ray thành lối ván, xe sắt thành xe gỗ, ống thành linh trúc, thùng đai sắt thành sọt tre và lu gốm, thêm phù và trận văn. Chi tiết ở `map/trung-chau/ham-mo/README.md`. **Đang dừng mọi việc:** Khang nói dừng và muốn tạo repo mới, chờ Khang.
 
 **Âm thanh (Khang 29/12: nhạc đè tiếng đánh):** `choi/am-thanh.js` đã cho nhạc lùi 5 dB khi đang đánh, mỗi tiếng đòn lùi tới 11 dB trong chốc lát, hết đánh thì trở lại; mức kéo trong Cài đặt giữ nguyên. Tệp âm thanh mới và bản đồ khu vực giao Gemini làm, có tệp thì ghép. Chưa nghe bằng tai trên điện thoại.
 
