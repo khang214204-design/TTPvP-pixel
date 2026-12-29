@@ -5,7 +5,7 @@ let S, VW = 0, VH = 0, toan = false, tg = 0, cu = 0, noi = '', ghi = '', dangMo 
 const may = { x: 0, y: 0, z: 1, dx: 0, dy: 0 }, can = { x: 0, y: 0, id: null, goc: null }, phim = new Set(), daMo = new Set();
 
 function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm màn hình để nét đều
-  const d = Math.min(devicePixelRatio || 1, 3), w = ngang.w * d, h = ngang.h * d, k = Math.max(1, Math.round(h / (S?.tam || 590) * 2) / 2); // tam: khu nào cần nhìn rộng hơn thì ghi số lớn hơn 590
+  const d = Math.min(devicePixelRatio || 1, 3), w = ngang.w * d, h = ngang.h * d, k0 = Math.max(1, Math.round(h / (S?.tam || 590) * 2) / 2), k = k0 / Math.max(1, Math.min(2, (window.CaiDat?.lay('xa') || 100) / 100)); /* xa: Cài đặt, Tầm nhìn */ // tam: khu nào cần nhìn rộng hơn thì ghi số lớn hơn 590
   VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; NutMap.co(); if (S) theo(0);
 }
 // ---- bước đi: vướng thì trượt theo mép vật cản. Hướng trượt chọn một bên rồi giữ bên đó, nhìn trước vài điểm để không gập ghềnh theo từng ô
@@ -55,7 +55,7 @@ function xemNoi() {
   const gan = ([x, y, r]) => Math.hypot(ng.x - x, (ng.y - y) * 1.4) < r, s = toan ? '' : S.loiRa.find(gan)?.[3] || S.noi.find(([, ...q]) => gan(q))?.[0] || '';
   if (s !== noi) { noi = s; if (s) $('noi').textContent = s; $('noi').classList.toggle('hien', !!s); }
 }
-function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua || window.Truyen?.dung) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); if (!window.Truyen?.dung) window.Chieu?.buoc(dt); window.Do?.buoc(dt); window.Truyen?.buoc(dt); window.VatLy?.buoc(dt); window.Bay?.buoc(dt); window.BayCao?.buoc(dt); if (dt) theo(dt); S.buoc(dt); window.DanCu?.buoc(dt); dongHo(); xemNoi(); xemCua(); const c = toan || window.Truyen?.dung ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c && !window.Truyen?.chanCua(c)) qua(c); }
+function buoc(dt) { tg += dt; Buoi.buoc(dt); if (toan || dangQua || window.Truyen?.dung) { ng.chay = false; ng.t += dt * 6; } else buocNguoi(dt); if (!window.Truyen?.dung) window.Chieu?.buoc(dt); window.Do?.buoc(dt); window.Truyen?.buoc(dt); window.VatLy?.buoc(dt); window.Bay?.buoc(dt); window.BayCao?.buoc(dt); if (dt) theo(dt); S.buoc(dt); if (window.Nguoi3D?.san) Nguoi3D.buoc(dt, S.ky || .5); window.DanCu?.buoc(dt); dongHo(); xemNoi(); xemCua(); const c = toan || window.Truyen?.dung ? null : S.cua?.find(({ o: [a, b, c, d] }) => ng.x > a && ng.y > b && ng.x < c && ng.y < d); if (c && !window.Truyen?.chanCua(c)) qua(c); }
 const lech = { x: 0, y: 0 }; // khoảng cách người tới góc máy quay, tính bằng điểm chẵn; chỉ đổi khi lệch hẳn, để người và nền không làm tròn lệch nhau mà rung một điểm
 function chot(t, v, m) { // máy quay chạm mép khu thì đứng yên, còn lại đi đúng theo bước của người
   const p = Math.round(ng[t]), d = p - v, mep = v <= 0 || v >= m; if (mep || Math.abs(d - lech[t]) > .8) lech[t] = Math.round(d); return mep ? v : p - lech[t];
@@ -121,7 +121,7 @@ async function mo(luu) {
   let che = luu.che || (CANH[location.hash.slice(1)] || luu.ma ? 'thu' : ''), moi, tap; $('tai').textContent = 'Đang mở…'; if (che === 'truyen' && !Truyen.daLuu()) che = ''; if (!che) ({ che, moi, tap } = await Cong.mo()); if (che === 'truyen') { luu = { ...luu, ...Truyen.mo(moi) }; } $('tai').hidden = false; if (!moi && che === 'thu' && !luu.ma && Tao.lay()?.ao === 'tho-ngan') luu.ao = 'kiem-tong';
   if (luu.h >= 0) Buoi.h = luu.h; if (luu.nv) await window.Tao?.dat(luu.nv); await window.Tao?.mo(macAo).catch(console.error); await window.Chieu?.mo('chieu/'); await macAo(luu.ao || window.Tao?.lay()?.ao || 'kiem-tong'); doCo(); await sangCanh(CANH[luu.ma] ? luu.ma : CANH[location.hash.slice(1)] ? location.hash.slice(1) : 'lang', luu); ngang.khi = doCo; doCo();
   window.claude?.hot?.snapshot?.(chup);
-  window.Di = { get soKhung() { return soKhung; }, ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang(); if (tap) $('tap').click();
+  window.Di = { get soKhung() { return soKhung; }, ng, may, buoc, ve, sangCanh, canh: () => S, qua, macAo, thaCan, doCo, datToan: v => { toan = v; theo(0); } }; requestAnimationFrame(vong); window.Truyen?.sanSang(); if (tap) $('tap').click();
 }
 const daLuu = () => { try { const d = JSON.parse(sessionStorage.getItem(KHO) || 'null'); if (d && !d.dung && Date.now() - d.luc < 30000) { sessionStorage.setItem(KHO, JSON.stringify({ ...d, dung: 1 })); return d; } } catch { /* không có thì vào như thường */ } };
 const bat = d => mo(d || daLuu() || {}).catch(loi); if (window.claude?.hot?.ready) window.claude.hot.ready(bat); else bat(window.claude?.hot?.data);

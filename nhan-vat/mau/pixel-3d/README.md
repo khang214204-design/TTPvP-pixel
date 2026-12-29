@@ -1,4 +1,4 @@
-# Mẫu nhân vật pixel 3D, chờ Khang duyệt
+# Mẫu nhân vật pixel 3D đầu tiên (đã duyệt, bản dùng thật ở `nhan-vat/pixel-3d/`)
 
 Dựng người bằng khối ba chiều có xương, rồi vẽ sẵn ra ảnh pixel cùng cỡ khung đang dùng (208 x 176, chân ở 104, 144). Trong game vẫn là ảnh phẳng, không chạy 3D trên điện thoại.
 
