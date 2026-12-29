@@ -1,0 +1,40 @@
+// Khu thử Hầm mỏ (Khang đồng ý 29/12/2026): cùng một căn hầm vẽ ở hai máy nhìn, đổi qua lại trong lúc chơi. a: chéo 2:1 như các khu khác; b: chéo, chúc xuống 40 độ.
+// Vào từ Cài đặt, thẻ Trò chơi. Không nối với map nào, gỡ thì xoá file này, chay.js, phep-thu.js, ve/ham-a, ve/ham-b và hai dòng trong cai-dat.js. Hình do ham-mo/ma-ve/ham.py vẽ.
+window.Ham = (() => {
+  const { ng } = Chung, CX = 1120, GOC = { a: { ky: .5, cy: 676, h: 1192, doc: .82 }, b: { ky: .6428, cy: 779, h: 1416, doc: .96 } }; // ky, cy phải khớp khu.json (thu_ham.js so)
+  let tu = null, bang = null; const trong = () => !!window.Di?.canh?.()?.khuThu, goc = () => Di.canh().ma.at(-1);
+  function tao(k) {
+    const { ky, cy, h, doc } = GOC[k], P = (u, v) => [u - v + CX, Math.round((u + v) * ky + cy)];
+    const diem = [['ra-ham', 'Ra khỏi hầm', ...P(0, -760)], ['di-hai', 'Xem di hài', ...P(-50, 380)]].map(d => Object.assign(d, { vat: true })); diem[0].lam = () => ra(); diem[1].lam = () => NutMap.bao('Một thợ mỏ xấu số. Cuốn sổ bên cạnh đã mục, chưa đọc được', 3200);
+    return taoCanh({ ten: 'Hầm mỏ (khu thử)', khuThu: true, chay: true, camBay: true, ky, doc, duong: `ve/ham-${k}/`, gioi: [40, 60, 2200, h - 40], batDau: P(-120, 0), sang: 'lang', anhThem: ['lua-do'], troi: { mau: [.62, .59, .66], nang: [0, 0, 0], bong: .8, den: 1, suong: 0 },
+      cua: [], loiRa: [[...P(0, -800), 150, 'Lối ra']], noi: [['Hầm mỏ', ...P(0, 0), 420], ['Đầu hầm sập', ...P(0, 480), 190]], diem, hinhNom: [P(-150, 50), P(-60, 130)],
+      moThem(L, HINH) { L.hinhLua = () => HINH['lua-do']; }, buoc(dt) { window.PhepThu?.buoc(dt); ghi(); } });
+  }
+  for (const k of 'ab') CANH['ham-' + k] = tao(k);
+
+  // bảng nút nhỏ của khu thử
+  const NUT = [['goc', 'Góc'], ['hoa', 'Hỏa Đạn'], ['thuy', 'Ngưng Thủy'], ['lai', 'Dựng lại']]; let cu = '';
+  function dung() {
+    bang = document.createElement('div'); bang.id = 'bang-ham'; bang.setAttribute('role', 'group'); bang.setAttribute('aria-label', 'Khu thử Hầm mỏ');
+    for (const [ma, ten] of NUT) { const b = document.createElement('button'); b.dataset.ma = ma; b.textContent = ten; b.onclick = () => ma === 'goc' ? doi() : ma === 'lai' ? Chay.dungLai() : PhepThu.tung(ma); bang.append(b); } document.getElementById('khung').append(bang);
+    addEventListener('keydown', e => { if (!trong() || e.repeat || window.CaiDat?.dangMo) return; if (e.code === 'KeyZ') PhepThu.tung('hoa'); else if (e.code === 'KeyX') PhepThu.tung('thuy'); else if (e.code === 'KeyV') doi(); });
+  }
+  function ghi() { const s = goc() + (PhepThu.hoi.hoa > 0) + (PhepThu.hoi.thuy > 0); if (s === cu || !bang) return; cu = s; const [g, h, t] = bang.children; g.textContent = `Góc ${goc().toUpperCase()} ⇄`; h.classList.toggle('cho', PhepThu.hoi.hoa > 0); t.classList.toggle('cho', PhepThu.hoi.thuy > 0); }
+  function vaoCanh(s) { if (s.khuThu && !bang) dung(); if (bang) bang.hidden = !s.khuThu; document.getElementById('theo').hidden = !!s.khuThu; cu = ''; }
+
+  let dangDoi = false;
+  async function doi(k = goc() === 'a' ? 'b' : 'a') { // đứng nguyên chỗ trên sàn, chỉ đổi máy nhìn
+    if (dangDoi || !trong() || goc() === k) return; dangDoi = true; const A = GOC[goc()], B = GOC[k], x = ng.x, y = (ng.y - A.cy) / A.ky * B.ky + B.cy, { h, lat } = ng, n = Chieu.n, g = n.goc;
+    try { await Di.sangCanh('ham-' + k, null); const S = Di.canh(); ra: for (let r = 0; r < 160; r += 8) for (let i = 0; i < (r ? 16 : 1); i++) { const a = i / 16 * 6.283, p = x + Math.cos(a) * r, q = y + Math.sin(a) * r * B.ky; if (!S.chan(p, q)) { ng.x = p; ng.y = q; break ra; } } ng.h = h; ng.lat = lat; n.goc = g; Di.datToan(false); NutMap.bao(k === 'a' ? 'Góc A: chéo 30°, như các khu đang có' : 'Góc B: chéo, chúc xuống 40°'); } finally { dangDoi = false; }
+  }
+  const KHO = 'ttpvp-mo-lai', VE = 'ham-ve-truyen', nho = d => { try { sessionStorage.setItem(KHO, JSON.stringify({ luc: Date.now(), h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay(), ...d })); return true; } catch { return false; } }, taiLai = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+  function vao() {
+    if (trong()) return; if (ng.bay) return NutMap.bao('Đáp xuống rồi mới vào được'); if (window.Truyen?.dang) { if (!Truyen.luu() || !nho({ che: 'thu', ma: 'ham-a' })) return NutMap.bao('Máy chưa lưu được truyện nên chưa vào khu thử'); try { sessionStorage.setItem(VE, '1'); } catch { /* lúc ra sẽ về Vãn Hòa thôn */ } return taiLai(); }
+    tu = { canh: Di.canh().ma, den: [ng.x, ng.y], huong: ng.h }; Di.qua({ canh: 'ham-a' });
+  }
+  function ra() {
+    let truyen = false; try { truyen = !!sessionStorage.getItem(VE); sessionStorage.removeItem(VE); } catch { /* không có thì về làng */ }
+    if (truyen && nho({ che: 'truyen' })) return taiLai(); Di.qua(tu || { canh: 'lang' }); tu = null;
+  }
+  return { vao, ra, doi, vaoCanh, GOC, get trong() { return trong(); }, get goc() { return goc(); } };
+})();

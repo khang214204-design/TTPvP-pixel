@@ -1,7 +1,8 @@
 // Quái trên map: đi loanh quanh bãi, thấy người thì đuổi, báo vòng rồi đánh, ngã thì rơi đồ, một lúc sau trở lại. Nạp sau bo-chieu.js, trước choi-chieu.js.
 // choi-chieu.js gọi Quai.tao(['heo-rung', x, y, r], ctx) với x, y là tâm bãi, r là bán kính bãi. Vật trả về là một mục tiêu như hình nộm, có rieng: true và tự lo buoc, veDat, ve, veTren.
 window.Quai = (() => {
-  const O = 52, K = .5, soLieu = {}, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, ngau = (a, b) => a + Math.random() * (b - a), XANH = '#5aa8ff', DO = '#ff5a4a', HINH = {};
+  let K = .5; addEventListener('gocnhin', e => { K = e.detail; });
+  const O = 52, soLieu = {}, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, ngau = (a, b) => a + Math.random() * (b - a), XANH = '#5aa8ff', DO = '#ff5a4a', HINH = {};
   // Số thử, chờ Khang chơi. di, duoi: điểm mỗi giây; thay: ô thấy người; gan: đòn xanh đánh gần; lao: đòn đỏ chạy thẳng
   // toi: khoảng cách mở đòn gần; nhip, cach: đòn gần có mấy nhịp, nhịp sau cách nhịp trước mấy giây; lui: phần lực đẩy phải chịu; li: số giây lì đòn sau một lần khựng; ngo: số giây choáng khi húc trúng vật cản
   const LOAI = {

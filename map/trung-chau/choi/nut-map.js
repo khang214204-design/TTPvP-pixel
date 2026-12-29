@@ -39,7 +39,7 @@ window.NutMap = (() => {
   const di = () => { tuDi = true; duong = tim(); if (!duong.length || dai(duong) < 12) { tuDi = false; duong = []; rieng = null; theoDoi(); return false; } theoDoi(); return true; };
   $('#theo').onclick = () => { if (tuDi) return dung(); di(); };
   function diDen({ ten, khu, x, y, nguoi }) { dung(); if (ng.bay) return bao('Đáp xuống rồi mới tự đi được'); rieng = { ten: 'Đi tới', buoc: ten, khu, x, y, nguoi }; if (!di()) bao(`Bạn đang ở ngay ${ten}`); } // BanDo gọi: tự đi tới một nơi, một người, hoặc sang khu khác
-  $('#mini').onclick = () => BanDo.mo();
+  $('#mini').onclick = () => S?.khuThu ? bao('Khu thử chưa có bản đồ') : BanDo.mo();
   $('#m-viec').onclick = () => window.Truyen?.dang ? NhiemVu.mo() : bao('Vào Lịch Luyện ở Màn chính để làm nhiệm vụ'); $('#m-tui').onclick = () => window.NhanVat?.mo('tui'); $('#m-nguoi').onclick = () => window.NhanVat?.mo('trang-bi'); $('#m-phap').onclick = () => window.NhanVat?.mo('cong-phap');
   $('#noi-chuyen').onclick = () => !gan || window.Truyen?.cham(gan) ? 0 : gan.lam && !window.Truyen?.dang ? gan.lam() : gan.dan ? DanCu.noi(gan) : Do.TIEM[gan[0]] ? NhanVat.tiem(gan[0]) : bao(`Lời thoại với ${gan[1]} sẽ ghép vào sau`);
   const uong = () => { if (hoi > 0 || !thuoc) return thuoc ? 'Vừa uống xong, chờ vài giây' : 'Hết thuốc rồi'; const day = window.Chieu?.n?.mauMax || 100; if (mau.v >= day) { bao('Khí huyết đang đầy'); return 'Khí huyết đang đầy'; } datThuoc(thuoc - 1); mau.v = Math.min(day, mau.v + 22); hoi = 6; bao('Uống thuốc trị thương, hồi khí huyết'); return 'Đã uống, hồi 22 khí huyết'; }; $('#n-thuoc').onclick = uong;

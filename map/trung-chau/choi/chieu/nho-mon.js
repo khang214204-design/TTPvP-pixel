@@ -3,7 +3,8 @@
 window.KieuNho = T => {
   const { kep, lan, PI, TAU, khi, thieu, trungAi, con } = T, NG = ['#2f9f7c', '#a8ffdc', '#ffffff'], NGOC = '#48b08e', SANG = '#a2e8c8', GIAY = '#f0ebd8', MUC = '#0d111a', TOE = ['#ffffff', '#c8ffe8', '#4fd6a4'], rand = (a, b) => a + Math.random() * (b - a), tr = Math.round;
   const MAX = 5, LAU = 8, gio = () => T.C.gio, soMuc = d => d.mucAn && d.mucAn.het > gio() ? d.mucAn.n : 0, an = (d, n = 1) => { d.mucAn = { n: Math.min(MAX, soMuc(d) + n), het: gio() + LAU }; };
-  const O = 52, K = .5, st = k => k.nhan * T.D.quyDoi.st;
+  let K = .5; addEventListener('gocnhin', e => { K = e.detail; });
+  const O = 52, st = k => k.nhan * T.D.quyDoi.st;
 
   // ---- đồ vẽ của phái: giọt mực, mảnh giấy, bút, sách, chữ
   const giot = (x, z, h, n, a = 0, rong = PI, v = 200, vh = 170) => { for (let i = 0; i < n; i++) { const b = a + rand(-rong, rong), w = rand(v * .3, v); T.C.them({ loai: 'muc', x: x + rand(-6, 6), z, h: h * rand(.6, 1.3), vx: Math.cos(b) * w, vz: Math.sin(b) * w, vh: rand(10, vh), g: 700, can: .9, c: 1 + i % 4, doi: 2.6, tham: 1 }); } };

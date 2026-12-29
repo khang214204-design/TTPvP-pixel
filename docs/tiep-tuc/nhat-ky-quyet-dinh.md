@@ -304,3 +304,6 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 08:22 **Khang** (gõ ở phiên giao việc, sau khi xem hình Gemini PR #36): Giao phiên code vẽ lại cụm giếng đi em
 - 08:47 **Khang** (gõ ở phiên giao việc): Góc nhìn của mình là gì, góc nhìn mà chatgpt đề xuất làm là góc gì sao mình thấy thay đổi quá nhẹ
 - 08:49 **Khang** (gõ ở phiên giao việc, về hai ảnh mẫu B và C): Giao phiên code vẽ hai ảnh mẫu đó đi em, của mình là 2d ư, rồi còn 2.5d , 3d ?
+- 14:16 **Khang** (gõ ở phiên giao việc): Phần các skill đã làm cũng cần chỉnh sửa lại xoá những cái không cần, làm vật lý hoàn chỉnh cho game, như skill lửa có thể làm cháy vật khô nhà gỗ, nước có thể dập, vfx cho skills các kỹ năng tài liệu đã học nữa. Chuẩn bị lọc các ý thừa bỏ trong tài liệu map cũ xoá để nhẹ dự án
+- 14:17 **Khang** (gõ ở phiên giao việc): Vì giờ đang làm lại nên dễ thay đổi sớm ,
+- 14:22 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có đồng ý lập danh sách chiêu giữ, gộp, bỏ, danh sách tệp sẽ xoá, và dựng phòng hầm thử có cháy, dập không): Được mà trong tài liệu có phần luyện thể chưa, đầu truyện nhân vật nên dùng gì, tay không quyền pháp?

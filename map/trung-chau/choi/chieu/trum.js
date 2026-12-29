@@ -2,7 +2,8 @@
 // Trum.tao(['duong-khang', x, y, r], ctx): x, y là chỗ đứng, r là bán kính sân. Vật trả về dùng như một con quái (rieng: true), thêm vatThem(): mảnh đất, khói xếp chung hàng với cảnh.
 // Báo cho trang: sự kiện 'trum', detail { ma, luc: 'vao' | 'nua' | 'ha' | 've' }.
 window.Trum = (() => {
-  const O = 52, K = .5, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, ngau = (a, b) => a + Math.random() * (b - a), gocLech = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b)), XANH = '#5aa8ff', DO = '#ff5a4a', HINH = {};
+  let K = .5; addEventListener('gocnhin', e => { K = e.detail; });
+  const O = 52, PI = Math.PI, kep = (v, a, b) => v < a ? a : v > b ? b : v, ngau = (a, b) => a + Math.random() * (b - a), gocLech = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b)), XANH = '#5aa8ff', DO = '#ff5a4a', HINH = {};
   // Số thử, chờ Khang chơi. Ba đòn theo docs/cot-truyen/chuong-1-ruong-bac-thang.md, Cảnh 4. bao: giây báo trước; cuong: lúc còn nửa máu, bao và nghi nhân thêm, lech là góc nhắm sai nhiều nhất
   const LOAI = { 'duong-khang': {
     mau: 2400, di: 62, than: 58, day: 22, cao: 190, thay: 5.4, nghi: [1.1, 1.9], cuong: { bao: .8, nghi: .5, lech: .38 },

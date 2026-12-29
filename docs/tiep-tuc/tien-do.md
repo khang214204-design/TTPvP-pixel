@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 08:54. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 14:43. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -8,6 +8,8 @@ Cập nhật lần cuối: 29/12/2026, 08:54. Giờ Việt Nam.
 
 ## Đang làm (Khang giao 28/12/2026)
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
+
+**Khu thử Hầm mỏ, 29/12, đã vào game, chờ Khang chơi thử và chọn góc A hay B:** vào từ Cài đặt, Trò chơi, Khu thử Hầm mỏ. Một căn hầm hai góc nhìn đổi qua lại lúc đang chơi; lửa bén, lan, nước dập, chum vỡ, than rồi tự liền. Không nối map cũ, map cũ giữ nguyên. Luật và cách vẽ lại: `map/trung-chau/ham-mo/README.md`. Thử: `bo-ve/thu_ham.js`. Đo bằng GPU giả lập: 7,3 lần đẩy mỗi hình, lúc cháy 8 đám 8,0; Hang 8,3, Kiếm tông 7,2. Thời gian mỗi hình ngang Hang, hơi lâu hơn Kiếm tông. **Chưa đo trên điện thoại thật.** Chưa làm: đá rơi, múc nước giếng. Danh sách chiêu, tệp cũ sẽ bỏ do phiên giao việc lập; chưa xoá gì.
 
 **Lag ở Kiếm tông, đã tìm ra một nguyên nhân và sửa, chờ Khang thử:** Chrome chỉ giữ sẵn 64 MB ảnh cho một tấm vẽ, Kiếm tông và Thành cần 81 MB nên cứ vẽ một món là phải đẩy lệnh sang GPU một lần: 83 lần mỗi hình, Làng chỉ 6. `choi/canh.js` giờ cắt ảnh thành mảnh nhỏ lúc vào khu, Kiếm tông còn 7 lần. Đo bằng `bo-ve/do_gpu.js` (GPU giả lập, chưa đo trên điện thoại thật). Khu mới nào cũng phải đo số này trước khi đưa Khang.
 
