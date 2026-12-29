@@ -17,7 +17,7 @@
 ## C. Bản sắc khu đợt 1 (Khang duyệt 29/12/2026)
 | Khu | Loại màu | Màu chính | Vật làm nên bản sắc | Ánh sáng |
 | --- | --- | --- | --- | --- |
-| Hầm mỏ | u ám | đá xám nâu, điểm xanh linh thạch | ống thông có van, xe quặng, cọc chống, đá sập | đèn dầu, đốm linh thạch |
+| Hầm mỏ | u ám | đá xám nâu, điểm xanh linh thạch | ống thông gió bằng tre có van đá, xe quặng gỗ, cọc chống, đá sập | đèn dầu, đốm linh thạch |
 | Xóm mỏ | mộc mạc | đất, gỗ, rơm, vải bạc | lều ghép, giàn phơi, xe lừa, bia nghiêng | theo giờ trong ngày |
 | Sân tuyển | tiên môn thanh thoát | trắng đá, xanh ngọc nhạt | bia trắc linh, cờ phái, bậc đá, thông | trời sáng, sương mỏng |
 
@@ -25,3 +25,6 @@ Mỗi khu mới phải ghi đủ bốn cột này trước khi vẽ. Hai khu c�
 
 ## D. Trước khi giao
 Đặt ảnh cạnh ảnh khu Làng xem có cùng nét không; ghi tệp nào thuộc khu nào; chưa rõ thì hỏi, đừng tự nghĩ thêm.
+
+## E. Đồ không được vẽ (Khang nhắc 29/12)
+Không đồ hiện đại hay công nghiệp (đường ray thép, xe sắt, thùng phuy, đinh tán, bánh răng, đèn điện), không đồ kiểu phương Tây (rương cướp biển, thùng đai sắt, lâu đài), không kiểu giang hồ. Dùng gỗ, tre, gốm, đá, đèn dầu, linh thạch, trận văn, phù.

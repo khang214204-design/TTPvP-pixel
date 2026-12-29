@@ -14,6 +14,6 @@ GIAO cho Hầm mỏ, Xóm mỏ, Sân tuyển, mỗi khu:
 Không thêm nhân vật, địa danh, nhiệm vụ ngoài tài liệu; thiếu gì ghi "chờ Khang".
 
 Khu và không khí:
-- Hầm mỏ (u ám): đá xám nâu, đốm linh thạch xanh; ống thông có van, xe quặng, cọc chống, đá sập; đèn dầu.
+- Hầm mỏ (u ám): đá xám nâu, đốm linh thạch xanh; ống thông gió bằng tre có van đá, xe quặng gỗ, cọc chống, đá sập; đèn dầu.
 - Xóm mỏ (mộc mạc): đất, gỗ, rơm; lều ghép, giàn phơi, xe lừa, bia nghiêng.
 - Sân tuyển (tiên môn thanh thoát): đá trắng, xanh ngọc nhạt; bia trắc linh, cờ phái, bậc đá, thông; sương mỏng.
