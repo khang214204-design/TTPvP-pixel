@@ -61,8 +61,8 @@ Ngày 29/12/2026 Khang chuyển biểu tượng và asset sang ChatGPT, Gemini l
 | AI | Việc | Tình trạng |
 |---|---|---|
 | Gemini | 40 biểu tượng đồ mới | PR #41, thay bằng #44, không ghép |
-| ChatGPT | 40 biểu tượng đồ mới | PR #44, kiểm đạt, chờ Khang cho ghép |
-| ChatGPT | Giao diện Giám Thức, hiệu ứng lửa nước | PR #42, kiểm đạt, chờ Khang cho ghép |
+| ChatGPT | 40 biểu tượng đồ mới | PR #44, kiểm đạt, Khang duyệt ghép 29/12, chờ phiên code |
+| ChatGPT | Giao diện Giám Thức, hiệu ứng lửa nước | PR #42, kiểm đạt, Khang duyệt ghép 29/12, chờ phiên code |
 | ChatGPT | Kiểm khu thử Hầm mỏ | PR #43, lỗi đã sửa ở 3ef0b8b |
 | Gemini | [Nội dung chữ cho ghép chiêu và đồ](prompt-gemini-noi-dung.txt) | Đã viết, chờ Khang gửi |
 
