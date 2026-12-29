@@ -316,3 +316,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - Trước 15:09 **Khang** (sau khi xem khu thử Hầm mỏ góc A, B): Hay là làm góc thẳng chếc từ trên xuống thay vì góc chéo ta
 - 15:09 **Khang** (xem lại mẫu C, góc thẳng chúc 45 độ): Đổi chếc góc sang độ khác thử
 - 15:15 **Khang** (xem ảnh bốn độ chúc): Lấy thử góc 40° , và giống với 2 clip tham khảo mình từng gửi chưa, với cần nâng cấp ngoại hình nhân vật cũng như làm cho mượt như nhân vật 3d hay làm luôn nv pixel 3d
+- 15:33 **Khang** (gõ ở phiên giao việc): Chatgpt bàn giao pr#44 giờ chatg phụ trách cả mấy việc này còn gemini phụ trách việc khác đi

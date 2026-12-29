@@ -13,6 +13,8 @@ Cập nhật lần cuối: 29/12/2026, 15:23. Giờ Việt Nam.
 
 **Nhân vật pixel 3D, 29/12, chờ Khang duyệt mẫu:** dựng khối 3D rồi vẽ sẵn ra pixel, 16 khung, 8 hướng. Mẫu và clip so sánh: `nhan-vat/mau/pixel-3d/`. Chưa nối vào game.
 
+**Biểu tượng đồ, giao diện, chờ Khang duyệt ghép:** PR #44 (40 biểu tượng của ChatGPT) thay bộ #41, chỉ ghép #44; PR #42 (giao diện Giám Thức). Cả hai chưa ghép.
+
 **HM-01 (ChatGPT kiểm, PR #43) đã sửa:** đổi góc giữ nguyên lửa, vũng nước, độ ướt, vết cháy, tro.
 
 **Khu thử Hầm mỏ, 29/12, đã vào game, chờ Khang chơi thử và chọn góc A hay B:** vào từ Cài đặt, Trò chơi, Khu thử Hầm mỏ. Một căn hầm hai góc nhìn đổi qua lại lúc đang chơi; đã nháp sẵn cháy, lan, dập nhưng **tắt**, vì Khang bảo "chưa cần làm vội" (bật trong Cài đặt để xem). Không nối map cũ, map cũ giữ nguyên. Luật và cách vẽ lại: `map/trung-chau/ham-mo/README.md`. Thử: `bo-ve/thu_ham.js`. Đo bằng GPU giả lập: 7,3 lần đẩy mỗi hình, lúc cháy 8 đám 8,0; Hang 8,3, Kiếm tông 7,2. Thời gian mỗi hình ngang Hang, hơi lâu hơn Kiếm tông. **Chưa đo trên điện thoại thật.** Chưa làm: đá rơi, múc nước giếng. Danh sách chiêu, tệp cũ sẽ bỏ do phiên giao việc lập; chưa xoá gì.
