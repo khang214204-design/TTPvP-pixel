@@ -29,8 +29,8 @@ window.Ham = (() => {
 
   let dangDoi = false;
   async function doi(k = goc() === 'a' ? 'b' : 'a') { // đứng nguyên chỗ trên sàn, chỉ đổi máy nhìn
-    if (dangDoi || !trong() || goc() === k) return; dangDoi = true; const A = GOC[goc()], B = GOC[k], x = ng.x, y = (ng.y - A.cy) / A.ky * B.ky + B.cy, { h, lat } = ng, n = Chieu.n, g = n.goc;
-    try { await Di.sangCanh('ham-' + k, null); const S = Di.canh(); ra: for (let r = 0; r < 160; r += 8) for (let i = 0; i < (r ? 16 : 1); i++) { const a = i / 16 * 6.283, p = x + Math.cos(a) * r, q = y + Math.sin(a) * r * B.ky; if (!S.chan(p, q)) { ng.x = p; ng.y = q; break ra; } } ng.h = h; ng.lat = lat; n.goc = g; Di.datToan(false); NutMap.bao(k === 'a' ? 'Góc A: chéo 30°, như các khu đang có' : 'Góc B: chéo, chúc xuống 40°'); } finally { dangDoi = false; }
+    if (dangDoi || !trong() || goc() === k) return; dangDoi = true; const A = GOC[goc()], B = GOC[k], x = ng.x, y = (ng.y - A.cy) / A.ky * B.ky + B.cy, { h, lat } = ng, n = Chieu.n, g = n.goc, vet = Chay.goi(A.cy);
+    try { await Di.sangCanh('ham-' + k, null); Chay.trai(vet, B.cy); const S = Di.canh(); ra: for (let r = 0; r < 160; r += 8) for (let i = 0; i < (r ? 16 : 1); i++) { const a = i / 16 * 6.283, p = x + Math.cos(a) * r, q = y + Math.sin(a) * r * B.ky; if (!S.chan(p, q)) { ng.x = p; ng.y = q; break ra; } } ng.h = h; ng.lat = lat; n.goc = g; Di.datToan(false); NutMap.bao(k === 'a' ? 'Góc A: chéo 30°, như các khu đang có' : 'Góc B: chéo, chúc xuống 40°'); } finally { dangDoi = false; }
   }
   const KHO = 'ttpvp-mo-lai', VE = 'ham-ve-truyen', nho = d => { try { sessionStorage.setItem(KHO, JSON.stringify({ luc: Date.now(), h: Buoi.h, ao: ng.ao, nv: window.Tao?.lay(), ...d })); return true; } catch { return false; } }, taiLai = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); location.reload(); };
   function vao() {
