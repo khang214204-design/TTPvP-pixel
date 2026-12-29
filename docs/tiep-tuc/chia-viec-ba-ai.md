@@ -67,7 +67,7 @@ Ngày 29/12/2026 Khang chuyển biểu tượng và asset sang ChatGPT, Gemini l
 | Gemini | [Nội dung chữ cho ghép chiêu và đồ](prompt-gemini-noi-dung.txt) | Đã viết, chờ Khang gửi |
 
 | ChatGPT | [Vẽ lại 55 biểu tượng đồ, 6 menu, 5 chỉ số](prompt-chatgpt-ve-lai-icon.txt) | PR #45, kiểm đạt, Khang duyệt ghép 29/12 |
-| Gemini | [Thử việc kiểm thử: ghép chiêu](prompt-gemini-kiem-thu.txt) | Đã viết; ổn thì chia việc kiểm thử, chưa ổn thì ChatGPT giữ |
+| Gemini | [Thử việc kiểm thử: ghép chiêu](prompt-gemini-kiem-thu.txt) | PR #46, đạt (lỗi 1 đã tái hiện lại). Từ nay chia việc kiểm thử: không bên nào tự kiểm đồ mình làm |
 
 | Gemini | [Làm lại âm thanh](prompt-gemini-am-thanh.txt) | Đã viết, chờ Khang gửi |
 | Gemini | [Mặt bằng, đồ vật ba khu đầu](prompt-gemini-mat-bang.txt) | Đã viết, chờ Khang gửi; chưa vẽ tranh map vì chưa chốt góc |
