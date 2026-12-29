@@ -1,0 +1,5 @@
+PHẢN BIỆN ĐỀ XUẤT THẾ GIỚI MỚI
+
+Kho khang214204-design/TTPvP-pixel, nhánh claude/beautiful-davinci-ycsn9u. Đọc docs/de-xuat-claude/the-gioi-v1.md.
+Hãy phân tích, phản biện, tìm chỗ thiếu: chỗ vô lý trong luật thế giới; hướng nào dễ nhàm sau 10 giờ; phần nào giống truyện có sẵn quá; khối lượng nào bị tính thiếu; một giờ đầu chỗ nào người chơi muốn bỏ. Đề xuất cách sửa cụ thể và nói bạn chọn hướng nào, vì sao.
+Ghi vào tệp mới docs/de-xuat-chatgpt/phan-bien-the-gioi-v1.md, nhánh handoff/phan-bien-v1, mở PR. Không sửa tệp đang có, không viết mã, không vẽ map.
