@@ -1,0 +1,15 @@
+KIỂM GIAO DIỆN VÀ HIỆU ỨNG MỚI ĐÃ VÀO GAME
+
+Kho khang214204-design/TTPvP-pixel, nhánh claude/relaxed-mayer-8igmtb (commit 0965217 trở đi).
+Chỉ thêm kiem-thu/giao-dien-moi/ trên nhánh handoff/kiem-giao-dien, mở PR. Không sửa mã, không tự gộp.
+
+KIỂM
+1. Khung hội thoại: lời dài, lời dẫn nghiêng, ba câu chọn; màn 640x320 và 844x390.
+2. Tiệm ở làng và Thanh Hà thành: mua, bán, chữ và nút không tràn khung.
+3. Ô túi thường và đang chọn; ô khóa ở Công pháp > Tâm pháp.
+4. #ham-c, Xem di hài: nút nói chuyện, Giám Thức, cuộn ngọc giản.
+5. Hầm mỏ, bật Cài đặt > Trò chơi > Cháy và dập: lửa bén, cháy, khói, nước té, hơi nước, vệt ướt; đủ ba góc A, B, C (đổi góc giữa chừng).
+6. Ghép chiêu hệ Thủy lúc trúng.
+
+KHÔNG ghi là lỗi (chưa có chức năng): phần lớn 40 biểu tượng mới, khung sổ tay, cuộn lớn, các nút dịch dung, múc nước, nhặt đồ, tập thở, sổ tay, ba dấu tin.
+Mỗi lỗi ghi: màn hình, bước làm lại, điều thấy, điều mong đợi, ảnh. Chạy giả lập thì ghi rõ, không báo số khung hình.
