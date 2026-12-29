@@ -127,7 +127,7 @@ window.Chieu = (() => {
   function doiBo(moi) { if (BC.dangTung()) return; dungMoi = moi; BC.xoa(); n.tang = 0; for (const p of Object.keys(boMoi)) if (!SACH[p]) BC.datBo(p, moi ? boMoi[p] : null); doiNut(); }
   function noi(s, lau = 2.6) { loi.textContent = s; loi.classList.add('hien'); ghiLoi = lau; }
   async function doi(p, im) { // im: áo đã đổi trước rồi, khỏi báo lại
-    if (BC.dangTung()) return; await moPhai(p); phai = p; BC.xoa(); n.tang = 0; n.dt = n.vien = null; n.khoa = false; n.nhanh = 1; n.dan2 = n.do = n.an = false; n.phan = 0; n.khoi = n.choPhan = null; doiNut(); if (!im) dispatchEvent(new CustomEvent('doiphai', { detail: p })); }
+    if (BC.dangTung()) return; await moPhai(p); phai = p; BC.xoa(); n.khien = null; n.tang = 0; n.dt = n.vien = null; n.khoa = false; n.nhanh = 1; n.dan2 = n.do = n.an = false; n.phan = 0; n.khoi = n.choPhan = null; doiNut(); if (!im) dispatchEvent(new CustomEvent('doiphai', { detail: p })); }
   function thaCam(ra) { if (!cam) return; const c = cam; cam = null; nut[c.k].classList.remove('giu'); huy.hidden = true; loi.classList.remove('hien'); if (!ra || c.huy && performance.now() - c.huy > 110) return; if (c.keo) tung(c.k, ...theoKeo(c.k, c.dx, c.dy)); else tung(c.k); }
   function dungNut(cha) {
     bang = $('div', 'chieu', cha); bang.id = 'chieu'; loi = $('p', 'loi', bang); nPhai = $('button', 'phai', bang); nPhai.onclick = () => { const ds = Object.keys(BC.PHAI); doi(ds[(ds.indexOf(phai) + 1) % ds.length]); }; nBo = $('button', 'phai bo', bang); nBo.hidden = true; nBo.onclick = () => doiBo(!dungMoi); huy = $('div', 'huy', bang); huy.textContent = '✕'; huy.hidden = true;

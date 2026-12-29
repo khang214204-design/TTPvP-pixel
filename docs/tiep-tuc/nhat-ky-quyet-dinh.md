@@ -322,3 +322,6 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 15:56 **Khang** (gõ ở phiên giao việc): Gửi ChatGPT rồi, đợi nó bàn giao nha em, chuyển phần làm bản đồ khu vực map ân thanh đồ sang gemini đi, cho chatgpt bớt việc ( và phần âm thanh cũng sửa lại vì làm lại game rồi, phần âm thanh mình cũng chưa ưng lắm như âm thanh chiến đấu nhạc nền cũng hơi lớn khi chiến đấu bị áp tiếng...)
 - 16:19 **Khang** (gửi ba ảnh: nhân vật pixel kỵ sĩ tóc trắng, clip nói về cách làm nhân vật của Dead Cells): Chốt góc thẳng 40° nhưng cho thêm cài đặt được ra xa thêm , làm nhân vật pixel 3D luôn đi, mình muốn 3d tựa như này , à mình tìm đc 1 kiểu 2d fbf là gì b dễ hơn không
 - **Khang** (hỏi tiếp): Còn kiểu 2d frame by frame là gì b
+- 15:58 **Khang** (gõ ở phiên giao việc): Chatgpt bàn giao
+- 16:23 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có ghép biểu tượng vẽ lại, PR #45, vào game không): Được, ghép đi em
+- 16:24 **Khang** (gõ ở phiên giao việc): Gemini bàn giao kiểm thử pr#46
