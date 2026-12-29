@@ -1,0 +1,14 @@
+THỬ VIỆC KIỂM THỬ: GHÉP CHIÊU TRONG HẦM MỎ
+
+Kho khang214204-design/TTPvP-pixel, nhánh claude/relaxed-mayer-8igmtb (mới nhất). Đọc map/trung-chau/ham-mo/README.md trước.
+Chỉ làm được bài này nếu bạn CHẠY ĐƯỢC game trong trình duyệt. Không chạy được thì trả lời "không chạy được" rồi dừng, không đoán lỗi từ việc đọc mã.
+
+Vào: Cài đặt > Trò chơi > Khu thử Hầm mỏ. Bấm Ghép chiêu, Thi triển.
+KIỂM
+1. 3 hình x 2 hệ x 2 ngộ: thi triển từng kiểu, có trúng đúng chỗ mắt thấy không, 24 kiểu có phân biệt được không.
+2. Số ngộ theo cảnh giới (0, 1, 2); tự đặt tên chiêu (tên dài, để trống, có dấu).
+3. Bảng ghép trên màn ngang 844x390 và 640x320: đọc được, bấm được không.
+4. Thi triển liên tục, đổi góc giữa chừng: có kẹt, lỗi không.
+
+Chỉ thêm kiem-thu/ghep-chieu/ trên nhánh handoff/kiem-ghep-chieu, mở PR. Không sửa mã.
+Mỗi lỗi ghi: bước làm lại, điều thấy, điều mong đợi, ảnh chụp thật. Ghi rõ đã chạy bằng gì. Chưa thử điện thoại thật thì không báo số khung hình.

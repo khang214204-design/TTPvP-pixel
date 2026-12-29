@@ -1,0 +1,14 @@
+VẼ LẠI BIỂU TƯỢNG CŨ THEO NÉT MỚI
+
+Kho khang214204-design/TTPvP-pixel. Chỉ thêm thư mục mới icon-ve-lai/ trên nhánh handoff/icon-ve-lai, mở PR. Không sửa tệp đang có, không viết mã, không tự gộp.
+Nét mẫu: bộ 40 biểu tượng của chính bạn ở PR #44.
+Đọc docs/tiep-tuc/quy-chuan-ve-map.md (nhánh claude/beautiful-davinci-ycsn9u).
+
+A. 55 biểu tượng đồ, thư mục icon-ve-lai/do/
+Xem từng tệp trong map/trung-chau/bo-ve/hinh-do/ (nhánh claude/relaxed-mayer-8igmtb), vẽ lại đủ 55, GIỮ ĐÚNG TÊN TỆP và đúng món. PNG 48 x 48, nền trong, vẽ 24 x 24 rồi phóng 2 lần.
+Không trùng hình với 40 món ở PR #44 (nhất là linh-thach, da, nanh).
+
+B. 8 biểu tượng menu, thư mục icon-ve-lai/menu/
+anh-dai-dien, cai-dat, cuon, dan, do, nguoi, sach, tui. Xem bản cũ trong map/trung-chau/choi/icon/ để biết nghĩa từng cái; giữ đúng cỡ điểm ảnh của bản cũ, xuất PNG cùng tên.
+
+Kèm một ảnh so sánh cũ và mới, ghi chỗ nào bạn đổi dáng.

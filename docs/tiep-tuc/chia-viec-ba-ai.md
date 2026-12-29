@@ -66,6 +66,9 @@ Ngày 29/12/2026 Khang chuyển biểu tượng và asset sang ChatGPT, Gemini l
 | ChatGPT | Kiểm khu thử Hầm mỏ | PR #43, lỗi đã sửa ở 3ef0b8b |
 | Gemini | [Nội dung chữ cho ghép chiêu và đồ](prompt-gemini-noi-dung.txt) | Đã viết, chờ Khang gửi |
 
+| ChatGPT | [Vẽ lại 55 biểu tượng đồ và 8 nút menu](prompt-chatgpt-ve-lai-icon.txt) | Đã viết, chờ Khang gửi |
+| Gemini | [Thử việc kiểm thử: ghép chiêu](prompt-gemini-kiem-thu.txt) | Đã viết; ổn thì chia việc kiểm thử, chưa ổn thì ChatGPT giữ |
+
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 
 ## Cách giao nhận
