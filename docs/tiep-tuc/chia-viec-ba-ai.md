@@ -86,3 +86,4 @@ Mọi bản cũ đều còn trong GitHub, sửa hỏng thì quay lại được.
 - Đề bài bản 3: PR #38 (ChatGPT). Đề xuất của Claude: `docs/de-xuat-claude/the-gioi-v3.md` và `nhiem-vu-vung-dau-v2.md`, chờ Khang duyệt.
 - Khang đang nghĩ bỏ map cũ, làm lại từ đầu. Chưa xóa gì, chưa vẽ gì cho tới khi duyệt.
 - Bản 4 (mới nhất): `the-gioi-v4.md`, `nhiem-vu-vung-dau-v3.md`, `dich-dung-va-than-phan.md`, `quan-he-tin-don-truy-na.md`, `lo-trinh-phat-trien.md`.
+- Bản 5 (mới nhất, phản hồi PR #39): các tệp `*-v5.md`, `he-thong-thong-tin.md`, `tuyen-chinh-hai-anh-em.md`, `dong-hanh-va-nhan-duyen.md`. Chờ Khang duyệt, ChatGPT phản biện.
