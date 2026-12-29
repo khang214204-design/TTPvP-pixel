@@ -42,3 +42,5 @@ Trong `sao-luu/nhan-vat-tuy-bien/` (118.3 MB): **giữ `mau/`** (ảnh gốc c�
 `game/`, `chieu/`, `nhan-vat/`, `am-thanh/`, `giao-dien/`, `tu-tien-skills/` (xét lại sau khi chắc không cần gói gốc).
 
 Nhắc lại: xóa tệp không làm lịch sử kho nhẹ đi, và không làm game nhẹ hơn trên điện thoại.
+## Đã làm (phiên code, 900a66b, 29/12/2026)
+Đợt A đã xóa, **khác danh sách**: giữ `dot-1/`, `dot-1-sua/` (Khí tông, Ngự thú tông chưa ghép); giữ hai clip chờ xem (`khuong-bach-nien-danh.mp4`, `ho-lo-ngoi.mp4`) và ảnh gốc, mã trong `sao-luu/nhan-vat-tuy-bien/chan-dung/`; `icon-tui*` gộp vào `map/trung-chau/bo-ve/hinh-do/`. Đợt B, C chưa xóa.
