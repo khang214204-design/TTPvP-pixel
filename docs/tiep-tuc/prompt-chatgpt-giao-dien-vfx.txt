@@ -1,0 +1,17 @@
+ASSET GIAO DIỆN VÀ HIỆU ỨNG LỬA, NƯỚC
+
+Kho khang214204-design/TTPvP-pixel. Đẩy thư mục mới asset-giao-dien-v1/ (một PR, nhánh handoff/giao-dien-vfx). Không sửa tệp đang có. Không viết mã.
+Đọc trước: docs/de-xuat-claude/he-thong-thong-tin.md và chieu-vat-ly-va-don-dep.md.
+
+LUẬT: PNG pixel nét rõ, nền trong, vẽ cỡ nhỏ rồi phóng 2 lần, màu dịu, thuần tiên hiệp (ngọc giản, gỗ, giấy mực), không khung neon, không chép game khác. Màn điện thoại ngang: nút đủ to để chạm.
+
+A. GIAO DIỆN
+1. Bảng Giám Thức kiểu cuộn ngọc giản: khung kéo giãn được (ghi rõ lề 9 mảnh), 2 cỡ.
+2. Bốn dấu độ chắc 24 x 24: chac, nghe-noi, doan, khong-ro.
+3. Nút 48 x 48: giam-thuc, so-tay, dich-dung, muc-nuoc, noi-chuyen, nhat-do, tap-tho.
+4. Khung sổ tay nhiệm vụ, khung hội thoại, khung tiệm, ô đồ (thường, đang chọn phải thấy rõ, khóa).
+
+B. HIỆU ỨNG (dải khung ngang, ghi rõ cỡ khung và số khung)
+lua-bat (6), lua-chay (8, lặp được), than-khoi (6), nuoc-te (6), hoi-nuoc (6), uot-nhe (4), ngung-thuy (8).
+
+Kèm một tệp ghi-chu.md: tên, cỡ, số khung, tốc độ, ảnh xem thử ghép trên nền tối và nền sáng.

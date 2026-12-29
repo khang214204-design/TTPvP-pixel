@@ -1,0 +1,18 @@
+BIỂU TƯỢNG ĐỒ MỚI: TRANG BỊ, VẬT PHẨM, TÀI NGUYÊN
+
+Kho khang214204-design/TTPvP-pixel. Đẩy thư mục mới icon-do-moi/ (một PR, nhánh handoff/icon-do-moi). Không sửa tệp đang có. Không viết mã game.
+
+LUẬT
+- PNG 48 x 48, nền trong. Vẽ lưới 24 x 24 rồi phóng đúng 2 lần, viền tối, màu dịu.
+- Cùng nét với biểu tượng trong icon-tui/ và icon-tui-sua/ (xem trước khi vẽ). Không vẽ lại món đã có.
+- Thuần tiên hiệp, không đồ hiện đại, không kiểu giang hồ. Không chép game khác.
+- Vật thôi: không chữ, không khung. Nhìn hình bóng là phân biệt được.
+
+DANH SÁCH (40)
+Đồ mỏ và đồ phàm (10): cuoc-go, cuoc-sat, cuoc-linh-van, non-mo, ao-tap-dich, giay-rom, den-dau, gui-deo-lung, bi-dong-nuoc, banh-kho
+Quặng, linh thạch (8): quang-sat, quang-dong, quang-ngan, quang-vun, linh-thach-ha, linh-thach-trung, linh-thach-thuong, ngoc-gian-trong
+Thảo dược, vật liệu (10): thao-cam-mau, thao-thanh-phe, nam-tro, re-ngan-nam, go-kho, bo-rom, tam-vai, day-thung, vo-yeu-trung, rang-yeu-trung
+Đồ truyện (7): sach-dich-dung, the-xe, tien-coc, thu-nha, van-gio, chum-nuoc, trung-ngoc
+Công cụ nghề (5): lo-luyen-dan, coi-gia-thuoc, de-ren, but-ve-phu, la-ban-tran
+
+Tự kiểm: đủ 40 tệp, đúng tên, không hai tệp giống nhau. Chưa rõ thì hỏi.
