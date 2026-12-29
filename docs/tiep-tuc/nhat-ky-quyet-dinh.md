@@ -302,3 +302,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 
 - 08:17 **Khang** (hỏi: Chơi lại từ đầu có xoá linh thạch, danh tiếng cũ không): Xoá luôn linh thạch và danh tiếng cũ đi
 - 08:22 **Khang** (gõ ở phiên giao việc, sau khi xem hình Gemini PR #36): Giao phiên code vẽ lại cụm giếng đi em
+- 08:47 **Khang** (gõ ở phiên giao việc): Góc nhìn của mình là gì, góc nhìn mà chatgpt đề xuất làm là góc gì sao mình thấy thay đổi quá nhẹ
+- 08:49 **Khang** (gõ ở phiên giao việc, về hai ảnh mẫu B và C): Giao phiên code vẽ hai ảnh mẫu đó đi em, của mình là 2d ư, rồi còn 2.5d , 3d ?
