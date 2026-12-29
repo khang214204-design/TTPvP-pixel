@@ -49,3 +49,7 @@ Không đặt mục tiêu số giờ cho bản thử.
 4. Bảng thông tin tên **Giám Thức**, vẽ kiểu ngọc giản?
 5. Đồng hành một người, thua không chết?
 6. Chốt truyện và **bắt đầu đợt 1** bằng việc thử góc B ở hầm mỏ?
+
+## Khang duyệt thêm (29/12/2026)
+- Đầu truyện nhân vật dùng **cuốc chim và tay không**, chưa có quyền pháp.
+- **Thể tu** để đợt 2.
