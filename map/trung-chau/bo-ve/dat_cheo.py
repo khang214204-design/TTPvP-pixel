@@ -8,7 +8,7 @@ def mo_khu(o_, cx, cy):
     """o_: lưới ô chặn 8 px của khu (do mã nền tạo)."""
     global o, xx, yy, CX, CY
     o, CX, CY = o_, cx, cy; yy, xx = np.mgrid[:o.shape[0], :o.shape[1]] * 8. + 4
-def XY(u, v): return u - v + CX, (u + v) * GOC['ky'] + CY
+def XY(u, v): X, Y = san(u, v); return X + CX, Y + CY
 def khoi(ten, f, u, v, *a, dy=0, chan=True, guong=False, noi=7, **k):
     """guong: soi gương, vật chạy theo u thành chạy theo v. noi: nới vùng chặn quanh chân. Cột mảnh (COT) chặn bằng hình tròn nhỏ ở chân, đi vướng thì lách qua được."""
     q = (f.__name__, repr(a), repr(sorted(k.items())), guong)

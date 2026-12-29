@@ -6,7 +6,9 @@ from PIL import Image, ImageDraw
 from pix import Sprite, ramp, noise, erode, dilate, shift, rgb, blur, curve
 from loidai import o_voronoi, grid, den_long, dai_mau, BAY
 VIEN = '#231824'
-GOC = dict(ky=.5, kz=1.)      # máy nhìn: Y = (u + v) * ky - z * kz. Mặc định góc A (2:1); ham-mo/ma-ve/ham.py đổi sang góc B (chúc 40 độ)
+GOC = dict(ky=.5, kz=1., thang=False)      # máy nhìn, mặc định góc A chéo 2:1. ham-mo/ma-ve/ham.py đổi sang góc khác. thang: nhìn thẳng (u sang phải, v đi xuống)
+def san(u, v):                   # điểm sàn ra màn; chéo và thẳng cùng một tỷ lệ, chỉ xoay 45 độ
+    return (u * 2 ** .5, v * 2 ** .5 * GOC['ky']) if GOC['thang'] else (u - v, (u + v) * GOC['ky'])
 GO = ramp('#3a2226', '#573229', '#7a4a33', '#9c6640', '#bd8750', '#d9ab6c')
 GOTOI = ramp('#271820', '#3d2527', '#59372f', '#77503c', '#946a4a')
 SON = ramp('#4a1a24', '#6e2529', '#963a30', '#bb563b', '#d97a4c')

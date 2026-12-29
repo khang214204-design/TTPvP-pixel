@@ -32,7 +32,7 @@ def dat_khoi(ten, k, X, Y, dy=0, soc=48, kho={}, dai={}):
     """Đặt một khối dựng chéo (cheo.Khoi). Khối to cắt thành dải dọc, mỗi dải xếp trước sau theo mép chân của chính nó,
     nên người đứng trước mặt nào của nhà cũng không bị nhà đè lên. k.sat: các đa giác chân (u, v)."""
     if id(k) not in kho: kho[id(k)] = (k, k.ve(), k.bong())
-    _, im, (bm, bg) = kho[id(k)]; x0, y0, x1, y1 = im.getbbox(); doi = (lambda u, v: (v, u)) if k.guong else (lambda u, v: (u, v)); man = lambda ds: [[(p[0] - p[1], (p[0] + p[1]) * GOC['ky']) for p in (doi(u, v) for u, v in q)] for q in ds]; SAT = man(k.sat); XY = man(k.xep or k.sat); dem = len(O)
+    _, im, (bm, bg) = kho[id(k)]; x0, y0, x1, y1 = im.getbbox(); doi = (lambda u, v: (v, u)) if k.guong else (lambda u, v: (u, v)); man = lambda ds: [[san(*doi(u, v)) for u, v in q] for q in ds]; SAT = man(k.sat); XY = man(k.xep or k.sat); dem = len(O)
     def mep(x):               # mép chân gần người xem nhất ở cột x
         r = []
         for q in XY:

@@ -1,10 +1,10 @@
-"""Khu thử Hầm mỏ (Khang đồng ý 29/12/2026): một bố cục, hai máy nhìn để so. Chạy ở ma-ve:
-python3 ham.py a && python3 ham.py b     (hoặc chạy song song) -> chép thẳng vào choi/ve/ham-a, choi/ve/ham-b
-a: chéo 2:1 như mọi khu đang có (chúc 30 độ). b: vẫn chéo nhưng chúc xuống 40 độ: sàn sâu hơn 29%, vật thấp đi 12%, lộ mặt trên.
+"""Khu thử Hầm mỏ (Khang đồng ý 29/12/2026): một bố cục, ba máy nhìn để so. Chạy ở ma-ve:
+python3 ham.py a (b, c; chạy song song được) -> chép thẳng vào choi/ve/ham-a, ham-b, ham-c
+a: chéo 2:1 như mọi khu đang có (chúc 30 độ). b: vẫn chéo nhưng chúc xuống 40 độ: sàn sâu hơn 29%, vật thấp đi 12%, lộ mặt trên. c: nhìn thẳng, chúc 40 độ, cùng tỷ lệ với b, chỉ xoay căn hầm 45 độ (Khang bảo lấy thử 29/12/2026).
 Mọi chỗ đặt vật ghi theo sàn (u, v): u chạy xuống phải, v chạy xuống trái."""
-import sys, os, shutil; MA = sys.argv.pop() if sys.argv[-1] in 'ab' else 'a'; DAY = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(DAY, p) for p in ('.', '../../bo-ve', '../../lang/ma-ve', '../../ruong-bac-thang/ma-ve', '../../hang-linh-thach/ma-ve')]
+import sys, os, shutil; MA = sys.argv.pop() if sys.argv[-1] in 'abc' else 'a'; DAY = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(DAY, p) for p in ('.', '../../bo-ve', '../../lang/ma-ve', '../../ruong-bac-thang/ma-ve', '../../hang-linh-thach/ma-ve')]
 import dodac
-if MA == 'b': S40 = dodac.math.sin(dodac.math.radians(40)); dodac.GOC.update(ky=S40, kz=dodac.math.cos(dodac.math.radians(40)) / dodac.math.cos(dodac.math.radians(30)))
+if MA in 'bc': S40 = dodac.math.sin(dodac.math.radians(40)); dodac.GOC.update(ky=S40, kz=dodac.math.cos(dodac.math.radians(40)) / dodac.math.cos(dodac.math.radians(30)), thang=MA == 'c')
 import dat_cheo
 from dat_cheo import *
 from do_ham import *
@@ -12,14 +12,20 @@ import nha_lang
 from nen_cheo import Nen, da_tang
 from nen_hang import o_da, tron_mau
 import nen_hang
-KY, KZ = GOC['ky'], GOC['kz']; TREN = 860; CAO = round(176 * KZ); W, CX = 2240, 1120; CY = round(TREN * KY + CAO + 70); H = round(CY + 860 * KY + 90) // 8 * 8
+if GOC['thang']:                 # khung vẽ của từng món đặt cỡ theo góc chéo; nhìn thẳng cần rộng hơn, thừa thì dat_khoi tự cắt
+    _init = Khoi.__init__
+    def _rong(s, w, h, ox=None, oy=None): ox = w // 2 if ox is None else ox; oy = h - 60 if oy is None else oy; _init(s, w + 300, h + 260, ox + 150, oy + 130)
+    Khoi.__init__ = _rong
+KY, KZ, THANG = GOC['ky'], GOC['kz'], GOC['thang']; TREN = 1290 if THANG else 860; CAO = round(176 * KZ); W, CX = 2240, 1120; CY = round(TREN * KY + CAO + 70); H = round(CY + (980 if THANG else 860) * KY + 90) // 8 * 8
 dat_cheo.CX, dat_cheo.CY = CX, CY; nen_hang.W, nen_hang.H = W, H; xa = nen_hang.xa; XY = dat_cheo.XY
 SAN_H = ramp('#2a2422', '#413731', '#584b40', '#6f6050', '#887660', '#a18d72', '#b9a586'); VACH_H = ramp('#171518', '#272427', '#3a3534', '#50483f', '#685d4f', '#827460', '#9f8f76'); DINH_H = ramp('#0e0d11', '#17151a', '#211e23', '#2d282b', '#3a3436'); THAN = ramp('#151217', '#221d21', '#302a2b', '#403836'); NANG = ramp('#7a6748', '#a08a60', '#c4ac7c', '#e3cf9d', '#f6e8c0')
 
 
 def nen():
-    A = noise(W, 1200, 420, 230, 71, 3).astype(np.float32) - .5; n = Nen(W, H, CX, CY, 70); y, x = np.mgrid[:H, :W].astype(np.float32); S = (y - CY) / KY; n.u, n.v = (S + x - CX) / 2 + .25, (S - x + CX) / 2 + .25; u, v = n.u, n.v
-    hang = np.clip((S * .5 + 600).astype(int), 0, 1199); cot = np.arange(W)[None].repeat(H, 0); n.n1 = A[hang, cot]                                # nhiễu lớn lấy theo sàn, hai góc ra cùng một căn hầm
+    A = noise(W, 1200, 420, 230, 71, 3).astype(np.float32) - .5; n = Nen(W, H, CX, CY, 70); y, x = np.mgrid[:H, :W].astype(np.float32); S = (y - CY) / KY; n.u, n.v = ((x - CX) / 2 ** .5, S / 2 ** .5) if THANG else ((S + x - CX) / 2 + .25, (S - x + CX) / 2 + .25); u, v = n.u, n.v
+    hang = np.clip((S * .5 + 600).astype(int), 0, 1199); cot = np.arange(W)[None].repeat(H, 0); S_ = S
+    if THANG: S_ = u + v; hang = np.clip((S_ * .5 + 600).astype(int), 0, 1199); cot = np.clip((u - v + CX).astype(int), 0, W - 1)
+    n.n1 = A[hang, cot]                                # nhiễu lớn lấy theo sàn, góc nào cũng ra cùng một căn hầm
     n.n2, n.n3 = ((noise(W, 1200, a, b, k, 3).astype(np.float32) - .5)[hang, cot] for a, b, k in ((110, 60, 72), (34, 20, 73)))
     meo = n.n2 * 60 + n.n3 * 34; hop = lambda a, b, c, d, r: np.hypot(np.maximum(np.abs(u - (a + c) / 2) - (c - a) / 2 + r, 0), np.maximum(np.abs(v - (b + d) / 2) - (d - b) / 2 + r, 0)) - r
     d = np.minimum.reduce([hop(-400, -420, 410, 420, 170), hop(-105, -900, 105, -300, 40), hop(-112, 300, 108, 690, 60), hop(300, -90, 560, 100, 70)]) + meo; F = d < 0; F[:CAO + 30] = False; F[-60:] = False
