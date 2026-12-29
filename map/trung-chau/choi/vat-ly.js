@@ -30,6 +30,9 @@ window.VatLy = (() => {
   const chanO = m => { for (const i of m.oc) L.conChan.set(i, L.conChan.get(i) - 1); for (const v of m.va) v.vo = true; }, traO = m => { for (const i of m.oc) L.conChan.set(i, L.conChan.get(i) + 1); for (const v of m.va) v.vo = false; };
   function lien(m) { if (m.trong) traO(m); m.trong = false; m.tt = ''; m.hu = m.rung = 0; m.vun = m.anh = null; for (const q of m.manh) q.vl = null; dong.delete(m); }
 
+  // canh.js đổi hình vài món (bản thử góc nhìn): đo lại khung hình, món đang vỡ thì cho liền ngay
+  function doiHinh(ds, mon) { for (const m of mon) if (m.manh.some(q => ds.includes(q))) { if (m.tt) lien(m); m.anh = null; m.x0 = Math.min(...m.manh.map(q => q.x)); m.y0 = Math.min(...m.manh.map(q => q.y)); m.w = Math.max(...m.manh.map(q => q.x + q.rong)) - m.x0; m.h = Math.max(...m.manh.map(q => q.y + q.cao)) - m.y0; } }
+
   // ---- vùng đòn
   const trongVung = (v, x, z, r) => { const dx = x - v.x, dz = z - v.z; if (v.h === 'tron') return Math.hypot(dx, dz) < v.r + r; const c = Math.cos(v.a), s = Math.sin(v.a), u = dx * c + dz * s, k = -dx * s + dz * c; if (v.h === 'duong') return u > -r && u < v.dai + r && Math.abs(k) < v.rong + r; const q = Math.hypot(u, k); return q < v.r + r && Math.abs(Math.atan2(k, u)) < v.nua + Math.atan2(r, Math.max(q, 1)); };
   const dinh = (m, v, noi) => m.o ? m.o.some(([x, y]) => trongVung(v, x, y / K, 6 + noi)) : trongVung(v, m.x, m.y / K, m.r + noi);
@@ -123,5 +126,5 @@ window.VatLy = (() => {
     if (m.tt !== 'do' || m.t > 3.4) return; const u = Math.min(1, m.t / .75), nay = m.t > .75 && m.t < 1.1 ? Math.sin((m.t - .75) / .35 * Math.PI) * .05 : 0, a = m.huong * (1.42 * u * u * u - nay); // đổ nhanh dần, chạm đất nảy nhẹ
     g.save(); g.globalAlpha = kep((3.4 - m.t) / .9, 0, 1); g.translate(m.x, m.y0 + cat); g.rotate(a); g.drawImage(m.anh, 0, 0, m.w, cat, m.x0 - m.x, -cat, m.w, cat); g.restore();
   }
-  return { va, dat, vaoCanh, buoc, veDat, veVat, DO, DAT, get mon() { return M; }, get ho() { return ho; }, get dong() { return dong; } };
+  return { va, dat, doiHinh, vaoCanh, buoc, veDat, veVat, DO, DAT, get mon() { return M; }, get ho() { return ho; }, get dong() { return dong; } };
 })();

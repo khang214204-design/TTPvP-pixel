@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 08:16. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 08:31. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -27,7 +27,7 @@ Cập nhật lần cuối: 29/12/2026, 08:16. Giờ Việt Nam.
 
 **Ba lỗi ChatGPT báo ở đợt kiểm 2, 28/12, đã sửa, chờ ChatGPT kiểm lại** (`kiem-thu/dot-2.md`, PR #35): mở truyện ở hai thẻ thì thẻ cũ khoá hẳn màn, có nút Chơi tiếp ở đây; mọi chỗ đổi ví, túi, bản lưu đều hỏi `Truyen.giu()` trước; ví ghi được mà túi không ghi được thì hoàn lại cả hai; thẻ cũ không xoá được truyện; nút trong Cài đặt rộng ít nhất 64 px. Sửa thêm hai chỗ cùng loại: sảnh mở sẵn không ghi đè truyện vừa tạo ở thẻ khác; mua rượu rồi thoát giữa chừng không phải trả lần hai. Thử: `bo-ve/thu_dot_2.js`. Chơi lại từ đầu thì xoá luôn linh thạch, danh tiếng, cống hiến (Khang chốt 29/12).
 
-**Bản thử góc nhìn, 28/12, chờ Khang chơi thử:** Khang duyệt hướng đổi góc nhìn, thử ở Vãn Hòa thôn và Ruộng bậc thang trước, giữ bản cũ để so. Bật ở Cài đặt, Hình ảnh, Góc nhìn: Thử mới (mặc định vẫn là Cũ). Đã có: máy quay nhìn trước theo hướng đi, gặp trùm thì nhìn vào giữa người và trùm; Xuyên Vân Kiếm dồn chớp mạnh nhất vào lúc trúng, giờ và sát thương giữ nguyên. **Chưa có hình mới**: đợi Gemini vẽ lại cụm giếng, ảnh gốc và luật ở `docs/tiep-tuc/goc-nhin/`. Chốt cho bản thử: giữ cách chiếu mặt đất 2:1. Còn vướng: đứng sát mép phải bãi đất của Đương Khang thì nút tuyệt kỹ che chân người, bản cũ cũng vậy. Thử: `bo-ve/thu_goc_nhin.js`.
+**Bản thử góc nhìn, 29/12, chờ Khang chơi thử:** Khang duyệt hướng đổi góc nhìn, thử ở Vãn Hòa thôn và Ruộng bậc thang trước, giữ bản cũ để so. Bật ở Cài đặt, Hình ảnh, Góc nhìn: Thử mới (mặc định vẫn là Cũ). Đã có: máy quay nhìn trước theo hướng đi, gặp trùm thì nhìn vào giữa người và trùm; Xuyên Vân Kiếm dồn chớp mạnh nhất vào lúc trúng, giờ và sát thương giữ nguyên. **Cụm giếng đã vẽ lại** (Khang giao 29/12, không dùng hình PR #36): giếng thấp, mái nhỏ, miệng rộng thấy nước, bốn ghế đá thấp và rộng mặt, vẫn có chân; chỗ chặn chân, nền, nhân vật giữ y cũ; bật tắt là đổi ngay. Ảnh so sánh `docs/tiep-tuc/goc-nhin/gieng-cu-moi.png`, vẽ bằng `lang/ma-ve/gieng_moi.py`, thử `bo-ve/thu_gieng_moi.js`. Mini map và màn Bản đồ còn in giếng cũ. **Chờ Khang duyệt giếng** rồi mới vẽ tiếp Ruộng bậc thang và chỗ khác. Chốt cho bản thử: giữ cách chiếu mặt đất 2:1. Còn vướng: đứng sát mép phải bãi đất của Đương Khang thì nút tuyệt kỹ che chân người, bản cũ cũng vậy. Thử: `bo-ve/thu_goc_nhin.js`.
 
 **Năm lỗi ChatGPT báo ở đợt kiểm 1 (PR #34), đã sửa 28/12, chờ ChatGPT kiểm lại:** hai thẻ ghi đè ví và túi; mất 2 thuốc từ rương ẩn; nút nói chuyện che khung nhiệm vụ; dừng được trong chỗ chặn; chạm lệch thì uống nhầm đan. Mở truyện ở thẻ thứ hai thì thẻ cũ thôi lưu và báo ra. Thử: `bo-ve/thu_dot_1.js`, khoảng 30 giây.
 

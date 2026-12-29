@@ -3,7 +3,7 @@ CANH.lang = (() => {
   const { it } = Chung, MAU = ['#8bd0da', '#c9eeea', '#2a6f99'];
   const P = (u, v) => [u - v + 1750, (u + v) / 2 + 1060];
   return taoCanh({
-    ten: 'Vãn Hòa thôn', duong: 've/lang/', gioi: [36, 96, 3570, 2160], batDau: P(110, 150), sang: 'ruong', tam: 760,
+    ten: 'Vãn Hòa thôn', duong: 've/lang/', thu: true, gioi: [36, 96, 3570, 2160], batDau: P(110, 150), sang: 'ruong', tam: 760,
     sanTap: [1910, 1735], hinhNom: [[1910, 1590], [1785, 1625], [2035, 1625]],
     cua: [{ o: [3410, 100, 3600, 280], canh: 'ruong', den: [370, 1948], huong: 'len' }, { o: [2440, 60, 2680, 150], canh: 'hang', den: [330, 1850], huong: 'ngang' }],
     loiRa: [[...P(0, -1520), 170, 'Lối lên Ruộng bậc thang'], [...P(1560, 50), 170, 'Lối ra Phường thị biên (chưa vẽ)'], [2570, 170, 150, 'Lối lên Hang linh thạch']],
