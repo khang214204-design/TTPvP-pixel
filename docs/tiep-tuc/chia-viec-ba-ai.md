@@ -9,7 +9,7 @@
 | **ChatGPT** | Kiểm thử, tìm lỗi sau mỗi phần code xong; làm asset (ảnh, biểu tượng, giao diện, hiệu ứng) ([lời giao](prompt-chatgpt-kiem-thu.txt)) | `kiem-thu/dot-N.md`; asset trong thư mục mới | Tệp có sẵn; không tự sửa lỗi |
 
 ## Màu mỗi khu (Khang chốt 28/12, làm map nào cũng theo)
-Mỗi khu có **một bảng màu riêng**. Góc chéo 2:1 và kiểu nét pixel giữ giống nhau ở mọi khu.
+Mỗi khu có **một bảng màu riêng**. Góc nhìn thẳng chúc 40° (Khang chốt 29/12, thay góc chéo 2:1) và kiểu nét pixel giữ giống nhau ở mọi khu.
 
 | Loại khu | Màu | Khu |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Ngày 29/12/2026 Khang chuyển biểu tượng và asset sang ChatGPT, Gemini l
 | Gemini | [Thử việc kiểm thử: ghép chiêu](prompt-gemini-kiem-thu.txt) | PR #46, đạt (lỗi 1 đã tái hiện lại). Từ nay chia việc kiểm thử: không bên nào tự kiểm đồ mình làm |
 
 | Gemini | [Làm lại âm thanh](prompt-gemini-am-thanh.txt) | Đã viết, chờ Khang gửi |
-| Gemini | [Mặt bằng, đồ vật ba khu đầu](prompt-gemini-mat-bang.txt) | Đã viết, chờ Khang gửi; chưa vẽ tranh map vì chưa chốt góc |
+| Gemini | [Mặt bằng, đồ vật ba khu đầu](prompt-gemini-mat-bang.txt) | Đã viết, chờ Khang gửi; góc đã chốt: thẳng 40° |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 

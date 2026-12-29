@@ -2,7 +2,7 @@ MẶT BẰNG VÀ ĐỒ VẬT BA KHU ĐẦU
 
 Kho khang214204-design/TTPvP-pixel. Chỉ thêm thư mục mới ban-do-khu-v1/ trên nhánh handoff/ban-do-khu, mở PR. Không sửa tệp đang có, không viết mã.
 Đọc trên nhánh claude/beautiful-davinci-ycsn9u: docs/tiep-tuc/quy-chuan-ve-map.md, docs/de-xuat-claude/mo-dau-va-gio-dau-v5-1.md và ke-hoach-thu-goc-b.md.
-GÓC NHÌN CHƯA CHỐT: chưa vẽ tranh map hay đồ vật theo góc nghiêng. Đợt này chỉ làm bản thiết kế.
+GÓC NHÌN ĐÃ CHỐT: nhìn thẳng, chúc xuống 40° (mẫu: #ham-c trong game). Đợt này vẫn chỉ làm bản thiết kế, duyệt xong mới vẽ tranh.
 
 GIAO cho Hầm mỏ, Xóm mỏ, Sân tuyển, mỗi khu:
 1. mat-bang.png: sơ đồ nhìn thẳng từ trên, có chú thích số: lối đi, chỗ chặn, cửa ra, người, chỗ có nhiệm vụ, chỗ giấu đồ.

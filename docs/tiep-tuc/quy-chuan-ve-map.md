@@ -6,7 +6,7 @@
 3. Màu dịu, dễ nhìn, không rối. Mọi khu cùng một góc nhìn và cỡ người.
 4. Thuần tiên hiệp. Không chép, không đưa ảnh game khác lên kho.
 
-**Góc nhìn:** đang thử A (2:1) và B (40°). Chưa chốt thì đừng vẽ map mới theo góc nào ngoài phần thử.
+**Góc nhìn (Khang chốt 29/12):** nhìn thẳng, chúc xuống 40°, thay góc chéo 2:1. Mẫu: thêm `#ham-c` vào địa chỉ game. Map mới và đồ đặt trên map đều theo góc này.
 
 ## B. Nét chung (lấy từ khu Làng, mẫu: `map/trung-chau/lang/`)
 - Viền tối, không viền đen tuyền; nắng từ trên bên phải, bóng ngả xuống trái.
