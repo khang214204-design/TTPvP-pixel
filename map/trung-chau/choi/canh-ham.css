@@ -1,6 +1,6 @@
 /* Nút của khu thử Hầm mỏ, chỉ hiện khi đứng trong hầm */
 #bang-ham{position:absolute;left:max(10px,1.4cqw);top:max(118px,calc(118px*var(--sn,1)));display:grid;grid-template-columns:repeat(2,max-content);gap:6px}
-#bang-ham[hidden]{display:none}
+#bang-ham[hidden],#bang-ham [hidden]{display:none}
 #bang-ham button{min-width:84px;min-height:44px;padding:0 10px;font:600 13px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:#f4eddd;background:#0f1a2cd9;border:1px solid #d6aa5c99;border-radius:0;touch-action:manipulation}
 #bang-ham button:active{filter:brightness(1.35)}#bang-ham button:focus-visible{outline:2px solid #f0cd8c;outline-offset:2px}
 #bang-ham [data-ma=goc]{color:#f0cd8c}#bang-ham [data-ma=hoa]{border-color:#ff8a4a;background:#3a1712d9}#bang-ham [data-ma=thuy]{border-color:#7cc4f0;background:#11304ad9}#bang-ham .cho{opacity:.5}

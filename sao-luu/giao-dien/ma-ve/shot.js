@@ -1,5 +1,0 @@
-const {chromium}=require('playwright'),fs=require('fs');
-(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:844,height:390},deviceScaleFactor:2});
-await Promise.all(fs.readdirSync('/tmp/ui/prev').filter(f=>f.endsWith('.html')).map(async f=>{const p=await c.newPage();await p.goto('file:///tmp/ui/prev/'+f,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
-const bad=await p.evaluate(()=>{const o=[];for(const e of document.querySelectorAll('div,button,a,h1')){if([...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())){const P=e.parentElement.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(e);const q=r.getBoundingClientRect();if(q.bottom>P.bottom+1||q.right>P.right+1||q.right>e.getBoundingClientRect().right+1)o.push(e.textContent.slice(0,30))}}return [o,[...document.fonts].filter(f=>f.status=='loaded').length]});console.log(f,JSON.stringify(bad));
-await p.screenshot({path:'/tmp/ui/prev/'+f.replace('.html','.png')});}));await b.close()})()

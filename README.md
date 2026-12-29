@@ -50,7 +50,7 @@ Tài liệu có nhiều ý là đề xuất. Mục nào không ghi đã duyệt 
 3. Trước khi làm, tìm hiểu kỹ game và truyện trên mạng cho khỏi phải làm lại.
 4. Không tìm được ảnh mẫu thì **gửi prompt** để Khang tạo bằng Gemini, có ảnh rồi mới vẽ. Xin ít ảnh nhất có thể, cảnh chỉ cần bản ban ngày.
 5. Game khác chỉ để tham khảo, không chép hình, tên hay câu chữ, vì bản quyền. Không lấy truyện dân gian Việt Nam. Không đưa clip, ảnh của người khác lên kho.
-6. Giữ nét vẽ của ba nhân vật mẫu (`sao-luu/nhan-vat-hinh-mau/`); mặt, tóc, tuổi, giới tính tuỳ biến.
+6. Giữ nét vẽ của ba nhân vật mẫu (`nhan-vat/mau/ba-nhan-vat-mau.png`); mặt, tóc, tuổi, giới tính tuỳ biến.
 7. Mọi động tác mới theo kiểu đánh mượt đã duyệt: khoảng 30 hình mỗi giây, lúc vung 60, thân và tóc chuyển động theo.
 8. Phải chạy tốt trên PC, Android và trình duyệt.
 9. **Làm tới đâu lưu tới đó:** xong bước nào đẩy lên GitHub ngay và sửa [tiến độ](docs/tiep-tuc/tien-do.md).
