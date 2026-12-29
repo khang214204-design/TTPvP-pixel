@@ -233,7 +233,7 @@ const BANG = {
   'manh-moi': ['Sổ manh mối', () => CHOI?.tin?.mm.length ? CHOI.tin.mm.map(m => { const e = the('div', '', 'mm'); e.append(the('b', m.ten), the('small', [m.loi, m.ai].filter(Boolean).join(' '))); return e; }) : [the('p', 'Chưa có manh mối nào. Trong truyện, hỏi chuyện mọi người và xem kỹ những chỗ có đốm sáng.', 'trong-tin')]],
   'cai-dat': ['Cài đặt', () => { const bat = (k, n) => { const e = hang(n, CHOI?.am?.[k] === false ? 'Tắt' : 'Bật', () => { const a = CHOI.am ||= {}; a[k] = a[k] === false; e.lastChild.textContent = a[k] ? 'Bật' : 'Tắt'; bao_('am', { k, bat: a[k] }); }); return e; };
     if (!CHOI) return [the('p', 'Bản thử riêng của sảnh, chưa nối với game.', 'trong-tin')];
-    const xoa = hang('Chơi lại từ đầu', 'Xoá truyện đang chơi', () => { if (xoa.dataset.hoi) return bao_('lam-lai'); xoa.dataset.hoi = 1; xoa.lastChild.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { delete xoa.dataset.hoi; xoa.lastChild.textContent = 'Xoá truyện đang chơi'; }, 3500); });
+    const xoa = hang('Chơi lại từ đầu', 'Xoá cả linh thạch, danh tiếng', () => { if (xoa.dataset.hoi) return bao_('lam-lai'); xoa.dataset.hoi = 1; xoa.lastChild.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { delete xoa.dataset.hoi; xoa.lastChild.textContent = 'Xoá cả linh thạch, danh tiếng'; }, 3500); });
     return [bat('nhac', 'Nhạc nền'), bat('tieng', 'Tiếng động'), hang('Đi thử tự do', 'Vào map, không theo truyện', () => bao_('di-thu')), ...(CHOI.coTruyen ? [xoa] : [])]; }],
 };
 function moBang(k) { const [ten, noi] = BANG[k]; veLai = document.activeElement; $('mo-ten').textContent = ten; $('mo-noi').replaceChildren(...noi()); $('mo').hidden = false; $('mo').querySelector('[data-dong]').focus({ preventScroll: true }); }

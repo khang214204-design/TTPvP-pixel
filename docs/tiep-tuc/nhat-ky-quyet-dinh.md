@@ -297,3 +297,7 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 22:19 **Khang** (trả lời câu hỏi người đi lại ở sảnh): Đổi lại người đi cần tham khảo truyện về cách ma nhân tộc ma tộc yêu tộc long tộc.....vân vân đối xử với nhau sao gặp nhau thì sau có đi qua lại giữa nhau không.....vân vân để làm map cốt truyện....., mà khoan hả làm đợi bên chat có tài liệu đề xuất mới
 - 22:24 **Khang:** Đợi nha và định làm ma tộc một map cốt truyện riêng (đợi: khoan làm cả quái tinh anh)
 - 22:35 **Khang** (gửi ở phiên giao việc): Gửi ChatGPT rồi, đợi nó bàn giao các tộc nha.ChatGPT đã hoàn thành kiểm thử đợt 2 tại PR #35. Đọc báo cáo và ưu tiên sửa các lỗi mất tài nguyên, tiến độ trước. Sau đó đọc tài liệu bàn giao góc nhìn và VFX đính kèm. Khang đã duyệt hướng thay đổi góc nhìn gameplay theo video tham khảo. Phối hợp Gemini thử nghiệm tại Vãn Hòa thôn và Ruộng bậc thang, giữ bản cũ để so sánh trước khi triển khai toàn bộ.
+
+## 29/12/2026
+
+- 08:17 **Khang** (hỏi: Chơi lại từ đầu có xoá linh thạch, danh tiếng cũ không): Xoá luôn linh thạch và danh tiếng cũ đi

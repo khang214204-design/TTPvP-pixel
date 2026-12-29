@@ -9,6 +9,7 @@ window.DanhTieng = (() => {
   addEventListener('nhatdo', e => { if (e.detail === 'Linh thạch' && duoc()) { nap(); d.linhThach++; luu(); } }); // linh thạch quái rơi cũng vào ví này
   return {
     get ben() { return ben; }, // lần ghi ví vừa rồi có vào bộ nhớ không
+    xoa() { if (!duoc()) return; d = { linhThach: 0, khu: {}, cong: {}, ngay: {} }; luu(); }, // chơi lại từ đầu thì ví, danh tiếng, cống hiến về 0 (Khang chốt 29/12/2026); Truyen.xoa gọi. Ghi số 0 chứ không gỡ khoá, để thẻ khác đọc theo
     tieu(x) { if (!duoc()) return false; nap(); if (d.linhThach < x) return false; d.linhThach -= x; luu(); return true; },
     cong: k => +d.cong[k] || 0, themCong(k, lt, ch) { if (!duoc()) return; nap(); d.linhThach += lt; d.cong[k] = (+d.cong[k] || 0) + ch; luu(); }, // cống hiến của từng tông môn
     daLam: (k, viec) => d.ngay[k]?.ngay === homNay() && d.ngay[k].xong.includes(viec), lamXong(k, viec) { if (!duoc()) return; nap(); if (d.ngay[k]?.ngay !== homNay()) d.ngay[k] = { ngay: homNay(), xong: [] }; d.ngay[k].xong.push(viec); luu(); }, soLam: k => d.ngay[k]?.ngay === homNay() ? d.ngay[k].xong.length : 0, // việc mỗi ngày một lần
