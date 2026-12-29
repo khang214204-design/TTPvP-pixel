@@ -5,8 +5,8 @@
 | AI | Làm gì | Giao gì | Không đụng |
 |---|---|---|---|
 | **Claude** | Mã game, sửa lỗi, ghép đồ hai bên gửi, thử, cập nhật trang | Mã trong kho | |
-| **Gemini** | Nội dung chiêu, biểu tượng | Thư mục mới theo từng lời giao | Tệp có sẵn |
-| **ChatGPT** | Kiểm thử, tìm lỗi sau mỗi phần code xong; làm asset (ảnh, âm thanh) ([lời giao](prompt-chatgpt-kiem-thu.txt)) | `kiem-thu/dot-N.md`; asset trong thư mục mới | Tệp có sẵn; không tự sửa lỗi |
+| **Gemini** | Nội dung chữ: chiêu, vật phẩm, lời người (đổi 29/12) | Thư mục mới theo từng lời giao | Tệp có sẵn |
+| **ChatGPT** | Kiểm thử, tìm lỗi sau mỗi phần code xong; làm asset (ảnh, biểu tượng, giao diện, hiệu ứng, âm thanh) ([lời giao](prompt-chatgpt-kiem-thu.txt)) | `kiem-thu/dot-N.md`; asset trong thư mục mới | Tệp có sẵn; không tự sửa lỗi |
 
 ## Màu mỗi khu (Khang chốt 28/12, làm map nào cũng theo)
 Mỗi khu có **một bảng màu riêng**. Góc chéo 2:1 và kiểu nét pixel giữ giống nhau ở mọi khu.
@@ -55,6 +55,16 @@ Cập nhật 28/12/2026.
 | ChatGPT | [Kiểm thử đợt 2](prompt-chatgpt-kiem-thu-2.txt) | Đã viết, chờ Khang gửi |
 | ChatGPT | [Kiểm thử đợt 3](prompt-chatgpt-kiem-thu-3.txt) | Đã viết, chờ Khang gửi |
 | ChatGPT | [Đề xuất quan hệ các tộc](prompt-chatgpt-cac-toc.txt) | Đã viết; Khang chờ tài liệu rồi mới cho phiên code làm |
+
+Ngày 29/12/2026 Khang chuyển biểu tượng và asset sang ChatGPT, Gemini làm việc khác.
+
+| AI | Việc | Tình trạng |
+|---|---|---|
+| Gemini | 40 biểu tượng đồ mới | PR #41, thay bằng #44, không ghép |
+| ChatGPT | 40 biểu tượng đồ mới | PR #44, kiểm đạt, chờ Khang cho ghép |
+| ChatGPT | Giao diện Giám Thức, hiệu ứng lửa nước | PR #42, kiểm đạt, chờ Khang cho ghép |
+| ChatGPT | Kiểm khu thử Hầm mỏ | PR #43, lỗi đã sửa ở 3ef0b8b |
+| Gemini | [Nội dung chữ cho ghép chiêu và đồ](prompt-gemini-noi-dung.txt) | Đã viết, chờ Khang gửi |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
 

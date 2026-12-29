@@ -1,0 +1,17 @@
+NỘI DUNG CHỮ: GHÉP CHIÊU VÀ ĐỒ VẬT
+
+Từ nay biểu tượng và asset do ChatGPT làm. Bạn viết nội dung chữ.
+
+Kho khang214204-design/TTPvP-pixel. Chỉ thêm thư mục mới noi-dung-v1/ trên nhánh handoff/noi-dung-v1, mở PR. Không sửa tệp đang có, không viết mã, không tự gộp.
+Đọc trước, trên nhánh claude/beautiful-davinci-ycsn9u: docs/de-xuat-claude/he-ghep-chieu.md.
+
+LUẬT
+- Tiếng Việt, câu ngắn, đọc được trên điện thoại. Thuần tiên hiệp: không nội công, khinh công, điểm huyệt, giang hồ.
+- Không chép tên, lời của truyện hay game khác.
+- Không đặt thêm sát thương, giá tiền, cơ chế, nhân vật, địa danh. Chỗ cần thì ghi "chờ Khang".
+
+GIAO
+1. ten-chieu.md: tên gợi ý cho mọi cặp hình x hệ (6 x 7 = 42), mỗi cặp một tên 2 đến 4 chữ và một câu tả; kèm chữ thêm vào tên cho 8 ngộ. Không trùng nhau.
+2. ngo-phap.md: mỗi hệ và mỗi ngộ có 2 cách ngộ (đọc ngọc giản, nhìn người khác đánh, cảnh lạ...), kèm lời hiện ra lúc ngộ được (tối đa 2 câu).
+3. chieu-moi.md: tả 7 chiêu Ngưng Thủy, Thủy Thuẫn, Triều Dũng, Băng Trùy, Hàn Sương Trận, Chưởng Tâm Lôi, Hỏa Điểu: hình dạng, màu, chuyển động, tiếng nghe được (để vẽ hiệu ứng), tên khác nếu trùng tác phẩm nổi tiếng.
+4. ta-do-vat.md: một câu tả cho 40 món trong danh sách docs/tiep-tuc/prompt-gemini-do-vat.txt.
