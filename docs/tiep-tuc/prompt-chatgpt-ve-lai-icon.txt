@@ -8,7 +8,11 @@ A. 55 biểu tượng đồ, thư mục icon-ve-lai/do/
 Xem từng tệp trong map/trung-chau/bo-ve/hinh-do/ (nhánh claude/relaxed-mayer-8igmtb), vẽ lại đủ 55, GIỮ ĐÚNG TÊN TỆP và đúng món. PNG 48 x 48, nền trong, vẽ 24 x 24 rồi phóng 2 lần.
 Không trùng hình với 40 món ở PR #44 (nhất là linh-thach, da, nanh).
 
-B. 8 biểu tượng menu, thư mục icon-ve-lai/menu/
-anh-dai-dien, cai-dat, cuon, dan, do, nguoi, sach, tui. Xem bản cũ trong map/trung-chau/choi/icon/ để biết nghĩa từng cái; giữ đúng cỡ điểm ảnh của bản cũ, xuất PNG cùng tên.
+B. 6 biểu tượng menu, thư mục icon-ve-lai/menu/
+cai-dat, cuon, dan, nguoi, sach, tui. Xem bản cũ trong map/trung-chau/choi/icon/ để biết nghĩa từng cái; giữ đúng cỡ điểm ảnh của bản cũ (cuon 16 x 16, còn lại 24 x 24), xuất PNG cùng tên.
+Không vẽ anh-dai-dien (chân dung) và do (dải ghép tự động).
+
+C. 5 biểu tượng chỉ số 24 x 24, thư mục icon-ve-lai/chi-so/
+tim (khí huyết), giot (linh lực), khien (phòng thủ), gio (tốc độ), co (lá cờ).
 
 Kèm một ảnh so sánh cũ và mới, ghi chỗ nào bạn đổi dáng.
