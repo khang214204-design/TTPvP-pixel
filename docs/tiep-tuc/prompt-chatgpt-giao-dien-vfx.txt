@@ -15,3 +15,5 @@ B. HIỆU ỨNG (dải khung ngang, ghi rõ cỡ khung và số khung)
 lua-bat (6), lua-chay (8, lặp được), than-khoi (6), nuoc-te (6), hoi-nuoc (6), uot-nhe (4), ngung-thuy (8).
 
 Kèm một tệp ghi-chu.md: tên, cỡ, số khung, tốc độ, ảnh xem thử ghép trên nền tối và nền sáng.
+
+ĐỌC TRƯỚC KHI VẼ: docs/tiep-tuc/quy-chuan-ve-map.md (nét chung, bảng màu từng khu). Nhánh claude/beautiful-davinci-ycsn9u.

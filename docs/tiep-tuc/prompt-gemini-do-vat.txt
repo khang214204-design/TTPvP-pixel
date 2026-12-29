@@ -16,3 +16,5 @@ Thảo dược, vật liệu (10): thao-cam-mau, thao-thanh-phe, nam-tro, re-nga
 Công cụ nghề (5): lo-luyen-dan, coi-gia-thuoc, de-ren, but-ve-phu, la-ban-tran
 
 Tự kiểm: đủ 40 tệp, đúng tên, không hai tệp giống nhau. Chưa rõ thì hỏi.
+
+ĐỌC TRƯỚC KHI VẼ: docs/tiep-tuc/quy-chuan-ve-map.md (nét chung, bảng màu từng khu). Nhánh claude/beautiful-davinci-ycsn9u.
