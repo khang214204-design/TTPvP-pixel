@@ -15,7 +15,7 @@ Các trang riêng tư của tài khoản Khang. Mất tài khoản hay đổi AI
 | [Tạo nhân vật](https://claude.ai/artifact/HGTUKCPT4KeTZeyzu5z8qw) | `giao-dien/tao-nhan-vat/trang/` |
 | [Màn chính](https://claude.ai/artifact/EsFdFdR6pqxNgMbSYbD7LU) | `giao-dien/man-chinh/trang/` |
 | [Sinh Tử Đài 1v1](https://claude.ai/artifact/WYbg7GjSkM19NKDSnUEyTc) | `game/`; đóng gói bằng `game/ve/dong-goi.py` |
-| [Bản vẽ 11 màn, đời đầu](https://claude.ai/artifact/VdRMHWM4RNkiZnMBqpDAUk) | `docs/ux-ui.md`, `sao-luu/giao-dien/` |
+| [Bản vẽ 11 màn, đời đầu](https://claude.ai/artifact/VdRMHWM4RNkiZnMBqpDAUk) | `docs/ux-ui.md` |
 
 Tài liệu gốc trên claude.ai đều có bản chép trong `docs/`: [tài liệu 1](https://claude.ai/artifact/6343DcLvWeSPhWRs9Q9kKf), [tài liệu 2](https://claude.ai/artifact/H4AqfbJSqU4n9fn95d2CLj), [bộ chiêu](https://claude.ai/artifact/3sFqiZxj3HHmDw9bPoM4ts), [UX/UI](https://claude.ai/artifact/55czexpvEUa24yVKr93Jfg), [chất liệu map](https://claude.ai/artifact/9NfBAX6fJKRxaQ8BDZ3KHY), [hướng đi nhân vật](https://claude.ai/artifact/CRPJyfKh9uFi9dg1ymeHZK), [cốt truyện](https://claude.ai/artifact/Cgifk4UbQarPht6fTVG9PA).
 
@@ -35,4 +35,4 @@ Khoảng 100 clip và ảnh Khang gửi để tham khảo (350 MB) là tác ph�
 | 1963.mp4, 2006.mp4 | trùm xuất hiện |
 | 1964.mp4 | hoá hình rồng; người bay trên phi kiếm, hồ lô, mây |
 
-Ảnh Khang tự tạo bằng Gemini thì **có** trong kho, ở `sao-luu/`, `nhan-vat/mau/` và `anh-goc/` của từng khu. Font VT323 (giấy phép OFL) có sẵn; chữ Hán và chữ tựa của trận 1v1 cần tải thêm hai font ghi ở `game/README.md`.
+Ảnh Khang tự tạo bằng Gemini thì **có** trong kho, ở `sao-luu/nhan-vat-tuy-bien/mau/`, `nhan-vat/mau/` và `anh-goc/` của từng khu. Font VT323 (giấy phép OFL) có sẵn; chữ Hán và chữ tựa của trận 1v1 cần tải thêm hai font ghi ở `game/README.md`.
