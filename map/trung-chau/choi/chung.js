@@ -3,7 +3,7 @@ window.CANH = {}; // mỗi khu tự ghi tên vào đây: { mo(), chan(x, y), buo
 window.Chung = (() => {
   const vai = (w = 1, h = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   function dom(r, mau) { const [c, q] = vai(r * 2, r * 2), d = q.createRadialGradient(r, r, 0, r, r, r); for (const [k, a] of [[0, 1], [.25, .72], [.5, .34], [.75, .1], [1, 0]]) d.addColorStop(k, `rgba(${mau},${a})`); q.fillStyle = d; q.fillRect(0, 0, r * 2, r * 2); return c; }
-  const MAU_DEN = { lam: dom(64, '44,122,255'), luc: dom(64, '40,176,84'), trang: dom(64, '176,206,214'), nang: dom(64, '255,206,128'), vang: dom(64, '214,160,70') }; // đèn màu trong hang: linh thạch, lửa xanh, linh nhũ, nắng cửa hang, vàng
+  const MAU_DEN = { lam: dom(64, '44,122,255'), luc: dom(64, '40,176,84'), trang: dom(64, '176,206,214'), nang: dom(64, '255,206,128'), vang: dom(64, '214,160,70'), lua: dom(64, '255,128,44') }; // đèn màu trong hang: linh thạch, lửa xanh, linh nhũ, nắng cửa hang, vàng
   const VUNG = dom(64, '200,98,22'), QUANG = dom(32, '255,176,80'), SUONG = dom(64, '226,232,240');
   const it = matchMedia('(prefers-reduced-motion: reduce)').matches, HINH = {}, KHOI = [];
   const DOM = Array.from({ length: 40 }, (_, i) => ({ x: (i * 911 % 1000) / 1000, y: .16 + (i * 577 % 1000) / 1250, p: i * 1.7 })), MAY = Array.from({ length: 9 }, (_, i) => ({ x: i * 390, y: .16 + (i * 487 % 1000) / 1250, r: 360 + (i % 3) * 120 }));

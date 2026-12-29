@@ -120,7 +120,7 @@ window.BanDo = (() => {
   let cuonGiu = null; const cuon = $('#bd-cuon'); // khung đang xoay thì tự cuộn theo tay
   cuon.addEventListener('pointerdown', e => { cuonGiu = ngang.xoay ? [ngang.diem(e)[1], cuon.scrollTop] : null; }); cuon.addEventListener('pointermove', e => { if (cuonGiu) cuon.scrollTop = cuonGiu[1] - ngang.diem(e)[1] + cuonGiu[0]; }); for (const t of ['pointerup', 'pointercancel']) cuon.addEventListener(t, () => { cuonGiu = null; });
   for (const t of ['pointerdown', 'pointermove', 'pointerup']) host.addEventListener(t, e => e.stopPropagation()); addEventListener('resize', () => setTimeout(() => { if (!mo) return; for (const t in nhin) delete nhin[t]; doCo(); cat(dangChon()); soMo(); }, 60));
-  function moMan(t = 'vung') { if (mo || !window.Di?.canh()?.L || window.Truyen?.dung) return; NutMap.dung(); Di.thaCan(); tang = t; chon = {}; for (const k in nhin) delete nhin[k]; xemKhu(dangO()); mo = true; host.hidden = false; veTang(); $('#bd-ve').focus({ preventScroll: true }); requestAnimationFrame(() => { if (mo) { doCo(); soMo(); } }); }
+  function moMan(t = 'vung') { if (!veDuoc(dangO())) return window.NutMap?.bao('Khu thử chưa có bản đồ'); if (mo || !window.Di?.canh()?.L || window.Truyen?.dung) return; NutMap.dung(); Di.thaCan(); tang = t; chon = {}; for (const k in nhin) delete nhin[k]; xemKhu(dangO()); mo = true; host.hidden = false; veTang(); $('#bd-ve').focus({ preventScroll: true }); requestAnimationFrame(() => { if (mo) { doCo(); soMo(); } }); }
   function dong() { mo = false; host.hidden = true; }
   return { mo: moMan, dong, get dangMo() { return mo; }, get trangThai() { return { tang, xem, chon: dangChon()?.ten, moc: moc.map(m => m.ten) }; } };
 })();

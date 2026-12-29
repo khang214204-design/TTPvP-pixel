@@ -55,7 +55,7 @@ class Khoi:
     def G_(s, p): return (p[1], p[0], p[2]) if s.guong else p
     def P(s, p):
         p = s.G_(p); u, v, z = p[0] + s.cong[0], p[1] + s.cong[1], p[2] + s.cong[2]
-        return u - v + s.ox, (u + v) / 2 - z + s.oy, (u + v) / 2 + z
+        return u - v + s.ox, (u + v) * GOC['ky'] - z * GOC['kz'] + s.oy, (u + v) / 2 + z
     def moi(s): s.vat += 1; return s.vat
     def _g(s, m, vat=None, bong=True): s.mat.append((m, s.vat if vat is None else vat)); s.bg = bong; return len(s.mat) - 1
 
@@ -71,7 +71,7 @@ class Khoi:
     def _tg(s, a, b, c, A, B, C, g, sang=0):
         ga, gb, gc = s.G_(a), s.G_(b), s.G_(c); e1 = np.subtract(gb, ga); e2 = np.subtract(gc, ga); n = np.cross(e1, e2).astype(float); q = np.linalg.norm(n)
         if q < 1e-6: return
-        n /= q; n = -n if n.sum() < 0 else n; sh = .13 * n[0] - .11 * n[1] + .13 * n[2] + sang
+        n /= q; n = -n if n[0] + n[1] + n[2] * 2 * GOC['ky'] / GOC['kz'] < 0 else n; sh = .13 * n[0] - .11 * n[1] + .13 * n[2] + sang
         if s.bg: s.tam_.append([np.add(p, s.cong) for p in (ga, gb, gc)])
         (x0, y0, d0), (x1, y1, d1), (x2, y2, d2) = s.P(a), s.P(b), s.P(c); den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
         if abs(den) < 1e-6: return
@@ -153,7 +153,7 @@ class Khoi:
         """Bóng đổ thật của khối lên sàn: (mặt nạ, gốc)."""
         L = int(s.h * .7) + 40; im = Image.new('1', (s.w + L, s.h + 120)); d = ImageDraw.Draw(im)
         for t in s.tam_:
-            q = [(u + ku * max(0, z), v + kv * max(0, z)) for u, v, z in t]; d.polygon([(u - v + s.ox + L, (u + v) / 2 + s.oy + 60) for u, v in q], fill=1)
+            q = [(u + ku * max(0, z), v + kv * max(0, z)) for u, v, z in t]; d.polygon([(u - v + s.ox + L, (u + v) * GOC['ky'] + s.oy + 60) for u, v in q], fill=1)
         return np.array(im), (s.ox + L, s.oy + 60)
 
 

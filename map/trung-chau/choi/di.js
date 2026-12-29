@@ -9,13 +9,13 @@ function doCo() { // một điểm vẽ là bội (nửa) nguyên của điểm 
   VW = Math.ceil(w / k); VH = Math.ceil(h / k); man.width = VW; man.height = VH; man.style.imageRendering = k % 1 ? 'auto' : 'pixelated'; NutMap.co(); if (S) theo(0);
 }
 // ---- bước đi: vướng thì trượt theo mép vật cản. Hướng trượt chọn một bên rồi giữ bên đó, nhìn trước vài điểm để không gập ghềnh theo từng ô
-const GOC = [0, 12, 24, 36, 48, 60, 72, 80].map(v => v * Math.PI / 180); let truot = null, nhanh = 1; // truot: hướng vừa trượt; nhanh: hệ số lội ruộng, đổi dần
+const GOC = [0, 12, 24, 36, 48, 60, 72, 80].map(v => v * Math.PI / 180); let truot = null, nhanh = 1, doc = .82; /* doc: đi lên xuống chậm hơn đi ngang chừng này, khu nhìn từ cao hơn thì ghi doc riêng */ // truot: hướng vừa trượt; nhanh: hệ số lội ruộng, đổi dần
 const xoay = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 const vuong = (x, y) => window.BayCao ? BayCao.chan(x, y) : S.chan(x, y); // đang bay thì chỗ chặn tuỳ độ cao
 function chonHuong(x, y, v, tuDi) {
-  const chan = vuong, thong = ([a, b], xa) => { for (const k of xa) if (chan(ng.x + a * k, ng.y + b * k * .82)) return false; return true; };
+  const chan = vuong, thong = ([a, b], xa) => { for (const k of xa) if (chan(ng.x + a * k, ng.y + b * k * doc)) return false; return true; };
   for (const xa of tuDi ? [[v]] : [[v, 7, 14], [v, 7], [v]]) for (const s of truot ? [ben, -ben] : [0]) for (const g of GOC) for (const q of s ? [s] : [ben, -ben]) { const h = xoay(x, y, g * q); if (thong(h, xa)) { if (g) ben = q; return [h, g]; } }
-  for (const s of [ben, -ben]) { const h = xoay(x, y, s * Math.PI / 2); for (let k = 6; k <= 66; k += 6) { const p = ng.x + h[0] * k, q = ng.y + h[1] * k * .82; if (chan(p, q)) break; if (chan(p + x * 16, q + y * 13)) continue; if (thong(h, [v])) { ben = s; return [h, 1]; } break; } } // vật nhỏ như cột đèn: bước ngang sang bên hở
+  for (const s of [ben, -ben]) { const h = xoay(x, y, s * Math.PI / 2); for (let k = 6; k <= 66; k += 6) { const p = ng.x + h[0] * k, q = ng.y + h[1] * k * doc; if (chan(p, q)) break; if (chan(p + x * 16, q + y * 13)) continue; if (thong(h, [v])) { ben = s; return [h, 1]; } break; } } // vật nhỏ như cột đèn: bước ngang sang bên hở
   return null;
 }
 function buocNguoi(dt) {
@@ -24,8 +24,8 @@ function buocNguoi(dt) {
   nhanh += ((ng.bay ? 1 : S.cham(ng.x, ng.y)) * (window.Bay?.nhanh() || 1) * (window.Do?.toc || 1) - nhanh) * (1 - Math.exp(-dt * 12)); const v = 215 * Math.min(1, d) * dt * nhanh; x /= d; y /= d; ng.t += dt * 12;
   if (Math.abs(x) > Math.abs(y) * (ng.h === 'ngang' ? .75 : 1.05)) { ng.h = 'ngang'; ng.lat = x < 0; } else { ng.h = y > 0 ? 'xuong' : 'len'; ng.lat = false; } // đẩy cần chéo thì giữ dáng đang có, không lật qua lật lại
   const c = chonHuong(x, y, v, tuDi); if (!c) { truot = null; return; } let [h, g] = c;
-  if (truot) { const k = 1 - Math.exp(-dt * 22), a = truot[0] + (h[0] - truot[0]) * k, b = truot[1] + (h[1] - truot[1]) * k, m = Math.hypot(a, b); if (m > .3 && !vuong(ng.x + a / m * v, ng.y + b / m * v * .82)) h = [a / m, b / m]; }
-  truot = g || (truot && h[0] * x + h[1] * y < .995) ? h : null; const w = v * (.5 + .5 * Math.max(0, h[0] * x + h[1] * y)); const k = vuong(ng.x + h[0] * w, ng.y + h[1] * w * .82) ? v : w; ng.x += h[0] * k; ng.y += h[1] * k * .82; // chỗ đã xem là cách v; bước ngắn hơn mà rơi trúng góc vật cản thì đi đủ v
+  if (truot) { const k = 1 - Math.exp(-dt * 22), a = truot[0] + (h[0] - truot[0]) * k, b = truot[1] + (h[1] - truot[1]) * k, m = Math.hypot(a, b); if (m > .3 && !vuong(ng.x + a / m * v, ng.y + b / m * v * doc)) h = [a / m, b / m]; }
+  truot = g || (truot && h[0] * x + h[1] * y < .995) ? h : null; const w = v * (.5 + .5 * Math.max(0, h[0] * x + h[1] * y)); const k = vuong(ng.x + h[0] * w, ng.y + h[1] * w * doc) ? v : w; ng.x += h[0] * k; ng.y += h[1] * k * doc; // chỗ đã xem là cách v; bước ngắn hơn mà rơi trúng góc vật cản thì đi đủ v
 }
 // Máy quay bản thử (Cài đặt, Góc nhìn: Thử mới): nhìn trước về hướng đang đi; đứng lại, đang ra chiêu hay đổi chiều chớp nhoáng thì giữ chỗ đang nhìn. Gặp trùm thì nhìn vào khoảng giữa người và trùm.
 const truoc = { x: 0, y: 0, hx: 0, hy: 0, cu: null }; // x, y: khoảng lệch đang dùng; hx, hy: hướng đi đã làm êm
@@ -101,8 +101,8 @@ async function sangCanh(ma, luu) { // luu: { x, y, huong } chỗ đứng khi và
   if (dangMo) return; dangMo = true; const m = CANH[ma];
   try { const cho = setTimeout(() => { $('tai').textContent = `Đang vào ${m.ten}…`; $('tai').hidden = false; }, 350); try { await napKhu(ma); } finally { clearTimeout(cho); } await window.Truyen?.vaoCanh(m, ma); } catch (e) { loi(e); return; }
   if (S && S !== m) for (const k of daMo) if (CANH[k] !== S && k !== ma && !dangNap.has(k)) CANH[k].tha(); // chỉ giữ hình của khu này và khu vừa rời
-  S = m; S.ma = ma; S.sapToi = ''; dangMo = false; setTimeout(() => S === m && m.napXa(), 1200); doCo(); Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = luu?.huong || 'xuong'; ng.lat = false; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
-  window.VatLy?.vaoCanh(m); window.BayCao?.vaoCanh(m); window.Bay?.vaoCanh(m); window.Chieu?.vaoCanh({ hinhNom: window.Truyen?.dang && Truyen.st.buoc === 'dau-tap' ? [] : m.hinhNom, quai: window.Truyen?.dang ? Truyen.quai(m) : m.quai, chan: m.chan }); window.Truyen?.vaoXong(m); NutMap.vaoCanh(m).catch(console.error); window.DanCu?.vaoCanh(m).catch(console.error); $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(0);
+  S = m; S.ma = ma; doc = m.doc || .82; dispatchEvent(new CustomEvent('gocnhin', { detail: m.ky || .5 })); S.sapToi = ''; dangMo = false; setTimeout(() => S === m && m.napXa(), 1200); doCo(); Chung.KHOI.length = 0; [ng.x, ng.y] = m.batDau; ng.h = luu?.huong || 'xuong'; ng.lat = false; if (luu?.x && !m.chan(luu.x, luu.y)) { ng.x = luu.x; ng.y = luu.y; }
+  window.VatLy?.vaoCanh(m); window.Chay?.vaoCanh(m); window.Ham?.vaoCanh(m); window.BayCao?.vaoCanh(m); window.Bay?.vaoCanh(m); window.Chieu?.vaoCanh({ hinhNom: window.Truyen?.dang && Truyen.st.buoc === 'dau-tap' ? [] : m.hinhNom, quai: window.Truyen?.dang ? Truyen.quai(m) : m.quai, chan: m.chan }); window.Truyen?.vaoXong(m); NutMap.vaoCanh(m).catch(console.error); window.DanCu?.vaoCanh(m).catch(console.error); $('tai').hidden = true; $('khu').textContent = 'Sang ' + CANH[m.sang].ten; man.setAttribute('aria-label', m.ten); noi = null; theo(0);
 }
 let dangQua = false;
 async function qua({ canh, den, huong, giua }) { // qua lối ra: tối màn, đổi khu, sáng lại
