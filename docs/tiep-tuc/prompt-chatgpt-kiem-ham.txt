@@ -1,0 +1,16 @@
+KIỂM THỬ KHU "HẦM MỎ" (góc A và góc B)
+
+Kho khang214204-design/TTPvP-pixel, nhánh claude/relaxed-mayer-8igmtb (commit 4d6df35). Đọc map/trung-chau/ham-mo/README.md trước.
+Vào: Cài đặt > Trò chơi > Khu thử Hầm mỏ, hoặc thêm #ham-a, #ham-b vào địa chỉ.
+Chỉ thêm tệp mới trong kiem-thu/ trên nhánh handoff/kiem-ham-mo và mở PR. Không sửa mã, không tự gộp.
+
+KIỂM, làm ở cả hai góc:
+1. Chạm, né, trúng đòn có đúng chỗ mắt thấy không (nhất là góc B); vệt ngắm có khớp không.
+2. Người có lơ lửng, lọt vào đồ, bị đồ đè sai thứ tự không.
+3. Đổi góc (nút V) giữa lúc đang chơi, đang cháy có lỗi không.
+4. Vào từ lúc đang chơi truyện rồi ra: truyện, túi đồ có giữ nguyên không.
+5. Lửa và nước: bén, lan, dập, đồ ướt không bén; lửa có che người, che nút không; bấm Dựng lại.
+6. Điện thoại cảm ứng, màn ngang: nút đủ to, không che lối.
+7. Khung hình: chỉ ghi số đo được trên máy thật; nếu chạy giả lập thì ghi rõ là giả lập, không kết luận.
+
+Mỗi lỗi ghi: góc, bước làm lại, điều thấy, điều mong đợi, ảnh.
