@@ -14,7 +14,7 @@
 - Vật có mặt trên rõ; lối đi thoáng, nhìn ra ngay chỗ đi được.
 - Không phóng lẻ: cỡ điểm ảnh đều trong một khu.
 
-## C. Bản sắc khu đợt 1 (đề xuất, chờ Khang duyệt)
+## C. Bản sắc khu đợt 1 (Khang duyệt 29/12/2026)
 | Khu | Loại màu | Màu chính | Vật làm nên bản sắc | Ánh sáng |
 | --- | --- | --- | --- | --- |
 | Hầm mỏ | u ám | đá xám nâu, điểm xanh linh thạch | ống thông có van, xe quặng, cọc chống, đá sập | đèn dầu, đốm linh thạch |

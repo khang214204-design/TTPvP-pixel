@@ -1,4 +1,4 @@
-# Hệ ghép chiêu "Ngộ Pháp" (đề xuất, chờ duyệt)
+# Hệ ghép chiêu "Ngộ Pháp" (đã duyệt 29/12/2026)
 
 29/12/2026. **Chưa làm mã.** Tên và số là tạm, chưa tra trùng. Các bộ chiêu đang có vẫn giữ.
 
@@ -63,7 +63,7 @@ Mỗi ngộ có giá, nên tổng sức một chiêu không tăng. Hai bên bằ
 | Tiếp | Đủ hình và hệ |
 | Sau | Đủ ngộ, ngộ từ quan sát, vũ khí mới |
 
-## Cần Khang quyết
+## Khang đã duyệt cả ba (29/12/2026)
 1. Duyệt cách ghép hình, hệ, ngộ?
 2. Ngộ mở theo cảnh giới (0, 1, 2)?
 3. Người chơi được tự đặt tên chiêu?
