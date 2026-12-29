@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 14:51. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 15:09. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -8,6 +8,8 @@ Cập nhật lần cuối: 29/12/2026, 14:51. Giờ Việt Nam.
 
 ## Đang làm (Khang giao 28/12/2026)
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
+
+**Góc nhìn, 29/12, chờ Khang chọn:** Khang đang nghiêng sang góc thẳng, chếch từ trên xuống, thay góc chéo. Ảnh mẫu bốn độ chúc 35, 45, 55, 65: `docs/tiep-tuc/goc-nhin/mau-goc-thang.png` (vẽ bằng `CHUC=35,45,55,65 python3 bo-ve/mau_goc_nhin.py`, cách gọi ở đầu tệp). Claude khuyên 45. Chọn xong thì dựng Hầm mỏ góc đó để đi thử. **Chưa chốt thì đừng vẽ map mới.**
 
 **Khu thử Hầm mỏ, 29/12, đã vào game, chờ Khang chơi thử và chọn góc A hay B:** vào từ Cài đặt, Trò chơi, Khu thử Hầm mỏ. Một căn hầm hai góc nhìn đổi qua lại lúc đang chơi; đã nháp sẵn cháy, lan, dập nhưng **tắt**, vì Khang bảo "chưa cần làm vội" (bật trong Cài đặt để xem). Không nối map cũ, map cũ giữ nguyên. Luật và cách vẽ lại: `map/trung-chau/ham-mo/README.md`. Thử: `bo-ve/thu_ham.js`. Đo bằng GPU giả lập: 7,3 lần đẩy mỗi hình, lúc cháy 8 đám 8,0; Hang 8,3, Kiếm tông 7,2. Thời gian mỗi hình ngang Hang, hơi lâu hơn Kiếm tông. **Chưa đo trên điện thoại thật.** Chưa làm: đá rơi, múc nước giếng. Danh sách chiêu, tệp cũ sẽ bỏ do phiên giao việc lập; chưa xoá gì.
 

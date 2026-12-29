@@ -313,3 +313,5 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 14:32 **Khang** (gõ ở phiên giao việc): Được, viết đề xuất hệ ghép chiêu cho a duyệt đi em phần cháy và dập là đề xuất vật lý cho game đi chưa cần làm vội
 - 14:34 **Khang** (gõ ở phiên giao việc): E có kiêu và lưu ý cho các ai về cách thiết kế map về nét vẽ, phong cách....vân vân cho có chất riêng từng khu vực bản đồ map mà mình đã duyệt lúc trước chưa
 - 14:39 **Khang** (gõ ở phiên giao việc, duyệt bản sắc Hầm mỏ, Xóm mỏ, Sân tuyển và hệ ghép chiêu: hình, hệ, ngộ; số ngộ 0, 1, 2 theo cảnh giới; tự đặt tên chiêu): Duyệt, duyệt cả phần trên
+- Trước 15:09 **Khang** (sau khi xem khu thử Hầm mỏ góc A, B): Hay là làm góc thẳng chếc từ trên xuống thay vì góc chéo ta
+- 15:09 **Khang** (xem lại mẫu C, góc thẳng chúc 45 độ): Đổi chếc góc sang độ khác thử
