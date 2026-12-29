@@ -69,9 +69,18 @@ def canh(k, rong):
     A[bg] = (A[bg] * np.array([.60, .62, .76])).astype(np.uint8); im = Image.fromarray(A).convert('RGBA')
     for Y, g, X0, Y0, ten in sorted(ds, key=lambda t: t[0]): t = Image.new('RGBA', im.size); t.paste(g, (X0, Y0)); im.alpha_composite(t)
     print(k, [d[4] for d in ds]); return im.convert('RGB')
-if __name__ == '__main__':
-    rong = [(noise(W, H, a, b, k + 20, 3).astype(np.float32) - .5) for a, b, k in ((420, 230, 1), (110, 60, 2), (34, 20, 3))]; ra = [canh(k, rong) for k in 'ABC']; os.makedirs(RA, exist_ok=True)
+def chuc(do):
+    """Đặt góc C (nhìn thẳng) sang độ chúc khác: càng lớn thì càng nhìn từ trên xuống, sàn sâu ra, vật lùn đi."""
+    a, z = R2 * math.sin(math.radians(do)), math.cos(math.radians(do)) / math.cos(math.radians(30)); GOC['C'].update(y=lambda u, v: v * a, z=z, uv=lambda X, Y: (X / R2, Y / a), nhin=(0, 1, a / z))
+def ghep(ds, ten):                       # ds: [(tên, ảnh)], xếp dọc
     from PIL import ImageFont
-    chu = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30); T = Image.new('RGB', (FW, 3 * (FH + 56)), '#131c33'); d = ImageDraw.Draw(T)
-    for i, (t, im) in enumerate(zip(('A  Đang dùng: nhìn chéo, chúc 30 độ', 'B  Vẫn nhìn chéo, chúc xuống 40 độ', 'C  Nhìn thẳng, chúc xuống 45 độ'), ra)): d.text((16, i * (FH + 56) + 9), t, fill='#ffe9b0', font=chu); T.paste(im, (0, i * (FH + 56) + 56))
-    T.save(RA + '/mau-goc-nhin-abc.png')
+    chu = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30); T = Image.new('RGB', (FW, len(ds) * (FH + 56)), '#131c33'); d = ImageDraw.Draw(T)
+    for i, (t, im) in enumerate(ds): d.text((16, i * (FH + 56) + 9), t, fill='#ffe9b0', font=chu); T.paste(im, (0, i * (FH + 56) + 56))
+    T.save(f'{RA}/{ten}.png')
+if __name__ == '__main__':
+    rong = [(noise(W, H, a, b, k + 20, 3).astype(np.float32) - .5) for a, b, k in ((420, 230, 1), (110, 60, 2), (34, 20, 3))]; os.makedirs(RA, exist_ok=True)
+    if os.environ.get('CHUC'):           # CHUC=35,45,55,65: chỉ góc thẳng, nhiều độ chúc
+        ds = []
+        for do in map(int, os.environ['CHUC'].split(',')): chuc(do); ds.append((f'{len(ds) + 1}  Nhìn thẳng, chúc xuống {do} độ', canh('C', rong)))
+        ghep(ds, 'mau-goc-thang')
+    else: ghep([(t, canh(k, rong)) for k, t in (('A', 'A  Đang dùng: nhìn chéo, chúc 30 độ'), ('B', 'B  Vẫn nhìn chéo, chúc xuống 40 độ'), ('C', 'C  Nhìn thẳng, chúc xuống 45 độ'))], 'mau-goc-nhin-abc')
