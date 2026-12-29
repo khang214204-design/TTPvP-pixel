@@ -4,7 +4,15 @@ Một căn hầm nhỏ dựng ở hai góc nhìn để Khang chọn. Không nố
 
 - **Vào:** Cài đặt, Trò chơi, Khu thử Hầm mỏ. Thẳng bằng địa chỉ: `#ham-a`, `#ham-b`. Ra: Cài đặt, Trò chơi, Rời Hầm mỏ. Đang chơi truyện thì truyện được lưu trước, ra là về đúng chỗ.
 - **Góc A:** chéo 30 độ như các khu cũ. **Góc B:** chéo, chúc xuống 40 độ. Cùng bố cục, đổi lúc nào cũng được, người đứng nguyên chỗ. Ảnh: `anh/so-a-b.webp`.
-- **Nút:** Góc (V). Bật Cháy và dập trong Cài đặt thì thêm Hỏa Đạn (Z), Ngưng Thủy (X), Dựng lại.
+- **Nút:** Góc (V), Ghép chiêu (C), Thi triển (T). Bật Cháy và dập trong Cài đặt thì thêm Hỏa Đạn (Z), Ngưng Thủy (X), Dựng lại.
+
+## Ghép chiêu "Ngộ Pháp", bản thử (`choi/ghep-chieu.js`)
+
+Khang duyệt cách làm 29/12/2026. Một chiêu = hình (Chỉ, Phiến, Thuẫn) + hệ (Hỏa, Thủy) + ngộ (Phân, Truy); số ngộ theo cảnh giới 0, 1, 2; người chơi tự đặt tên. 24 kiểu từ 6 bộ hiệu ứng.
+
+- **Phân:** tách ba, sức chia cho ba nhánh. **Truy:** đuổi mục tiêu, bay chậm hơn. Ngộ không làm tổng sức lên một người tăng.
+- Khiên có Truy thì bắn trả kẻ ở gần. Có cả Phân thì mỗi lần bắn mất một lá khiên. Nút Chịu đòn (hiện khi chọn Thuẫn) để thử khiên.
+- Sức, tầm, hồi chiêu là số thử. Chưa tính linh lực. Thử: `node bo-ve/thu_ghep.js` (`SO=1` để in bảng sát thương).
 
 ## Luật cháy, bản nháp, tắt sẵn (`choi/chay.js`, chỉ chạy trong khu thử)
 

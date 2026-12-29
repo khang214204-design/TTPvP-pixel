@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 14:43. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 14:51. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -10,6 +10,8 @@ Cập nhật lần cuối: 29/12/2026, 14:43. Giờ Việt Nam.
 **Khang dặn mới nhất (28/12, 15:42): làm map tới Thanh Hà thành thì dừng, làm và thử cho xong hết chức năng rồi mới làm map tiếp; tìm lý do lag ở Kiếm tông.**
 
 **Khu thử Hầm mỏ, 29/12, đã vào game, chờ Khang chơi thử và chọn góc A hay B:** vào từ Cài đặt, Trò chơi, Khu thử Hầm mỏ. Một căn hầm hai góc nhìn đổi qua lại lúc đang chơi; đã nháp sẵn cháy, lan, dập nhưng **tắt**, vì Khang bảo "chưa cần làm vội" (bật trong Cài đặt để xem). Không nối map cũ, map cũ giữ nguyên. Luật và cách vẽ lại: `map/trung-chau/ham-mo/README.md`. Thử: `bo-ve/thu_ham.js`. Đo bằng GPU giả lập: 7,3 lần đẩy mỗi hình, lúc cháy 8 đám 8,0; Hang 8,3, Kiếm tông 7,2. Thời gian mỗi hình ngang Hang, hơi lâu hơn Kiếm tông. **Chưa đo trên điện thoại thật.** Chưa làm: đá rơi, múc nước giếng. Danh sách chiêu, tệp cũ sẽ bỏ do phiên giao việc lập; chưa xoá gì.
+
+**Ghép chiêu "Ngộ Pháp", bản thử, 29/12, đã vào khu Hầm mỏ, chờ Khang chơi thử:** ba hình, hai hệ, hai ngộ, ra 24 kiểu; bảng ghép có chọn cảnh giới và đặt tên chiêu. Mã `choi/ghep-chieu.js`, thử `bo-ve/thu_ghep.js`, luật ở `map/trung-chau/ham-mo/README.md`. **Tiếp:** Khang thấy ổn thì làm đủ hình, hệ; gộp 6 chiêu trùng (phải xem từng cặp trước); thêm 7 chiêu mới; động tác cầm cuốc chim cho đầu truyện.
 
 **Dọn tệp cũ, 29/12, Khang duyệt danh sách, đã xoá đợt A** (`docs/de-xuat-claude/danh-sach-xoa.md`, nhánh phiên giao việc). Lấy lại được từ commit `4d6df35`. Giữ lại khác danh sách: `dot-1/`, `dot-1-sua/` (Khí tông, Ngự thú tông chưa ghép); clip Khương Bách Niên đánh và hồ lô (chờ Khang xem); ảnh gốc Gemini và mã trong `sao-luu/nhan-vat-tuy-bien/chan-dung/`. Đợt B, C chưa tới điều kiện, chưa xoá.
 

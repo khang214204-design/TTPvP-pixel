@@ -1,6 +1,18 @@
 /* Nút của khu thử Hầm mỏ, chỉ hiện khi đứng trong hầm */
-#bang-ham{position:absolute;left:max(10px,1.4cqw);top:max(118px,calc(118px*var(--sn,1)));display:grid;grid-template-columns:repeat(2,max-content);gap:6px}
+#bang-ham{position:absolute;left:max(10px,1.4cqw);top:max(118px,calc(118px*var(--sn,1)));display:grid;grid-template-columns:repeat(2,minmax(max-content,132px));gap:6px}
 #bang-ham[hidden],#bang-ham [hidden]{display:none}
 #bang-ham button{min-width:84px;min-height:44px;padding:0 10px;font:600 13px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:#f4eddd;background:#0f1a2cd9;border:1px solid #d6aa5c99;border-radius:0;touch-action:manipulation}
 #bang-ham button:active{filter:brightness(1.35)}#bang-ham button:focus-visible{outline:2px solid #f0cd8c;outline-offset:2px}
-#bang-ham [data-ma=goc]{color:#f0cd8c}#bang-ham [data-ma=hoa]{border-color:#ff8a4a;background:#3a1712d9}#bang-ham [data-ma=thuy]{border-color:#7cc4f0;background:#11304ad9}#bang-ham .cho{opacity:.5}
+#bang-ham [data-ma=goc]{color:#f0cd8c}#bang-ham [data-ma=tung]{max-width:132px;overflow-wrap:anywhere}#bang-ham [data-he=hoa],#bang-ham [data-ma=hoa]{border-color:#ff8a4a;background:#3a1712d9}#bang-ham [data-he=thuy],#bang-ham [data-ma=thuy]{border-color:#7cc4f0;background:#11304ad9}#bang-ham .cho{opacity:.5}
+
+/* Bảng ghép chiêu (ghep-chieu.js), cùng khung với bảng Cài đặt */
+#ghep-chieu{position:absolute;inset:0;z-index:21;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#060a1880;color:#f4eddd;font:14px/1.35 'Be Vietnam Pro',system-ui,sans-serif}#ghep-chieu[hidden]{display:none}
+#ghep-chieu .hop{width:min(calc(100% - 20px),560px);max-height:calc(100% - 12px);box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr);background:linear-gradient(#13263af7,#0b1626f7);border:1px solid #d6aa5c;box-shadow:0 0 0 2px #06090f,0 8px 30px #0009}
+#ghep-chieu .dau{display:flex;align-items:center;padding-left:16px;border-bottom:1px solid #d6aa5c40}#ghep-chieu h2{flex:1;margin:0;font:700 16px/1.2 'Noto Serif',Georgia,serif;color:#f0cd8c}
+#ghep-chieu button{font:600 14px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:inherit;min-height:44px;padding:3px 12px;background:#0f1a2a;border:1px solid #d6aa5c66;border-radius:0;touch-action:manipulation}#ghep-chieu button:focus-visible,#ghep-chieu input:focus-visible{outline:2px solid #f0cd8c;outline-offset:1px}
+#ghep-chieu .dong{border:0;background:none;color:#f0cd8c;padding:0 16px}#ghep-chieu .noi{overflow-y:auto;touch-action:pan-y;padding:6px 16px 10px;display:grid;gap:6px}
+#ghep-chieu .hang-g{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center}#ghep-chieu .hang-g>b{font-weight:600;color:#d8cfbd}
+#ghep-chieu .chon{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#ghep-chieu .chon button{margin-left:-1px;display:grid;align-content:center;justify-items:center;text-align:center}#ghep-chieu small{font-size:12px;font-weight:400;color:#c9c2b4}
+#ghep-chieu [aria-pressed=true]{background:#2b4a63;border-color:#f0cd8c;position:relative}#ghep-chieu [data-k=hoa][aria-pressed=true]{background:#6a2a18}#ghep-chieu [data-k=thuy][aria-pressed=true]{background:#1c5480}#ghep-chieu button:disabled{color:#8d8a84;background:#0b1420}#ghep-chieu button:disabled small{color:#a19d95}
+#ghep-chieu input{min-width:0;min-height:44px;box-sizing:border-box;padding:0 12px;font:600 16px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:#f4eddd;background:#08101c;border:1px solid #d6aa5c66;border-radius:0}#ghep-chieu input::placeholder{color:#a9a294}
+#ghep-chieu .cuoi{display:grid;justify-content:end}#ghep-chieu .thu{min-width:150px;background:#b98a3e;color:#1a1208;border-color:#f0cd8c}
