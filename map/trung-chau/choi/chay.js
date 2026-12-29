@@ -78,12 +78,12 @@ window.Chay = (() => {
   function veDat(g, trong) {
     for (const v of vung) { const y = v.z * K(); if (!trong(v.x, y, v.r)) continue; const c = hinhVung(v.r), u = 1 - (1 - Math.min(1, v.t / .35)) ** 2, w = tron(c.width * u), h = tron(c.height * u); g.globalAlpha = Math.min(1, (v.doi - v.t) / 2); g.drawImage(c, tron(v.x - w / 2), tron(y - h / 2), w, h); if (v.t < 1.2) { const p = v.t / 1.2; g.globalAlpha = 1 - p; g.strokeStyle = '#d8f2ff'; g.lineWidth = 2; g.beginPath(); g.ellipse(v.x, y, v.r * p, v.r * p * K(), 0, 0, 7); g.stroke(); } } g.globalAlpha = 1;
   }
-  // Đổi máy nhìn trong cùng một căn hầm (Ham.doi): gói lửa, vũng nước, độ ướt, vết cháy, tro theo chỗ trên sàn rồi trải lại ở hình của góc kia. cy: hàng của gốc sàn ở góc đó
-  const goi = cy => L && { vung: vung.map(v => ({ ...v, z: v.z - cy / K() })), mon: VatLy.mon.filter(m => giu(m) || m.than && m.tt === 'vo').map(m => ({ loai: m.loai, x: m.x, s: (m.y - cy) / K(), lua: m.lua && { t: m.lua.t, doi: m.lua.doi, cho: m.lua.cho }, uot: m.uot || 0, am: m.am || 0, phai: m.phai || 0, than: m.than && m.tt === 'vo' ? [m.t, m.cho] : null })) };
-  function trai(g, cy) {
-    if (!g || !L) return; const da = new Set(); hoiAm = 1; vung = g.vung.map(v => ({ ...v, z: v.z + cy / K() }));
+  // Đổi máy nhìn trong cùng một căn hầm (Ham.doi): gói lửa, vũng nước, độ ướt, vết cháy, tro theo chỗ trên sàn rồi trải lại ở hình của góc kia. g: một mục của Ham.GOC
+  const goi = G => L && { vung: vung.map(v => ({ ...v, uv: G.uv(v.x, v.z * K()) })), mon: VatLy.mon.filter(m => giu(m) || m.than && m.tt === 'vo').map(m => ({ loai: m.loai, uv: G.uv(m.x, m.y), lua: m.lua && { t: m.lua.t, doi: m.lua.doi, cho: m.lua.cho }, uot: m.uot || 0, am: m.am || 0, phai: m.phai || 0, than: m.than && m.tt === 'vo' ? [m.t, m.cho] : null })) };
+  function trai(g, G) {
+    if (!g || !L) return; const da = new Set(); hoiAm = 1; vung = g.vung.map(({ uv, ...v }) => { const [x, y] = G.P(...uv); return { ...v, x, z: y / K() }; });
     for (const c of g.mon) {
-      let m = null, it = 40; for (const k of VatLy.mon) if (k.loai === c.loai && !da.has(k)) { const d = Math.hypot(k.x - c.x, (k.y - cy) / K() - c.s); if (d < it) { it = d; m = k; } } if (!m) continue; da.add(m);
+      let m = null, it = 110; /* khung hầm, ống dài đo tâm lệch tới 87 giữa góc chéo và góc thẳng */ for (const k of VatLy.mon) if (k.loai === c.loai && !da.has(k)) { const [u, v] = G.uv(k.x, k.y), d = Math.hypot(u - c.uv[0], v - c.uv[1]); if (d < it) { it = d; m = k; } } if (!m) continue; da.add(m);
       if (c.than) { VatLy.sapThan(m, phu(m, '#120b0c', .84)); [m.t, m.cho] = c.than; continue; }
       if (c.lua) { for (let i = 0; i < 6 && !m.lua; i++) ben(m); if (m.lua) Object.assign(m.lua, c.lua); } else if (c.uot) { lam(m); m.uot = c.uot; }
       if (c.am) { m.anhDen ||= phu(m, '#120b0c', .84); m.am = c.am; m.phai = c.phai; if (!m.lua) den.add(m); VatLy.giuVe(m); }

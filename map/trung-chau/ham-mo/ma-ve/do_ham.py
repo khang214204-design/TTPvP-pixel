@@ -20,7 +20,7 @@ def da_khoi(a, b, c, sd=0):
 
 def ray_ham():
     """Đường ray chạy suốt theo v, một nhánh cụt rẽ theo u. Gốc ở chỗ rẽ."""
-    k = Khoi(2100, 1300, 1050, 640); g, t = vl('van', GO_CU, .46, p=9), vl('phang', ramp('#33353d', '#50545f', '#757a87', '#a0a6b2', '#d3d8de'), .56, nhieu=.2)
+    k = Khoi(2100, 1400 if GOC["thang"] else 1300, 1050, 780 if GOC["thang"] else 640); g, t = vl('van', GO_CU, .46, p=9), vl('phang', ramp('#33353d', '#50545f', '#757a87', '#a0a6b2', '#d3d8de'), .56, nhieu=.2)
     for v in range(-790, 600, 36):
         if v % 252: k.hop(-34, v - 6, 0, 34, v + 6, 4, g)
     for u in range(58, 330, 36): k.hop(u - 6, -34, 0, u + 6, 34, 4, g)
