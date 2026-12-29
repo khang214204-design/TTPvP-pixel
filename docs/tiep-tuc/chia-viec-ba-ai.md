@@ -69,7 +69,7 @@ Ngày 29/12/2026 Khang chuyển biểu tượng và asset sang ChatGPT, Gemini l
 | ChatGPT | [Vẽ lại 55 biểu tượng đồ, 6 menu, 5 chỉ số](prompt-chatgpt-ve-lai-icon.txt) | PR #45, kiểm đạt, Khang duyệt ghép 29/12 |
 | Gemini | [Thử việc kiểm thử: ghép chiêu](prompt-gemini-kiem-thu.txt) | PR #46, đạt (lỗi 1 đã tái hiện lại). Từ nay chia việc kiểm thử: không bên nào tự kiểm đồ mình làm |
 
-| Gemini | [Làm lại âm thanh](prompt-gemini-am-thanh.txt) | Đã viết; Gemini gửi tệp cho Khang, Khang đưa phiên giao việc kiểm (không qua GitHub, không qua ChatGPT) |
+| Gemini | [Làm lại âm thanh](prompt-gemini-am-thanh.txt) | Gemini báo không xuất được tệp âm thanh (29/12); chờ Khang chọn người làm |
 | Gemini | [Mặt bằng, đồ vật ba khu đầu](prompt-gemini-mat-bang.txt) | Đã viết, chờ Khang gửi; góc đã chốt: thẳng 40°. Thêm ảnh map; gửi qua Khang, không qua GitHub |
 
 **Việc nhớ cho lần viết prompt sau:** gói `tu-tien-skills` còn tên kiểu võ hiệp (Sư Tử Hống, Kim Chung Tráo, Thiên Lý Khinh Công). Khi giao Gemini phần đó, nhờ đổi sang phật quang, pháp tướng, chú ấn, độn thuật.
