@@ -8,14 +8,17 @@ window.Am = (() => {
   const KHU = { lang: 'nhac-lang', ruong: 'nhac-da-ngoai', thanh: 'nhac-thanh', hang: 'nhac-hang', kiem: 'nhac-son-mon' }, YEN = ['loang', 'dap', 'da', 've', 'nga', 'vang', 'ngu', 'guc', 'nam'];
   const nho = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) !== '0'; localStorage.setItem(k, v ? '1' : '0'); } catch { /* không nhớ được thì thôi */ } return true; };
   function docMuc(k) { let v = null; try { v = localStorage.getItem(k); } catch { /* không nhớ được thì để mức đầy */ } return v === null || !(+v >= 0) ? 100 : Math.min(100, +v); } // 0 đến 100, kéo trong Cài đặt
-  let ac = null, busNhac, busTieng, coNhac = nho('am-nhac'), coTieng = nho('am-tieng'), mucNhac = docMuc('am-nhac-muc'), mucTieng = docMuc('am-tieng-muc'), dang = null, nghe = null, chienDen = 0, trumDen = 0; const tieng = {}, bai = {}, cho = {}, luc = {}, dem = {};
+  let ac = null, busNhac, busTieng, neNhac, coNhac = nho('am-nhac'), coTieng = nho('am-tieng'), mucNhac = docMuc('am-nhac-muc'), mucTieng = docMuc('am-tieng-muc'), dang = null, nghe = null, chienDen = 0, trumDen = 0; const tieng = {}, bai = {}, cho = {}, luc = {}, dem = {};
   const toNhac = () => .7 * ((mucNhac || 100) / 100) ** 1.6, toTieng = () => .8 * ((mucTieng || 100) / 100) ** 1.6; // kéo về 0 rồi bật lại thì to đủ mức
+  // nhường tiếng: đang đánh thì nhạc lùi 5 dB, mỗi tiếng đòn lùi thêm tới 11 dB trong chốc lát rồi trở lại. Mức kéo trong Cài đặt không đổi (Khang 29/12/2026: nhạc đè tiếng đánh)
+  const LUI = .56, NEN = .28, mucNen = () => !nghe && (dang?.k === 'nhac-chien' || dang?.k === 'nhac-trum') ? LUI : 1; let henNe = 0;
+  function nhuong() { const t = ac.currentTime, g = neNhac.gain; g.cancelScheduledValues(t); g.setTargetAtTime(NEN, t, .02); henNe = t + .28; g.setTargetAtTime(mucNen(), henNe, .22); }
   const muc = db => 10 ** (db / 20), doi = (b, co, v) => b?.gain.setTargetAtTime(co ? v : 0, ac.currentTime, .08);
   const doc = async f => { const r = await fetch('am-thanh/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return ac.decodeAudioData(await r.arrayBuffer()); };
   function mo() {
     if (!ac) {
-      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); const nen = ac.createDynamicsCompressor(); nen.threshold.value = -10; nen.ratio.value = 6; nen.connect(ac.destination); // nhiều tiếng cùng lúc thì không rè
-      busNhac = ac.createGain(); busTieng = ac.createGain(); busNhac.connect(nen); busTieng.connect(nen); busNhac.gain.value = coNhac ? toNhac() : 0; busTieng.gain.value = coTieng ? toTieng() : 0;
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); const nen = ac.createDynamicsCompressor(); nen.threshold.value = -10; nen.ratio.value = 6; const chot = ac.createDynamicsCompressor(); chot.threshold.value = -3; chot.knee.value = 0; chot.ratio.value = 20; chot.attack.value = .002; chot.release.value = .1; chot.connect(ac.destination); nen.connect(chot); // nhiều tiếng cùng lúc thì không rè; chỉ nén tiếng động, nhạc đi đường riêng để không ép tiếng nhỏ lại
+      busNhac = ac.createGain(); busTieng = ac.createGain(); neNhac = ac.createGain(); busNhac.connect(neNhac).connect(chot); busTieng.connect(nen); busNhac.gain.value = coNhac ? toNhac() : 0; busTieng.gain.value = coTieng ? toTieng() : 0;
       for (const [k, [, so]] of Object.entries(TIENG)) for (let i = 1; i <= (so || 1); i++) doc(k + (so ? '-' + i : '') + '.wav').then(b => (tieng[k] ||= []).push(b)).catch(console.warn);
       setInterval(xet, 250);
     }
@@ -23,7 +26,7 @@ window.Am = (() => {
   }
   function phat(k, { to = 1, cao = 1 } = {}) {
     const ds = tieng[k]; if (!ds || !coTieng || ac.state !== 'running' || ac.currentTime - (luc[k] ?? -9) < .05) return; luc[k] = ac.currentTime; dem[k] = (dem[k] || 0) + 1; // chiêu trúng cả đám thì chỉ kêu một tiếng
-    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = ds[Math.floor(Math.random() * ds.length)]; s.playbackRate.value = cao * (.96 + Math.random() * .08); g.gain.value = to; s.connect(g).connect(busTieng); s.start();
+    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = ds[Math.floor(Math.random() * ds.length)]; s.playbackRate.value = cao * (.96 + Math.random() * .08); g.gain.value = to; s.connect(g).connect(busTieng); s.start(); if (k !== 'bam') nhuong();
   }
   const docNhac = async f => { const r = await fetch('am-thanh/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return new OfflineAudioContext(2, 1, 24000).decodeAudioData(await r.arrayBuffer()); }; // nhạc mở ra ở 24 kHz: nhẹ bộ nhớ bằng nửa, loa điện thoại nghe không khác
   function nap(k) { return cho[k] ||= docNhac(k + '.ogg').then(b => { bai[k] = b; xet(); }).catch(e => console.warn('Không mở được nhạc', e)); } // hỏng thì im, không tải lại mãi
@@ -35,7 +38,7 @@ window.Am = (() => {
     const giu = [KHU[ma]]; if (ds.some(d => d.rieng && !d.trum)) giu.push('nhac-chien'); if (ds.some(d => d.trum)) giu.push('nhac-trum'); return [nghe || (trumDen > t ? 'nhac-trum' : chienDen > t ? 'nhac-chien' : KHU[ma]), giu];
   }
   function xet() {
-    if (!ac || ac.state !== 'running') return; if (!coNhac && !nghe) { if (dang) tatBai(.4); return; } const [k, giu] = chon(); if (!k) return;
+    if (!ac || ac.state !== 'running') return; if (ac.currentTime > henNe) neNhac.gain.setTargetAtTime(mucNen(), ac.currentTime, .3); if (!coNhac && !nghe) { if (dang) tatBai(.4); return; } const [k, giu] = chon(); if (!k) return;
     for (const x of Object.keys(cho)) if (bai[x] && x !== k && x !== dang?.k && !giu.includes(x)) { delete bai[x]; delete cho[x]; } // mỗi bài mở ra khoảng 13 MB nên chỉ giữ bài của khu này
     if (dang?.k === k) return; if (!bai[k]) { nap(k); return; } const gap = k === 'nhac-chien' || k === 'nhac-trum' || nghe; if (dang) tatBai(gap ? .5 : 1.4);
     const s = ac.createBufferSource(), g = ac.createGain(), tu = nghe ? 0 : KHU[chon.ma] === k ? luc[k] || 0 : 0; s.buffer = bai[k]; s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(muc(NHAC[k][1]), ac.currentTime, gap ? .15 : .5); s.connect(g).connect(busNhac); s.start(0, tu); dang = { s, g, k, t0: ac.currentTime, tu }; nut();
@@ -54,5 +57,5 @@ window.Am = (() => {
   thu.querySelector('.hang').after(h, ds); nut();
   function dat(k, v) { if (k === 'nhac') { coNhac = v; nho('am-nhac', v); if (ac) { doi(busNhac, v, toNhac()); xet(); } } else { coTieng = v; nho('am-tieng', v); if (ac) doi(busTieng, v, toTieng()); } nut(); } // sảnh bật tắt giúp
   function datMuc(k, v) { try { localStorage.setItem(`am-${k}-muc`, v); } catch { /* không nhớ được thì thôi */ } if (k === 'nhac') mucNhac = v; else mucTieng = v; dat(k, v > 0); }
-  return { phat, xet, dat, datMuc, get muc() { return { nhac: coNhac ? mucNhac : 0, tieng: coTieng ? mucTieng : 0 }; }, get co() { return { nhac: coNhac, tieng: coTieng }; }, get bai() { return dang?.k || null; }, get dem() { return dem; }, get giu() { return Object.keys(bai); }, get ac() { return ac; }, get bus() { return [busNhac, busTieng]; } };
+  return { phat, xet, dat, datMuc, get muc() { return { nhac: coNhac ? mucNhac : 0, tieng: coTieng ? mucTieng : 0 }; }, get co() { return { nhac: coNhac, tieng: coTieng }; }, get bai() { return dang?.k || null; }, get dem() { return dem; }, get giu() { return Object.keys(bai); }, get ac() { return ac; }, get bus() { return [busNhac, busTieng]; }, get lui() { return neNhac?.gain.value ?? 1; } };
 })();

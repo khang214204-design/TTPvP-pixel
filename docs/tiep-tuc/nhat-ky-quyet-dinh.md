@@ -319,3 +319,4 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 15:33 **Khang** (gõ ở phiên giao việc): Chatgpt bàn giao pr#44 giờ chatg phụ trách cả mấy việc này còn gemini phụ trách việc khác đi
 - 15:37 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có ghép PR #44 và #42 không): Được, ghép đi em, các biểu tượng giao diện hiệu ứng cũ cũng làm lại luôn không, hay là giao phần kiểm thử của chatgpt lại cho gemini
 - 15:38 **Khang** (gõ ở phiên giao việc): Được, giao chatgpt vẽ lại đi em, kiểm thử vẫn để chatgpt, đưa gemini kiểm thử thử ổn thì share việc
+- 15:56 **Khang** (gõ ở phiên giao việc): Gửi ChatGPT rồi, đợi nó bàn giao nha em, chuyển phần làm bản đồ khu vực map ân thanh đồ sang gemini đi, cho chatgpt bớt việc ( và phần âm thanh cũng sửa lại vì làm lại game rồi, phần âm thanh mình cũng chưa ưng lắm như âm thanh chiến đấu nhạc nền cũng hơi lớn khi chiến đấu bị áp tiếng...)
