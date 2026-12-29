@@ -9,10 +9,10 @@ window.Ham = (() => {
   let tu = null, bang = null, lua = false; /* cháy và dập tắt sẵn: Khang bảo chưa cần làm vội (29/12/2026), bật ở Cài đặt để xem bản nháp */ const trong = () => !!window.Di?.canh?.()?.khuThu, goc = () => Di.canh().ma.at(-1);
   function tao(k) {
     const { ky, h, doc } = GOC[k], P = (u, v) => GOC[k].P(u, v).map(Math.round);
-    const diem = [['ra-ham', 'Ra khỏi hầm', ...P(0, -760)], ['di-hai', 'Xem di hài', ...P(-50, 380)]].map(d => Object.assign(d, { vat: true })); diem[0].lam = () => ra(); diem[1].lam = () => NutMap.bao('Một thợ mỏ xấu số. Cuốn sổ bên cạnh đã mục, chưa đọc được', 3200);
-    return taoCanh({ ten: 'Hầm mỏ (khu thử)', khuThu: true, chay: false, camBay: true, ky, doc, duong: `ve/ham-${k}/`, gioi: [40, 60, 2200, h - 40], batDau: P(-120, 0), sang: 'lang', anhThem: ['lua-do'], troi: { mau: [.62, .59, .66], nang: [0, 0, 0], bong: .8, den: 1, suong: 0 },
+    const diem = [['ra-ham', 'Ra khỏi hầm', ...P(0, -760)], ['di-hai', 'Xem di hài', ...P(-50, 380)]].map(d => Object.assign(d, { vat: true })); diem[0].lam = () => ra(); diem[0].hinh = ''; diem[1].lam = () => NutMap.giam('Một thợ mỏ xấu số. Cuốn sổ bên cạnh đã mục, chưa đọc được.');
+    return taoCanh({ ten: 'Hầm mỏ (khu thử)', khuThu: true, chay: false, camBay: true, ky, doc, duong: `ve/ham-${k}/`, gioi: [40, 60, 2200, h - 40], batDau: P(-120, 0), sang: 'lang', troi: { mau: [.62, .59, .66], nang: [0, 0, 0], bong: .8, den: 1, suong: 0 },
       cua: [], loiRa: [[...P(0, -800), 150, 'Lối ra']], noi: [['Hầm mỏ', ...P(0, 0), 420], ['Đầu hầm sập', ...P(0, 480), 190]], diem, hinhNom: [P(-150, 50), P(-60, 130)],
-      moThem(L, HINH) { L.hinhLua = () => HINH['lua-do']; }, buoc(dt) { window.PhepThu?.buoc(dt); window.Ghep?.buoc(dt); ghi(); } });
+      buoc(dt) { window.PhepThu?.buoc(dt); window.Ghep?.buoc(dt); ghi(); } });
   }
   for (const k of 'abc') CANH['ham-' + k] = tao(k);
 

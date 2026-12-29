@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật lần cuối: 29/12/2026, 15:23. Giờ Việt Nam.
+Cập nhật lần cuối: 29/12/2026, 15:48. Giờ Việt Nam.
 
 **Cách cập nhật:** xong một bước thì sửa đúng dòng của phần đó, đổi ngày giờ ở trên, đẩy lên cùng lúc với mã. Khang trả lời một câu ở bảng dưới thì xoá dòng đó, chuyển kết quả xuống mục của phần, và chép lời Khang vào [nhật ký](nhat-ky-quyet-dinh.md).
 
@@ -13,7 +13,7 @@ Cập nhật lần cuối: 29/12/2026, 15:23. Giờ Việt Nam.
 
 **Nhân vật pixel 3D, 29/12, chờ Khang duyệt mẫu:** dựng khối 3D rồi vẽ sẵn ra pixel, 16 khung, 8 hướng. Mẫu và clip so sánh: `nhan-vat/mau/pixel-3d/`. Chưa nối vào game.
 
-**Biểu tượng đồ, giao diện, chờ Khang duyệt ghép:** PR #44 (40 biểu tượng của ChatGPT) thay bộ #41, chỉ ghép #44; PR #42 (giao diện Giám Thức). Cả hai chưa ghép.
+**Đã ghép PR #44 và #42 (Khang duyệt 29/12):** 40 biểu tượng nằm ở `map/trung-chau/bo-ve/hinh-do/`, vào `icon/do.webp`; món nào có trong game thì mới hiện. Giao diện: khung hội thoại, khung tiệm, ô túi, ô khóa, nút nói chuyện và Giám Thức, cuộn ngọc giản khi xem đồ. Hiệu ứng Hỏa, Thủy chạy qua `choi/hinh-he.js`. Hình gốc ở `asset-giao-dien-v1/`, chép vào game bằng `bo-ve/gop_giao_dien.py`. Chưa dùng vì game chưa có chức năng: khung sổ tay, cuộn lớn, các nút dịch dung, múc nước, nhặt đồ, tập thở, sổ tay, ba dấu tin. **Chưa quyết:** có vẽ lại biểu tượng, giao diện, hiệu ứng cũ không; ai kiểm thử.
 
 **HM-01 (ChatGPT kiểm, PR #43) đã sửa:** đổi góc giữ nguyên lửa, vũng nước, độ ướt, vết cháy, tro.
 

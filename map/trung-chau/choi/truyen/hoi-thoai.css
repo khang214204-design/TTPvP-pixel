@@ -20,15 +20,16 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #cd-phai:not(.nghe){scale:1.02}
 .cd.nghe{filter:brightness(.6) saturate(.85)}
 /* khung lời */
-#loi{position:absolute;left:var(--le);right:var(--le);bottom:var(--day);height:var(--cao);padding:calc(var(--cao)*.23) clamp(28px,5cqw,90px) 10px;background:#111730e3;border:1px solid #0a0d1c;transition:transform .3s,opacity .3s}
+#loi{position:absolute;left:var(--le);right:var(--le);bottom:var(--day);height:var(--cao);padding:calc(var(--cao)*.23) clamp(36px,5cqw,90px) 10px;color:#2a1c14;transition:transform .3s,opacity .3s}
 .vien::after{content:"";position:absolute;inset:0;border:18px solid transparent;border-image:url(khung.webp) 9/18px stretch;image-rendering:pixelated;pointer-events:none}
+#loi::before{content:"";position:absolute;inset:0;z-index:-1;border:solid #0000;border-width:36px 40px;border-image:url(../giao-dien/hoi-thoai.webp) 36 40 fill/36px 40px stretch;image-rendering:pixelated;pointer-events:none}#loi{isolation:isolate}#loi.vien::after{content:none} /* khung giấy lưới gỗ, chữ mực */
 #noi{font-size:clamp(16px,4.35cqh,36px);line-height:1.5;max-width:46em;text-wrap:pretty}
 #noi span{opacity:0}
 #ten{position:absolute;z-index:1;left:clamp(26px,8cqw,150px);top:0;transform:translateY(-54%);min-width:clamp(150px,19cqw,330px);height:clamp(34px,7.4cqh,66px);display:grid;place-items:center;padding:0 34px;font-size:clamp(17px,4.2cqh,38px);line-height:1;color:var(--vang);white-space:nowrap;background:var(--vien);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);transition:opacity .2s}
 #ten::before{content:"";position:absolute;inset:2px;z-index:-1;background:#161d3d;clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%)}
 #ten{isolation:isolate}
 #ten.phai{left:auto;right:clamp(26px,8cqw,150px)}
-#tiep{position:absolute;right:clamp(16px,2.4cqw,40px);bottom:12px;width:24px;height:24px;color:var(--vang);animation:nhun 1s infinite alternate ease-in-out}
+#tiep{position:absolute;right:clamp(46px,5cqw,80px);bottom:14px;width:24px;height:24px;color:#8a5a22;animation:nhun 1s infinite alternate ease-in-out}
 #tiep svg{fill:currentColor;stroke:none}
 @keyframes nhun{to{transform:translateY(-5px)}}
 /* ba câu trả lời */
@@ -68,7 +69,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .cd{display:flex;align-items:flex-end}.cd>*{height:100%;width:auto;display:block}
 .cd.thap{height:calc((94cqh - var(--cao) - var(--day))*.8)}
 /* lời dẫn cảnh: không có tên, chữ nghiêng, nằm giữa */
-#loi.dan #ten{opacity:0}#loi.dan #noi{font-style:italic;color:#e6dcc4;text-align:center;margin:0 auto}
+#loi.dan #ten{opacity:0}#loi.dan #noi{font-style:italic;color:#4a3528;text-align:center;margin:0 auto}
 #hoi.dan .cd{filter:brightness(.6) saturate(.85)}
 #chon button.lam i{background:radial-gradient(#cfeee2,#5fae95)}
 #chon button:nth-child(4){animation-delay:.18s}#chon.nhieu button{min-height:clamp(44px,7.6cqh,80px);padding-block:5px}

@@ -34,13 +34,12 @@ window.Ghep = (() => {
     const c = C(), h = HE[s.he], K = c.K, g = c.g;
     for (const v of s.v) {
       const x = v.x, y = v.z * K - v.h, k = v.nho ? .68 : 1;
-      if (v.xong) { const u = v.xong / .32; if (u < 1) { c.quang(x, y, 90 * k, h.quang, .9 * (1 - u)); if (s.he === 'hoa') for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, r = 30 * k * ez(u); c.lua(x + Math.cos(a) * r, y + Math.sin(a) * r * .7 + 14, 1.4 * k * (1 - u), i); } else hoaNuoc(g, x, y + 16, 30 * k, 46 * k, u, h.cs); } continue; }
+      if (v.xong) { const u = v.xong / .32; if (u < 1) { c.quang(x, y, 90 * k, h.quang, .9 * (1 - u)); if (s.he === 'hoa') for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, r = 30 * k * ez(u); c.lua(x + Math.cos(a) * r, y + Math.sin(a) * r * .7 + 14, 1.4 * k * (1 - u), i); } else HinhHe.ve(g, 'nuoc-te', u * .39, x, y + 16, v.nho ? 1 : 2); } continue; }
       if (v.luoi) { const mo = kep(v.t / .18, .3, 1) * kep((v.het - v.t) / .2, 0, 1); song(g, v.x - Math.cos(v.a) * v.r * .9, v.z - Math.sin(v.a) * v.r * .9, v.r * 1.15, v.a, .85, mo, s.he, v.t); c.quang(x, v.z * K - 20, v.r * 1.6, h.quang, .5 * mo); continue; }
       v.duoi.forEach(([a, b], i) => { const r = 11 * k * (1 - i / 12); if (r > 1) c.cau(a, b + (s.he === 'hoa' ? Math.sin(i + v.t * 30) * 2 : 0), r, h.cs[i > 6 ? 0 : 1]); }); v.duoi.slice(0, 5).forEach(([a, b], i) => c.cau(a, b, (8 - i * 1.4) * k, h.cs[2])); c.quang(x, y, 64 * k, h.quang, .7); c.cau(x, y, 13 * k, h.cs[1]); c.cau(x, y, 9 * k, h.cs[2]); c.cau(x - 2, y - 2, 4 * k, h.cs[3]);
       if (s.he === 'hoa') for (let i = 0; i < 3; i++) c.lua(x - Math.cos(v.a) * i * 9, y + 12 * k - Math.sin(v.a) * K * i * 9, (1 - i * .2) * k, i);
     } g.globalAlpha = 1;
   }
-  function hoaNuoc(g, x, y, R, H, u, cs) { const k = Math.sin(Math.min(1, u * 1.1) * Math.PI); g.globalAlpha = .9; for (const [f, e, m] of [[1, 1, 0], [.75, .95, 1], [.4, .7, 2], [.2, .5, 3]]) { g.fillStyle = cs[m]; const r = R * f; for (let i = -r; i <= r; i += 3) { const v = 1 - (i / r) ** 2, q = tron(H * e * k * v * (.5 + .5 * Math.abs(Math.sin(i * 1.7 + m)))); if (q > 1) g.fillRect(tron(x + i * (1 + u * .8)), tron(y - q), 3, q); } } g.globalAlpha = 1; }
   // một dải lửa hay sóng nước uốn theo cung trên mặt đất, cao ở giữa, thấp hai đầu
   function song(g, x, z, r, a, nua, al, he, t) {
     const c = C(), K = c.K, cs = HE[he].cs; if (al <= 0) return;
