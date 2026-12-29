@@ -25,11 +25,11 @@ window.Ham = (() => {
   }
   function ghi() {
     const s = '' + (Ghep.hoi > 0) + (PhepThu.hoi.hoa > 0) + (PhepThu.hoi.thuy > 0) + Ghep.ten(); if (s === cu || !bang) return; cu = s; const o = ma => bang.querySelector(`[data-ma=${ma}]`);
-    o('tung').textContent = Ghep.ten(); o('tung').classList.toggle('cho', Ghep.hoi > 0); o('tung').dataset.he = Ghep.ct.he; for (const he of ['hoa', 'thuy']) o(he).classList.toggle('cho', PhepThu.hoi[he] > 0);
+    o('tung').replaceChildren(Object.assign(document.createElement('span'), { textContent: Ghep.ten() })); o('tung').classList.toggle('cho', Ghep.hoi > 0); o('tung').dataset.he = Ghep.ct.he; for (const he of ['hoa', 'thuy']) o(he).classList.toggle('cho', PhepThu.hoi[he] > 0);
   }
   function batLua(b) { lua = b; for (const k of 'abc') CANH['ham-' + k].chay = b; hienNut(); if (trong()) { Chay.dungLai(); Chay.vaoCanh(Di.canh()); } }
   const hienNut = () => { if (bang) for (const b of bang.children) b.hidden = !['ghep', 'tung'].includes(b.dataset.ma) && (b.dataset.ma === 'don' ? Ghep.ct.hinh !== 'thuan' : !lua); }; addEventListener('ghepchieu', () => { hienNut(); cu = ''; });
-  function vaoCanh(s) { window.Ghep?.dong(); if (s.khuThu && !bang) { dung(); hienNut(); } if (bang) bang.hidden = !s.khuThu; document.getElementById('theo').hidden = !!s.khuThu; cu = ''; aoCu(s); }
+  function vaoCanh(s) { window.Ghep?.dong(); if (s.khuThu && !bang) { dung(); hienNut(); } if (bang && !bang.hidden && !s.khuThu && window.Chieu) { Chieu.BC.xoa(); Object.assign(Chieu.n, { khien: null, dt: null, vien: null, khoa: false }); } /* ra khỏi hầm thì chiêu thử tan hết, khiên không theo ra ngoài */ if (bang) bang.hidden = !s.khuThu; document.getElementById('theo').hidden = !!s.khuThu; cu = ''; aoCu(s); }
   let ao = null; // nhân vật 3D mới có áo Kiếm tông: vào hầm thì mặc tạm, ra thì mặc lại áo cũ
   function aoCu(s) { const mac = m => Di.macAo(m).catch(console.error); if (s.khuThu && Nguoi3D.mo) { Nguoi3D.napHinh(); if (ng.ao !== 'kiem-tong') { ao ??= ng.ao; if (window.Di) mac('kiem-tong'); else setTimeout(() => window.Di && trong() && mac('kiem-tong'), 0); } } else { if (!s.khuThu) Nguoi3D.tha(); if (ao && window.Di) { mac(ao); ao = null; } } }
   const nguoi = v => { Chieu.BC.xoa(); Chieu.n.dt = null; Nguoi3D.bat(v); aoCu(Di.canh()); };

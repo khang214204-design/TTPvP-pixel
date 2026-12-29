@@ -47,4 +47,6 @@ ten = [os.path.basename(f)[:-4] for f in tep]
 TEN = [t for t, _ in DO]; RIENG = {'tim', 'giot', 'khien', 'gio', 'co', 'sach', 'tui', 'nguoi'}; giu = [i for i, t in enumerate(TEN) if t in RIENG]
 moi = Image.new('RGBA', (24 * (len(giu) + len(tep)), 24)); [moi.paste(cu.crop((i * 24, 0, i * 24 + 24, 24)), (k * 24, 0)) for k, i in enumerate(giu)]
 for k, f in enumerate(tep): moi.paste(Image.open(f).convert('RGBA').resize((24, 24), 0), ((len(giu) + k) * 24, 0))
+for k, i in enumerate(giu):  # chỉ số ChatGPT vẽ lại (hinh-chi-so/, 24x24) thay hình tự vẽ cùng tên
+    if os.path.exists(f := f'hinh-chi-so/{TEN[i]}.png'): moi.paste(Image.open(f).convert('RGBA'), (k * 24, 0))
 moi.save(C + 'icon/do.webp', lossless=True); p = C + 'nhan-vat.js'; js = open(p).read(); js, n = re.subn(r"const ICON = '[^']*'", "const ICON = '" + ' '.join([TEN[i] for i in giu] + ten) + "'", js); assert n == 1; open(p, 'w').write(js)
