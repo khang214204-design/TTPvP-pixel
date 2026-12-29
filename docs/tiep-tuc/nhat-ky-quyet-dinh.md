@@ -326,3 +326,6 @@ Trích nguyên văn từ đoạn chat của dự án, giờ Việt Nam. **Khang:
 - 16:23 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có ghép biểu tượng vẽ lại, PR #45, vào game không): Được, ghép đi em
 - 16:24 **Khang** (gõ ở phiên giao việc): Gemini bàn giao kiểm thử pr#46
 - **Khang** (hỏi sau khi có clip nhân vật 3D): Có kiểu 2d frame by frame nó giống 3d không
+- 17:57 **Khang** (gõ ở phiên giao việc): Phần hình gemini làm vẫn còn lỗi là có các chi tiết không phải của phong cách tiên hiệp
+- 17:58 **Khang** (gõ ở phiên giao việc, trả lời câu hỏi có thay đường ray, xe sắt, thùng đai sắt trong Hầm mỏ bằng đồ gỗ, gốm, tre không): Được
+- Sau 17:58 **Khang** (phiên giao việc chuyển lời): Dừng lại tất cả và mình muốn tạo repo mới trên git được không

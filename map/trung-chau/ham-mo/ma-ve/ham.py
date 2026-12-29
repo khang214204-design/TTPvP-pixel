@@ -8,7 +8,6 @@ if MA in 'bc': S40 = dodac.math.sin(dodac.math.radians(40)); dodac.GOC.update(ky
 import dat_cheo
 from dat_cheo import *
 from do_ham import *
-import nha_lang
 from nen_cheo import Nen, da_tang
 from nen_hang import o_da, tron_mau
 import nen_hang
@@ -32,13 +31,16 @@ def nen():
     duoi = np.zeros((H, W), np.int32); c = np.full(W, 9999)
     for j in range(H - 1, -1, -1): c = np.where(F[j], 0, c + 1); duoi[j] = c
     dinh = CAO + (n.n2 * 40 + n.n3 * 18) * KZ; V = ~F & (duoi <= dinh); T = ~F & ~V; t = np.clip(duoi / dinh, 0, 1); trong = xa(~F, 200)
-    # sàn đất nện lẫn đá, hai bên ray đen bụi quặng
+    # sàn đất nện lẫn đá, hai bên lối ván đen bụi quặng
     e, id_, hx, hy = o_da((u + n.n2 * 40) / 104, (v + n.n1 * 60) / 104, 3); n.to(SAN_H, .54 + (id_ - .5) * .13 + n.n1 * .30 + n.n2 * .36 + n.n3 * .26 + n.n4 * .22, F)
     q = F & (e < .034) & (n.n2 > -.12); n.px[q] = SAN_H[0]; q = F & (e >= .034) & (e < .066) & (n.n2 > -.12); n.px[q] = np.minimum(255, n.px[q] * 1.16).astype(np.uint8)
     e, id_, *_ = o_da(u / 58, v / 58, 12); lat = F & (hop(-330, -330, -60, -70, 40) + n.n2 * 90 + n.n3 * 40 < 0); n.to(LAT_H, .54 + (id_ - .5) * .26 + n.n1 * .2 + n.n4 * .22, lat); n.px[lat & (e < .08)] = LAT_H[0]; q = lat & (e >= .08) & (e < .15); n.px[q] = np.minimum(255, n.px[q] * 1.12).astype(np.uint8)
     ben = np.minimum(np.abs(u) + np.maximum(0, v - 640), np.abs(v) + np.maximum(0, -u) * 9 + np.maximum(0, u - 350)); k = np.clip(1 - ben / 78 + n.n3 * 1.1 + n.n4 * .4, 0, 1) * .60; tron_mau(n.px, F & (k > .06), '#1c1719', k)
     for a, b, r in ((250, 190, 120), (-230, 260, 90)): k = np.clip(1 - np.hypot(u - a, v - b) / r + n.n3 * 1.3 + n.n2 * .8, 0, 1) * .55; tron_mau(n.px, F & (k > .06), '#19161a', k)
     sang = np.clip(1.15 - np.hypot(u / 250, (v + 880) / 420), 0, 1); m = F & (sang + n.n2 * .4 + n.n3 * .3 > .50); n.to(NANG, .30 + sang * .4 + n.n2 * .4 + n.n3 * .3 + n.n4 * .25, m)
+    # trận văn khắc trên sàn đá, đã mòn, còn ánh lam mờ
+    R = np.hypot(u + 215, v - 40); G = np.arctan2(v - 40, u + 215); tv = (np.abs(R - 78) < 2.2) | (np.abs(R - 66) < 1.4) | (np.abs(R - 30) < 1.8); tv |= (R > 34) & (R < 62) & (np.abs(np.sin(G * 4)) * R < 6.5) & (np.floor(R / 7) % 2 == 0); tv |= (R > 68) & (R < 76) & (np.abs(np.sin(G * 12)) < .22); tv &= F & (n.n3 + n.n2 * .5 > -.17)
+    tron_mau(n.px, F & (R < 82) & ~tv, '#2a3a44', np.clip(1.1 - R / 82, 0, 1) * .35); n.px[np.roll(tv, 1, 0) & F & ~tv] = SAN_H[0]; tron_mau(n.px, tv, '#5cc0da', np.full(R.shape, .66))
     VS = np.zeros((H, W), np.float32); k = np.full(W, 999.)
     for j in range(H): k = np.where(F[j], k + 1, 0); VS[j] = k
     k = 1 - .48 * np.clip(1 - VS / ((46 + n.n3 * 40) * KY * 2), 0, 1) - .22 * np.clip(1 - trong / 30, 0, 1); n.px[F] = (n.px[F] * k[F][:, None]).astype(np.uint8)
@@ -56,7 +58,7 @@ def nen():
         a, b = r.uniform(-420, 560), r.uniform(-860, 690); X, Y = XY(a, b); i, j = int(Y), int(X)
         if 0 <= i < H and 0 <= j < W and F[i, j] and trong[i, j] > 14 and abs(a) > 44 and (trong[i, j] < 80 or n.n2[i, j] > .16): ds.append((Y, X, so[int(5 * r.uniform() ** 1.7)]))
     for b, a, g in sorted(ds, key=lambda q: q[0]): n.dan_(g, int(a - 8), int(b - 8))
-    k = ray_ham(); X, Y = map(round, XY(0, 0)); m, (gx, gy) = k.bong(); X0, Y0 = X - gx, Y - gy; h, w = m.shape; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0 + w), min(H, Y0 + h); q = n.px[b0:b1, a0:a1]; mm = m[b0 - Y0:b1 - Y0, a0 - X0:a1 - X0]; q[mm] = (q[mm] * .62).astype(np.uint8); g = np.array(k.ve()); X0, Y0 = X - k.ox, Y - k.oy; h, w = g.shape[:2]; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0 + w), min(H, Y0 + h); g = g[b0 - Y0:b1 - Y0, a0 - X0:a1 - X0]; mm = (g[..., 3] > 0) & F[b0:b1, a0:a1]; n.px[b0:b1, a0:a1][mm] = g[mm][:, :3]
+    k = loi_van(); X, Y = map(round, XY(0, 0)); m, (gx, gy) = k.bong(); X0, Y0 = X - gx, Y - gy; h, w = m.shape; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0 + w), min(H, Y0 + h); q = n.px[b0:b1, a0:a1]; mm = m[b0 - Y0:b1 - Y0, a0 - X0:a1 - X0]; q[mm] = (q[mm] * .62).astype(np.uint8); g = np.array(k.ve()); X0, Y0 = X - k.ox, Y - k.oy; h, w = g.shape[:2]; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0 + w), min(H, Y0 + h); g = g[b0 - Y0:b1 - Y0, a0 - X0:a1 - X0]; mm = (g[..., 3] > 0) & F[b0:b1, a0:a1]; n.px[b0:b1, a0:a1][mm] = g[mm][:, :3]
     n.luu(); return (~F | (trong < 12))[4::8, 4::8]
 LAT_H = ramp('#26252a', '#3b3a3e', '#525054', '#696668', '#827e7a', '#9c978d')
 
@@ -64,19 +66,20 @@ if __name__ == '__main__':
     noi_ra = os.path.join(DAY, 'ra', MA); os.makedirs(noi_ra, exist_ok=True); os.chdir(noi_ra); o = nen(); mo_khu(o, CX, CY); dat_cheo.VO |= {'rom', 'vai', 'coc-go'}; r = np.random.default_rng(6); DEN_ = []
     def den(u, v, z, ban, a, mau): X, Y = XY(u, v); DEN_.append([round(X), round(Y - z * KZ), ban, a, mau])
     def tho(u, v): khoi('den-tho', den_tho, u, v)
-    # lối ra: khung gỗ bắc ngang ray, nắng rọi vào
-    khoi('khung-ham', khung_ham, 0, -560); khoi('khung-ham', khung_ham, 0, -330); den(0, -900, 60, 620, 1, 'nang'); den(0, -700, 10, 460, .7, 'nang')
+    # lối ra: khung gỗ bắc ngang lối ván, nắng rọi vào
+    khoi('khung-ham', khung_go, 0, -560); khoi('khung-ham', khung_go, 0, -330); den(0, -900, 60, 620, 1, 'nang'); den(0, -700, 10, 460, .7, 'nang')
     # đầu hầm sập: đá chồng từ trong ra ngoài, di hài ngồi tựa đá, ống thông gió gãy bên cạnh
-    khoi('khung-ham', khung_ham, 0, 330)
+    khoi('khung-ham', khung_go, 0, 330)
     for i, (u, v, a, b, c) in enumerate(((-70, 640, 66, 52, 92), (20, 660, 70, 50, 108), (84, 630, 50, 50, 78), (-78, 560, 52, 44, 60), (0, 580, 60, 46, 84), (74, 556, 48, 40, 54), (-34, 510, 40, 32, 40), (40, 512, 34, 28, 32), (92, 492, 24, 20, 20))): khoi('da', da_khoi, u, v, a, b, c, i)
     khoi('di-hai', di_hai, -72, 404)
     # ống thông dọc vách phải trên, rồi các góc: lán rơm (trái trên), đống cọc (phải), kho chum (dưới)
     khoi('ong-thong', ong_thong, 250, -352, 96); khoi('ong-thong', ong_thong, -352, 96, 118, guong=True)
-    khoi('rom', dong_rom, -262, -262, 54, 60, 0); khoi('rom', dong_rom, -168, -292, 40, 44, 2); khoi('vai', vai_phoi, -196, -150, 'do'); khoi('bao', bao_tai, -300, -150); khoi('ban', nha_lang.ban_vuong, -120, -210) ; khoi('chum', chum_cheo, -92, -120, 0)
-    khoi('coc-go', coc_go, 240, -210, (3, 2, 1)); khoi('coc-go', coc_go, 300, -128, (2, 1)); khoi('thung', thung_cheo, 150, -290, 1); khoi('chum', chum_cheo, 160, -150, 4)
-    khoi('xe-mo', xe_mo, 0, -60); khoi('xe-mo', xe_mo, 246, 0, guong=True); khoi('rao-go', rao_go, 190, 120); khoi('rao-go', rao_go, 346, 120); khoi('go-gay', go_gay, 262, 196, 2); khoi('cuoc', cuoc_chim, 120, 190)
-    for u, v, k in ((-300, 250, 1), (-244, 292, 0), (-196, 346, 2), (150, 330, 0)): khoi('thung', thung_cheo, u, v, k)
-    for u, v, k in ((-306, 170, 4), (-150, 268, 0), (210, 270, 4), (430, 40, 1)): khoi('chum', chum_cheo, u, v, k)
+    khoi('rom', dong_rom, -262, -262, 54, 60, 0); khoi('rom', dong_rom, -168, -292, 40, 44, 2); khoi('vai', vai_phoi, -196, -150, 'do'); khoi('bao', bao_tai, -300, -150); khoi('ban', ban_tho, -120, -210) ; khoi('chum', chum_cheo, -92, -120, 0)
+    khoi('coc-go', coc_go, 240, -210, (3, 2, 1)); khoi('coc-go', coc_go, 300, -128, (2, 1)); khoi('thung', hom_sot, 150, -290, 1); khoi('chum', lu_nuoc, 160, -150)
+    khoi('xe-mo', xe_go, 0, -60); khoi('xe-mo', xe_go, 246, 0, guong=True); khoi('rao-go', rao_go, 190, 120); khoi('rao-go', rao_go, 346, 120); khoi('go-gay', go_gay, 262, 196, 2); khoi('cuoc', cuoc_chim, 120, 190)
+    for u, v, k in ((-300, 250, 1), (-244, 292, 0), (-196, 346, 2), (150, 330, 0)): khoi('thung', hom_sot, u, v, k)
+    for u, v in ((-306, 170), (210, 270)): khoi('chum', lu_nuoc, u, v)
+    for u, v, k in ((-150, 268, 0), (430, 40, 1)): khoi('chum', chum_cheo, u, v, k)
     khoi('rom', dong_rom, -226, 214, 38, 40, 3)
     for i, (u, v, a, b, c) in enumerate(((340, 330, 60, 48, 66), (270, 352, 34, 30, 34), (-330, -330, 44, 40, 60), (356, -330, 46, 40, 58), (-336, 338, 40, 38, 48), (500, -48, 34, 30, 40), (505, 58, 30, 30, 30), (92, 96, 18, 14, 14))): khoi('da', da_khoi, u, v, a, b, c, 30 + i)
     for u, v in ((-78, -400), (84, 384), (-300, 20), (330, 236), (96, -230), (384, -70)): tho(u, v)

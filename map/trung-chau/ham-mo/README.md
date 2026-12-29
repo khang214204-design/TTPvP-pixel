@@ -16,13 +16,17 @@ Khang duyệt cách làm 29/12/2026. Một chiêu = hình (Chỉ, Phiến, Thu�
 
 ## Luật cháy, bản nháp, tắt sẵn (`choi/chay.js`, chỉ chạy trong khu thử)
 
-- Rơm, vải, bao rất khô: chiêu Hỏa nhẹ cũng bén. Thùng, bàn, cọc gỗ, rào: chiêu vừa trở lên. Đá, xe sắt: chỉ ám đen.
+- Rơm, vải, bao rất khô: chiêu Hỏa nhẹ cũng bén. Thùng, bàn, cọc gỗ, rào: chiêu vừa trở lên. Đá: chỉ ám đen. Xe gỗ cháy như thùng.
 - Cháy 2 giây thì lan sang đồ khô gần đó, nhiều nhất 8 đám một lúc. Cháy hết thì thành than, sau đó tự liền lại.
 - Nước dập lửa, làm ướt đồ 10 giây (ướt không bén), để lại vũng nước. Chum nước vỡ cũng dập lửa quanh nó.
 - Đứng sát lửa mất 2 khí huyết mỗi nửa giây.
 - Khung chống hầm, ống thông gió chỉ cháy đen, không sập.
 
 Các con số trên do Claude tự chọn, chờ Khang duyệt đề xuất vật lý. **Khang 29/12: chưa cần làm vội**, đừng làm thêm.
+
+## Đồ theo tiên hiệp (Khang 29/12/2026)
+
+Khang nhắc bỏ chi tiết không phải tiên hiệp. Đã thay: đường ray thành lối ván gỗ; xe goòng sắt thành xe gỗ bánh gỗ; ống nẹp sắt thành ba thân linh trúc bó dây mây, van đá khắc trận văn; thùng đai sắt thành sọt tre đựng quặng và lu gốm; hòm gỗ ghép mộng; cột chống buộc dây mây, dán phù; trên bàn là hồ lô, bát gốm, đèn dầu. Thêm trận văn mòn khắc trên sàn. Chỗ đặt, tên loại và luật vỡ giữ nguyên. Mã ở `ma-ve/do_ham.py`.
 
 ## Sửa
 
