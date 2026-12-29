@@ -81,3 +81,7 @@ Cập nhật 28/12/2026.
 | Góc nhìn, kiểu vẽ chung, chuyển sang online | Khó | Đụng gần hết. Nên chốt sớm |
 
 Mọi bản cũ đều còn trong GitHub, sửa hỏng thì quay lại được. Chỗ còn yếu: mã chiêu đời đầu (`chieu/bo-chieu.js`) để số liệu lẫn trong mã và viết rất nén, nên sửa chậm hơn bộ mới.
+
+## Cốt truyện mới (29/12/2026)
+- Đề bài bản 3: PR #38 (ChatGPT). Đề xuất của Claude: `docs/de-xuat-claude/the-gioi-v3.md` và `nhiem-vu-vung-dau-v2.md`, chờ Khang duyệt.
+- Khang đang nghĩ bỏ map cũ, làm lại từ đầu. Chưa xóa gì, chưa vẽ gì cho tới khi duyệt.
