@@ -84,5 +84,5 @@ if __name__ == '__main__':
     den(0, 0, 0, 620, .34, 'trang')
     s = lambda u, v: [round(q) for q in XY(u, v)]
     J = dict(o=luoi_o(), tam=[CX, CY], denMau=DEN_, ky=round(KY, 4), moc=dict(batDau=s(56, -420), raHam=s(0, -800), diHai=s(-72, 404)))
-    dong_goi(W, H, J, RW=2048, nua=2, nung=.75); lua_tam().save('ra/web/lua-do.webp', lossless=True, method=6); R = os.path.join(DAY, f'../../choi/ve/ham-{MA}'); os.makedirs(R, exist_ok=True)
+    dong_goi(W, H, J, RW=2048, nua=2, nung=.75); R = os.path.join(DAY, f'../../choi/ve/ham-{MA}'); os.makedirs(R, exist_ok=True)
     for f in os.listdir('ra/web'): shutil.copy('ra/web/' + f, R)

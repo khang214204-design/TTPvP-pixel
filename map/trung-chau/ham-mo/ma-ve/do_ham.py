@@ -88,28 +88,10 @@ def di_hai():
     k.hop(-46, 26, 0, -28, 40, 5, vl('phang', VAI['kem'], .7), rieng=True); k.hop(-46, 26, 5, -28, 40, 7, vl('vai', VAI['cam'], .5)); k.tru(50, 8, 0, 22, 11, vl('phang', SAT, .45)); k.sat = [hv(-24, -20, 26, 20)]; return k
 
 
-def lua_do(n=8, w=60, h=92, sd=4):
-    """Tám khung ngọn lửa đỏ nối vòng, chân lửa ở đáy ảnh."""
-    y, x = np.mgrid[:h, :w].astype(np.float32); X = (x - w / 2 + .5) / (w * .42); T = (h - 6 - y) / (h - 12); ra = Image.new('RGBA', (w * n, h)); PH = np.random.default_rng(sd).uniform(0, 6.28, 9)
-    for i in range(n):
-        p = i / n * math.tau; d = np.zeros((h, w), np.float32)
-        for j, (a, b, c) in enumerate(((-.52, .56, .36), (.02, 1.0, .46), (.54, .66, .36))): g = a + .13 * np.sin(T * 5 - p * (1 + j % 2) + PH[j]) * T * 1.5; cao = b * (1 + .15 * math.sin(p * (1 + j % 3) + PH[j + 4])); d = np.maximum(d, np.clip(1 - T / cao, 0, 1) ** .62 - np.abs(X - g) / c * .60)
-        for j in range(3): t = (i / n + PH[j] / 6.28) % 1; gx, gy = math.sin(PH[j + 3] + t * 5) * .5, .55 + t * .42; d = np.maximum(d, (.5 - np.hypot((X - gx) * 2.4, (T - gy) * 7)) * (1 - t))   # tàn lửa đứt khỏi ngọn
-        d *= (T > -.05 * np.sqrt(np.clip(1 - X * X, 0, 1))) * (np.abs(X) < 1.1); a = np.zeros((h, w, 4), np.uint8)
-        for m, c in ((.03, '#7c1a14'), (.09, '#cf3b18'), (.20, '#ff7f22'), (.36, '#ffc648'), (.56, '#fff3bf')): a[d > m] = (*rgb(c), 255)
-        a = np.repeat(np.repeat(a[::2, ::2], 2, 0), 2, 1)[:h, :w]; ra.paste(Image.fromarray(a), (i * w, 0))
-    return ra
-def lua_tam():
-    """Ba cỡ lửa trong một tấm: [rộng, cao, y]."""
-    C = [(28, 44, 0), (44, 74, 45), (64, 112, 120)]; t = Image.new('RGBA', (64 * 8, 232))
-    for i, (w, h, y) in enumerate(C): t.paste(lua_do(8, w, h, 4 + i), (0, y))
-    return t
-
-
 if __name__ == '__main__':
     ds = [da_khoi(60, 44, 58, 1), da_khoi(34, 40, 36, 2), dong_rom(), vai_phoi(), coc_go(), rao_go(), di_hai(), ong_thong(150)]; W_ = 1500; S = Image.new('RGBA', (W_, 1100), '#6d6255'); x = y = hh = 0
     for k in ds:
         im = k.ve()
         if x + im.width > W_: x, y, hh = 0, y + hh, 0
         S.alpha_composite(im, (x, y)); x += im.width; hh = max(hh, im.height)
-    S.alpha_composite(lua_tam(), (900, 800)); S.save(sys.argv[-1])
+    S.save(sys.argv[-1])

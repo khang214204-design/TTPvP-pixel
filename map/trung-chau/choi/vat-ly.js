@@ -75,7 +75,7 @@ window.VatLy = (() => {
     for (let y = 0; y < m.h; y += co) for (let x = 0; x < m.w; x += co) { if (Math.random() < .35 || !(d[(Math.min(m.h - 1, y + (co >> 1)) * m.w + Math.min(m.w - 1, x + (co >> 1))) * 4 + 3] > 80)) continue; const X = m.x0 + x + co / 2, san = Math.min(m.y0 + m.h - 4, m.y + rand(-1, 1) * Math.max(8, m.ry)); m.vun.push({ sx: x, sy: y, x: X, y: san, h: Math.max(0, san - (m.y0 + y + co / 2)), X, Y: m.y0 + y + co / 2, vx: rand(-14, 14), vy: rand(-6, 6), vh: rand(-10, 20), goc: 0, xoay: rand(-4, 4), nam: false, mat: Math.random() < .2 }); }
   }
   function buoc(dt) {
-    if (!L) return; window.Chay?.buoc(dt); gio += dt; let j = 0; for (const h of ho) { h.t += dt; if (h.t < h.doi) ho[j++] = h; } ho.length = j;
+    window.HinhHe?.buoc(dt); if (!L) return; window.Chay?.buoc(dt); gio += dt; let j = 0; for (const h of ho) { h.t += dt; if (h.t < h.doi) ho[j++] = h; } ho.length = j;
     for (const m of dong) {
       m.rung = Math.max(0, m.rung - dt * 1.7); if (!m.tt) { m.yen += dt; if (m.yen > 8) m.hu = 0; if (!m.rung && !window.Chay?.giu(m)) { for (const q of m.manh) q.vl = null; if (!m.hu) dong.delete(m); } continue; }
       m.t += dt;

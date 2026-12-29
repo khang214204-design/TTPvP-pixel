@@ -34,7 +34,8 @@
 #cot-map p,#vi,#dang-giu{margin:0;font-size:max(12px,calc(12px*var(--s)));line-height:1.3;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 5px #000;white-space:nowrap}#cot-map p{margin-top:calc(6px*var(--s));text-align:right}#cot-map b{display:block;color:var(--vang)}#cot-map span{display:block}
 #vi{grid-column:1/-1;color:#cfe6d4}#dang-giu{grid-column:1/-1;color:#f0cd8c;font-weight:600}#dang-giu:empty{display:none}#dang-giu.doc{color:#a8f08a}
 #di-map #noi-chuyen{position:absolute;transform:translate(-50%,-100%);min-height:34px;padding:4px 14px;font-size:max(14px,calc(14px*var(--s)));background:#111730f2;border:1px solid var(--vien);display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
-#noi-chuyen svg{width:16px;height:16px;color:var(--vang)}
+#noi-chuyen img{width:24px;height:24px;image-rendering:pixelated}#noi-chuyen img[hidden]{display:none}
+#di-map #giam{position:absolute;left:55%;top:22%;transform:translate(-50%,-8px);box-sizing:border-box;width:min(336px,calc(100% - 40px));min-height:104px;margin:0;border:solid #0000;border-width:32px 42px;border-image:url(giao-dien/giam-thuc-nho.webp) 32 42 fill/32px 42px stretch;image-rendering:pixelated;display:flex;align-items:center;gap:10px;color:#1d2f22;font-size:max(14px,calc(14px*var(--s)));font-weight:600;line-height:1.4;text-shadow:none;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}#di-map #giam.hien{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}#giam img{flex:none;width:24px;height:24px}
 #bao{position:absolute;left:50%;top:27cqh;transform:translateX(-50%);padding:5px 14px;background:#111730e8;border:1px solid var(--vien);font-size:max(13px,calc(13px*var(--s)));white-space:nowrap;opacity:0;transition:opacity .2s}
 #bao.hien{opacity:1}
 /* bảng nút chỉ dành cho bản thử: đổi áo, đổi buổi, sang khu; mở bằng nút Thử */
