@@ -5,3 +5,5 @@
 - **Chưa được:** nhân vật thành kiểu đầu to mắt chấm, mất nét người đang có; ghế mất chân, như phiến đá nổi; bụi cây thành khối trơn; cảnh ruộng và Xuyên Vân Kiếm chỉ là sơ đồ, không phải hình dùng trong game.
 
 Ý phiên giao việc: không ghép. Cảnh map đang được vẽ bằng mã, nên để phiên code vẽ lại cụm giếng theo góc mới bằng chính bộ vẽ đó rồi Khang so. Khang quyết.
+
+**Khang quyết (29/12):** "Giao phiên code vẽ lại cụm giếng đi em". Phiên code vẽ bằng bộ vẽ map, ghép vào công tắc góc nhìn thử; không dùng hình PR #36.
